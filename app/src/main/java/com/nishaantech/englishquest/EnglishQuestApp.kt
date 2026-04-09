@@ -2,6 +2,7 @@ package com.nishaantech.englishquest
 
 import android.app.Application
 import com.nishaantech.englishquest.data.GameRepository
+import com.nishaantech.englishquest.data.ParentGate
 import com.nishaantech.englishquest.data.SoundSettings
 import com.nishaantech.englishquest.data.StreakManager
 import com.nishaantech.englishquest.model.LevelConfigData
@@ -20,6 +21,7 @@ class EnglishQuestApp : Application() {
         LevelConfigData.init(LevelLoader.load(this))
         StreakManager.init(this)
         SoundSettings.init(this)
+        ParentGate.init(this)
 
         // Load persisted progress (best-effort) and ensure streak is synced from prefs.
         GameRepository.init(this)

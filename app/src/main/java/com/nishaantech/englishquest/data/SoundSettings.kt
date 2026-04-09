@@ -8,6 +8,8 @@ object SoundSettings {
 
     private const val PREFS_NAME = "sound_settings"
     private const val KEY_MUSIC  = "music_enabled"
+    private const val KEY_SFX    = "sfx_enabled"
+    private const val KEY_HAPTIC = "haptics_enabled"
 
     private lateinit var prefs: SharedPreferences
 
@@ -18,4 +20,12 @@ object SoundSettings {
     var isMusicEnabled: Boolean
         get()      = prefs.getBoolean(KEY_MUSIC, true)
         set(value) { prefs.edit().putBoolean(KEY_MUSIC, value).apply() }
+
+    var isSfxEnabled: Boolean
+        get()      = prefs.getBoolean(KEY_SFX, true)
+        set(value) { prefs.edit().putBoolean(KEY_SFX, value).apply() }
+
+    var isHapticsEnabled: Boolean
+        get()      = prefs.getBoolean(KEY_HAPTIC, true)
+        set(value) { prefs.edit().putBoolean(KEY_HAPTIC, value).apply() }
 }

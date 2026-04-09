@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Settings
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -72,6 +73,7 @@ import com.nishaantech.englishquest.ui.theme.TextDark
 @Composable
 fun HomeScreen(
     onPlayClick: () -> Unit,
+    onSettingsClick: () -> Unit,
     viewModel: HomeViewModel = viewModel()
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -123,7 +125,11 @@ fun HomeScreen(
             ) {
                 PlayerLevelBadge(level = uiState.playerLevel)
                 StreakChip(streak = uiState.streakDays)
-                CoinChip(coins = uiState.totalCoins)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    CoinChip(coins = uiState.totalCoins)
+                    Spacer(modifier = Modifier.width(10.dp))
+                    SettingsIconButton(onClick = onSettingsClick)
+                }
             }
 
             Spacer(modifier = Modifier.height(4.dp))
@@ -196,16 +202,30 @@ fun HomeScreen(
                     StatCard("🌍", stringResource(R.string.label_worlds), "${uiState.worldsUnlocked}", Modifier.weight(1f))
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
-
-                MusicToggleChip(
-                    isOn    = viewModel.isMusicOn,
-                    onToggle = viewModel::toggleMusic
-                )
-
                 Spacer(modifier = Modifier.height(20.dp))
             }
         }
+    }
+}
+
+@Composable
+private fun SettingsIconButton(onClick: () -> Unit) {
+    val cd = stringResource(R.string.settings_title)
+    Box(
+        modifier = Modifier
+            .size(44.dp)
+            .clip(CircleShape)
+            .background(Color.White.copy(0.18f))
+            .border(1.5.dp, Color.White.copy(0.28f), CircleShape)
+            .semantics { contentDescription = cd; role = Role.Button }
+            .clickable(onClick = onClick),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(
+            imageVector = Icons.Filled.Settings,
+            contentDescription = cd,
+            tint = Color.White
+        )
     }
 }
 
@@ -475,5 +495,5 @@ private fun StatCard(emoji: String, label: String, value: String, modifier: Modi
 @Preview(showBackground = true, widthDp = 380, heightDp = 820)
 @Composable
 fun HomeScreenPreview() {
-    EnglishQuestTheme { HomeScreen(onPlayClick = {}) }
+    EnglishQuestTheme { HomeScreen(onPlayClick = {}, onSettingsClick = {}) }
 }

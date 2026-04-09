@@ -127,4 +127,41 @@
     <string name="announce_bad_catch">Wrong catch</string>
     <string name="announce_miss">Missed a correct word</string>
     <string name="announce_dodge">Skipped a distractor</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_sound_haptics">SOUND &amp; HAPTICS</string>
+    <string name="settings_sound_effects">Sound Effects</string>
+    <string name="settings_background_music">Background Music</string>
+    <string name="settings_haptic_feedback">Haptic Feedback</string>
+    <string name="settings_parent_settings">PARENT SETTINGS</string>
+    <string name="settings_unlock_parent_settings">Unlock Parent Settings</string>
+    <string name="settings_about">ABOUT</string>
+    <string name="settings_app_version">App Version</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_privacy_policy_sub">No personal data collected</string>
+    <string name="settings_contact_us">Contact Us</string>
+    <string name="settings_contact_email">support@mathquest.app</string>
+    <string name="settings_parent_dialog_title">Parent Settings</string>
+    <string name="settings_parent_dialog_body">Parent controls are not implemented yet.</string>
+    <string name="settings_privacy_dialog_body">This app stores game progress locally on your device. No personal data is collected by default.</string>
+    <string name="ok">OK</string>
+
+    <!-- Settings: Parent gate -->
+    <string name="settings_parent_locked_hint">Locked. Unlock to manage parent controls.</string>
+    <string name="settings_parent_enter_pin">Enter PIN</string>
+    <string name="settings_parent_set_pin">Set a PIN</string>
+    <string name="settings_parent_set_pin_hint">Set a 4-digit PIN to protect Parent Settings.</string>
+    <string name="settings_parent_pin">PIN</string>
+    <string name="settings_parent_pin_confirm">Confirm PIN</string>
+    <string name="settings_parent_pin_error_length">PIN must be 4 digits</string>
+    <string name="settings_parent_pin_error_match">PINs don’t match</string>
+    <string name="settings_parent_pin_error_wrong">Wrong PIN</string>
+    <string name="settings_unlock">Unlock</string>
+    <string name="settings_change_pin">Change PIN</string>
+    <string name="settings_change_pin_sub">Update your 4-digit PIN</string>
+    <string name="settings_lock_now">Lock now</string>
+    <string name="settings_lock_now_sub">Lock Parent Settings immediately</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
 </resources>

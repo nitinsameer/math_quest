@@ -20,9 +20,9 @@ object SoundManager {
 
     private const val SAMPLE_RATE = 44100
 
-    fun playCorrect() = playSequence(listOf(784f to 110, 988f to 110, 1175f to 220))
-    fun playWrong()   = playSequence(listOf(196f to 180,  165f to 300))
-    fun playCoin()    = playSequence(listOf(784f to 80, 1047f to 80, 1319f to 200))
+    fun playCorrect() = if (SoundSettings.isSfxEnabled) playSequence(listOf(784f to 110, 988f to 110, 1175f to 220)) else Unit
+    fun playWrong()   = if (SoundSettings.isSfxEnabled) playSequence(listOf(196f to 180,  165f to 300)) else Unit
+    fun playCoin()    = if (SoundSettings.isSfxEnabled) playSequence(listOf(784f to 80, 1047f to 80, 1319f to 200)) else Unit
 
     // ── Internal ──────────────────────────────────────────────────────────────
 
