@@ -42,4 +42,54 @@
     <string name="next_level">NEXT LEVEL  →</string>
     <string name="back_to_map">🗺️  Back to Map</string>
     <string name="try_again">TRY AGAIN</string>
+
+    <!-- Common game actions -->
+    <string name="action_check">✓  CHECK</string>
+    <string name="action_continue">CONTINUE  →</string>
+
+    <!-- Tap Choose -->
+    <string name="tap_choose_hint">Tap the right words!</string>
+    <string name="tap_choose_feedback_3_title">Correct! 🎉</string>
+    <string name="tap_choose_feedback_3_sub">All correct words found!</string>
+    <string name="tap_choose_feedback_2_title">Correct! 👍</string>
+    <string name="tap_choose_feedback_2_sub">Watch out for wrong picks</string>
+    <string name="tap_choose_feedback_1_title">Almost! 💪</string>
+    <string name="tap_choose_feedback_1_sub">You missed some correct words</string>
+    <string name="tap_choose_feedback_0_title">Try again! 😅</string>
+    <string name="tap_choose_feedback_0_sub">No correct words selected</string>
+
+    <!-- Sentence Builder -->
+    <string name="sentence_builder_placeholder">Tap words below to build the sentence!</string>
+    <string name="sentence_builder_remove_hint">↑ Tap a placed word to remove it</string>
+    <string name="sentence_builder_word_bank">Word Bank</string>
+    <string name="sentence_builder_all_words_placed">All words placed!</string>
+    <string name="sentence_builder_feedback_3_title">Perfect! 🎉</string>
+    <string name="sentence_builder_feedback_2_title">Almost! 👍</string>
+    <string name="sentence_builder_feedback_1_title">Good try! 💪</string>
+    <string name="sentence_builder_feedback_0_title">Try again! 😅</string>
+
+    <!-- Word Runner -->
+    <string name="word_runner_caught_progress">✅ %1$d / %2$d</string>
+    <string name="word_runner_word_progress">%1$d / %2$d</string>
+    <string name="word_runner_skip">⏩  SKIP</string>
+    <string name="word_runner_catch">🎯  CATCH</string>
+
+    <!-- Battle Quiz -->
+    <string name="battle_you">👦 You</string>
+    <string name="battle_bot">Bot 🤖</string>
+    <string name="battle_vs">VS</string>
+    <string name="battle_round">Round %1$d of %2$d</string>
+    <string name="battle_hit">HIT!</string>
+    <string name="battle_hit_sub">Bot takes damage!</string>
+    <string name="battle_ouch">OUCH!</string>
+    <string name="battle_ouch_sub">You take damage!</string>
+    <string name="battle_victory">Victory!</string>
+    <string name="battle_good_fight">Good fight!</string>
+    <string name="battle_defeated">Defeated!</string>
+
+    <!-- Match Pairs -->
+    <string name="match_pairs_matched">✅ %1$d / %2$d matched</string>
+    <string name="match_pairs_mismatches">❌ %1$d mismatches</string>
+    <string name="match_pairs_hint">Tap two cards that go together!</string>
+    <string name="match_pairs_hidden">?</string>
 </resources>

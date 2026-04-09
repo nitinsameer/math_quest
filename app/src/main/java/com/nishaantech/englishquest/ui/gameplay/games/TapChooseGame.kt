@@ -41,10 +41,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.data.SoundManager
 import com.nishaantech.englishquest.model.MiniGame
 import com.nishaantech.englishquest.ui.common.SparkleEffect
@@ -118,7 +120,7 @@ fun TapChooseGame(
             Text("👆", fontSize = 17.sp)
             Spacer(modifier = Modifier.width(6.dp))
             Text(
-                text       = "Tap the right words!",
+                text       = stringResource(R.string.tap_choose_hint),
                 fontSize   = 15.sp,
                 fontWeight = FontWeight.SemiBold,
                 color      = Color.White.copy(0.9f)
@@ -187,7 +189,10 @@ fun TapChooseGame(
             elevation = ButtonDefaults.buttonElevation(8.dp)
         ) {
             Text(
-                text          = if (phase == TapPhase.PLAYING) "✓  CHECK" else "CONTINUE  →",
+                text          = if (phase == TapPhase.PLAYING)
+                    stringResource(R.string.action_check)
+                else
+                    stringResource(R.string.action_continue),
                 fontSize      = 19.sp,
                 fontWeight    = FontWeight.ExtraBold,
                 letterSpacing = 1.sp
@@ -287,8 +292,18 @@ private fun OptionTile(
 @Composable
 private fun TapFeedbackBanner(stars: Int) {
     val isCorrect = stars > 0
-    val headline  = when (stars) { 3 -> "Correct! 🎉"; 2 -> "Correct! 👍"; 1 -> "Almost! 💪"; else -> "Try again! 😅" }
-    val subtext   = when (stars) { 3 -> "All correct words found!"; 2 -> "Watch out for wrong picks"; 1 -> "You missed some correct words"; else -> "No correct words selected" }
+    val headline  = when (stars) {
+        3 -> stringResource(R.string.tap_choose_feedback_3_title)
+        2 -> stringResource(R.string.tap_choose_feedback_2_title)
+        1 -> stringResource(R.string.tap_choose_feedback_1_title)
+        else -> stringResource(R.string.tap_choose_feedback_0_title)
+    }
+    val subtext   = when (stars) {
+        3 -> stringResource(R.string.tap_choose_feedback_3_sub)
+        2 -> stringResource(R.string.tap_choose_feedback_2_sub)
+        1 -> stringResource(R.string.tap_choose_feedback_1_sub)
+        else -> stringResource(R.string.tap_choose_feedback_0_sub)
+    }
     val gradient  = if (isCorrect) listOf(Color(0xFF1B5E20), Color(0xFF388E3C)) else listOf(Color(0xFFB71C1C), Color(0xFFE53935))
 
     var visible by remember { mutableStateOf(false) }

@@ -40,10 +40,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.data.SoundManager
 import com.nishaantech.englishquest.model.MiniGame
 import com.nishaantech.englishquest.ui.theme.GrassGreen
@@ -112,7 +114,7 @@ fun SentenceBuilderGame(
         ) {
             if (built.isEmpty()) {
                 Text(
-                    text       = "Tap words below to build the sentence!",
+                    text       = stringResource(R.string.sentence_builder_placeholder),
                     fontSize   = 14.sp,
                     color      = Color.White.copy(0.5f),
                     fontWeight = FontWeight.Medium,
@@ -142,7 +144,7 @@ fun SentenceBuilderGame(
         Spacer(modifier = Modifier.height(10.dp))
 
         Text(
-            text       = "↑ Tap a placed word to remove it",
+            text       = stringResource(R.string.sentence_builder_remove_hint),
             fontSize   = 12.sp,
             color      = Color.White.copy(0.5f),
             fontWeight = FontWeight.Normal
@@ -151,7 +153,7 @@ fun SentenceBuilderGame(
         Spacer(modifier = Modifier.height(14.dp))
 
         // Word bank label
-        Text("Word Bank", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = SunshineYellow)
+        Text(stringResource(R.string.sentence_builder_word_bank), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = SunshineYellow)
         Spacer(modifier = Modifier.height(8.dp))
 
         // Word bank chips
@@ -164,7 +166,13 @@ fun SentenceBuilderGame(
                 .padding(12.dp)
         ) {
             if (bank.isEmpty()) {
-                Text("All words placed!", fontSize = 14.sp, color = GrassGreen, fontWeight = FontWeight.Bold, modifier = Modifier.align(Alignment.Center))
+                Text(
+                    stringResource(R.string.sentence_builder_all_words_placed),
+                    fontSize = 14.sp,
+                    color = GrassGreen,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.align(Alignment.Center)
+                )
             } else {
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -224,7 +232,10 @@ fun SentenceBuilderGame(
             elevation = ButtonDefaults.buttonElevation(8.dp)
         ) {
             Text(
-                text          = if (phase == BuildPhase.PLAYING) "✓  CHECK" else "CONTINUE  →",
+                text          = if (phase == BuildPhase.PLAYING)
+                    stringResource(R.string.action_check)
+                else
+                    stringResource(R.string.action_continue),
                 fontSize      = 18.sp,
                 fontWeight    = FontWeight.ExtraBold,
                 letterSpacing = 1.sp
@@ -263,7 +274,12 @@ private fun WordChip(
 
 @Composable
 private fun BuildFeedbackBanner(stars: Int, correct: List<String>, built: List<String>) {
-    val headline = when (stars) { 3 -> "Perfect! 🎉"; 2 -> "Almost! 👍"; 1 -> "Good try! 💪"; else -> "Try again! 😅" }
+    val headline = when (stars) {
+        3 -> stringResource(R.string.sentence_builder_feedback_3_title)
+        2 -> stringResource(R.string.sentence_builder_feedback_2_title)
+        1 -> stringResource(R.string.sentence_builder_feedback_1_title)
+        else -> stringResource(R.string.sentence_builder_feedback_0_title)
+    }
     val subtext  = "\"${correct.joinToString(" ")}\""
     val gradient = when {
         stars == 3 -> listOf(Color(0xFF1B5E20), Color(0xFF388E3C))

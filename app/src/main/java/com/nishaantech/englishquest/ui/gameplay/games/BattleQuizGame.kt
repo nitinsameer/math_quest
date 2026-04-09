@@ -37,10 +37,12 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.data.SoundManager
 import com.nishaantech.englishquest.model.MiniGame
 import com.nishaantech.englishquest.ui.common.SparkleEffect
@@ -121,7 +123,7 @@ fun BattleQuizGame(
             ) {
                 // Player
                 Column(modifier = Modifier.weight(1f)) {
-                    Text("👦 You", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text(stringResource(R.string.battle_you), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
                     Spacer(modifier = Modifier.height(4.dp))
                     LinearProgressIndicator(
                         progress      = { playerHpFraction },
@@ -142,12 +144,12 @@ fun BattleQuizGame(
                         .padding(horizontal = 6.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    Text("VS", fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, color = TextDark)
+                    Text(stringResource(R.string.battle_vs), fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, color = TextDark)
                 }
 
                 // Bot
                 Column(modifier = Modifier.weight(1f), horizontalAlignment = Alignment.End) {
-                    Text("Bot 🤖", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
+                    Text(stringResource(R.string.battle_bot), fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color.White)
                     Spacer(modifier = Modifier.height(4.dp))
                     LinearProgressIndicator(
                         progress      = { botHpFraction },
@@ -164,7 +166,7 @@ fun BattleQuizGame(
 
             // Round indicator
             Text(
-                text       = "Round ${currentRound + 1} of ${game.rounds.size}",
+                text       = stringResource(R.string.battle_round, currentRound + 1, game.rounds.size),
                 fontSize   = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 color      = SunshineYellow
@@ -201,18 +203,20 @@ fun BattleQuizGame(
                 when (battleState) {
                     BattleState.HIT -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("⚔️", fontSize = 56.sp)
-                        Text("HIT!", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = GrassGreen)
-                        Text("Bot takes damage!", fontSize = 15.sp, color = Color.White.copy(0.8f))
+                        Text(stringResource(R.string.battle_hit), fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = GrassGreen)
+                        Text(stringResource(R.string.battle_hit_sub), fontSize = 15.sp, color = Color.White.copy(0.8f))
                     }
                     BattleState.MISS -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text("💥", fontSize = 56.sp)
-                        Text("OUCH!", fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = CoralRed)
-                        Text("You take damage!", fontSize = 15.sp, color = Color.White.copy(0.8f))
+                        Text(stringResource(R.string.battle_ouch), fontSize = 32.sp, fontWeight = FontWeight.ExtraBold, color = CoralRed)
+                        Text(stringResource(R.string.battle_ouch_sub), fontSize = 15.sp, color = Color.White.copy(0.8f))
                     }
                     BattleState.DONE -> Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(if (correctCount == maxHp) "🏆" else if (correctCount > 0) "⚔️" else "😵", fontSize = 56.sp)
                         Text(
-                            text       = if (correctCount == maxHp) "Victory!" else if (correctCount > 0) "Good fight!" else "Defeated!",
+                            text       = if (correctCount == maxHp) stringResource(R.string.battle_victory)
+                            else if (correctCount > 0) stringResource(R.string.battle_good_fight)
+                            else stringResource(R.string.battle_defeated),
                             fontSize   = 28.sp,
                             fontWeight = FontWeight.ExtraBold,
                             color      = Color.White

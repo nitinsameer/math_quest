@@ -32,10 +32,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.data.SoundManager
 import com.nishaantech.englishquest.model.MiniGame
 import com.nishaantech.englishquest.ui.theme.CoralRed
@@ -165,13 +167,13 @@ fun MatchPairsGame(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text       = "✅ $matchedCount / ${totalPairs * 2} matched",
+                text       = stringResource(R.string.match_pairs_matched, matchedCount, totalPairs * 2),
                 fontSize   = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 color      = GrassGreen
             )
             Text(
-                text       = "❌ $mismatches mismatches",
+                text       = stringResource(R.string.match_pairs_mismatches, mismatches),
                 fontSize   = 14.sp,
                 fontWeight = FontWeight.SemiBold,
                 color      = if (mismatches > 0) CoralRed else Color.White.copy(0.5f)
@@ -199,7 +201,7 @@ fun MatchPairsGame(
 
         // Hint
         Text(
-            text       = "Tap two cards that go together!",
+            text       = stringResource(R.string.match_pairs_hint),
             fontSize   = 14.sp,
             color      = Color.White.copy(0.55f),
             fontWeight = FontWeight.Medium,
@@ -250,7 +252,7 @@ private fun MatchCard(card: CardState, onTap: () -> Unit) {
                     maxLines   = 2
                 )
             } else {
-                Text("?", fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = Color.White.copy(0.5f))
+                Text(stringResource(R.string.match_pairs_hidden), fontSize = 26.sp, fontWeight = FontWeight.ExtraBold, color = Color.White.copy(0.5f))
             }
         }
     }

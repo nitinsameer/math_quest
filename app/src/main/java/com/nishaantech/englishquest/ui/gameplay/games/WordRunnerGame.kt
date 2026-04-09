@@ -35,10 +35,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.data.SoundManager
 import com.nishaantech.englishquest.model.MiniGame
 import com.nishaantech.englishquest.ui.theme.CoralRed
@@ -182,7 +184,7 @@ fun WordRunnerGame(
                     }
                 }
                 Text(
-                    text       = "✅ $caught / ${game.correct.size}",
+                    text       = stringResource(R.string.word_runner_caught_progress, caught, game.correct.size),
                     fontSize   = 16.sp,
                     fontWeight = FontWeight.Bold,
                     color      = Color.White
@@ -217,7 +219,7 @@ fun WordRunnerGame(
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text  = "${wordIndex + 1} / $totalWords",
+                                text  = stringResource(R.string.word_runner_word_progress, wordIndex + 1, totalWords),
                                 fontSize = 14.sp,
                                 color = Color.White.copy(0.55f)
                             )
@@ -262,7 +264,7 @@ fun WordRunnerGame(
                         disabledContentColor   = Color.White.copy(0.3f)
                     )
                 ) {
-                    Text("⏩  SKIP", fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.5.sp)
+                    Text(stringResource(R.string.word_runner_skip), fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.5.sp)
                 }
 
                 // CATCH
@@ -288,7 +290,7 @@ fun WordRunnerGame(
                         disabledContentColor   = Color.White.copy(0.3f)
                     )
                 ) {
-                    Text("🎯  CATCH", fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.5.sp)
+                    Text(stringResource(R.string.word_runner_catch), fontSize = 18.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.5.sp)
                 }
             }
 
