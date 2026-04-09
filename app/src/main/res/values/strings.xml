@@ -104,4 +104,27 @@
     <string name="match_pairs_mismatches">❌ %1$d mismatches</string>
     <string name="match_pairs_hint">Tap two cards that go together!</string>
     <string name="match_pairs_hidden">?</string>
+
+    <!-- Sentence Builder accessibility -->
+    <string name="cd_sentence_chip">%1$s. %2$s. %3$s</string>
+    <string name="cd_sentence_chip_in_sentence">In sentence</string>
+    <string name="cd_sentence_chip_in_bank">In word bank</string>
+    <string name="cd_sentence_chip_action_remove">Double tap to remove</string>
+    <string name="cd_sentence_chip_action_add">Double tap to add</string>
+
+    <!-- Battle Quiz accessibility -->
+    <string name="cd_battle_option">%1$s. %2$s. %3$s</string>
+    <string name="cd_option_selected">Selected</string>
+    <string name="cd_option_not_selected">Not selected</string>
+    <string name="cd_option_locked">Locked</string>
+    <string name="cd_option_correct">Correct</string>
+    <string name="cd_option_incorrect">Incorrect</string>
+
+    <!-- Word Runner accessibility -->
+    <string name="cd_word_runner_skip">Skip</string>
+    <string name="cd_word_runner_catch">Catch</string>
+    <string name="announce_good_catch">Correct catch</string>
+    <string name="announce_bad_catch">Wrong catch</string>
+    <string name="announce_miss">Missed a correct word</string>
+    <string name="announce_dodge">Skipped a distractor</string>
 </resources>

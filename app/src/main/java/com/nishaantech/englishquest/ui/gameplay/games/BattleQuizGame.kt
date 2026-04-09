@@ -38,6 +38,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -254,6 +258,20 @@ fun BattleQuizGame(
                     round.options.forEach { option ->
                         val isSelected = option == selectedAnswer
                         val isCorrect  = option == round.answer
+                        val isLocked   = selectedAnswer != null
+
+                        val optionCd = stringResource(
+                            R.string.cd_battle_option,
+                            option,
+                            if (isSelected) stringResource(R.string.cd_option_selected) else stringResource(R.string.cd_option_not_selected),
+                            when {
+                                !isLocked -> ""
+                                isCorrect -> stringResource(R.string.cd_option_correct)
+                                isSelected && !isCorrect -> stringResource(R.string.cd_option_incorrect)
+                                else -> stringResource(R.string.cd_option_locked)
+                            }
+                        ).trim().trimEnd('.')
+
                         val btnColor by animateColorAsState(
                             targetValue = when {
                                 selectedAnswer != null && isCorrect  -> GrassGreen
@@ -285,6 +303,10 @@ fun BattleQuizGame(
                                     if (isSelected || (selectedAnswer != null && isCorrect)) Color.White.copy(0.6f) else Color.White.copy(0.2f),
                                     RoundedCornerShape(16.dp)
                                 )
+                                .semantics {
+                                    contentDescription = optionCd
+                                    role = Role.Button
+                                }
                                 .clickable(
                                     interactionSource = optionInteraction,
                                     indication        = null,

@@ -37,6 +37,10 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -154,12 +158,31 @@ fun WordRunnerGame(
         animationSpec = tween(200), label = "feedbackBg"
     )
 
+    // Accessibility: announce feedback changes
+    val feedbackAnnouncement = when (feedback) {
+        FeedbackKind.GOOD_CATCH -> stringResource(R.string.announce_good_catch)
+        FeedbackKind.BAD_CATCH  -> stringResource(R.string.announce_bad_catch)
+        FeedbackKind.MISS       -> stringResource(R.string.announce_miss)
+        FeedbackKind.DODGE      -> stringResource(R.string.announce_dodge)
+        null                    -> ""
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(feedbackBg)
             .padding(horizontal = 20.dp)
     ) {
+        // Live region node for screen readers
+        if (feedbackAnnouncement.isNotBlank()) {
+            Box(
+                modifier = Modifier.semantics {
+                    liveRegion = LiveRegionMode.Polite
+                    contentDescription = feedbackAnnouncement
+                }
+            )
+        }
+
         Column(
             modifier            = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -257,6 +280,9 @@ fun WordRunnerGame(
                 horizontalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 // SKIP
+                val skipCd = stringResource(R.string.cd_word_runner_skip)
+                val catchCd = stringResource(R.string.cd_word_runner_catch)
+
                 Button(
                     onClick = {
                         if (phase != RunnerPhase.PLAYING) return@Button
@@ -265,7 +291,10 @@ fun WordRunnerGame(
                         phase = RunnerPhase.FEEDBACK
                     },
                     enabled  = phase == RunnerPhase.PLAYING,
-                    modifier = Modifier.weight(1f).height(UiConstants.Buttons.RunnerActionHeight),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(UiConstants.Buttons.RunnerActionHeight)
+                        .semantics { contentDescription = skipCd },
                     shape    = RoundedCornerShape(34.dp),
                     colors   = ButtonDefaults.buttonColors(
                         containerColor         = Color.White.copy(0.2f),
@@ -291,7 +320,10 @@ fun WordRunnerGame(
                         phase = RunnerPhase.FEEDBACK
                     },
                     enabled  = phase == RunnerPhase.PLAYING,
-                    modifier = Modifier.weight(1f).height(UiConstants.Buttons.RunnerActionHeight),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(UiConstants.Buttons.RunnerActionHeight)
+                        .semantics { contentDescription = catchCd },
                     shape    = RoundedCornerShape(34.dp),
                     colors   = ButtonDefaults.buttonColors(
                         containerColor         = SunshineYellow,

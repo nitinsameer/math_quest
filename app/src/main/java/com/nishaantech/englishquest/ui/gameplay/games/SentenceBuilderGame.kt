@@ -41,6 +41,8 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -254,11 +256,18 @@ private fun WordChip(
     enabled: Boolean,
     onClick: () -> Unit
 ) {
+    val cd = stringResource(
+        R.string.cd_sentence_chip,
+        word,
+        if (isPlaced) stringResource(R.string.cd_sentence_chip_in_sentence) else stringResource(R.string.cd_sentence_chip_in_bank),
+        if (isPlaced) stringResource(R.string.cd_sentence_chip_action_remove) else stringResource(R.string.cd_sentence_chip_action_add)
+    )
     Box(
         modifier = Modifier
             .clip(RoundedCornerShape(14.dp))
             .background(if (isPlaced) SunshineYellow.copy(0.85f) else Color.White.copy(0.18f))
             .border(2.dp, if (isPlaced) SunshineYellow else Color.White.copy(0.35f), RoundedCornerShape(14.dp))
+            .semantics { contentDescription = cd }
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 9.dp)
             .widthIn(min = 36.dp),
