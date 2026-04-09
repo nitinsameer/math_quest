@@ -19,7 +19,10 @@ class EnglishQuestApp : Application() {
         WorldData.init(WorldLoader.load(this))
         LevelConfigData.init(LevelLoader.load(this))
         StreakManager.init(this)
-        GameRepository.refreshStreak()
         SoundSettings.init(this)
+
+        // Load persisted progress (best-effort) and ensure streak is synced from prefs.
+        GameRepository.init(this)
+        GameRepository.refreshStreak()
     }
 }

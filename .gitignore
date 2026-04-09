@@ -41,6 +41,10 @@ local.properties
 
 # Google Services
 google-services.json
+app/google-services.json
+
+# Local signing properties (DO NOT COMMIT)
+keystore.properties
 
 # Navigation safe args
 .navigation/

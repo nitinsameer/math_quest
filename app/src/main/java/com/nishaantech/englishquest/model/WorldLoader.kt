@@ -27,21 +27,29 @@ object WorldLoader {
     private const val FILE = "worlds.json"
 
     fun load(context: Context): List<World> {
-        val json = context.assets.open(FILE).bufferedReader().use { it.readText() }
-        val array = JSONArray(json)
+        return try {
+            val json = context.assets.open(FILE).bufferedReader().use { it.readText() }
+            val array = JSONArray(json)
 
-        return (0 until array.length()).map { i ->
-            val obj = array.getJSONObject(i)
-            World(
-                id              = obj.getString("worldId"),
-                name            = obj.getString("worldName"),
-                emoji           = obj.getString("emoji"),
-                grammarConcept  = obj.getString("concept"),
-                backgroundColor = parseColor(obj.getString("backgroundColor")),
-                accentColor     = parseColor(obj.getString("accentColor")),
-                description     = obj.getString("description"),
-                totalLevels     = obj.optInt("totalLevels", 5)
-            )
+            (0 until array.length()).mapNotNull { i ->
+                val obj = array.optJSONObject(i) ?: return@mapNotNull null
+                val id = obj.optString("worldId")
+                val name = obj.optString("worldName")
+                if (id.isBlank() || name.isBlank()) return@mapNotNull null
+
+                World(
+                    id              = id,
+                    name            = name,
+                    emoji           = obj.optString("emoji", "🌍"),
+                    grammarConcept  = obj.optString("concept", ""),
+                    backgroundColor = parseColorOrDefault(obj.optString("backgroundColor"), 0xFF0D47A1L),
+                    accentColor     = parseColorOrDefault(obj.optString("accentColor"), 0xFF29B6F6L),
+                    description     = obj.optString("description", ""),
+                    totalLevels     = obj.optInt("totalLevels", 5)
+                )
+            }
+        } catch (_: Throwable) {
+            emptyList()
         }
     }
 
@@ -49,8 +57,13 @@ object WorldLoader {
      * Converts a 6-digit hex color string (e.g. "#0D47A1") to the packed Long
      * format used by Compose Color (0xFFRRGGBB), always with full opacity.
      */
-    private fun parseColor(hex: String): Long {
-        val digits = hex.removePrefix("#")
-        return 0xFF000000L or digits.toLong(radix = 16)
+    private fun parseColorOrDefault(hex: String, default: Long): Long {
+        return try {
+            val digits = hex.removePrefix("#")
+            if (digits.length != 6) default
+            else 0xFF000000L or digits.toLong(radix = 16)
+        } catch (_: Throwable) {
+            default
+        }
     }
 }

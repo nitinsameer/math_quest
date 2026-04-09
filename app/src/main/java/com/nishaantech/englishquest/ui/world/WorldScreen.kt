@@ -37,12 +37,18 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.model.World
 import com.nishaantech.englishquest.ui.theme.CoinGold
 import com.nishaantech.englishquest.ui.theme.EnglishQuestTheme
@@ -79,7 +85,7 @@ fun WorldScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "🗺️  Choose Your World",
+                    text = stringResource(R.string.choose_world_title),
                     fontSize = 26.sp,
                     fontWeight = FontWeight.ExtraBold,
                     color = Color.White,
@@ -87,7 +93,7 @@ fun WorldScreen(
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = "Where will you adventure today?",
+                    text = stringResource(R.string.choose_world_subtitle),
                     fontSize = 15.sp,
                     fontWeight = FontWeight.Medium,
                     color = Color.White.copy(alpha = 0.7f)
@@ -117,6 +123,7 @@ fun WorldScreen(
 
 @Composable
 private fun WorldTopBar(coins: Int, onBack: () -> Unit) {
+    val backCd = stringResource(R.string.cd_back)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -131,6 +138,10 @@ private fun WorldTopBar(coins: Int, onBack: () -> Unit) {
                 .clip(CircleShape)
                 .background(Color.White.copy(alpha = 0.18f))
                 .border(1.5.dp, Color.White.copy(alpha = 0.3f), CircleShape)
+                .semantics {
+                    contentDescription = backCd
+                    role = Role.Button
+                }
                 .clickable(onClick = onBack),
             contentAlignment = Alignment.Center
         ) {
@@ -138,7 +149,7 @@ private fun WorldTopBar(coins: Int, onBack: () -> Unit) {
         }
 
         Text(
-            text = "World Map",
+            text = stringResource(R.string.world_map_title),
             fontSize = 22.sp,
             fontWeight = FontWeight.ExtraBold,
             color = Color.White
@@ -231,7 +242,7 @@ private fun WorldCard(world: World, onClick: () -> Unit) {
                         )
                         Spacer(modifier = Modifier.height(6.dp))
                         Text(
-                            text = "📚  ${world.completedLevels} / ${world.totalLevels} levels done",
+                            text = stringResource(R.string.levels_done, world.completedLevels, world.totalLevels),
                             fontSize = 13.sp,
                             fontWeight = FontWeight.SemiBold,
                             color = Color.White.copy(alpha = 0.9f)
@@ -274,7 +285,7 @@ private fun WorldCard(world: World, onClick: () -> Unit) {
                                 .padding(horizontal = 10.dp, vertical = 4.dp)
                         ) {
                             Text(
-                                text = "✓  UNLOCKED",
+                                text = stringResource(R.string.unlocked),
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = Color.White
@@ -282,14 +293,14 @@ private fun WorldCard(world: World, onClick: () -> Unit) {
                         }
                     } else {
                         Text(
-                            text = "🔒 LOCKED",
+                            text = stringResource(R.string.locked),
                             fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.White.copy(alpha = 0.5f)
                         )
                     }
                     Text(
-                        text = "${(world.progressFraction * 100).toInt()}% complete",
+                        text = stringResource(R.string.percent_complete, (world.progressFraction * 100).toInt()),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium,
                         color = Color.White.copy(alpha = 0.8f)

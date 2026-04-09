@@ -7,6 +7,7 @@ import com.nishaantech.englishquest.model.Level
 import com.nishaantech.englishquest.model.LevelData
 import com.nishaantech.englishquest.model.World
 import com.nishaantech.englishquest.model.WorldData
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -24,12 +25,14 @@ class LevelViewModel : ViewModel() {
     val uiState: StateFlow<LevelUiState> = _uiState.asStateFlow()
 
     private var currentWorldId: String = ""
+    private var repoJob: Job? = null
 
     fun load(worldId: String) {
         currentWorldId = worldId
 
         // Observe repository so the level map refreshes whenever progress changes
-        GameRepository.state
+        repoJob?.cancel()
+        repoJob = GameRepository.state
             .onEach { gameState ->
                 val wp = gameState.worldProgress[worldId]
                 val baseLevels = LevelData.forWorld(worldId)

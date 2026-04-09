@@ -43,6 +43,11 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -52,6 +57,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.data.MusicManager
 import com.nishaantech.englishquest.ui.theme.CoinGold
 import com.nishaantech.englishquest.ui.theme.EnglishQuestTheme
@@ -134,7 +140,7 @@ fun HomeScreen(
                 Spacer(modifier = Modifier.height(16.dp))
 
                 Text(
-                    text          = "Word Wizards",
+                    text          = stringResource(R.string.app_name),
                     fontSize      = 40.sp,
                     fontWeight    = FontWeight.ExtraBold,
                     color         = Color.White,
@@ -145,7 +151,7 @@ fun HomeScreen(
                 Spacer(modifier = Modifier.height(6.dp))
 
                 Text(
-                    text       = "Learn • Play • Level Up! 🚀",
+                    text       = stringResource(R.string.home_tagline),
                     fontSize   = 16.sp,
                     fontWeight = FontWeight.SemiBold,
                     color      = Color.White.copy(0.88f),
@@ -162,7 +168,7 @@ fun HomeScreen(
                         .padding(horizontal = 22.dp, vertical = 11.dp)
                 ) {
                     Text(
-                        text       = "👋  Hi, ${uiState.playerName}! Ready to play?",
+                        text       = stringResource(R.string.home_greeting, uiState.playerName),
                         fontSize   = 15.sp,
                         fontWeight = FontWeight.Medium,
                         color      = Color.White,
@@ -182,9 +188,9 @@ fun HomeScreen(
                     modifier              = Modifier.fillMaxWidth(),
                     verticalAlignment     = Alignment.CenterVertically
                 ) {
-                    StatCard("⭐", "Stars",  "${uiState.totalStars}", Modifier.weight(1f))
-                    StatCard("🪙", "Coins",  "${uiState.totalCoins}", Modifier.weight(1f))
-                    StatCard("🌍", "Worlds", "${uiState.worldsUnlocked}", Modifier.weight(1f))
+                    StatCard("⭐", stringResource(R.string.label_stars),  "${uiState.totalStars}", Modifier.weight(1f))
+                    StatCard("🪙", stringResource(R.string.label_coins),  "${uiState.totalCoins}", Modifier.weight(1f))
+                    StatCard("🌍", stringResource(R.string.label_worlds), "${uiState.worldsUnlocked}", Modifier.weight(1f))
                 }
 
                 Spacer(modifier = Modifier.height(12.dp))
@@ -215,7 +221,7 @@ private fun PlayerLevelBadge(level: Int) {
         Text("🏅", fontSize = 20.sp)
         Spacer(modifier = Modifier.width(6.dp))
         Text(
-            text       = "Lv $level",
+            text       = stringResource(R.string.level_badge, level),
             fontSize   = 18.sp,
             fontWeight = FontWeight.ExtraBold,
             color      = Color.White
@@ -314,6 +320,7 @@ private fun MascotBadge() {
 
 @Composable
 private fun PulsingPlayButton(onClick: () -> Unit) {
+    val playCd = stringResource(R.string.cd_play)
     val infinite = rememberInfiniteTransition(label = "pulse")
     val pulse by infinite.animateFloat(
         1f, 1.04f,
@@ -326,14 +333,21 @@ private fun PulsingPlayButton(onClick: () -> Unit) {
 
     Button(
         onClick   = onClick,
-        modifier  = Modifier.scale(appear * pulse).fillMaxWidth().height(72.dp),
+        modifier  = Modifier
+            .semantics {
+                contentDescription = playCd
+                role = Role.Button
+            }
+            .scale(appear * pulse)
+            .fillMaxWidth()
+            .height(72.dp),
         shape     = RoundedCornerShape(36.dp),
         colors    = ButtonDefaults.buttonColors(containerColor = SunshineYellow, contentColor = TextDark),
         elevation = ButtonDefaults.buttonElevation(10.dp)
     ) {
         Text("▶", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
         Spacer(modifier = Modifier.width(10.dp))
-        Text("PLAY", fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 3.sp)
+        Text(stringResource(R.string.play_button), fontSize = 28.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 3.sp)
     }
 }
 
@@ -364,6 +378,7 @@ private fun CoinChip(coins: Int) {
 
 @Composable
 private fun MusicToggleChip(isOn: Boolean, onToggle: () -> Unit) {
+    val musicToggleCd = stringResource(R.string.cd_music_toggle)
     val bgColor by animateColorAsState(
         targetValue   = if (isOn) GrassGreen.copy(0.28f) else Color.White.copy(0.1f),
         animationSpec = tween(300),
@@ -380,6 +395,10 @@ private fun MusicToggleChip(isOn: Boolean, onToggle: () -> Unit) {
             .clip(RoundedCornerShape(24.dp))
             .background(bgColor)
             .border(1.5.dp, borderColor, RoundedCornerShape(24.dp))
+            .semantics {
+                contentDescription = musicToggleCd
+                role = Role.Button
+            }
             .clickable { onToggle() }
             .padding(horizontal = 20.dp, vertical = 11.dp),
         verticalAlignment     = Alignment.CenterVertically,
@@ -388,7 +407,7 @@ private fun MusicToggleChip(isOn: Boolean, onToggle: () -> Unit) {
         Text(if (isOn) "🎵" else "🔇", fontSize = 18.sp)
         Spacer(modifier = Modifier.width(8.dp))
         Text(
-            text       = if (isOn) "Music On" else "Music Off",
+            text       = if (isOn) stringResource(R.string.music_on) else stringResource(R.string.music_off),
             fontSize   = 15.sp,
             fontWeight = FontWeight.SemiBold,
             color      = Color.White
@@ -400,7 +419,13 @@ private fun MusicToggleChip(isOn: Boolean, onToggle: () -> Unit) {
 
 @Composable
 private fun StreakChip(streak: Int) {
-    val label = if (streak == 0) "No streak" else "$streak day${if (streak == 1) "" else "s"}"
+    val label =
+        if (streak == 0) stringResource(R.string.streak_none)
+        else stringResource(
+            R.string.streak_days,
+            streak,
+            if (streak == 1) "" else stringResource(R.string.suffix_plural_s)
+        )
     Row(
         modifier = Modifier
             .clip(RoundedCornerShape(24.dp))

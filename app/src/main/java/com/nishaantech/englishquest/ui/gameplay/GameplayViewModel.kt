@@ -14,6 +14,7 @@ data class GameplayUiState(
     val worldId: String = "",
     val levelIndex: Int = 0,
     val miniGame: MiniGame? = null,
+    val errorMessage: String? = null,
     val phase: GamePhase = GamePhase.PLAYING,
     val starsEarned: Int = 0
 )
@@ -24,10 +25,12 @@ class GameplayViewModel : ViewModel() {
     val uiState: StateFlow<GameplayUiState> = _uiState.asStateFlow()
 
     fun load(worldId: String, levelIndex: Int) {
+        val config = LevelConfigData.forLevel(worldId, levelIndex)
         _uiState.value = GameplayUiState(
             worldId    = worldId,
             levelIndex = levelIndex,
-            miniGame   = LevelConfigData.forLevel(worldId, levelIndex)?.miniGame
+            miniGame   = config?.miniGame,
+            errorMessage = if (config == null) "Level data not found. Please go back and try again." else null
         )
     }
 

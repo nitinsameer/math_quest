@@ -36,6 +36,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -43,6 +48,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.model.Level
 import com.nishaantech.englishquest.ui.theme.CoinGold
 import com.nishaantech.englishquest.ui.theme.EnglishQuestTheme
@@ -118,6 +124,7 @@ fun LevelScreen(
 
 @Composable
 private fun LevelTopBar(worldEmoji: String, worldName: String, onBack: () -> Unit) {
+    val backCd = stringResource(R.string.cd_back)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -130,6 +137,10 @@ private fun LevelTopBar(worldEmoji: String, worldName: String, onBack: () -> Uni
                 .clip(CircleShape)
                 .background(Color.White.copy(alpha = 0.18f))
                 .border(1.5.dp, Color.White.copy(alpha = 0.3f), CircleShape)
+                .semantics {
+                    contentDescription = backCd
+                    role = Role.Button
+                }
                 .clickable(onClick = onBack),
             contentAlignment = Alignment.Center
         ) {

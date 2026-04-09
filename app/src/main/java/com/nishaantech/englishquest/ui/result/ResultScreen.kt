@@ -52,6 +52,11 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -59,6 +64,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.data.RewardSummary
 import com.nishaantech.englishquest.data.SoundManager
 import com.nishaantech.englishquest.model.LevelData
@@ -512,6 +518,10 @@ private fun ActionButtons(
     onHome: () -> Unit,
     onRetry: () -> Unit
 ) {
+    val retryCd = stringResource(R.string.try_again)
+    val nextCd = stringResource(R.string.next_level)
+    val backToMapCd = stringResource(R.string.back_to_map)
+    val homeCd = stringResource(R.string.home)
     var visible by remember { mutableStateOf(false) }
     val alpha by animateFloatAsState(if (visible) 1f else 0f, tween(500, 1100), label = "btnAlpha")
     LaunchedEffect(Unit) { visible = true }
@@ -532,14 +542,21 @@ private fun ActionButtons(
             Button(
                 onClick           = onRetry,
                 interactionSource = retryInteraction,
-                modifier          = Modifier.scale(retryScale).fillMaxWidth().height(66.dp),
+                modifier          = Modifier
+                    .semantics {
+                        contentDescription = retryCd
+                        role = Role.Button
+                    }
+                    .scale(retryScale)
+                    .fillMaxWidth()
+                    .height(66.dp),
                 shape             = RoundedCornerShape(33.dp),
                 colors            = ButtonDefaults.buttonColors(containerColor = CoralRed, contentColor = Color.White),
                 elevation         = ButtonDefaults.buttonElevation(8.dp)
             ) {
                 Text("↺", fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("TRY AGAIN", fontSize = 19.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
+                Text(stringResource(R.string.try_again), fontSize = 19.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
             }
         } else if (hasNextLevel) {
             val nextInteraction = remember { MutableInteractionSource() }
@@ -552,33 +569,52 @@ private fun ActionButtons(
             Button(
                 onClick           = { onNextLevel(nextLevelIndex) },
                 interactionSource = nextInteraction,
-                modifier          = Modifier.scale(nextScale).fillMaxWidth().height(66.dp),
+                modifier          = Modifier
+                    .semantics {
+                        contentDescription = nextCd
+                        role = Role.Button
+                    }
+                    .scale(nextScale)
+                    .fillMaxWidth()
+                    .height(66.dp),
                 shape             = RoundedCornerShape(33.dp),
                 colors            = ButtonDefaults.buttonColors(containerColor = SunshineYellow, contentColor = TextDark),
                 elevation         = ButtonDefaults.buttonElevation(8.dp)
             ) {
-                Text("NEXT LEVEL  →", fontSize = 19.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
+                Text(stringResource(R.string.next_level), fontSize = 19.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.sp)
             }
         }
 
         Button(
             onClick   = onBackToMap,
-            modifier  = Modifier.fillMaxWidth().height(58.dp),
+            modifier  = Modifier
+                .semantics {
+                    contentDescription = backToMapCd
+                    role = Role.Button
+                }
+                .fillMaxWidth()
+                .height(58.dp),
             shape     = RoundedCornerShape(29.dp),
             colors    = ButtonDefaults.buttonColors(containerColor = Color.White.copy(0.2f), contentColor = Color.White),
             elevation = ButtonDefaults.buttonElevation(0.dp)
         ) {
-            Text("🗺️  Back to Map", fontSize = 17.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.back_to_map), fontSize = 17.sp, fontWeight = FontWeight.Bold)
         }
 
         Button(
             onClick   = onHome,
-            modifier  = Modifier.fillMaxWidth().height(52.dp),
+            modifier  = Modifier
+                .semantics {
+                    contentDescription = homeCd
+                    role = Role.Button
+                }
+                .fillMaxWidth()
+                .height(52.dp),
             shape     = RoundedCornerShape(26.dp),
             colors    = ButtonDefaults.buttonColors(containerColor = Color.White.copy(0.11f), contentColor = Color.White.copy(0.75f)),
             elevation = ButtonDefaults.buttonElevation(0.dp)
         ) {
-            Text("🏠  Home", fontSize = 15.sp, fontWeight = FontWeight.Medium)
+            Text("🏠  ${stringResource(R.string.home)}", fontSize = 15.sp, fontWeight = FontWeight.Medium)
         }
     }
 }

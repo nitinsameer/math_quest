@@ -1,5 +1,6 @@
 package com.nishaantech.englishquest.data
 
+import android.content.Context
 import com.nishaantech.englishquest.model.LevelData
 import com.nishaantech.englishquest.model.WorldData
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -52,6 +53,21 @@ data class GameState(
 }
 
 object GameRepository {
+
+    private var storage: GameStateStorage? = null
+
+    /**
+     * Must be called once at app startup (Application.onCreate).
+     * Loads persisted progress (if present) and enables persistence for future updates.
+     */
+    fun init(context: Context) {
+        if (storage != null) return
+        storage = GameStateStorage(context.applicationContext)
+        val loaded = storage?.load()
+        if (loaded != null) {
+            _state.value = loaded.sanitized()
+        }
+    }
 
     private val _state = MutableStateFlow(GameState())
     val state: StateFlow<GameState> = _state.asStateFlow()
@@ -126,16 +142,19 @@ object GameRepository {
                 worldUnlockedName = worldUnlockedName
             )
         )
+        persist()
     }
 
     /** Called by ResultViewModel once the reward animations have been shown. */
     fun clearLastReward() {
         _state.value = _state.value.copy(lastReward = null)
+        persist()
     }
 
     /** Called at app startup after StreakManager.init() to load persisted streak into state. */
     fun refreshStreak() {
         _state.value = _state.value.copy(streakDays = StreakManager.currentStreak())
+        persist()
     }
 
     fun isLevelUnlocked(worldId: String, levelIndex: Int): Boolean =
@@ -147,4 +166,46 @@ object GameRepository {
         _state.value.worldProgress[worldId]
             ?.starsPerLevel
             ?.getOrDefault(levelIndex, 0) ?: 0
+
+    private fun persist() {
+        // Persistence is best-effort; game remains playable even if it fails.
+        storage?.save(_state.value.copy(lastReward = null))
+    }
+}
+
+private fun GameState.sanitized(): GameState {
+    // Ensure state aligns with current shipped content to avoid crashes after content updates.
+    val validWorldIds = WorldData.all.map { it.id }.toSet()
+    val sanitizedWorldProgress = worldProgress
+        .filterKeys { it in validWorldIds }
+        .mapValues { (worldId, wp) ->
+            val maxLevels = LevelData.forWorld(worldId).size.coerceAtLeast(1)
+            val stars = wp.starsPerLevel
+                .filterKeys { it in 0 until maxLevels }
+                .mapValues { (_, v) -> v.coerceIn(0, 3) }
+            val unlocked = wp.unlockedLevelIndices
+                .filter { it in 0 until maxLevels }
+                .toSet()
+                .ifEmpty { setOf(0) }
+            wp.copy(unlockedLevelIndices = unlocked, starsPerLevel = stars)
+        }
+
+    // Always keep at least the first world unlocked if any exist.
+    val firstWorld = WorldData.all.firstOrNull()?.id
+    val sanitizedUnlockedWorlds =
+        unlockedWorldIds.filter { it in validWorldIds }.toMutableSet().apply {
+            if (firstWorld != null) add(firstWorld)
+        }.toSet()
+
+    return copy(
+        worldProgress = if (sanitizedWorldProgress.isEmpty())
+            WorldData.all.associate { it.id to WorldProgress() }
+        else
+            WorldData.all.associate { w -> w.id to (sanitizedWorldProgress[w.id] ?: WorldProgress()) },
+        unlockedWorldIds = sanitizedUnlockedWorlds,
+        totalCoins = totalCoins.coerceAtLeast(0),
+        totalXp = totalXp.coerceAtLeast(0),
+        streakDays = streakDays.coerceAtLeast(0),
+        lastReward = null
+    )
 }

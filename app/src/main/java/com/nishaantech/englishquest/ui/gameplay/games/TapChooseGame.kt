@@ -127,16 +127,24 @@ fun TapChooseGame(
 
         Spacer(modifier = Modifier.height(18.dp))
 
-        // 2×2 options grid
-        val options = game.options
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OptionTile(options[0], options[0] in selected, phase, options[0] in game.answers, { selected = selected.toggle(it) }, Modifier.weight(1f))
-                OptionTile(options[1], options[1] in selected, phase, options[1] in game.answers, { selected = selected.toggle(it) }, Modifier.weight(1f))
-            }
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                OptionTile(options[2], options[2] in selected, phase, options[2] in game.answers, { selected = selected.toggle(it) }, Modifier.weight(1f))
-                OptionTile(options[3], options[3] in selected, phase, options[3] in game.answers, { selected = selected.toggle(it) }, Modifier.weight(1f))
+        // Options grid (safe for malformed content; renders up to 6 options as 2 columns)
+        val options = game.options.take(6)
+        val rows = options.chunked(2)
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+            rows.forEach { row ->
+                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    row.forEach { word ->
+                        OptionTile(
+                            word = word,
+                            isSelected = word in selected,
+                            phase = phase,
+                            isCorrect = word in game.answers,
+                            onToggle = { selected = selected.toggle(it) },
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                    if (row.size == 1) Spacer(modifier = Modifier.weight(1f))
+                }
             }
         }
 
@@ -166,7 +174,7 @@ fun TapChooseGame(
                     TapPhase.CHECKING -> onComplete(stars)
                 }
             },
-            enabled           = phase == TapPhase.CHECKING || selected.isNotEmpty(),
+            enabled           = (phase == TapPhase.CHECKING) || (selected.isNotEmpty() && options.isNotEmpty()),
             interactionSource = btnInteraction,
             modifier          = Modifier.scale(btnScale).fillMaxWidth().height(66.dp),
             shape    = RoundedCornerShape(33.dp),

@@ -25,33 +25,37 @@ object LevelLoader {
     private const val FILE = "levels.json"
 
     fun load(context: Context): List<LevelConfig> {
-        val json = context.assets.open(FILE).bufferedReader().use { it.readText() }
-        val array = JSONArray(json)
+        return try {
+            val json = context.assets.open(FILE).bufferedReader().use { it.readText() }
+            val array = JSONArray(json)
 
-        return (0 until array.length()).map { i ->
-            val obj       = array.getJSONObject(i)
-            val worldId   = obj.getString("worldId")
-            val levelIdx  = obj.getInt("level") - 1          // 1-based → 0-based
-            val subtitle  = obj.getString("subtitle")
-            val gameType  = obj.getString("gameType")
+            (0 until array.length()).mapNotNull { i ->
+                val obj = array.optJSONObject(i) ?: return@mapNotNull null
+                val worldId  = obj.optString("worldId")
+                val levelRaw = obj.optInt("level", 0)
+                val subtitle = obj.optString("subtitle")
+                val gameType = obj.optString("gameType")
+                if (worldId.isBlank() || levelRaw <= 0 || subtitle.isBlank() || gameType.isBlank()) return@mapNotNull null
 
-            val miniGame = when (gameType) {
-                "tap_choose"      -> parseTapChoose(obj)
-                "sentence_builder"-> parseSentenceBuilder(obj)
-                "word_runner"     -> parseWordRunner(obj)
-                "battle_quiz"     -> parseBattleQuiz(obj)
-                "match_pairs"     -> parseMatchPairs(obj)
-                else -> throw IllegalArgumentException(
-                    "Unknown gameType '$gameType' in $worldId level ${levelIdx + 1}"
+                val levelIdx = levelRaw - 1 // 1-based → 0-based
+                val miniGame = when (gameType) {
+                    "tap_choose"       -> parseTapChoose(obj)
+                    "sentence_builder" -> parseSentenceBuilder(obj)
+                    "word_runner"      -> parseWordRunner(obj)
+                    "battle_quiz"      -> parseBattleQuiz(obj)
+                    "match_pairs"      -> parseMatchPairs(obj)
+                    else               -> return@mapNotNull null
+                }
+
+                LevelConfig(
+                    worldId    = worldId,
+                    levelIndex = levelIdx,
+                    subtitle   = subtitle,
+                    miniGame   = miniGame
                 )
             }
-
-            LevelConfig(
-                worldId    = worldId,
-                levelIndex = levelIdx,
-                subtitle   = subtitle,
-                miniGame   = miniGame
-            )
+        } catch (_: Throwable) {
+            emptyList()
         }
     }
 

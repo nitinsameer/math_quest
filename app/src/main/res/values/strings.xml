@@ -1,4 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Word Wizards</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="home">Home</string>
+    <string name="loading">Loading…</string>
+
+    <!-- Content descriptions -->
+    <string name="cd_back">Back</string>
+    <string name="cd_play">Play</string>
+    <string name="cd_music_toggle">Toggle music</string>
+
+    <!-- Home -->
+    <string name="home_tagline">Learn • Play • Level Up! 🚀</string>
+    <string name="home_greeting">👋  Hi, %1$s! Ready to play?</string>
+    <string name="label_stars">Stars</string>
+    <string name="label_coins">Coins</string>
+    <string name="label_worlds">Worlds</string>
+    <string name="music_on">Music On</string>
+    <string name="music_off">Music Off</string>
+    <string name="streak_none">No streak</string>
+    <string name="streak_days">%1$d day%2$s</string>
+    <string name="suffix_plural_s">s</string>
+    <string name="level_badge">Lv %1$d</string>
+    <string name="play_button">PLAY</string>
+
+    <!-- World map -->
+    <string name="world_map_title">World Map</string>
+    <string name="choose_world_title">🗺️  Choose Your World</string>
+    <string name="choose_world_subtitle">Where will you adventure today?</string>
+    <string name="levels_done">📚  %1$d / %2$d levels done</string>
+    <string name="percent_complete">%1$d%% complete</string>
+    <string name="unlocked">✓  UNLOCKED</string>
+    <string name="locked">🔒 LOCKED</string>
+
+    <!-- Levels -->
+    <string name="level_title">Level %1$d</string>
+
+    <!-- Result -->
+    <string name="next_level">NEXT LEVEL  →</string>
+    <string name="back_to_map">🗺️  Back to Map</string>
+    <string name="try_again">TRY AGAIN</string>
 </resources>

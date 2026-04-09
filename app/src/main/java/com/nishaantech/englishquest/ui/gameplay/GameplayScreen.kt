@@ -10,11 +10,14 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -26,10 +29,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.model.MiniGame
 import com.nishaantech.englishquest.model.WorldData
 import com.nishaantech.englishquest.ui.gameplay.games.BattleQuizGame
@@ -38,6 +47,8 @@ import com.nishaantech.englishquest.ui.gameplay.games.SentenceBuilderGame
 import com.nishaantech.englishquest.ui.gameplay.games.TapChooseGame
 import com.nishaantech.englishquest.ui.gameplay.games.WordRunnerGame
 import com.nishaantech.englishquest.ui.theme.CoinGold
+import com.nishaantech.englishquest.ui.theme.SunshineYellow
+import com.nishaantech.englishquest.ui.theme.TextDark
 
 private val BgGradient = listOf(Color(0xFF0A1628), Color(0xFF0D2748), Color(0xFF1565C0))
 
@@ -78,16 +89,47 @@ fun GameplayScreen(
 
             // Dispatch to the appropriate game composable.
             // Each game manages its own internal state and calls onComplete(stars) when done.
-            when (val game = uiState.miniGame) {
+            if (uiState.errorMessage != null) {
+                GameplayError(message = uiState.errorMessage, onBack = onBack)
+            } else when (val game = uiState.miniGame) {
                 is MiniGame.TapChoose      -> TapChooseGame(game)      { viewModel.finishGame(it) }
                 is MiniGame.SentenceBuilder-> SentenceBuilderGame(game) { viewModel.finishGame(it) }
                 is MiniGame.WordRunner     -> WordRunnerGame(game)      { viewModel.finishGame(it) }
                 is MiniGame.BattleQuiz     -> BattleQuizGame(game)      { viewModel.finishGame(it) }
                 is MiniGame.MatchPairs     -> MatchPairsGame(game)      { viewModel.finishGame(it) }
                 null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text("Loading…", color = Color.White, fontSize = 18.sp)
+                    Text(stringResource(R.string.loading), color = Color.White, fontSize = 18.sp)
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun GameplayError(message: String?, onBack: () -> Unit) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Spacer(modifier = Modifier.height(24.dp))
+        Text("⚠️", fontSize = 54.sp)
+        Spacer(modifier = Modifier.height(12.dp))
+        Text(
+            text = message ?: "Something went wrong.",
+            color = Color.White,
+            fontSize = 16.sp,
+            fontWeight = FontWeight.SemiBold
+        )
+        Spacer(modifier = Modifier.height(18.dp))
+        Button(
+            onClick = onBack,
+            modifier = Modifier.fillMaxWidth().height(56.dp),
+            shape = RoundedCornerShape(16.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = SunshineYellow, contentColor = TextDark)
+        ) {
+            Text("Back", fontWeight = FontWeight.ExtraBold)
         }
     }
 }
@@ -101,6 +143,7 @@ fun GameTopBar(
     levelIndex: Int,
     onBack: () -> Unit
 ) {
+    val backCd = stringResource(R.string.cd_back)
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -114,6 +157,10 @@ fun GameTopBar(
                 .clip(CircleShape)
                 .background(Color.White.copy(alpha = 0.18f))
                 .border(1.5.dp, Color.White.copy(alpha = 0.3f), CircleShape)
+                .semantics {
+                    contentDescription = backCd
+                    role = Role.Button
+                }
                 .clickable(onClick = onBack),
             contentAlignment = Alignment.Center
         ) {
@@ -123,7 +170,7 @@ fun GameTopBar(
         Spacer(modifier = Modifier.width(12.dp))
 
         Text(
-            text       = "Level ${levelIndex + 1}",
+            text       = stringResource(R.string.level_title, levelIndex + 1),
             fontSize   = 20.sp,
             fontWeight = FontWeight.ExtraBold,
             color      = Color.White,
