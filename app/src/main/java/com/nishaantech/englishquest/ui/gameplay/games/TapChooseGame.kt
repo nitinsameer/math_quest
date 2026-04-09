@@ -28,6 +28,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -48,6 +49,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
 import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.data.SoundManager
 import com.nishaantech.englishquest.model.MiniGame
@@ -293,7 +297,12 @@ private fun OptionTile(
                     .background(if (isCorrect) Color(0xFF1B5E20) else Color(0xFFB71C1C)),
                 contentAlignment = Alignment.Center
             ) {
-                Text(if (isCorrect) "✓" else "✗", fontSize = 13.sp, color = Color.White, fontWeight = FontWeight.ExtraBold)
+                Icon(
+                    imageVector = if (isCorrect) Icons.Filled.Check else Icons.Filled.Close,
+                    contentDescription = null,
+                    tint = Color.White,
+                    modifier = Modifier.size(16.dp)
+                )
             }
         }
     }

@@ -21,6 +21,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -47,6 +48,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.model.World
@@ -145,7 +150,12 @@ private fun WorldTopBar(coins: Int, onBack: () -> Unit) {
                 .clickable(onClick = onBack),
             contentAlignment = Alignment.Center
         ) {
-            Text(text = "←", fontSize = 26.sp, color = Color.White, fontWeight = FontWeight.Bold)
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = backCd,
+                tint = Color.White,
+                modifier = Modifier.size(28.dp)
+            )
         }
 
         Text(
@@ -259,10 +269,11 @@ private fun WorldCard(world: World, onClick: () -> Unit) {
                         )
                     }
 
-                    Text(
-                        text = if (world.isUnlocked) "▶" else "🔒",
-                        fontSize = 28.sp,
-                        color = Color.White
+                    Icon(
+                        imageVector = if (world.isUnlocked) Icons.Filled.PlayArrow else Icons.Filled.Lock,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(28.dp)
                     )
                 }
 

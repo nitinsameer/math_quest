@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -37,6 +38,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.model.MiniGame
@@ -164,7 +167,12 @@ fun GameTopBar(
                 .clickable(onClick = onBack),
             contentAlignment = Alignment.Center
         ) {
-            Text("←", fontSize = 24.sp, color = Color.White, fontWeight = FontWeight.Bold)
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = backCd,
+                tint = Color.White,
+                modifier = Modifier.size(26.dp)
+            )
         }
 
         Spacer(modifier = Modifier.width(12.dp))

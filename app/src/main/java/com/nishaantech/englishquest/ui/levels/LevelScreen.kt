@@ -22,6 +22,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -47,6 +48,10 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Lock
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.model.Level
@@ -144,7 +149,12 @@ private fun LevelTopBar(worldEmoji: String, worldName: String, onBack: () -> Uni
                 .clickable(onClick = onBack),
             contentAlignment = Alignment.Center
         ) {
-            Text(text = "←", fontSize = 26.sp, color = Color.White, fontWeight = FontWeight.Bold)
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                contentDescription = backCd,
+                tint = Color.White,
+                modifier = Modifier.size(28.dp)
+            )
         }
 
         Spacer(modifier = Modifier.width(12.dp))
@@ -230,12 +240,17 @@ private fun LevelNode(level: Level, xOffset: Dp, onClick: () -> Unit) {
                 contentAlignment = Alignment.Center
             ) {
                 when {
-                    !isUnlocked -> Text(text = "🔒", fontSize = 32.sp)
-                    isCompleted -> Text(
-                        text = "✓",
-                        fontSize = 40.sp,
-                        color = Color.White,
-                        fontWeight = FontWeight.ExtraBold
+                    !isUnlocked -> Icon(
+                        imageVector = Icons.Filled.Lock,
+                        contentDescription = stringResource(R.string.cd_level_locked),
+                        tint = Color.White,
+                        modifier = Modifier.size(34.dp)
+                    )
+                    isCompleted -> Icon(
+                        imageVector = Icons.Filled.Check,
+                        contentDescription = stringResource(R.string.cd_stars_earned, level.starsEarned),
+                        tint = Color.White,
+                        modifier = Modifier.size(38.dp)
                     )
                     else -> Text(
                         text = "${level.index + 1}",
