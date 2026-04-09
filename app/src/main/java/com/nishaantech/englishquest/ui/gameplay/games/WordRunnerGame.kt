@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.sp
 import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.data.SoundManager
 import com.nishaantech.englishquest.model.MiniGame
+import com.nishaantech.englishquest.ui.common.UiConstants
 import com.nishaantech.englishquest.ui.theme.CoralRed
 import com.nishaantech.englishquest.ui.theme.GrassGreen
 import com.nishaantech.englishquest.ui.theme.SunshineYellow
@@ -52,7 +53,7 @@ import kotlinx.coroutines.delay
 private enum class RunnerPhase { PLAYING, FEEDBACK, DONE }
 private enum class FeedbackKind { GOOD_CATCH, BAD_CATCH, MISS, DODGE }
 
-private const val WORD_DURATION_MS = 2500L
+private const val WORD_DURATION_MS = UiConstants.WordRunner.WordDurationMs
 
 @Composable
 fun WordRunnerGame(
@@ -93,7 +94,7 @@ fun WordRunnerGame(
     // Auto-advance after feedback
     LaunchedEffect(phase) {
         if (phase != RunnerPhase.FEEDBACK) return@LaunchedEffect
-        delay(900)
+        delay(UiConstants.Anim.FeedbackAutoAdvanceMs)
         val nextIndex = wordIndex + 1
         if (nextIndex >= totalWords || lives == 0) {
             phase = RunnerPhase.DONE
@@ -255,7 +256,7 @@ fun WordRunnerGame(
                         phase = RunnerPhase.FEEDBACK
                     },
                     enabled  = phase == RunnerPhase.PLAYING,
-                    modifier = Modifier.weight(1f).height(68.dp),
+                    modifier = Modifier.weight(1f).height(UiConstants.Buttons.RunnerActionHeight),
                     shape    = RoundedCornerShape(34.dp),
                     colors   = ButtonDefaults.buttonColors(
                         containerColor         = Color.White.copy(0.2f),
@@ -281,7 +282,7 @@ fun WordRunnerGame(
                         phase = RunnerPhase.FEEDBACK
                     },
                     enabled  = phase == RunnerPhase.PLAYING,
-                    modifier = Modifier.weight(1f).height(68.dp),
+                    modifier = Modifier.weight(1f).height(UiConstants.Buttons.RunnerActionHeight),
                     shape    = RoundedCornerShape(34.dp),
                     colors   = ButtonDefaults.buttonColors(
                         containerColor         = SunshineYellow,

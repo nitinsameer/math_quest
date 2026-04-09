@@ -48,6 +48,7 @@ import androidx.compose.ui.unit.sp
 import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.data.SoundManager
 import com.nishaantech.englishquest.model.MiniGame
+import com.nishaantech.englishquest.ui.common.UiConstants
 import com.nishaantech.englishquest.ui.theme.GrassGreen
 import com.nishaantech.englishquest.ui.theme.SunshineYellow
 import com.nishaantech.englishquest.ui.theme.TextDark
@@ -221,7 +222,7 @@ fun SentenceBuilderGame(
             },
             enabled           = phase == BuildPhase.CHECKING || built.isNotEmpty(),
             interactionSource = btnInteraction,
-            modifier          = Modifier.scale(btnScale).fillMaxWidth().height(66.dp),
+            modifier          = Modifier.scale(btnScale).fillMaxWidth().height(UiConstants.Buttons.PrimaryHeight),
             shape    = RoundedCornerShape(32.dp),
             colors   = ButtonDefaults.buttonColors(
                 containerColor         = if (phase == BuildPhase.PLAYING) SunshineYellow else GrassGreen,

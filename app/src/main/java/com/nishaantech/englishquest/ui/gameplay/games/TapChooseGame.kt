@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.sp
 import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.data.SoundManager
 import com.nishaantech.englishquest.model.MiniGame
+import com.nishaantech.englishquest.ui.common.UiConstants
 import com.nishaantech.englishquest.ui.common.SparkleEffect
 import com.nishaantech.englishquest.ui.common.shakeOnTrigger
 import com.nishaantech.englishquest.ui.theme.CoralRed
@@ -180,7 +181,7 @@ fun TapChooseGame(
             },
             enabled           = (phase == TapPhase.CHECKING) || (selected.isNotEmpty() && options.isNotEmpty()),
             interactionSource = btnInteraction,
-            modifier          = Modifier.scale(btnScale).fillMaxWidth().height(66.dp),
+            modifier          = Modifier.scale(btnScale).fillMaxWidth().height(UiConstants.Buttons.PrimaryHeight),
             shape    = RoundedCornerShape(33.dp),
             colors   = ButtonDefaults.buttonColors(
                 containerColor         = if (phase == TapPhase.PLAYING) SunshineYellow else GrassGreen,
@@ -224,7 +225,7 @@ private fun OptionTile(
             isSelected                             -> SunshineYellow
             else                                   -> Color.White.copy(0.1f)
         },
-        animationSpec = tween(280), label = "tileBg"
+        animationSpec = tween(UiConstants.Anim.TileColorMs), label = "tileBg"
     )
     val borderColor by animateColorAsState(
         targetValue = when {
@@ -233,7 +234,7 @@ private fun OptionTile(
             isSelected                             -> SunshineYellow
             else                                   -> Color.White.copy(0.2f)
         },
-        animationSpec = tween(280), label = "tileBorder"
+        animationSpec = tween(UiConstants.Anim.TileColorMs), label = "tileBorder"
     )
     val textColor = when {
         isChecking && (isCorrect || (isSelected && !isCorrect)) -> Color.White

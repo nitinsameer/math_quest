@@ -68,6 +68,7 @@ import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.data.RewardSummary
 import com.nishaantech.englishquest.data.SoundManager
 import com.nishaantech.englishquest.model.LevelData
+import com.nishaantech.englishquest.ui.common.UiConstants
 import com.nishaantech.englishquest.ui.common.CelebrationBurstLayer
 import com.nishaantech.englishquest.ui.common.FloatingCoinsLayer
 import com.nishaantech.englishquest.ui.theme.CoinGold
@@ -345,7 +346,7 @@ private fun XpBar(reward: RewardSummary?, playerLevel: Int, xpProgressInLevel: F
     var displayedXp by remember { mutableIntStateOf(0) }
     val xpTarget = reward?.xpEarned ?: 0
     LaunchedEffect(xpTarget) {
-        delay(900)
+        delay(UiConstants.Anim.FeedbackAutoAdvanceMs)
         if (xpTarget == 0) return@LaunchedEffect
         val step = maxOf(1, xpTarget / 15)
         while (displayedXp < xpTarget) {
@@ -549,7 +550,7 @@ private fun ActionButtons(
                     }
                     .scale(retryScale)
                     .fillMaxWidth()
-                    .height(66.dp),
+                    .height(UiConstants.Buttons.PrimaryHeight),
                 shape             = RoundedCornerShape(33.dp),
                 colors            = ButtonDefaults.buttonColors(containerColor = CoralRed, contentColor = Color.White),
                 elevation         = ButtonDefaults.buttonElevation(8.dp)
@@ -576,7 +577,7 @@ private fun ActionButtons(
                     }
                     .scale(nextScale)
                     .fillMaxWidth()
-                    .height(66.dp),
+                    .height(UiConstants.Buttons.PrimaryHeight),
                 shape             = RoundedCornerShape(33.dp),
                 colors            = ButtonDefaults.buttonColors(containerColor = SunshineYellow, contentColor = TextDark),
                 elevation         = ButtonDefaults.buttonElevation(8.dp)

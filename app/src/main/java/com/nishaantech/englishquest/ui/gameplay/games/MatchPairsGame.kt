@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.sp
 import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.data.SoundManager
 import com.nishaantech.englishquest.model.MiniGame
+import com.nishaantech.englishquest.ui.common.UiConstants
 import com.nishaantech.englishquest.ui.theme.CoralRed
 import com.nishaantech.englishquest.ui.theme.GrassGreen
 import com.nishaantech.englishquest.ui.theme.SunshineYellow
@@ -140,7 +141,7 @@ fun MatchPairsGame(
     LaunchedEffect(mismatches) {
         val mismatchIds = cards.filter { it.isMismatch }.map { it.id }
         if (mismatchIds.isEmpty()) return@LaunchedEffect
-        delay(900)
+        delay(UiConstants.Anim.FeedbackAutoAdvanceMs)
         cards = cards.map {
             if (it.id in mismatchIds) it.copy(isFlipped = false, isMismatch = false) else it
         }
@@ -228,7 +229,7 @@ private fun MatchCard(card: CardState, onTap: () -> Unit) {
             card.isFlipped   -> SunshineYellow
             else             -> Color(0xFF1E3A5F)
         },
-        animationSpec = tween(300), label = "cardBg_${card.id}"
+        animationSpec = tween(UiConstants.Anim.CardColorMs), label = "cardBg_${card.id}"
     )
     val borderColor by animateColorAsState(
         targetValue = when {
@@ -237,7 +238,7 @@ private fun MatchCard(card: CardState, onTap: () -> Unit) {
             card.isFlipped  -> SunshineYellow
             else            -> Color.White.copy(0.2f)
         },
-        animationSpec = tween(300), label = "cardBorder_${card.id}"
+        animationSpec = tween(UiConstants.Anim.CardColorMs), label = "cardBorder_${card.id}"
     )
 
     Box(
