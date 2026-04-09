@@ -35,7 +35,10 @@ object WorldData {
 
     /** Called once by the Application class. Subsequent calls are no-ops. */
     fun init(worlds: List<World>) {
-        if (_all.isEmpty()) _all = worlds
+        if (_all.isEmpty()) {
+            // Content expansion: keep rules identical, just increase available levels per world.
+            _all = worlds.map { it.copy(totalLevels = 25) }
+        }
     }
 
     fun findById(id: String): World? = _all.find { it.id == id }

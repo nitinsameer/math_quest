@@ -141,7 +141,7 @@
     <string name="settings_privacy_policy">Privacy Policy</string>
     <string name="settings_privacy_policy_sub">No personal data collected</string>
     <string name="settings_contact_us">Contact Us</string>
-    <string name="settings_contact_email">support@mathquest.app</string>
+    <string name="settings_contact_email">nitinsameer@gmail.com</string>
     <string name="settings_parent_dialog_title">Parent Settings</string>
     <string name="settings_parent_dialog_body">Parent controls are not implemented yet.</string>
     <string name="settings_privacy_dialog_body">This app stores game progress locally on your device. No personal data is collected by default.</string>
