@@ -33,6 +33,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -212,6 +216,11 @@ fun MatchPairsGame(
 
 @Composable
 private fun MatchCard(card: CardState, onTap: () -> Unit) {
+    val cd = if (card.isFlipped || card.isMatched) {
+        stringResource(R.string.cd_match_card, card.text)
+    } else {
+        stringResource(R.string.cd_match_card_hidden)
+    }
     val bgColor by animateColorAsState(
         targetValue = when {
             card.isMatched   -> GrassGreen
@@ -237,6 +246,10 @@ private fun MatchCard(card: CardState, onTap: () -> Unit) {
             .clip(RoundedCornerShape(16.dp))
             .background(bgColor)
             .border(2.dp, borderColor, RoundedCornerShape(16.dp))
+            .semantics {
+                contentDescription = cd
+                role = Role.Button
+            }
             .clickable(enabled = !card.isMatched, onClick = onTap),
         contentAlignment = Alignment.Center
     ) {

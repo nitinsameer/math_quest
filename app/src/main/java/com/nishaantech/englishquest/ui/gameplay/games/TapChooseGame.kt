@@ -42,6 +42,8 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -252,6 +254,12 @@ private fun OptionTile(
         label         = "tilePress"
     )
 
+    val cd = stringResource(
+        R.string.cd_tap_choose_tile,
+        word,
+        if (isSelected) stringResource(R.string.cd_selected) else stringResource(R.string.cd_not_selected)
+    )
+
     Box(
         modifier = modifier
             .shakeOnTrigger(trigger = isChecking && isSelected && !isCorrect)
@@ -260,6 +268,7 @@ private fun OptionTile(
             .clip(RoundedCornerShape(24.dp))
             .background(bgColor)
             .border(3.dp, borderColor, RoundedCornerShape(24.dp))
+            .semantics { contentDescription = cd }
             .clickable(
                 interactionSource = tileInteraction,
                 indication        = null,

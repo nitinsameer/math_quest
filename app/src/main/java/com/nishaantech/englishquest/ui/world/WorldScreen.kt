@@ -178,6 +178,12 @@ private fun WorldTopBar(coins: Int, onBack: () -> Unit) {
 
 @Composable
 private fun WorldCard(world: World, onClick: () -> Unit) {
+    val cd = stringResource(
+        R.string.cd_world_card,
+        world.name,
+        if (world.isUnlocked) stringResource(R.string.cd_world_unlocked) else stringResource(R.string.cd_world_locked),
+        stringResource(R.string.percent_complete, (world.progressFraction * 100).toInt())
+    )
     var visible by remember { mutableStateOf(false) }
     val scale by animateFloatAsState(
         targetValue = if (visible) 1f else 0.88f,
@@ -198,6 +204,10 @@ private fun WorldCard(world: World, onClick: () -> Unit) {
             .scale(scale)
             .clip(RoundedCornerShape(28.dp))
             .border(2.5.dp, borderBrush, RoundedCornerShape(28.dp))
+            .semantics {
+                contentDescription = cd
+                role = Role.Button
+            }
             .clickable(onClick = onClick)
     ) {
         Box(

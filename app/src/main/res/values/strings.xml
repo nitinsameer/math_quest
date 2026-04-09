@@ -11,6 +11,18 @@
     <string name="cd_back">Back</string>
     <string name="cd_play">Play</string>
     <string name="cd_music_toggle">Toggle music</string>
+    <string name="cd_world_card">%1$s. %2$s. %3$s</string>
+    <string name="cd_world_locked">Locked</string>
+    <string name="cd_world_unlocked">Unlocked</string>
+    <string name="cd_level_node">%1$s. %2$s. %3$s</string>
+    <string name="cd_level_locked">Locked</string>
+    <string name="cd_level_unlocked">Unlocked</string>
+    <string name="cd_stars_earned">%1$d of 3 stars</string>
+    <string name="cd_tap_choose_tile">%1$s. %2$s</string>
+    <string name="cd_selected">Selected</string>
+    <string name="cd_not_selected">Not selected</string>
+    <string name="cd_match_card">%1$s</string>
+    <string name="cd_match_card_hidden">Hidden card</string>
 
     <!-- Home -->
     <string name="home_tagline">Learn • Play • Level Up! 🚀</string>

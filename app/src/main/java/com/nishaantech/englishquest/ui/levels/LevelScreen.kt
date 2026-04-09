@@ -164,6 +164,12 @@ private fun LevelTopBar(worldEmoji: String, worldName: String, onBack: () -> Uni
 
 @Composable
 private fun LevelNode(level: Level, xOffset: Dp, onClick: () -> Unit) {
+    val cd = stringResource(
+        R.string.cd_level_node,
+        level.title,
+        if (level.isUnlocked) stringResource(R.string.cd_level_unlocked) else stringResource(R.string.cd_level_locked),
+        stringResource(R.string.cd_stars_earned, level.starsEarned)
+    )
     var visible by remember { mutableStateOf(false) }
     val scale by animateFloatAsState(
         targetValue = if (visible) 1f else 0.4f,
@@ -216,6 +222,10 @@ private fun LevelNode(level: Level, xOffset: Dp, onClick: () -> Unit) {
                     .size(nodeSize)
                     .clip(CircleShape)
                     .background(nodeGradient)
+                    .semantics {
+                        contentDescription = cd
+                        role = Role.Button
+                    }
                     .clickable(enabled = isUnlocked, onClick = onClick),
                 contentAlignment = Alignment.Center
             ) {
