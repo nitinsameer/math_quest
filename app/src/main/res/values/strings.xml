@@ -139,7 +139,8 @@
     <string name="settings_about">ABOUT</string>
     <string name="settings_app_version">App Version</string>
     <string name="settings_privacy_policy">Privacy Policy</string>
-    <string name="settings_privacy_policy_sub">No personal data collected</string>
+    <string name="settings_privacy_policy_sub">View our privacy policy</string>
+    <string name="privacy_policy_url">https://nitinsameer.github.io/word-wizard/</string>
     <string name="settings_contact_us">Contact Us</string>
     <string name="settings_contact_email">nitinsameer@gmail.com</string>
     <string name="settings_parent_dialog_title">Parent Settings</string>

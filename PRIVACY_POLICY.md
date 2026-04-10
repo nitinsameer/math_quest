@@ -1,3 +1,9 @@
+## About Company 
+
+- Nishaan Tech is the developer and publisher of the mobile application "Word Wizards". We are committed to providing a fun and educational gaming experience while respecting your privacy. This Privacy Policy outlines how we collect, use, and protect your information when you use our app.
+- Nishaan Tech focuses on building educational, safe, and engaging mobile applications designed to help children learn through interactive gameplay and digital experiences.
+- Our mission is to make learning enjoyable by combining education with creative game mechanics that inspire curiosity and exploration.
+
 ## Privacy Policy (Template)
 
 This app is published by **NishaanTech** (“we”, “our”, “us”).
@@ -16,9 +22,6 @@ If enabled in the future (e.g., Firebase Crashlytics or Sentry), we will update 
 - App version
 - Crash traces and non-personal diagnostic information
 
-### Permissions
-- **Internet**: Used for downloading Google Fonts on first launch (as noted in the manifest).
-
 ### Data sharing
 - We do not sell your personal data.
 - We do not share personal data with third parties, except as required by law or if you enable third‑party crash reporting/analytics in a future update.
@@ -31,7 +34,7 @@ Local progress remains on your device until you uninstall the app or clear app d
 
 ### Contact
 Add a contact email for privacy inquiries:
-- Email: `YOUR_EMAIL_HERE`
+- Email: `nitinsameer@gmail.com`
 
 ### Changes
 We may update this policy. We will update the “Last updated” date when we do.

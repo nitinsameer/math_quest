@@ -1,6 +1,9 @@
 package com.nishaantech.englishquest.ui.settings
 
-import android.widget.TextView
+import android.annotation.SuppressLint
+import android.webkit.WebChromeClient
+import android.webkit.WebView
+import android.webkit.WebViewClient
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -14,22 +17,23 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Policy
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -40,16 +44,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.nishaantech.englishquest.R
-import io.noties.markwon.Markwon
 
+@SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun PrivacyPolicyScreen(onBack: () -> Unit) {
-    val ctx = LocalContext.current
     val backCd = stringResource(R.string.cd_back)
-    val md = remember {
-        ctx.resources.openRawResource(R.raw.privacy_policy).bufferedReader().use { it.readText() }
-    }
-    val markwon = remember { Markwon.create(ctx) }
+    val url = stringResource(R.string.privacy_policy_url)
+    var isLoading by remember { mutableStateOf(true) }
 
     Box(
         modifier = Modifier
@@ -64,9 +65,9 @@ fun PrivacyPolicyScreen(onBack: () -> Unit) {
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
-                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 18.dp, vertical = 14.dp)
         ) {
+            // Top bar
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
@@ -105,26 +106,40 @@ fun PrivacyPolicyScreen(onBack: () -> Unit) {
 
             Spacer(Modifier.size(14.dp))
 
+            // WebView card
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .weight(1f)
                     .background(Color.White.copy(0.14f), RoundedCornerShape(18.dp))
                     .border(1.dp, Color.White.copy(0.22f), RoundedCornerShape(18.dp))
-                    .padding(14.dp)
             ) {
                 AndroidView(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(4.dp),
                     factory = { context ->
-                        TextView(context).apply {
-                            setTextColor(0xFFFFFFFF.toInt())
-                            textSize = 14f
+                        WebView(context).apply {
+                            settings.javaScriptEnabled = true
+                            settings.domStorageEnabled = true
+                            webViewClient = object : WebViewClient() {
+                                override fun onPageFinished(view: WebView?, url: String?) {
+                                    isLoading = false
+                                }
+                            }
+                            webChromeClient = WebChromeClient()
+                            loadUrl(url)
                         }
-                    },
-                    update = { tv ->
-                        markwon.setMarkdown(tv, md)
                     }
                 )
+
+                if (isLoading) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.align(Alignment.Center),
+                        color = Color.White
+                    )
+                }
             }
         }
     }
 }
-
