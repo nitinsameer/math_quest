@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -36,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import com.nishaantech.englishquest.data.SoundManager
 import com.nishaantech.englishquest.model.Reward
 import com.nishaantech.englishquest.ui.theme.OceanDeep
 import com.nishaantech.englishquest.ui.theme.SkyBlue
@@ -56,7 +58,9 @@ import com.nishaantech.englishquest.ui.theme.TextDark
 fun RewardUnlockPopup(
     reward: Reward,
     onDismiss: () -> Unit,
-    onClaim: () -> Unit = {}
+    onClaim: () -> Unit = {},
+    showConfetti: Boolean = true,
+    showClaimButton: Boolean = true
 ) {
     var appeared by remember { mutableStateOf(false) }
     val scale by animateFloatAsState(
@@ -67,9 +71,13 @@ fun RewardUnlockPopup(
 
     LaunchedEffect(Unit) {
         appeared = true
-        // TODO: Play sound effect if enabled
-        // TODO: Trigger haptic feedback if enabled
+        // Play reward unlock sound only if showing claim button (i.e., newly earned)
+        if (showClaimButton) {
+            SoundManager.playRewardUnlock()
+        }
     }
+
+    // Show confetti when popup appears
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -85,6 +93,11 @@ fun RewardUnlockPopup(
                 .background(Color.Black.copy(0.6f)),
             contentAlignment = Alignment.Center
         ) {
+            // Show confetti first (behind)
+            if (showConfetti && appeared) {
+                RewardConfettiLayer()
+            }
+
             Column(
                 modifier = Modifier
                     .width(320.dp)
@@ -148,30 +161,121 @@ fun RewardUnlockPopup(
 
                 Spacer(modifier = Modifier.height(24.dp))
 
-                // Claim button
-                Button(
-                    onClick = {
-                        onClaim()
-                        onDismiss()
-                    },
-                    modifier = Modifier
-                        .width(200.dp)
-                        .height(56.dp),
-                    shape = RoundedCornerShape(16.dp),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = SunshineYellow,
-                        contentColor = TextDark
-                    ),
-                    elevation = ButtonDefaults.buttonElevation(8.dp)
-                ) {
-                    Text(
-                        text = "CLAIM",
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        letterSpacing = 2.sp
-                    )
+                // Claim button (only show if newly earned)
+                if (showClaimButton) {
+                    Button(
+                        onClick = {
+                            onClaim()
+                            onDismiss()
+                        },
+                        modifier = Modifier
+                            .width(200.dp)
+                            .height(56.dp),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = SunshineYellow,
+                            contentColor = TextDark
+                        ),
+                        elevation = ButtonDefaults.buttonElevation(8.dp)
+                    ) {
+                        Text(
+                            text = "CLAIM",
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            letterSpacing = 2.sp
+                        )
+                    }
+                } else {
+                    // Close button for already-claimed rewards
+                    Button(
+                        onClick = onDismiss,
+                        modifier = Modifier
+                            .width(200.dp)
+                            .height(56.dp),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = SunshineYellow,
+                            contentColor = TextDark
+                        ),
+                        elevation = ButtonDefaults.buttonElevation(8.dp)
+                    ) {
+                        Text(
+                            text = "CLOSE",
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            letterSpacing = 2.sp
+                        )
+                    }
                 }
             }
         }
+    }
+}
+
+// ── Reward Confetti Layer ────────────────────────────────────────────────────
+
+private data class RewardConfettiParticle(
+    val x: Float,
+    val color: Color,
+    val size: androidx.compose.ui.unit.Dp,
+    val speed: Float,
+    val delay: Int
+)
+
+@Composable
+private fun RewardConfettiLayer() {
+    val confettiColors = listOf(
+        SunshineYellow,
+        Color(0xFFFF6B6B),
+        Color(0xFF4ECDC4),
+        Color(0xFFFFE66D),
+        Color(0xFF95E1D3),
+        Color(0xFFC7CEEA)
+    )
+
+    val particles = remember {
+        List(40) {
+            RewardConfettiParticle(
+                x = kotlin.random.Random.nextFloat(),
+                color = confettiColors.random(),
+                size = kotlin.random.Random.nextInt(8, 16).dp,
+                speed = kotlin.random.Random.nextFloat() * 1500f + 1000f,
+                delay = kotlin.random.Random.nextInt(0, 300)
+            )
+        }
+    }
+
+    Box(modifier = Modifier.fillMaxSize()) {
+        particles.forEach { RewardConfettiDot(it) }
+    }
+}
+
+@Composable
+private fun RewardConfettiDot(p: RewardConfettiParticle) {
+    val y = remember { androidx.compose.animation.core.Animatable(-0.05f) }
+    LaunchedEffect(p) {
+        kotlinx.coroutines.delay(p.delay.toLong())
+        y.animateTo(
+            1.1f,
+            androidx.compose.animation.core.tween(
+                p.speed.toInt(),
+                easing = androidx.compose.animation.core.LinearEasing
+            )
+        )
+    }
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .offset(
+                x = (p.x * 380).dp,
+                y = (y.value * 820).dp
+            )
+    ) {
+        Box(
+            modifier = Modifier
+                .size(p.size)
+                .clip(RoundedCornerShape(50))
+                .background(p.color)
+        )
     }
 }

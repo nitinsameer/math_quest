@@ -234,7 +234,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Name Island Master",
                 description = "Completed all levels in Name Island",
-                icon = "🏝️✨",
+                icon = "🏝️",
                 triggerValue = 5
             ),
             Reward(
@@ -242,7 +242,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Royal City Master",
                 description = "Completed all levels in Royal City",
-                icon = "👑✨",
+                icon = "👑",
                 triggerValue = 5
             ),
             Reward(
@@ -250,7 +250,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Action Arena Master",
                 description = "Completed all levels in Action Arena",
-                icon = "⚡✨",
+                icon = "⚡",
                 triggerValue = 5
             ),
             Reward(
@@ -258,7 +258,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Color Kingdom Master",
                 description = "Completed all levels in Color Kingdom",
-                icon = "🎨✨",
+                icon = "🎨",
                 triggerValue = 5
             ),
             Reward(
@@ -266,7 +266,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Position Planet Master",
                 description = "Completed all levels in Position Planet",
-                icon = "🧭✨",
+                icon = "🧭",
                 triggerValue = 5
             ),
             Reward(
@@ -274,7 +274,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Bridge Builder Bay Master",
                 description = "Completed all levels in Bridge Builder Bay",
-                icon = "🔗✨",
+                icon = "🌉",
                 triggerValue = 5
             ),
             Reward(
@@ -282,7 +282,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Opposite World Master",
                 description = "Completed all levels in Opposite World",
-                icon = "⚔️✨",
+                icon = "🔄",
                 triggerValue = 5
             ),
             Reward(
@@ -290,7 +290,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Twin Town Master",
                 description = "Completed all levels in Twin Town",
-                icon = "🔁✨",
+                icon = "👯",
                 triggerValue = 5
             ),
             Reward(
@@ -298,7 +298,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Number Forest Master",
                 description = "Completed all levels in Number Forest",
-                icon = "🧮✨",
+                icon = "🔢",
                 triggerValue = 5
             ),
             Reward(
@@ -306,7 +306,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Identity Castle Master",
                 description = "Completed all levels in Identity Castle",
-                icon = "👑✨",
+                icon = "🏰",
                 triggerValue = 5
             ),
             Reward(
@@ -314,7 +314,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Mystery Mask Land Master",
                 description = "Completed all levels in Mystery Mask Land",
-                icon = "🕵️✨",
+                icon = "🎭",
                 triggerValue = 5
             ),
             Reward(
@@ -322,7 +322,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Target Town Master",
                 description = "Completed all levels in Target Town",
-                icon = "🎯✨",
+                icon = "🎯",
                 triggerValue = 5
             ),
             Reward(
@@ -330,7 +330,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Time Travel Zone Master",
                 description = "Completed all levels in Time Travel Zone",
-                icon = "⏳✨",
+                icon = "⏰",
                 triggerValue = 5
             ),
             Reward(
@@ -338,7 +338,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Sentence Factory Master",
                 description = "Completed all levels in Sentence Factory",
-                icon = "🧱✨",
+                icon = "🏭",
                 triggerValue = 5
             ),
             Reward(
@@ -346,7 +346,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Expression Theater Master",
                 description = "Completed all levels in Expression Theater",
-                icon = "🎭✨",
+                icon = "🎪",
                 triggerValue = 5
             ),
             Reward(
@@ -354,7 +354,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Stop Go City Master",
                 description = "Completed all levels in Stop Go City",
-                icon = "🛑✨",
+                icon = "🚦",
                 triggerValue = 5
             ),
             Reward(
@@ -362,7 +362,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Big Letter Hills Master",
                 description = "Completed all levels in Big Letter Hills",
-                icon = "🔠✨",
+                icon = "🔤",
                 triggerValue = 5
             ),
             Reward(
@@ -370,7 +370,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Detective City Master",
                 description = "Completed all levels in Detective City",
-                icon = "❓✨",
+                icon = "🔍",
                 triggerValue = 5
             ),
             Reward(
@@ -378,7 +378,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Robot Assist Lab Master",
                 description = "Completed all levels in Robot Assist Lab",
-                icon = "🤖✨",
+                icon = "🤖",
                 triggerValue = 5
             ),
             Reward(
@@ -386,7 +386,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Speed Galaxy Master",
                 description = "Completed all levels in Speed Galaxy",
-                icon = "🚀✨",
+                icon = "🚀",
                 triggerValue = 5
             ),
             Reward(
@@ -394,7 +394,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Emotion Park Master",
                 description = "Completed all levels in Emotion Park",
-                icon = "🎉✨",
+                icon = "😊",
                 triggerValue = 5
             ),
             Reward(
@@ -402,7 +402,7 @@ class RewardManager(private val rewardStorage: RewardStorage) {
                 type = RewardType.WORLD_MASTERY,
                 name = "Balance World Master",
                 description = "Completed all levels in Balance World",
-                icon = "⚖️✨",
+                icon = "⚖️",
                 triggerValue = 5
             )
         )

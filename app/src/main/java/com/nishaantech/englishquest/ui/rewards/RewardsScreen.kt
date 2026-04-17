@@ -2,6 +2,7 @@ package com.nishaantech.englishquest.ui.rewards
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +28,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,6 +58,7 @@ fun RewardsScreen(
     viewModel: RewardsViewModel = viewModel(factory = RewardsViewModelFactory(androidx.compose.ui.platform.LocalContext.current))
 ) {
     val uiState by viewModel.uiState.collectAsState()
+    var selectedReward by remember { mutableStateOf<com.nishaantech.englishquest.model.Reward?>(null) }
 
     Box(
         modifier = Modifier
@@ -123,7 +128,7 @@ fun RewardsScreen(
                         SectionHeader("📚 Level Milestones")
                     }
                     items(uiState.levelMilestones) { reward ->
-                        RewardCard(reward = reward)
+                        RewardCard(reward = reward, onRewardClick = { selectedReward = buildRewardFromProgress(it) })
                     }
                     item {
                         Spacer(modifier = Modifier.height(8.dp))
@@ -136,7 +141,7 @@ fun RewardsScreen(
                         SectionHeader("🌍 World Mastery")
                     }
                     items(uiState.worldMasteryRewards) { reward ->
-                        RewardCard(reward = reward)
+                        RewardCard(reward = reward, onRewardClick = { selectedReward = buildRewardFromProgress(it) })
                     }
                 }
 
@@ -144,6 +149,16 @@ fun RewardsScreen(
                     Spacer(modifier = Modifier.height(20.dp))
                 }
             }
+        }
+
+        // Show reward popup when a reward is clicked
+        if (selectedReward != null) {
+            RewardUnlockPopup(
+                reward = selectedReward!!,
+                onDismiss = { selectedReward = null },
+                showConfetti = true,
+                showClaimButton = false
+            )
         }
     }
 }
@@ -222,7 +237,7 @@ private fun SectionHeader(title: String) {
 // ── Reward Card ──────────────────────────────────────────────────────────────
 
 @Composable
-private fun RewardCard(reward: RewardProgress) {
+private fun RewardCard(reward: RewardProgress, onRewardClick: (RewardProgress) -> Unit = {}) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -241,6 +256,7 @@ private fun RewardCard(reward: RewardProgress) {
                     Color.White.copy(0.15f),
                 RoundedCornerShape(16.dp)
             )
+            .clickable(enabled = reward.isUnlocked) { onRewardClick(reward) }
             .padding(16.dp)
     ) {
         Row(
@@ -363,7 +379,28 @@ private fun getRewardIcon(rewardId: String): String {
         rewardId == "level_20" -> "🧠"
         rewardId == "level_25" -> "👑"
         rewardId == "level_30" -> "🏆"
-        rewardId.startsWith("world_") -> "🏝️✨"
+        rewardId == "world_name-island" -> "🏝️"
+        rewardId == "world_royal-city" -> "👑"
+        rewardId == "world_action-arena" -> "⚡"
+        rewardId == "world_color-kingdom" -> "🎨"
+        rewardId == "world_position-planet" -> "🧭"
+        rewardId == "world_bridge-builder-bay" -> "🌉"
+        rewardId == "world_opposite-world" -> "🔄"
+        rewardId == "world_twin-town" -> "👯"
+        rewardId == "world_number-forest" -> "🔢"
+        rewardId == "world_identity-castle" -> "🏰"
+        rewardId == "world_mystery-mask-land" -> "🎭"
+        rewardId == "world_target-town" -> "🎯"
+        rewardId == "world_time-travel-zone" -> "⏰"
+        rewardId == "world_sentence-factory" -> "🏭"
+        rewardId == "world_expression-theater" -> "🎪"
+        rewardId == "world_stop-go-city" -> "🚦"
+        rewardId == "world_big-letter-hills" -> "🔤"
+        rewardId == "world_detective-city" -> "🔍"
+        rewardId == "world_robot-assist-lab" -> "🤖"
+        rewardId == "world_speed-galaxy" -> "🚀"
+        rewardId == "world_emotion-park" -> "😊"
+        rewardId == "world_balance-world" -> "⚖️"
         else -> "🎁"
     }
 }
@@ -440,6 +477,24 @@ private fun formatDate(timestamp: Long): String {
     val date = java.util.Date(timestamp)
     val format = java.text.SimpleDateFormat("MMM d, yyyy", java.util.Locale.getDefault())
     return format.format(date)
+}
+
+// ── Helper function to build Reward from RewardProgress ──────────────────────
+
+private fun buildRewardFromProgress(progress: RewardProgress): com.nishaantech.englishquest.model.Reward {
+    return com.nishaantech.englishquest.model.Reward(
+        id = progress.rewardId,
+        type = if (progress.targetValue > 1) 
+            com.nishaantech.englishquest.model.RewardType.LEVEL_MILESTONE 
+        else 
+            com.nishaantech.englishquest.model.RewardType.WORLD_MASTERY,
+        name = getRewardName(progress.rewardId),
+        description = getRewardDescription(progress.rewardId),
+        icon = getRewardIcon(progress.rewardId),
+        triggerValue = progress.targetValue,
+        isUnlocked = progress.isUnlocked,
+        unlockedDate = progress.unlockedDate
+    )
 }
 
 @Preview(showBackground = true, widthDp = 380, heightDp = 820)
