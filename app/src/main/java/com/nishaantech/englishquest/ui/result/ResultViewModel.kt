@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nishaantech.englishquest.data.GameRepository
 import com.nishaantech.englishquest.data.RewardSummary
+import com.nishaantech.englishquest.model.Reward
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -11,6 +12,7 @@ import kotlinx.coroutines.flow.stateIn
 
 data class ResultUiState(
     val reward: RewardSummary? = null,
+    val unlockedReward: Reward? = null,
     val totalXp: Int = 0,
     val playerLevel: Int = 1,
     val xpProgressInLevel: Float = 0f
@@ -22,6 +24,7 @@ class ResultViewModel : ViewModel() {
         .map { gs ->
             ResultUiState(
                 reward             = gs.lastReward,
+                unlockedReward     = gs.lastUnlockedReward,
                 totalXp            = gs.totalXp,
                 playerLevel        = gs.playerLevel,
                 xpProgressInLevel  = gs.xpProgressInLevel

@@ -34,7 +34,9 @@ data class GameState(
     val totalXp: Int = 0,
     val streakDays: Int = 0,
     /** Populated by [GameRepository.completeLevel], consumed once by the Result screen. */
-    val lastReward: RewardSummary? = null
+    val lastReward: RewardSummary? = null,
+    /** Newly unlocked reward (if any) from the last level completion. */
+    val lastUnlockedReward: com.nishaantech.englishquest.model.Reward? = null
 ) {
     val totalStars: Int
         get() = worldProgress.values.sumOf { wp -> wp.starsPerLevel.values.sum() }
@@ -55,6 +57,7 @@ data class GameState(
 object GameRepository {
 
     private var storage: GameStateStorage? = null
+    private var rewardManager: RewardManager? = null
 
     /**
      * Must be called once at app startup (Application.onCreate).
@@ -63,6 +66,7 @@ object GameRepository {
     fun init(context: Context) {
         if (storage != null) return
         storage = GameStateStorage(context.applicationContext)
+        rewardManager = RewardManager(RewardStorage(context.applicationContext))
         val loaded = storage?.load()
         if (loaded != null) {
             _state.value = loaded.sanitized()
@@ -80,6 +84,7 @@ object GameRepository {
      * - Coins and XP are only awarded on improvement above previous best.
      * - Next level within world is unlocked on stars > 0.
      * - Next world is unlocked when all levels of this world are done with stars > 0.
+     * - Rewards are checked and unlocked if conditions are met.
      */
     fun completeLevel(worldId: String, levelIndex: Int, stars: Int) {
         val current = _state.value
@@ -122,6 +127,19 @@ object GameRepository {
         val newTotalXp   = current.totalXp + xpEarned
         val levelAfter   = playerLevelFromXp(newTotalXp)
 
+        // ── Reward checks ────────────────────────────────────────────────────
+        var unlockedReward: com.nishaantech.englishquest.model.Reward? = null
+        
+        // Check level milestones
+        if (levelAfter > levelBefore && rewardManager != null) {
+            unlockedReward = rewardManager!!.checkLevelMilestones(levelAfter)
+        }
+        
+        // Check world mastery
+        if (unlockedReward == null && allLevelsDone && rewardManager != null) {
+            unlockedReward = rewardManager!!.checkWorldMastery(worldId, true)
+        }
+
         // ── Commit ───────────────────────────────────────────────────────────
         _state.value = current.copy(
             worldProgress = current.worldProgress + (worldId to wp.copy(
@@ -140,14 +158,15 @@ object GameRepository {
                 playerLevelBefore = levelBefore,
                 playerLevelAfter  = levelAfter,
                 worldUnlockedName = worldUnlockedName
-            )
+            ),
+            lastUnlockedReward = unlockedReward
         )
         persist()
     }
 
     /** Called by ResultViewModel once the reward animations have been shown. */
     fun clearLastReward() {
-        _state.value = _state.value.copy(lastReward = null)
+        _state.value = _state.value.copy(lastReward = null, lastUnlockedReward = null)
         persist()
     }
 
@@ -169,7 +188,7 @@ object GameRepository {
 
     private fun persist() {
         // Persistence is best-effort; game remains playable even if it fails.
-        storage?.save(_state.value.copy(lastReward = null))
+        storage?.save(_state.value.copy(lastReward = null, lastUnlockedReward = null))
     }
 }
 
@@ -206,6 +225,7 @@ private fun GameState.sanitized(): GameState {
         totalCoins = totalCoins.coerceAtLeast(0),
         totalXp = totalXp.coerceAtLeast(0),
         streakDays = streakDays.coerceAtLeast(0),
-        lastReward = null
+        lastReward = null,
+        lastUnlockedReward = null
     )
 }

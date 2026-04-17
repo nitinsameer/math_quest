@@ -71,6 +71,7 @@ import com.nishaantech.englishquest.model.LevelData
 import com.nishaantech.englishquest.ui.common.UiConstants
 import com.nishaantech.englishquest.ui.common.CelebrationBurstLayer
 import com.nishaantech.englishquest.ui.common.FloatingCoinsLayer
+import com.nishaantech.englishquest.ui.rewards.RewardUnlockPopup
 import com.nishaantech.englishquest.ui.theme.CoinGold
 import com.nishaantech.englishquest.ui.theme.CoralRed
 import com.nishaantech.englishquest.ui.theme.EnglishQuestTheme
@@ -195,6 +196,19 @@ fun ResultScreen(
 
         // Floating coins — rise up when coins were earned
         FloatingCoinsLayer(coinsEarned = reward?.coinsEarned ?: 0)
+
+        // Reward unlock popup — show if a new reward was unlocked
+        val unlockedReward = uiState.unlockedReward
+        if (unlockedReward != null) {
+            var showRewardPopup by remember { mutableStateOf(true) }
+            if (showRewardPopup) {
+                RewardUnlockPopup(
+                    reward = unlockedReward,
+                    onDismiss = { showRewardPopup = false },
+                    onClaim = { /* Optional: add claim logic here */ }
+                )
+            }
+        }
     }
 }
 

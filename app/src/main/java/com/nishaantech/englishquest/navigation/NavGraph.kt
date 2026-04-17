@@ -10,6 +10,7 @@ import com.nishaantech.englishquest.ui.gameplay.GameplayScreen
 import com.nishaantech.englishquest.ui.home.HomeScreen
 import com.nishaantech.englishquest.ui.levels.LevelScreen
 import com.nishaantech.englishquest.ui.result.ResultScreen
+import com.nishaantech.englishquest.ui.rewards.RewardsScreen
 import com.nishaantech.englishquest.ui.settings.PrivacyPolicyScreen
 import com.nishaantech.englishquest.ui.settings.SettingsScreen
 import com.nishaantech.englishquest.ui.world.WorldScreen
@@ -23,7 +24,14 @@ fun NavGraph(navController: NavHostController) {
         composable(Screen.Home.route) {
             HomeScreen(
                 onPlayClick = { navController.navigate(Screen.World.route) },
-                onSettingsClick = { navController.navigate(Screen.Settings.route) }
+                onSettingsClick = { navController.navigate(Screen.Settings.route) },
+                onRewardsClick = { navController.navigate(Screen.Rewards.route) }
+            )
+        }
+
+        composable(Screen.Rewards.route) {
+            RewardsScreen(
+                onBackClick = { navController.popBackStack() }
             )
         }
 

@@ -44,100 +44,100 @@ This document outlines the implementation tasks for the rewards system feature. 
 ## Phase 2: HomeScreen UI Updates
 
 ### 2.1 Update HomeScreen Layout
-- [ ] 2.1 Modify `app/src/main/java/com/nishaantech/englishquest/ui/home/HomeScreen.kt`
-  - [ ] 2.1.1 Update top bar: Remove Settings button, add Stars chip between Level and Streak
-  - [ ] 2.1.2 Remove CoinChip from top bar (coins shown in stat cards only)
-  - [ ] 2.1.3 Remove MusicToggleChip from top bar
-  - [ ] 2.1.4 Add `StarChip` composable showing total stars earned
-  - [ ] 2.1.5 Update top bar layout to: [🏅 Level] [⭐ Stars] [🔥 Streak]
+- [x] 2.1 Modify `app/src/main/java/com/nishaantech/englishquest/ui/home/HomeScreen.kt`
+  - [x] 2.1.1 Update top bar: Remove Settings button, add Stars chip between Level and Streak
+  - [x] 2.1.2 Remove CoinChip from top bar (coins shown in stat cards only)
+  - [x] 2.1.3 Remove MusicToggleChip from top bar
+  - [x] 2.1.4 Add `StarChip` composable showing total stars earned
+  - [x] 2.1.5 Update top bar layout to: [🏅 Level] [⭐ Stars] [🔥 Streak]
 
 ### 2.2 Add Bottom Action Buttons
-- [ ] 2.2 Add bottom action buttons section to HomeScreen
-  - [ ] 2.2.1 Create `RewardsButton` composable showing 🏆 icon, "Rewards" label, and "X/28 earned" subtitle
-  - [ ] 2.2.2 Create `SettingsButton` composable showing ⚙️ icon, "Settings" label, and "Sound, Haptics" subtitle
-  - [ ] 2.2.3 Add Row with 2 equal-width buttons at bottom of HomeScreen
-  - [ ] 2.2.4 Wire RewardsButton to navigate to RewardsScreen
-  - [ ] 2.2.5 Wire SettingsButton to navigate to SettingsScreen
+- [x] 2.2 Add bottom action buttons section to HomeScreen
+  - [x] 2.2.1 Create `RewardsButton` composable showing 🏆 icon, "Rewards" label, and "X/28 earned" subtitle
+  - [x] 2.2.2 Create `SettingsButton` composable showing ⚙️ icon, "Settings" label, and "Sound, Haptics" subtitle
+  - [x] 2.2.3 Add Row with 2 equal-width buttons at bottom of HomeScreen
+  - [x] 2.2.4 Wire RewardsButton to navigate to RewardsScreen
+  - [x] 2.2.5 Wire SettingsButton to navigate to SettingsScreen
 
 ### 2.3 Update HomeViewModel
-- [ ] 2.3 Modify `app/src/main/java/com/nishaantech/englishquest/ui/home/HomeViewModel.kt`
-  - [ ] 2.3.1 Add `totalStars: StateFlow<Int>` to track total stars earned
-  - [ ] 2.3.2 Add `earnedRewards: StateFlow<Int>` to track number of earned rewards
-  - [ ] 2.3.3 Add `totalRewards: StateFlow<Int>` constant = 28
-  - [ ] 2.3.4 Integrate RewardManager to load reward data on ViewModel initialization
-  - [ ] 2.3.5 Update UI state to include stars and rewards data
+- [x] 2.3 Modify `app/src/main/java/com/nishaantech/englishquest/ui/home/HomeViewModel.kt`
+  - [x] 2.3.1 Add `totalStars: StateFlow<Int>` to track total stars earned
+  - [x] 2.3.2 Add `earnedRewards: StateFlow<Int>` to track number of earned rewards
+  - [x] 2.3.3 Add `totalRewards: StateFlow<Int>` constant = 28
+  - [x] 2.3.4 Integrate RewardManager to load reward data on ViewModel initialization
+  - [x] 2.3.5 Update UI state to include stars and rewards data
 
 ---
 
 ## Phase 3: Rewards Screen
 
 ### 3.1 Create RewardsScreen
-- [ ] 3.1 Create `app/src/main/java/com/nishaantech/englishquest/ui/rewards/RewardsScreen.kt`
-  - [ ] 3.1.1 Create top bar with back button and "Rewards" title
-  - [ ] 3.1.2 Create progress overview section showing "X/28 Rewards Earned"
-  - [ ] 3.1.3 Create level milestones section with 6 reward cards
-  - [ ] 3.1.4 Create world mastery section with 22 reward cards
-  - [ ] 3.1.5 Each reward card shows: icon, name, description, unlock status, unlock date
-  - [ ] 3.1.6 Locked rewards shown as "Coming Soon" or grayed out
-  - [ ] 3.1.7 Implement smooth scrolling for all rewards
+- [x] 3.1 Create `app/src/main/java/com/nishaantech/englishquest/ui/rewards/RewardsScreen.kt`
+  - [x] 3.1.1 Create top bar with back button and "Rewards" title
+  - [x] 3.1.2 Create progress overview section showing "X/28 Rewards Earned"
+  - [x] 3.1.3 Create level milestones section with 6 reward cards
+  - [x] 3.1.4 Create world mastery section with 22 reward cards
+  - [x] 3.1.5 Each reward card shows: icon, name, description, unlock status, unlock date
+  - [x] 3.1.6 Locked rewards shown as "Coming Soon" or grayed out
+  - [x] 3.1.7 Implement smooth scrolling for all rewards
 
 ### 3.2 Create RewardsViewModel
-- [ ] 3.2 Create `app/src/main/java/com/nishaantech/englishquest/ui/rewards/RewardsViewModel.kt`
-  - [ ] 3.2.1 Add `levelMilestones: StateFlow<List<RewardProgress>>` to track level milestone progress
-  - [ ] 3.2.2 Add `worldMasteryRewards: StateFlow<List<RewardProgress>>` to track world mastery progress
-  - [ ] 3.2.3 Add `totalEarned: StateFlow<Int>` to track total earned rewards
-  - [ ] 3.2.4 Add `totalRewards: StateFlow<Int>` constant = 28
-  - [ ] 3.2.5 Load reward data from RewardManager on initialization
-  - [ ] 3.2.6 Calculate progress for each reward based on current game state
+- [x] 3.2 Create `app/src/main/java/com/nishaantech/englishquest/ui/rewards/RewardsViewModel.kt`
+  - [x] 3.2.1 Add `levelMilestones: StateFlow<List<RewardProgress>>` to track level milestone progress
+  - [x] 3.2.2 Add `worldMasteryRewards: StateFlow<List<RewardProgress>>` to track world mastery progress
+  - [x] 3.2.3 Add `totalEarned: StateFlow<Int>` to track total earned rewards
+  - [x] 3.2.4 Add `totalRewards: StateFlow<Int>` constant = 28
+  - [x] 3.2.5 Load reward data from RewardManager on initialization
+  - [x] 3.2.6 Calculate progress for each reward based on current game state
 
 ### 3.3 Create Reward Card Composables
-- [ ] 3.3 Create reward card UI components
-  - [ ] 3.3.1 Create `RewardCard` composable for displaying individual rewards
-  - [ ] 3.3.2 Create `LevelMilestoneCard` composable with level-specific styling
-  - [ ] 3.3.3 Create `WorldMasteryCard` composable with world-specific styling
-  - [ ] 3.3.4 Implement locked/unlocked visual states
-  - [ ] 3.3.5 Show unlock date for earned rewards
+- [x] 3.3 Create reward card UI components
+  - [x] 3.3.1 Create `RewardCard` composable for displaying individual rewards
+  - [x] 3.3.2 Create `LevelMilestoneCard` composable with level-specific styling
+  - [x] 3.3.3 Create `WorldMasteryCard` composable with world-specific styling
+  - [x] 3.3.4 Implement locked/unlocked visual states
+  - [x] 3.3.5 Show unlock date for earned rewards
 
 ---
 
 ## Phase 4: Reward Unlock Popup
 
 ### 4.1 Create RewardUnlockPopup
-- [ ] 4.1 Create `app/src/main/java/com/nishaantech/englishquest/ui/rewards/RewardUnlockPopup.kt`
-  - [ ] 4.1.1 Create celebration popup dialog showing reward icon (large, 60sp)
-  - [ ] 4.1.2 Display "🎉 REWARD UNLOCKED! 🎉" header
-  - [ ] 4.1.3 Display reward name and description
-  - [ ] 4.1.4 Add "Claim" button to dismiss popup
-  - [ ] 4.1.5 Implement celebratory animation (scale, fade)
-  - [ ] 4.1.6 Play sound effect when popup appears (if sound enabled)
-  - [ ] 4.1.7 Trigger haptic feedback when popup appears (if haptics enabled)
+- [x] 4.1 Create `app/src/main/java/com/nishaantech/englishquest/ui/rewards/RewardUnlockPopup.kt`
+  - [x] 4.1.1 Create celebration popup dialog showing reward icon (large, 60sp)
+  - [x] 4.1.2 Display "🎉 REWARD UNLOCKED! 🎉" header
+  - [x] 4.1.3 Display reward name and description
+  - [x] 4.1.4 Add "Claim" button to dismiss popup
+  - [x] 4.1.5 Implement celebratory animation (scale, fade)
+  - [x] 4.1.6 Play sound effect when popup appears (if sound enabled)
+  - [x] 4.1.7 Trigger haptic feedback when popup appears (if haptics enabled)
 
 ---
 
 ## Phase 5: Integration with Game Flow
 
 ### 5.1 Integrate with GameRepository
-- [ ] 5.1 Modify `app/src/main/java/com/nishaantech/englishquest/data/GameRepository.kt`
-  - [ ] 5.1.1 Add RewardManager instance to GameRepository
-  - [ ] 5.1.2 In `completeLevel()` method, add reward unlock checks after level completion
-  - [ ] 5.1.3 Call `rewardManager.checkLevelMilestones(newPlayerLevel)` when player level increases
-  - [ ] 5.1.4 Call `rewardManager.checkWorldMastery(worldId, updatedStars)` when world progress updates
-  - [ ] 5.1.5 Store newly unlocked reward ID in GameState for UI to display
-  - [ ] 5.1.6 Ensure reward checks don't block level completion flow (< 100ms)
+- [x] 5.1 Modify `app/src/main/java/com/nishaantech/englishquest/data/GameRepository.kt`
+  - [x] 5.1.1 Add RewardManager instance to GameRepository
+  - [x] 5.1.2 In `completeLevel()` method, add reward unlock checks after level completion
+  - [x] 5.1.3 Call `rewardManager.checkLevelMilestones(newPlayerLevel)` when player level increases
+  - [x] 5.1.4 Call `rewardManager.checkWorldMastery(worldId, updatedStars)` when world progress updates
+  - [x] 5.1.5 Store newly unlocked reward ID in GameState for UI to display
+  - [x] 5.1.6 Ensure reward checks don't block level completion flow (< 100ms)
 
 ### 5.2 Update ResultScreen
-- [ ] 5.2 Modify `app/src/main/java/com/nishaantech/englishquest/ui/result/ResultScreen.kt`
-  - [ ] 5.2.1 Add logic to check if a reward was unlocked during level completion
-  - [ ] 5.2.2 Show RewardUnlockPopup if new reward was unlocked
-  - [ ] 5.2.3 Display popup after result animation completes
-  - [ ] 5.2.4 Allow user to dismiss popup and continue
+- [x] 5.2 Modify `app/src/main/java/com/nishaantech/englishquest/ui/result/ResultScreen.kt`
+  - [x] 5.2.1 Add logic to check if a reward was unlocked during level completion
+  - [x] 5.2.2 Show RewardUnlockPopup if new reward was unlocked
+  - [x] 5.2.3 Display popup after result animation completes
+  - [x] 5.2.4 Allow user to dismiss popup and continue
 
 ### 5.3 Update Navigation
-- [ ] 5.3 Modify `app/src/main/java/com/nishaantech/englishquest/navigation/NavGraph.kt`
-  - [ ] 5.3.1 Add RewardsScreen route to navigation graph
-  - [ ] 5.3.2 Add navigation from HomeScreen to RewardsScreen
-  - [ ] 5.3.3 Add back navigation from RewardsScreen to HomeScreen
-  - [ ] 5.3.4 Ensure navigation state is preserved correctly
+- [x] 5.3 Modify `app/src/main/java/com/nishaantech/englishquest/navigation/NavGraph.kt`
+  - [x] 5.3.1 Add RewardsScreen route to navigation graph
+  - [x] 5.3.2 Add navigation from HomeScreen to RewardsScreen
+  - [x] 5.3.3 Add back navigation from RewardsScreen to HomeScreen
+  - [x] 5.3.4 Ensure navigation state is preserved correctly
 
 ---
 

@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -76,7 +77,8 @@ import com.nishaantech.englishquest.ui.theme.TextDark
 fun HomeScreen(
     onPlayClick: () -> Unit,
     onSettingsClick: () -> Unit,
-    viewModel: HomeViewModel = viewModel()
+    onRewardsClick: () -> Unit = {},
+    viewModel: HomeViewModel = viewModel(factory = HomeViewModelFactory(androidx.compose.ui.platform.LocalContext.current))
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -119,19 +121,16 @@ fun HomeScreen(
         ) {
             Spacer(modifier = Modifier.height(20.dp))
 
-            // ── Top bar ──────────────────────────────────────────────────────
+            // ── Top bar: [Level] [Coins] [Stars] [Streak] ────────────────────
             Row(
                 modifier              = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment     = Alignment.CenterVertically
             ) {
                 PlayerLevelBadge(level = uiState.playerLevel)
+                CoinChip(coins = uiState.totalCoins)
+                StarChip(stars = uiState.totalStars)
                 StreakChip(streak = uiState.streakDays)
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    CoinChip(coins = uiState.totalCoins)
-                    Spacer(modifier = Modifier.width(10.dp))
-                    SettingsIconButton(onClick = onSettingsClick)
-                }
             }
 
             Spacer(modifier = Modifier.height(4.dp))
@@ -188,20 +187,28 @@ fun HomeScreen(
                 }
             }
 
-            // ── Play button + stats ──────────────────────────────────────────
+            // ── Play button + stats + bottom buttons ──────────────────────────
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 PulsingPlayButton(onClick = onPlayClick)
 
                 Spacer(modifier = Modifier.height(24.dp))
 
+                // ── Bottom action buttons: [Rewards] [Settings] ───────────────
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     modifier              = Modifier.fillMaxWidth(),
                     verticalAlignment     = Alignment.CenterVertically
                 ) {
-                    StatCard("⭐", stringResource(R.string.label_stars),  "${uiState.totalStars}", Modifier.weight(1f))
-                    StatCard("🪙", stringResource(R.string.label_coins),  "${uiState.totalCoins}", Modifier.weight(1f))
-                    StatCard("🌍", stringResource(R.string.label_worlds), "${uiState.worldsUnlocked}", Modifier.weight(1f))
+                    RewardsButton(
+                        earnedRewards = uiState.earnedRewards,
+                        totalRewards = uiState.totalRewards,
+                        onClick = onRewardsClick,
+                        modifier = Modifier.weight(1f)
+                    )
+                    SettingsButton(
+                        onClick = onSettingsClick,
+                        modifier = Modifier.weight(1f)
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(20.dp))
@@ -210,23 +217,100 @@ fun HomeScreen(
     }
 }
 
+// ── Rewards Button ────────────────────────────────────────────────────────────
+
 @Composable
-private fun SettingsIconButton(onClick: () -> Unit) {
-    val cd = stringResource(R.string.settings_title)
-    Box(
-        modifier = Modifier
-            .size(44.dp)
-            .clip(CircleShape)
+private fun RewardsButton(
+    earnedRewards: Int,
+    totalRewards: Int,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val rewardsCd = stringResource(R.string.cd_rewards)
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(18.dp))
             .background(Color.White.copy(0.18f))
-            .border(1.5.dp, Color.White.copy(0.28f), CircleShape)
-            .semantics { contentDescription = cd; role = Role.Button }
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center
+            .border(1.dp, Color.White.copy(0.25f), RoundedCornerShape(18.dp))
+            .semantics { contentDescription = rewardsCd; role = Role.Button }
+            .clickable(onClick = onClick)
+            .padding(vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Icon(
-            imageVector = Icons.Filled.Settings,
-            contentDescription = cd,
-            tint = Color.White
+        Text("🏆", fontSize = 26.sp)
+        Spacer(modifier = Modifier.height(3.dp))
+        Text("Rewards", fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
+        Text("$earnedRewards/$totalRewards earned", fontSize = 11.sp, color = Color.White.copy(0.72f))
+    }
+}
+
+// ── Settings Button ───────────────────────────────────────────────────────────
+
+@Composable
+private fun SettingsButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val settingsCd = stringResource(R.string.settings_title)
+    Column(
+        modifier = modifier
+            .clip(RoundedCornerShape(18.dp))
+            .background(Color.White.copy(0.18f))
+            .border(1.dp, Color.White.copy(0.25f), RoundedCornerShape(18.dp))
+            .semantics { contentDescription = settingsCd; role = Role.Button }
+            .clickable(onClick = onClick)
+            .padding(vertical = 12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text("⚙️", fontSize = 26.sp)
+        Spacer(modifier = Modifier.height(3.dp))
+        Text("Settings", fontSize = 14.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
+        Text("Sound, Haptics", fontSize = 11.sp, color = Color.White.copy(0.72f))
+    }
+}
+
+// ── Star Chip ─────────────────────────────────────────────────────────────────
+
+@Composable
+private fun StarChip(stars: Int) {
+    Row(
+        modifier = Modifier
+            .clip(RoundedCornerShape(24.dp))
+            .background(SunshineYellow.copy(0.22f))
+            .border(1.5.dp, SunshineYellow.copy(0.55f), RoundedCornerShape(24.dp))
+            .padding(horizontal = 12.dp, vertical = 9.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text("⭐", fontSize = 18.sp)
+        Spacer(modifier = Modifier.width(5.dp))
+        Text(
+            text       = "$stars",
+            fontSize   = 14.sp,
+            fontWeight = FontWeight.ExtraBold,
+            color      = Color.White
+        )
+    }
+}
+
+// ── Coin Chip ─────────────────────────────────────────────────────────────────
+
+@Composable
+private fun CoinChip(coins: Int) {
+    Row(
+        modifier = Modifier
+            .clip(RoundedCornerShape(24.dp))
+            .background(CoinGold.copy(0.22f))
+            .border(1.5.dp, CoinGold.copy(0.55f), RoundedCornerShape(24.dp))
+            .padding(horizontal = 12.dp, vertical = 9.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Text("🪙", fontSize = 18.sp)
+        Spacer(modifier = Modifier.width(5.dp))
+        Text(
+            text       = "$coins",
+            fontSize   = 14.sp,
+            fontWeight = FontWeight.ExtraBold,
+            color      = Color.White
         )
     }
 }
@@ -381,70 +465,6 @@ private fun PulsingPlayButton(onClick: () -> Unit) {
     }
 }
 
-// ── Coin chip ─────────────────────────────────────────────────────────────────
-
-@Composable
-private fun CoinChip(coins: Int) {
-    Row(
-        modifier = Modifier
-            .clip(RoundedCornerShape(24.dp))
-            .background(Color.White.copy(0.22f))
-            .border(1.5.dp, CoinGold.copy(0.6f), RoundedCornerShape(24.dp))
-            .padding(horizontal = 14.dp, vertical = 9.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text("🪙", fontSize = 20.sp)
-        Spacer(modifier = Modifier.width(5.dp))
-        Text(
-            text       = "$coins",
-            fontSize   = 18.sp,
-            fontWeight = FontWeight.ExtraBold,
-            color      = Color.White
-        )
-    }
-}
-
-// ── Music toggle chip ─────────────────────────────────────────────────────────
-
-@Composable
-private fun MusicToggleChip(isOn: Boolean, onToggle: () -> Unit) {
-    val musicToggleCd = stringResource(R.string.cd_music_toggle)
-    val bgColor by animateColorAsState(
-        targetValue   = if (isOn) GrassGreen.copy(0.28f) else Color.White.copy(0.1f),
-        animationSpec = tween(300),
-        label         = "musicBg"
-    )
-    val borderColor by animateColorAsState(
-        targetValue   = if (isOn) GrassGreen.copy(0.7f) else Color.White.copy(0.2f),
-        animationSpec = tween(300),
-        label         = "musicBorder"
-    )
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(24.dp))
-            .background(bgColor)
-            .border(1.5.dp, borderColor, RoundedCornerShape(24.dp))
-            .semantics {
-                contentDescription = musicToggleCd
-                role = Role.Button
-            }
-            .clickable { onToggle() }
-            .padding(horizontal = 20.dp, vertical = 11.dp),
-        verticalAlignment     = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center
-    ) {
-        Text(if (isOn) "🎵" else "🔇", fontSize = 18.sp)
-        Spacer(modifier = Modifier.width(8.dp))
-        Text(
-            text       = if (isOn) stringResource(R.string.music_on) else stringResource(R.string.music_off),
-            fontSize   = 15.sp,
-            fontWeight = FontWeight.SemiBold,
-            color      = Color.White
-        )
-    }
-}
-
 // ── Streak chip ───────────────────────────────────────────────────────────────
 
 @Composable
@@ -476,23 +496,6 @@ private fun StreakChip(streak: Int) {
 }
 
 // ── Stat card ─────────────────────────────────────────────────────────────────
-
-@Composable
-private fun StatCard(emoji: String, label: String, value: String, modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier
-            .clip(RoundedCornerShape(18.dp))
-            .background(Color.White.copy(0.18f))
-            .border(1.dp, Color.White.copy(0.25f), RoundedCornerShape(18.dp))
-            .padding(vertical = 12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(emoji, fontSize = 26.sp)
-        Spacer(modifier = Modifier.height(3.dp))
-        Text(value, fontSize = 20.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
-        Text(label, fontSize = 12.sp, color = Color.White.copy(0.72f))
-    }
-}
 
 @Preview(showBackground = true, widthDp = 380, heightDp = 820)
 @Composable
