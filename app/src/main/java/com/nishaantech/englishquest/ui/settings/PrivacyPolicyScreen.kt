@@ -44,6 +44,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.nishaantech.englishquest.R
+import com.nishaantech.englishquest.ui.theme.OceanDeep
+import com.nishaantech.englishquest.ui.theme.SkyBlue
 
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
@@ -57,7 +59,7 @@ fun PrivacyPolicyScreen(onBack: () -> Unit) {
             .fillMaxSize()
             .background(
                 Brush.verticalGradient(
-                    listOf(Color(0xFF0D47A1), Color(0xFF1976D2), Color(0xFF42A5F5))
+                    listOf(OceanDeep, SkyBlue, Color(0xFF42A5F5))
                 )
             )
     ) {

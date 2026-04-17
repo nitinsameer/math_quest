@@ -58,6 +58,8 @@ import com.nishaantech.englishquest.model.World
 import com.nishaantech.englishquest.ui.theme.CoinGold
 import com.nishaantech.englishquest.ui.theme.EnglishQuestTheme
 import com.nishaantech.englishquest.ui.theme.GrassGreen
+import com.nishaantech.englishquest.ui.theme.OceanDeep
+import com.nishaantech.englishquest.ui.theme.SkyBlue
 import com.nishaantech.englishquest.ui.theme.SunshineYellow
 import com.nishaantech.englishquest.ui.theme.TextDark
 
@@ -74,7 +76,7 @@ fun WorldScreen(
             .fillMaxSize()
             .background(
                 Brush.verticalGradient(
-                    colors = listOf(Color(0xFF0A1628), Color(0xFF0D2748), Color(0xFF1565C0))
+                    colors = listOf(OceanDeep.copy(alpha = 0.8f), OceanDeep, SkyBlue)
                 )
             )
     ) {
@@ -204,7 +206,7 @@ private fun WorldCard(world: World, onClick: () -> Unit) {
 
     // Glowing border for unlocked world
     val borderBrush = if (world.isUnlocked)
-        Brush.linearGradient(listOf(SunshineYellow, Color(0xFF29B6F6), GrassGreen))
+        Brush.linearGradient(listOf(SunshineYellow, SkyBlue, GrassGreen))
     else
         Brush.linearGradient(listOf(Color.White.copy(alpha = 0.15f), Color.White.copy(alpha = 0.15f)))
 

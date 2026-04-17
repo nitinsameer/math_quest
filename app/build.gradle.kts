@@ -25,10 +25,10 @@ android {
         applicationId = "com.nishaantech.englishquest"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
+        versionCode = 3
         versionName = "1.0.0"
 
-        testInstrumentationRunner = "com.phoniq.app.HiltTestRunner"
+        testInstrumentationRunner = "com.nishaantech.englishquest.HiltTestRunner"
 
         // Room schema export — keeps migration history in version control
         ksp {

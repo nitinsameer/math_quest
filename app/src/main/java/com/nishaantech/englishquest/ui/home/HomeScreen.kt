@@ -66,7 +66,9 @@ import com.nishaantech.englishquest.data.MusicManager
 import com.nishaantech.englishquest.ui.theme.CoinGold
 import com.nishaantech.englishquest.ui.theme.EnglishQuestTheme
 import com.nishaantech.englishquest.ui.theme.GrassGreen
+import com.nishaantech.englishquest.ui.theme.OceanDeep
 import com.nishaantech.englishquest.ui.theme.OrangeFun
+import com.nishaantech.englishquest.ui.theme.SkyBlue
 import com.nishaantech.englishquest.ui.theme.SunshineYellow
 import com.nishaantech.englishquest.ui.theme.TextDark
 
@@ -101,7 +103,7 @@ fun HomeScreen(
             .fillMaxSize()
             .background(
                 Brush.verticalGradient(
-                    listOf(Color(0xFF0D47A1), Color(0xFF1976D2), Color(0xFF42A5F5))
+                    listOf(OceanDeep, SkyBlue, Color(0xFF42A5F5))
                 )
             )
     ) {

@@ -44,21 +44,8 @@ object LevelConfigData {
         if (base.size >= 25) return base
         if (base.size != 5) return base
 
-        // Deterministic (non-random) content expansion: 5 templates × 5 variants = 25 levels.
-        return buildList(25) {
-            for (variant in 0 until 5) {
-                for (cfg in base) {
-                    val newIndex = variant * 5 + cfg.levelIndex.coerceIn(0, 4)
-                    add(
-                        cfg.copy(
-                            levelIndex = newIndex,
-                            subtitle = mutateSubtitle(cfg.subtitle, variant),
-                            miniGame = mutateMiniGame(worldId, cfg.miniGame, variant)
-                        )
-                    )
-                }
-            }
-        }.sortedBy { it.levelIndex }
+        // Expansion disabled: return base levels as-is (5 levels per world)
+        return base
     }
 
     private fun mutateSubtitle(subtitle: String, variant: Int): String {

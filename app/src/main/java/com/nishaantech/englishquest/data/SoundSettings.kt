@@ -18,14 +18,14 @@ object SoundSettings {
     }
 
     var isMusicEnabled: Boolean
-        get()      = prefs.getBoolean(KEY_MUSIC, true)
-        set(value) { prefs.edit().putBoolean(KEY_MUSIC, value).apply() }
+        get()      = prefs.getBoolean(KEY_MUSIC, false)
+        set(value) { prefs.edit().putBoolean(KEY_MUSIC, value).commit() }
 
     var isSfxEnabled: Boolean
         get()      = prefs.getBoolean(KEY_SFX, true)
-        set(value) { prefs.edit().putBoolean(KEY_SFX, value).apply() }
+        set(value) { prefs.edit().putBoolean(KEY_SFX, value).commit() }
 
     var isHapticsEnabled: Boolean
         get()      = prefs.getBoolean(KEY_HAPTIC, true)
-        set(value) { prefs.edit().putBoolean(KEY_HAPTIC, value).apply() }
+        set(value) { prefs.edit().putBoolean(KEY_HAPTIC, value).commit() }
 }

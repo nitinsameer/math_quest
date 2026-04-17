@@ -75,14 +75,19 @@ import com.nishaantech.englishquest.ui.theme.CoinGold
 import com.nishaantech.englishquest.ui.theme.CoralRed
 import com.nishaantech.englishquest.ui.theme.EnglishQuestTheme
 import com.nishaantech.englishquest.ui.theme.GrassGreen
+import com.nishaantech.englishquest.ui.theme.OceanDeep
+import com.nishaantech.englishquest.ui.theme.OrangeFun
+import com.nishaantech.englishquest.ui.theme.PinkFun
+import com.nishaantech.englishquest.ui.theme.PurpleFun
+import com.nishaantech.englishquest.ui.theme.SkyBlue
 import com.nishaantech.englishquest.ui.theme.SunshineYellow
 import com.nishaantech.englishquest.ui.theme.TextDark
 import kotlinx.coroutines.delay
 import kotlin.random.Random
 
 private val confettiColors = listOf(
-    Color(0xFFFFD600), Color(0xFF29B6F6), Color(0xFF66BB6A),
-    Color(0xFFEF5350), Color(0xFFAB47BC), Color(0xFFFF6F00)
+    SunshineYellow, SkyBlue, GrassGreen,
+    CoralRed, PurpleFun, OrangeFun
 )
 
 @Composable
@@ -114,10 +119,10 @@ fun ResultScreen(
     }
 
     val gradientColors = when (stars) {
-        3    -> listOf(Color(0xFF1B0060), Color(0xFF5E35B1), Color(0xFF9C27B0))
-        2    -> listOf(Color(0xFF0D1B4B), Color(0xFF1565C0), Color(0xFF29B6F6))
-        1    -> listOf(Color(0xFF004D40), Color(0xFF00796B), Color(0xFF26A69A))
-        else -> listOf(Color(0xFF3E0000), Color(0xFF8B0000), Color(0xFFE53935))
+        3    -> listOf(PurpleFun.copy(alpha = 0.8f), PurpleFun, PurpleFun.copy(alpha = 0.6f))
+        2    -> listOf(OceanDeep.copy(alpha = 0.8f), OceanDeep, SkyBlue)
+        1    -> listOf(GrassGreen.copy(alpha = 0.8f), GrassGreen, GrassGreen.copy(alpha = 0.6f))
+        else -> listOf(CoralRed.copy(alpha = 0.8f), CoralRed, CoralRed.copy(alpha = 0.6f))
     }
 
     Box(
@@ -441,7 +446,7 @@ private fun LevelUpBanner(newLevel: Int) {
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(20.dp))
-                .background(Brush.linearGradient(listOf(Color(0xFFFFAB00), Color(0xFFFF6F00))))
+                .background(Brush.linearGradient(listOf(CoinGold, OrangeFun)))
                 .border(2.dp, Color.White.copy(0.4f), RoundedCornerShape(20.dp))
                 .padding(horizontal = 20.dp, vertical = 14.dp)
         ) {
@@ -481,7 +486,7 @@ private fun WorldUnlockBanner(worldName: String) {
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(20.dp))
-                .background(Brush.linearGradient(listOf(Color(0xFF1B5E20), Color(0xFF43A047))))
+                .background(Brush.linearGradient(listOf(GrassGreen.copy(alpha = 0.8f), GrassGreen)))
                 .border(2.dp, Color.White.copy(0.35f), RoundedCornerShape(20.dp))
                 .padding(horizontal = 20.dp, vertical = 14.dp)
         ) {

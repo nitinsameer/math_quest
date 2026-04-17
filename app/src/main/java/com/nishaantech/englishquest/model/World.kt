@@ -36,8 +36,8 @@ object WorldData {
     /** Called once by the Application class. Subsequent calls are no-ops. */
     fun init(worlds: List<World>) {
         if (_all.isEmpty()) {
-            // Content expansion: keep rules identical, just increase available levels per world.
-            _all = worlds.map { it.copy(totalLevels = 25) }
+            // Use worlds as-is with their correct totalLevels from JSON
+            _all = worlds
         }
     }
 

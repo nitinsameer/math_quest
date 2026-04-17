@@ -45,7 +45,7 @@ object StreakManager {
         prefs.edit()
             .putLong(KEY_LAST_DAY, today)
             .putInt(KEY_STREAK, newStreak)
-            .apply()
+            .commit()
         return bonusCoins(newStreak)
     }
 

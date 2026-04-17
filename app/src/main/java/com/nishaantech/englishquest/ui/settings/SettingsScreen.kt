@@ -25,14 +25,11 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Policy
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Vibration
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
@@ -53,17 +50,17 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nishaantech.englishquest.BuildConfig
 import com.nishaantech.englishquest.R
 import com.nishaantech.englishquest.data.MusicManager
-import com.nishaantech.englishquest.data.ParentGate
 import com.nishaantech.englishquest.data.SoundSettings
+import com.nishaantech.englishquest.ui.theme.OceanDeep
+import com.nishaantech.englishquest.ui.theme.SkyBlue
+import com.nishaantech.englishquest.ui.theme.GrassGreen
+import com.nishaantech.englishquest.ui.theme.CoralRed
 
 @Composable
 fun SettingsScreen(
@@ -78,16 +75,12 @@ fun SettingsScreen(
     var musicOn by remember { mutableStateOf(SoundSettings.isMusicEnabled) }
     var hapticOn by remember { mutableStateOf(SoundSettings.isHapticsEnabled) }
 
-    var isParentUnlocked by remember { mutableStateOf(ParentGate.isUnlocked()) }
-    var showParentGate by remember { mutableStateOf(false) }
-    var showChangePin by remember { mutableStateOf(false) }
-
     Box(
         modifier = Modifier
             .fillMaxSize()
             .background(
                 Brush.verticalGradient(
-                    listOf(Color(0xFF0D47A1), Color(0xFF1976D2), Color(0xFF42A5F5))
+                    listOf(OceanDeep, SkyBlue, Color(0xFF42A5F5))
                 )
             )
     ) {
@@ -145,44 +138,6 @@ fun SettingsScreen(
 
             Spacer(Modifier.height(22.dp))
 
-            SectionTitle(text = stringResource(R.string.settings_parent_settings))
-            Spacer(Modifier.height(10.dp))
-
-            if (!isParentUnlocked) {
-                PrimaryPillButton(
-                    icon = Icons.Filled.Lock,
-                    text = stringResource(R.string.settings_unlock_parent_settings),
-                    onClick = { showParentGate = true }
-                )
-
-                Spacer(Modifier.height(10.dp))
-                LockedHintCard(text = stringResource(R.string.settings_parent_locked_hint))
-            } else {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    InfoCard(
-                        icon = Icons.Filled.Lock,
-                        title = stringResource(R.string.settings_change_pin),
-                        subtitle = stringResource(R.string.settings_change_pin_sub),
-                        onClick = { showChangePin = true }
-                    )
-                }
-                Spacer(Modifier.height(10.dp))
-                InfoCard(
-                    icon = Icons.Filled.Lock,
-                    title = stringResource(R.string.settings_lock_now),
-                    subtitle = stringResource(R.string.settings_lock_now_sub),
-                    onClick = {
-                        ParentGate.lock()
-                        isParentUnlocked = false
-                    }
-                )
-            }
-
-            Spacer(Modifier.height(22.dp))
-
             SectionTitle(text = stringResource(R.string.settings_about))
             Spacer(Modifier.height(10.dp))
 
@@ -213,199 +168,7 @@ fun SettingsScreen(
 
             Spacer(Modifier.height(18.dp))
         }
-
-        if (showParentGate) {
-            ParentGateDialog(
-                hasPin = ParentGate.hasPin,
-                onDismiss = { showParentGate = false },
-                onUnlocked = {
-                    isParentUnlocked = true
-                    showParentGate = false
-                    if (SoundSettings.isHapticsEnabled) haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
-                }
-            )
-        }
-
-        if (showChangePin) {
-            ChangePinDialog(
-                onDismiss = { showChangePin = false },
-                onChanged = {
-                    showChangePin = false
-                    isParentUnlocked = true
-                    if (SoundSettings.isHapticsEnabled) haptics.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
-                }
-            )
-        }
     }
-}
-
-@Composable
-private fun LockedHintCard(text: String) {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(Color.White.copy(0.14f), RoundedCornerShape(18.dp))
-            .border(1.dp, Color.White.copy(0.20f), RoundedCornerShape(18.dp))
-            .padding(horizontal = 16.dp, vertical = 14.dp)
-    ) {
-        Text(text, color = Color.White.copy(0.80f), fontSize = 13.sp, fontWeight = FontWeight.Medium)
-    }
-}
-
-@Composable
-private fun ParentGateDialog(
-    hasPin: Boolean,
-    onDismiss: () -> Unit,
-    onUnlocked: () -> Unit
-) {
-    var pin by remember { mutableStateOf("") }
-    var pin2 by remember { mutableStateOf("") }
-    var error by remember { mutableStateOf<String?>(null) }
-
-    val title = if (hasPin) stringResource(R.string.settings_parent_enter_pin) else stringResource(R.string.settings_parent_set_pin)
-    val hint = stringResource(R.string.settings_parent_set_pin_hint)
-    val pinLabel = stringResource(R.string.settings_parent_pin)
-    val pinConfirmLabel = stringResource(R.string.settings_parent_pin_confirm)
-    val errLen = stringResource(R.string.settings_parent_pin_error_length)
-    val errMatch = stringResource(R.string.settings_parent_pin_error_match)
-    val errWrong = stringResource(R.string.settings_parent_pin_error_wrong)
-    val unlockLabel = stringResource(R.string.settings_unlock)
-    val cancelLabel = stringResource(R.string.cancel)
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(
-                text = title,
-                fontWeight = FontWeight.ExtraBold
-            )
-        },
-        text = {
-            Column {
-                if (!hasPin) {
-                    Text(hint)
-                    Spacer(Modifier.height(10.dp))
-                }
-
-                OutlinedTextField(
-                    value = pin,
-                    onValueChange = { v -> pin = v.filter { it.isDigit() }.take(4) },
-                    label = { Text(pinLabel) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                    visualTransformation = PasswordVisualTransformation()
-                )
-
-                if (!hasPin) {
-                    Spacer(Modifier.height(10.dp))
-                    OutlinedTextField(
-                        value = pin2,
-                        onValueChange = { v -> pin2 = v.filter { it.isDigit() }.take(4) },
-                        label = { Text(pinConfirmLabel) },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                        visualTransformation = PasswordVisualTransformation()
-                    )
-                }
-
-                if (error != null) {
-                    Spacer(Modifier.height(10.dp))
-                    Text(error!!, color = Color(0xFFFFCDD2), fontWeight = FontWeight.Bold)
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = {
-                    error = null
-                    if (pin.length != 4) {
-                        error = errLen
-                        return@TextButton
-                    }
-
-                    if (!hasPin) {
-                        if (pin != pin2) {
-                            error = errMatch
-                            return@TextButton
-                        }
-                        ParentGate.setPin(pin)
-                        onUnlocked()
-                    } else {
-                        val ok = ParentGate.tryUnlock(pin)
-                        if (ok) onUnlocked() else error = errWrong
-                    }
-                }
-            ) { Text(unlockLabel) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(cancelLabel) }
-        }
-    )
-}
-
-@Composable
-private fun ChangePinDialog(
-    onDismiss: () -> Unit,
-    onChanged: () -> Unit
-) {
-    var pin by remember { mutableStateOf("") }
-    var pin2 by remember { mutableStateOf("") }
-    var error by remember { mutableStateOf<String?>(null) }
-
-    val changePinTitle = stringResource(R.string.settings_change_pin)
-    val pinLabel = stringResource(R.string.settings_parent_pin)
-    val pinConfirmLabel = stringResource(R.string.settings_parent_pin_confirm)
-    val errLen = stringResource(R.string.settings_parent_pin_error_length)
-    val errMatch = stringResource(R.string.settings_parent_pin_error_match)
-    val saveLabel = stringResource(R.string.save)
-    val cancelLabel = stringResource(R.string.cancel)
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(changePinTitle, fontWeight = FontWeight.ExtraBold) },
-        text = {
-            Column {
-                OutlinedTextField(
-                    value = pin,
-                    onValueChange = { v -> pin = v.filter { it.isDigit() }.take(4) },
-                    label = { Text(pinLabel) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                    visualTransformation = PasswordVisualTransformation()
-                )
-                Spacer(Modifier.height(10.dp))
-                OutlinedTextField(
-                    value = pin2,
-                    onValueChange = { v -> pin2 = v.filter { it.isDigit() }.take(4) },
-                    label = { Text(pinConfirmLabel) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword),
-                    visualTransformation = PasswordVisualTransformation()
-                )
-
-                if (error != null) {
-                    Spacer(Modifier.height(10.dp))
-                    Text(error!!, color = Color(0xFFFFCDD2), fontWeight = FontWeight.Bold)
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = {
-                    error = null
-                    if (pin.length != 4) {
-                        error = errLen
-                        return@TextButton
-                    }
-                    if (pin != pin2) {
-                        error = errMatch
-                        return@TextButton
-                    }
-                    ParentGate.setPin(pin)
-                    onChanged()
-                }
-            ) { Text(saveLabel) }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(cancelLabel) }
-        }
-    )
 }
 
 @Composable
@@ -456,7 +219,7 @@ private fun ToggleCard(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color(0xFF1A1E5A).copy(alpha = 0.55f), RoundedCornerShape(18.dp))
+            .background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(18.dp))
             .border(1.dp, Color.White.copy(0.12f), RoundedCornerShape(18.dp))
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -479,7 +242,7 @@ private fun ToggleCard(
             onCheckedChange = onCheckedChange,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = Color.White,
-                checkedTrackColor = Color(0xFF4CAF50),
+                checkedTrackColor = GrassGreen,
                 uncheckedThumbColor = Color.White,
                 uncheckedTrackColor = Color.White.copy(0.25f)
             )
@@ -497,7 +260,7 @@ private fun PrimaryPillButton(
         modifier = Modifier
             .fillMaxWidth()
             .height(56.dp)
-            .background(Brush.verticalGradient(listOf(Color(0xFF6EE27A), Color(0xFF2E7D32))), RoundedCornerShape(28.dp))
+            .background(Brush.verticalGradient(listOf(GrassGreen.copy(alpha = 0.8f), GrassGreen)), RoundedCornerShape(28.dp))
             .border(2.dp, Color.White.copy(0.22f), RoundedCornerShape(28.dp))
             .clickable(onClick = onClick)
             .padding(horizontal = 18.dp),
@@ -522,7 +285,7 @@ private fun InfoCard(
         modifier = Modifier
             .fillMaxWidth()
             .then(mod)
-            .background(Color(0xFF1A1E5A).copy(alpha = 0.42f), RoundedCornerShape(18.dp))
+            .background(Color.White.copy(alpha = 0.08f), RoundedCornerShape(18.dp))
             .border(1.dp, Color.White.copy(0.10f), RoundedCornerShape(18.dp))
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically

@@ -97,7 +97,7 @@ internal class GameStateStorage(context: Context) {
             }
             obj.put("worldProgress", wpObj)
 
-            prefs.edit().putString(KEY_STATE_JSON, obj.toString()).apply()
+            prefs.edit().putString(KEY_STATE_JSON, obj.toString()).commit()
         } catch (_: Throwable) {
             // best-effort: ignore persistence failures
         }
