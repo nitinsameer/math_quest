@@ -1,0 +1,78 @@
+package com.nishaantech.mathwiz.data
+
+import android.media.AudioAttributes
+import android.media.AudioFormat
+import android.media.AudioTrack
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlin.math.PI
+import kotlin.math.sin
+
+object SoundManager {
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private const val SAMPLE_RATE = 44100
+
+    var enabled = true
+
+    // C5 → E5 → G5 ascending chime
+    fun playCorrect()  = play(listOf(523.25 to 90,  659.25 to 90,  783.99 to 160))
+
+    // Eb4 → B3 descending thud
+    fun playWrong()    = play(listOf(311.13 to 130, 246.94 to 220))
+
+    // C5 → E5 → G5 → C6 fanfare
+    fun playComplete() = play(listOf(523.25 to 110, 659.25 to 110, 783.99 to 110, 1046.50 to 380))
+
+    private fun play(notes: List<Pair<Double, Int>>) {
+        if (!enabled) return
+        scope.launch {
+            notes.forEach { (freq, ms) ->
+                val samples = generateNote(freq, ms)
+                val track   = buildTrack(samples)
+                track.play()
+                delay(ms.toLong() + 20L)
+                track.stop()
+                track.release()
+            }
+        }
+    }
+
+    private fun generateNote(freqHz: Double, durationMs: Int): ShortArray {
+        val n       = SAMPLE_RATE * durationMs / 1000
+        val attack  = SAMPLE_RATE * 8  / 1000
+        val release = SAMPLE_RATE * 25 / 1000
+        return ShortArray(n) { i ->
+            val env = when {
+                i < attack      -> i.toDouble() / attack
+                i > n - release -> (n - i).toDouble() / release
+                else            -> 1.0
+            }.coerceIn(0.0, 1.0)
+            (sin(2.0 * PI * freqHz * i / SAMPLE_RATE) * env * 0.65 * Short.MAX_VALUE)
+                .toInt().toShort()
+        }
+    }
+
+    private fun buildTrack(samples: ShortArray): AudioTrack =
+        AudioTrack.Builder()
+            .setAudioAttributes(
+                AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_GAME)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build()
+            )
+            .setAudioFormat(
+                AudioFormat.Builder()
+                    .setSampleRate(SAMPLE_RATE)
+                    .setEncoding(AudioFormat.ENCODING_PCM_16BIT)
+                    .setChannelMask(AudioFormat.CHANNEL_OUT_MONO)
+                    .build()
+            )
+            .setBufferSizeInBytes(samples.size * 2)
+            .setTransferMode(AudioTrack.MODE_STATIC)
+            .build()
+            .also { it.write(samples, 0, samples.size) }
+}

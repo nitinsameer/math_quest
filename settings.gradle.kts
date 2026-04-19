@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "EnglishQuest"
+rootProject.name = "MathWiz"
 include(":app")
