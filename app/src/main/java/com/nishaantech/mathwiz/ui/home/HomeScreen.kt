@@ -74,17 +74,11 @@ import com.nishaantech.mathwiz.data.model.Chapter
 import com.nishaantech.mathwiz.data.model.PlayerState
 import com.nishaantech.mathwiz.data.model.streakDateKey
 import com.nishaantech.mathwiz.ui.LocalPlayerViewModel
+import androidx.compose.material3.MaterialTheme
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
 import com.nishaantech.mathwiz.ui.theme.Orange
 import com.nishaantech.mathwiz.ui.theme.Purple
-import com.nishaantech.mathwiz.ui.theme.TextPrimary
-import com.nishaantech.mathwiz.ui.theme.TextSecondary
-import com.nishaantech.mathwiz.ui.theme.TextTertiary
-
-private val PurpleLight = Color(0xFFEDE7FF)
-private val ScoreboardBorder = Color(0xFFEDE7FF)
-private val ProgressBarBg = Color(0xFFF0EAFB)
 
 @Composable
 fun HomeScreen(
@@ -133,7 +127,7 @@ fun HomeScreen(
                     text = "Reset Progress",
                     fontFamily = FredokaOneFontFamily,
                     fontSize = 20.sp,
-                    color = TextPrimary,
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             },
             text = {
@@ -141,7 +135,7 @@ fun HomeScreen(
                     text = "Reset ALL progress? This cannot be undone.",
                     fontFamily = NunitoFontFamily,
                     fontWeight = FontWeight.SemiBold,
-                    color = TextSecondary,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             },
             confirmButton = {
@@ -161,7 +155,7 @@ fun HomeScreen(
                 TextButton(onClick = { showResetDialog = false }) {
                     Text(
                         text = "Cancel",
-                        color = TextSecondary,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                         fontFamily = NunitoFontFamily,
                         fontWeight = FontWeight.Bold,
                     )
@@ -235,7 +229,7 @@ private fun HomeHeader(playerState: PlayerState) {
                 fontFamily = NunitoFontFamily,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
-                color = TextSecondary,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             ),
         )
 
@@ -248,7 +242,7 @@ private fun HomeHeader(playerState: PlayerState) {
             style = TextStyle(
                 fontFamily = FredokaOneFontFamily,
                 fontSize = 30.sp,
-                color = TextPrimary,
+                color = MaterialTheme.colorScheme.onBackground,
             ),
         )
 
@@ -258,7 +252,7 @@ private fun HomeHeader(playerState: PlayerState) {
         Row(
             modifier = Modifier
                 .clip(RoundedCornerShape(30.dp))
-                .background(PurpleLight)
+                .background(MaterialTheme.colorScheme.surfaceVariant)
                 .padding(horizontal = 14.dp, vertical = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(7.dp),
@@ -304,8 +298,8 @@ private fun ScoreboardCard(playerState: PlayerState, onResetClick: () -> Unit) {
                 ambientColor = Purple.copy(alpha = 0.06f),
             )
             .clip(RoundedCornerShape(22.dp))
-            .background(Color.White)
-            .border(2.dp, ScoreboardBorder, RoundedCornerShape(22.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(22.dp))
             .padding(20.dp),
     ) {
         Column {
@@ -322,7 +316,7 @@ private fun ScoreboardCard(playerState: PlayerState, onResetClick: () -> Unit) {
                     style = TextStyle(
                         fontFamily = FredokaOneFontFamily,
                         fontSize = 18.sp,
-                        color = TextPrimary,
+                        color = MaterialTheme.colorScheme.onBackground,
                     ),
                 )
                 Box(
@@ -342,7 +336,7 @@ private fun ScoreboardCard(playerState: PlayerState, onResetClick: () -> Unit) {
                             fontFamily = NunitoFontFamily,
                             fontSize = 12.sp,
                             fontWeight = FontWeight.ExtraBold,
-                            color = TextSecondary,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         ),
                     )
                 }
@@ -385,7 +379,7 @@ private fun ScoreboardCard(playerState: PlayerState, onResetClick: () -> Unit) {
                     ScoreTile(
                         label = "OVERALL %",
                         value = "${playerState.overallPct}%",
-                        bg = PurpleLight,
+                        bg = MaterialTheme.colorScheme.surfaceVariant,
                         valueColor = Purple,
                     )
                 }
@@ -399,7 +393,7 @@ private fun ScoreboardCard(playerState: PlayerState, onResetClick: () -> Unit) {
                     .fillMaxWidth()
                     .height(8.dp)
                     .clip(RoundedCornerShape(8.dp))
-                    .background(ProgressBarBg),
+                    .background(MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 Box(
                     modifier = Modifier
@@ -426,7 +420,7 @@ private fun ScoreboardCard(playerState: PlayerState, onResetClick: () -> Unit) {
                     fontFamily = NunitoFontFamily,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
-                    color = TextSecondary,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                 ),
             )
@@ -459,7 +453,7 @@ private fun ScoreTile(label: String, value: String, bg: Color, valueColor: Color
                     fontFamily = NunitoFontFamily,
                     fontSize = 8.sp,
                     fontWeight = FontWeight.Black,
-                    color = Color(0xFF94A3B8),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     letterSpacing = 0.8.sp,
                     textAlign = TextAlign.Center,
                 ),
@@ -484,7 +478,7 @@ private fun ChapterShelf(
                 fontFamily = NunitoFontFamily,
                 fontSize = 11.sp,
                 fontWeight = FontWeight.Black,
-                color = TextTertiary,
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                 letterSpacing = 1.5.sp,
             ),
         )
@@ -551,7 +545,7 @@ private fun ChapterCard(
                 style = TextStyle(
                     fontFamily = FredokaOneFontFamily,
                     fontSize = 14.sp,
-                    color = TextPrimary,
+                    color = MaterialTheme.colorScheme.onBackground,
                 ),
             )
             Spacer(Modifier.height(3.dp))
@@ -561,7 +555,7 @@ private fun ChapterCard(
                     fontFamily = NunitoFontFamily,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
-                    color = TextSecondary,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
             )
             Spacer(Modifier.height(8.dp))
@@ -603,8 +597,8 @@ private fun BadgePreviewStrip(playerState: PlayerState, onBadgesClick: () -> Uni
             .fillMaxWidth()
             .shadow(3.dp, RoundedCornerShape(20.dp), spotColor = Purple.copy(alpha = 0.08f))
             .clip(RoundedCornerShape(20.dp))
-            .background(Color.White)
-            .border(2.dp, Color(0xFFEDE7FF), RoundedCornerShape(20.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(20.dp))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -624,14 +618,14 @@ private fun BadgePreviewStrip(playerState: PlayerState, onBadgesClick: () -> Uni
                 Text(
                     text = "My Badges",
                     style = TextStyle(
-                        fontFamily = FredokaOneFontFamily, fontSize = 16.sp, color = TextPrimary,
+                        fontFamily = FredokaOneFontFamily, fontSize = 16.sp, color = MaterialTheme.colorScheme.onBackground,
                     ),
                 )
                 Text(
                     text = "${unlocked.size} / $total unlocked",
                     style = TextStyle(
                         fontFamily = NunitoFontFamily, fontSize = 11.sp,
-                        fontWeight = FontWeight.ExtraBold, color = TextSecondary,
+                        fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     ),
                 )
             }
@@ -644,7 +638,7 @@ private fun BadgePreviewStrip(playerState: PlayerState, onBadgesClick: () -> Uni
             }
             Text(
                 text = "\u203A",
-                style = TextStyle(fontSize = 22.sp, color = TextSecondary, fontFamily = FredokaOneFontFamily),
+                style = TextStyle(fontSize = 22.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontFamily = FredokaOneFontFamily),
             )
         }
     }
@@ -693,8 +687,8 @@ private fun StreakCard(playerState: PlayerState) {
             .fillMaxWidth()
             .shadow(4.dp, RoundedCornerShape(20.dp), spotColor = StreakOrange.copy(alpha = 0.10f))
             .clip(RoundedCornerShape(20.dp))
-            .background(Color.White)
-            .border(2.dp, Color(0xFFFFF0EB), RoundedCornerShape(20.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .border(2.dp, StreakOrange.copy(alpha = 0.15f), RoundedCornerShape(20.dp))
             .padding(16.dp),
     ) {
         Row(
@@ -724,7 +718,7 @@ private fun StreakCard(playerState: PlayerState) {
                         text = "day streak",
                         style = TextStyle(
                             fontFamily = NunitoFontFamily, fontSize = 13.sp,
-                            fontWeight = FontWeight.ExtraBold, color = TextSecondary,
+                            fontWeight = FontWeight.ExtraBold, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         ),
                         modifier = Modifier.padding(bottom = 2.dp),
                     )
@@ -733,7 +727,7 @@ private fun StreakCard(playerState: PlayerState) {
                     text = label,
                     style = TextStyle(
                         fontFamily = NunitoFontFamily, fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold, color = TextSecondary,
+                        fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     ),
                 )
                 Spacer(Modifier.height(10.dp))
@@ -768,11 +762,11 @@ private fun StreakDot(isDone: Boolean, isToday: Boolean, label: String) {
                 .then(when {
                     isDone  -> Modifier.background(Brush.linearGradient(listOf(StreakOrange, StreakAmber)))
                     isToday -> Modifier
-                        .background(Color(0xFFFFF0EB))
+                        .background(StreakOrange.copy(alpha = 0.15f))
                         .border(2.dp, StreakOrange, CircleShape)
                     else    -> Modifier
-                        .background(Color(0xFFF3E8FF))
-                        .border(2.dp, Color(0xFFEDE7FF), CircleShape)
+                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
+                        .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, CircleShape)
                 }),
             contentAlignment = Alignment.Center,
         ) {
@@ -782,7 +776,7 @@ private fun StreakDot(isDone: Boolean, isToday: Boolean, label: String) {
             text = label,
             style = TextStyle(
                 fontFamily = NunitoFontFamily, fontSize = 9.sp,
-                fontWeight = FontWeight.Black, color = TextTertiary,
+                fontWeight = FontWeight.Black, color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                 letterSpacing = 0.5.sp,
             ),
         )

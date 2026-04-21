@@ -46,13 +46,9 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nishaantech.mathwiz.MathWizApp
 import com.nishaantech.mathwiz.data.model.Chapter
 import com.nishaantech.mathwiz.data.model.PlayerState
+import androidx.compose.material3.MaterialTheme
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
-import com.nishaantech.mathwiz.ui.theme.TextPrimary
-import com.nishaantech.mathwiz.ui.theme.TextSecondary
-
-private val RowBorder = Color(0xFFF0EAFB)
-private val BarBg = Color(0xFFEDE7FF)
 
 @Composable
 fun ProgressScreen(
@@ -105,7 +101,7 @@ private fun ProgressHeader() {
             style = TextStyle(
                 fontFamily = FredokaOneFontFamily,
                 fontSize = 26.sp,
-                color = TextPrimary,
+                color = MaterialTheme.colorScheme.onBackground,
             ),
         )
         Spacer(Modifier.height(2.dp))
@@ -115,7 +111,7 @@ private fun ProgressHeader() {
                 fontFamily = NunitoFontFamily,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
-                color = TextSecondary,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             ),
         )
     }
@@ -148,8 +144,8 @@ private fun ProgressRow(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
-            .background(Color.White)
-            .border(2.dp, RowBorder, RoundedCornerShape(18.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(18.dp))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = LocalIndication.current,
@@ -173,7 +169,7 @@ private fun ProgressRow(
                 style = TextStyle(
                     fontFamily = FredokaOneFontFamily,
                     fontSize = 14.sp,
-                    color = TextPrimary,
+                    color = MaterialTheme.colorScheme.onBackground,
                 ),
             )
             Spacer(Modifier.height(2.dp))
@@ -187,7 +183,7 @@ private fun ProgressRow(
                     fontFamily = NunitoFontFamily,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
-                    color = TextSecondary,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
             )
             Spacer(Modifier.height(6.dp))
@@ -196,7 +192,7 @@ private fun ProgressRow(
                     .fillMaxWidth()
                     .height(5.dp)
                     .clip(RoundedCornerShape(5.dp))
-                    .background(BarBg),
+                    .background(MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 if (animatedFraction > 0f) {
                     Box(

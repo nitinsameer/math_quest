@@ -2,17 +2,12 @@ package com.nishaantech.mathwiz.ui.quiz
 
 import android.app.Activity
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalDensity
@@ -64,15 +59,16 @@ import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nishaantech.mathwiz.MathWizApp
+import androidx.compose.material3.MaterialTheme
 import com.nishaantech.mathwiz.data.SoundManager
 import com.nishaantech.mathwiz.ui.LocalPlayerViewModel
-import com.nishaantech.mathwiz.ui.theme.BG
+import com.nishaantech.mathwiz.ui.theme.DarkBg
+import com.nishaantech.mathwiz.ui.theme.DarkGreenLight
+import com.nishaantech.mathwiz.ui.theme.DarkRedLight
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
 import com.nishaantech.mathwiz.ui.theme.Orange
 import com.nishaantech.mathwiz.ui.theme.Purple
-import com.nishaantech.mathwiz.ui.theme.TextPrimary
-import com.nishaantech.mathwiz.ui.theme.TextSecondary
 
 private val CorrectBg     = Color(0xFFDCFCE7)
 private val CorrectBorder = Color(0xFF22C55E)
@@ -80,7 +76,6 @@ private val CorrectText   = Color(0xFF16A34A)
 private val WrongBg       = Color(0xFFFEE2E2)
 private val WrongBorder   = Color(0xFFEF4444)
 private val WrongText     = Color(0xFFDC2626)
-private val OptionBorder  = Color(0xFFEDE7FF)
 
 @Composable
 fun QuizScreen(
@@ -121,11 +116,12 @@ fun QuizScreen(
                 if (state.timedModeActive && !state.isAnswered) viewModel.startTimer()
             },
             title = {
-                Text("Quit Quiz?", fontFamily = FredokaOneFontFamily, fontSize = 20.sp, color = TextPrimary)
+                Text("Quit Quiz?", fontFamily = FredokaOneFontFamily, fontSize = 20.sp,
+                    color = MaterialTheme.colorScheme.onBackground)
             },
             text = {
                 Text("Your progress will be lost.", fontFamily = NunitoFontFamily,
-                    fontWeight = FontWeight.SemiBold, color = TextSecondary)
+                    fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.onSurfaceVariant)
             },
             confirmButton = {
                 TextButton(onClick = {
@@ -156,7 +152,7 @@ fun QuizScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(BG)
+            .background(MaterialTheme.colorScheme.background)
             .statusBarsPadding(),
     ) {
         // ── Top Bar ───────────────────────────────────────────────────────────
@@ -171,8 +167,8 @@ fun QuizScreen(
                     .size(40.dp)
                     .shadow(2.dp, RoundedCornerShape(12.dp), spotColor = Purple.copy(alpha = 0.1f))
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color.White)
-                    .border(2.dp, Color(0xFFE8E0F5), RoundedCornerShape(12.dp))
+                    .background(MaterialTheme.colorScheme.surface)
+                    .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(12.dp))
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication        = null,
@@ -180,7 +176,7 @@ fun QuizScreen(
                     ),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("\u2039", style = TextStyle(fontSize = 22.sp, color = TextPrimary, fontWeight = FontWeight.Bold))
+                Text("\u2039", style = TextStyle(fontSize = 22.sp, color = MaterialTheme.colorScheme.onBackground, fontWeight = FontWeight.Bold))
             }
 
             Spacer(Modifier.width(12.dp))
@@ -188,12 +184,12 @@ fun QuizScreen(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text  = "Set ${setIndex + 1}",
-                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 18.sp, color = TextPrimary),
+                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 18.sp, color = MaterialTheme.colorScheme.onBackground),
                 )
                 Text(
                     text  = "Question ${state.currentIndex + 1} of ${state.totalQuestions}",
                     style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold, color = TextSecondary),
+                        fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant),
                 )
             }
 
@@ -209,7 +205,7 @@ fun QuizScreen(
             Box(
                 modifier = Modifier
                     .clip(RoundedCornerShape(30.dp))
-                    .background(Color(0xFFEDE7FF))
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
                     .padding(horizontal = 12.dp, vertical = 5.dp),
             ) {
                 Text(
@@ -226,7 +222,7 @@ fun QuizScreen(
                 .padding(horizontal = 16.dp)
                 .height(8.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(Color(0xFFEDE7FF)),
+                .background(MaterialTheme.colorScheme.surfaceVariant),
         ) {
             Box(
                 modifier = Modifier
@@ -253,7 +249,7 @@ fun QuizScreen(
                     .fillMaxWidth()
                     .shadow(6.dp, RoundedCornerShape(24.dp), spotColor = Purple.copy(alpha = 0.1f))
                     .clip(RoundedCornerShape(24.dp))
-                    .background(Color.White)
+                    .background(MaterialTheme.colorScheme.surface)
                     .padding(24.dp),
                 contentAlignment = Alignment.Center,
             ) {
@@ -262,7 +258,7 @@ fun QuizScreen(
                     style = TextStyle(
                         fontFamily  = FredokaOneFontFamily,
                         fontSize    = 22.sp,
-                        color       = TextPrimary,
+                        color       = MaterialTheme.colorScheme.onBackground,
                         textAlign   = TextAlign.Center,
                         lineHeight  = 30.sp,
                     ),
@@ -271,31 +267,30 @@ fun QuizScreen(
 
             Spacer(Modifier.height(4.dp))
 
-            // Bonus XP popup — floats above the options
-            Box(modifier = Modifier.fillMaxWidth()) {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    state.options.forEach { option ->
-                        OptionButton(
-                            text  = option,
-                            state = when {
-                                !state.isAnswered               -> OptionState.IDLE
-                                state.isTimeUp && option == state.correctAnswer -> OptionState.CORRECT_TIMEOUT
-                                option == state.correctAnswer   -> OptionState.CORRECT
-                                option == state.selectedAnswer  -> OptionState.WRONG
-                                else                            -> OptionState.DIMMED
-                            },
-                            onClick = { viewModel.selectAnswer(option) },
-                        )
-                    }
-                }
-
-                AnimatedVisibility(
-                    visible  = state.showBonusPopup,
-                    modifier = Modifier.align(Alignment.TopCenter),
-                    enter    = slideInVertically(tween(300)) { it / 2 } + fadeIn(tween(300)),
-                    exit     = slideOutVertically(tween(400)) { -it } + fadeOut(tween(400)),
+            // Bonus XP popup
+            if (state.showBonusPopup) {
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.Center,
                 ) {
                     BonusXpPopup(value = state.bonusPopupValue)
+                }
+            }
+
+            // Options
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                state.options.forEach { option ->
+                    OptionButton(
+                        text  = option,
+                        state = when {
+                            !state.isAnswered               -> OptionState.IDLE
+                            state.isTimeUp && option == state.correctAnswer -> OptionState.CORRECT_TIMEOUT
+                            option == state.correctAnswer   -> OptionState.CORRECT
+                            option == state.selectedAnswer  -> OptionState.WRONG
+                            else                            -> OptionState.DIMMED
+                        },
+                        onClick = { viewModel.selectAnswer(option) },
+                    )
                 }
             }
 
@@ -358,22 +353,23 @@ private enum class OptionState { IDLE, CORRECT, WRONG, DIMMED, CORRECT_TIMEOUT }
 private fun OptionButton(text: String, state: OptionState, onClick: () -> Unit) {
     val haptic  = LocalHapticFeedback.current
     val density = LocalDensity.current
+    val isDark  = MaterialTheme.colorScheme.background == DarkBg
 
     val targetBg = when (state) {
-        OptionState.CORRECT, OptionState.CORRECT_TIMEOUT -> CorrectBg
-        OptionState.WRONG                                -> WrongBg
-        else                                             -> Color.White
+        OptionState.CORRECT, OptionState.CORRECT_TIMEOUT -> if (isDark) DarkGreenLight else CorrectBg
+        OptionState.WRONG                                -> if (isDark) DarkRedLight else WrongBg
+        else                                             -> MaterialTheme.colorScheme.surface
     }
     val targetBorder = when (state) {
         OptionState.CORRECT, OptionState.CORRECT_TIMEOUT -> CorrectBorder
         OptionState.WRONG                                -> WrongBorder
-        else                                             -> OptionBorder
+        else                                             -> MaterialTheme.colorScheme.surfaceVariant
     }
     val textColor = when (state) {
         OptionState.CORRECT, OptionState.CORRECT_TIMEOUT -> CorrectText
         OptionState.WRONG                                -> WrongText
-        OptionState.DIMMED                               -> TextPrimary.copy(alpha = 0.35f)
-        OptionState.IDLE                                 -> TextPrimary
+        OptionState.DIMMED                               -> MaterialTheme.colorScheme.onBackground.copy(alpha = 0.35f)
+        OptionState.IDLE                                 -> MaterialTheme.colorScheme.onBackground
     }
     val prefix = when (state) {
         OptionState.CORRECT, OptionState.CORRECT_TIMEOUT -> "\u2705 "

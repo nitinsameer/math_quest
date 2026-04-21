@@ -3,8 +3,14 @@ package com.nishaantech.mathwiz.ui.profile
 import android.app.Activity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,6 +27,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -36,27 +43,25 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import com.nishaantech.mathwiz.ui.theme.appGradient
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import com.nishaantech.mathwiz.data.model.PlayerState
 import com.nishaantech.mathwiz.ui.LocalPlayerViewModel
-import com.nishaantech.mathwiz.ui.theme.BG
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
 import com.nishaantech.mathwiz.ui.theme.Orange
 import com.nishaantech.mathwiz.ui.theme.Purple
-import com.nishaantech.mathwiz.ui.theme.TextPrimary
-import com.nishaantech.mathwiz.ui.theme.TextSecondary
 
 @Composable
 fun ProfileScreen(onBadgesClick: () -> Unit) {
     val playerVm = LocalPlayerViewModel.current
     val playerState by playerVm.playerState.collectAsState()
+    val isDark by playerVm.isDarkMode.collectAsState()
     var showResetDialog by remember { mutableStateOf(false) }
 
     val view = LocalView.current
@@ -71,12 +76,14 @@ fun ProfileScreen(onBadgesClick: () -> Unit) {
         AlertDialog(
             onDismissRequest = { showResetDialog = false },
             title = {
-                Text("Reset Progress?", fontFamily = FredokaOneFontFamily, fontSize = 20.sp, color = TextPrimary)
+                Text("Reset Progress?", fontFamily = FredokaOneFontFamily, fontSize = 20.sp,
+                    color = MaterialTheme.colorScheme.onBackground)
             },
             text = {
                 Text(
                     "This will erase all your quiz scores, XP, and badges. This cannot be undone.",
-                    fontFamily = NunitoFontFamily, fontWeight = FontWeight.SemiBold, color = TextSecondary,
+                    fontFamily = NunitoFontFamily, fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             },
             confirmButton = {
@@ -95,7 +102,7 @@ fun ProfileScreen(onBadgesClick: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(BG)
+            .background(MaterialTheme.colorScheme.background)
             .statusBarsPadding()
             .verticalScroll(rememberScrollState()),
     ) {
@@ -104,9 +111,11 @@ fun ProfileScreen(onBadgesClick: () -> Unit) {
         ProfileStats(playerState)
         Spacer(Modifier.height(16.dp))
         ProfileOptions(
-            badgeCount   = playerState.unlockedBadges.size,
+            badgeCount    = playerState.unlockedBadges.size,
+            isDarkMode    = isDark,
             onBadgesClick = onBadgesClick,
             onResetClick  = { showResetDialog = true },
+            onDarkToggle  = { playerVm.setDarkMode(!isDark) },
         )
         Spacer(Modifier.height(32.dp))
     }
@@ -119,7 +128,7 @@ private fun ProfileHero(playerState: PlayerState) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Brush.linearGradient(listOf(Purple, Color(0xFF9B59F5)))),
+            .background(appGradient()),
         contentAlignment = Alignment.Center,
     ) {
         Column(
@@ -176,8 +185,8 @@ private fun ProfileStats(playerState: PlayerState) {
                             .weight(1f)
                             .shadow(2.dp, RoundedCornerShape(18.dp), spotColor = color.copy(0.1f))
                             .clip(RoundedCornerShape(18.dp))
-                            .background(Color.White)
-                            .border(2.dp, Color(0xFFEDE7FF), RoundedCornerShape(18.dp))
+                            .background(MaterialTheme.colorScheme.surface)
+                            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(18.dp))
                             .padding(18.dp),
                     ) {
                         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -190,7 +199,8 @@ private fun ProfileStats(playerState: PlayerState) {
                                 text = label,
                                 style = TextStyle(
                                     fontFamily = NunitoFontFamily, fontSize = 11.sp,
-                                    fontWeight = FontWeight.ExtraBold, color = TextSecondary,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 ),
                             )
                         }
@@ -207,8 +217,10 @@ private fun ProfileStats(playerState: PlayerState) {
 @Composable
 private fun ProfileOptions(
     badgeCount: Int,
+    isDarkMode: Boolean,
     onBadgesClick: () -> Unit,
     onResetClick: () -> Unit,
+    onDarkToggle: () -> Unit,
 ) {
     Column(
         modifier = Modifier.padding(horizontal = 16.dp),
@@ -234,11 +246,94 @@ private fun ProfileOptions(
             },
             onClick = onBadgesClick,
         )
+        DarkModeToggleCard(isDark = isDarkMode, onToggle = onDarkToggle)
         OptionRow(
             icon = "\uD83D\uDDD1\uFE0F",
             label = "Reset All Progress",
             trailingContent = null,
             onClick = onResetClick,
+        )
+    }
+}
+
+@Composable
+private fun DarkModeToggleCard(isDark: Boolean, onToggle: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(16.dp))
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onToggle,
+            )
+            .padding(horizontal = 18.dp, vertical = 14.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                modifier = Modifier.weight(1f),
+            ) {
+                Crossfade(targetState = isDark, label = "darkIcon") { dark ->
+                    Text(text = if (dark) "\u2600\uFE0F" else "\uD83C\uDF19", fontSize = 22.sp)
+                }
+                Column {
+                    Text(
+                        text = "Dark Mode",
+                        style = TextStyle(
+                            fontFamily = FredokaOneFontFamily,
+                            fontSize   = 15.sp,
+                            color      = MaterialTheme.colorScheme.onBackground,
+                        ),
+                    )
+                    Text(
+                        text = "Easy on the eyes at night",
+                        style = TextStyle(
+                            fontFamily = NunitoFontFamily,
+                            fontSize   = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color      = MaterialTheme.colorScheme.onSurfaceVariant,
+                        ),
+                    )
+                }
+            }
+            DarkModeSwitch(isEnabled = isDark, onToggle = onToggle)
+        }
+    }
+}
+
+@Composable
+private fun DarkModeSwitch(isEnabled: Boolean, onToggle: () -> Unit) {
+    val thumbOffset by animateFloatAsState(
+        targetValue   = if (isEnabled) 25f else 3f,
+        animationSpec = spring(stiffness = 500f),
+        label         = "darkSwitchThumb",
+    )
+    Box(
+        modifier = Modifier
+            .width(50.dp)
+            .height(28.dp)
+            .clip(RoundedCornerShape(14.dp))
+            .background(if (isEnabled) Purple else MaterialTheme.colorScheme.surfaceVariant)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication        = null,
+                onClick           = onToggle,
+            ),
+    ) {
+        Box(
+            modifier = Modifier
+                .offset(x = thumbOffset.dp, y = 3.dp)
+                .size(22.dp)
+                .clip(CircleShape)
+                .background(Color.White),
         )
     }
 }
@@ -254,8 +349,8 @@ private fun OptionRow(
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(Color.White)
-            .border(2.dp, Color(0xFFF0EAFB), RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(16.dp))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -271,13 +366,14 @@ private fun OptionRow(
             modifier = Modifier.weight(1f),
             style = TextStyle(
                 fontFamily = NunitoFontFamily, fontSize = 14.sp,
-                fontWeight = FontWeight.ExtraBold, color = TextPrimary,
+                fontWeight = FontWeight.ExtraBold,
+                color = MaterialTheme.colorScheme.onBackground,
             ),
         )
         trailingContent?.invoke()
         Text(
             text = "\u203A",
-            style = TextStyle(fontSize = 20.sp, color = TextSecondary, fontFamily = FredokaOneFontFamily),
+            style = TextStyle(fontSize = 20.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, fontFamily = FredokaOneFontFamily),
         )
     }
 }

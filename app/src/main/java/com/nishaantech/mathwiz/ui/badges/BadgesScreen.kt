@@ -43,12 +43,10 @@ import androidx.core.view.WindowCompat
 import com.nishaantech.mathwiz.data.BadgeDefinitions
 import com.nishaantech.mathwiz.data.model.Badge
 import com.nishaantech.mathwiz.ui.LocalPlayerViewModel
-import com.nishaantech.mathwiz.ui.theme.BG
+import androidx.compose.material3.MaterialTheme
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
 import com.nishaantech.mathwiz.ui.theme.Purple
-import com.nishaantech.mathwiz.ui.theme.TextPrimary
-import com.nishaantech.mathwiz.ui.theme.TextSecondary
 
 @Composable
 fun BadgesScreen(onBack: () -> Unit) {
@@ -67,7 +65,7 @@ fun BadgesScreen(onBack: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(BG)
+            .background(MaterialTheme.colorScheme.background)
             .statusBarsPadding(),
     ) {
         // Top bar
@@ -82,8 +80,8 @@ fun BadgesScreen(onBack: () -> Unit) {
                     .size(40.dp)
                     .shadow(2.dp, RoundedCornerShape(12.dp), spotColor = Purple.copy(alpha = 0.1f))
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color.White)
-                    .border(2.dp, Color(0xFFE8E0F5), RoundedCornerShape(12.dp))
+                    .background(MaterialTheme.colorScheme.surface)
+                    .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(12.dp))
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -91,7 +89,7 @@ fun BadgesScreen(onBack: () -> Unit) {
                     ),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("\u2039", style = TextStyle(fontSize = 22.sp, color = TextPrimary, fontWeight = FontWeight.Bold))
+                Text("\u2039", style = TextStyle(fontSize = 22.sp, color = MaterialTheme.colorScheme.onBackground, fontWeight = FontWeight.Bold))
             }
 
             Spacer(Modifier.width(12.dp))
@@ -99,7 +97,7 @@ fun BadgesScreen(onBack: () -> Unit) {
             Column {
                 Text(
                     text = "\uD83C\uDFC5 My Badges",
-                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 22.sp, color = TextPrimary),
+                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 22.sp, color = MaterialTheme.colorScheme.onBackground),
                 )
                 Text(
                     text = "${unlockedIds.size} / ${BadgeDefinitions.ALL.size} unlocked",
@@ -107,7 +105,7 @@ fun BadgesScreen(onBack: () -> Unit) {
                         fontFamily = NunitoFontFamily,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.ExtraBold,
-                        color = TextSecondary,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     ),
                 )
             }
@@ -132,9 +130,9 @@ fun BadgesScreen(onBack: () -> Unit) {
 
 @Composable
 private fun BadgeCard(badge: Badge, unlocked: Boolean) {
-    val cardBg     = if (unlocked) Color(badge.bgHex)    else Color.White
-    val borderColor = if (unlocked) Color(badge.colorHex) else Color(0xFFEDE7FF)
-    val textColor  = if (unlocked) Color(badge.colorHex) else TextSecondary
+    val cardBg     = if (unlocked) Color(badge.bgHex) else MaterialTheme.colorScheme.surface
+    val borderColor = if (unlocked) Color(badge.colorHex) else MaterialTheme.colorScheme.surfaceVariant
+    val textColor  = if (unlocked) Color(badge.colorHex) else MaterialTheme.colorScheme.onSurfaceVariant
 
     Box(
         modifier = Modifier
@@ -152,9 +150,6 @@ private fun BadgeCard(badge: Badge, unlocked: Boolean) {
             Text(
                 text = badge.icon,
                 fontSize = 36.sp,
-                modifier = Modifier.graphicsLayer { if (!unlocked) colorFilter = androidx.compose.ui.graphics.ColorFilter.colorMatrix(
-                    androidx.compose.ui.graphics.ColorMatrix().apply { setToSaturation(0f) }
-                ) },
             )
             Spacer(Modifier.height(6.dp))
             Text(
@@ -162,7 +157,7 @@ private fun BadgeCard(badge: Badge, unlocked: Boolean) {
                 style = TextStyle(
                     fontFamily = FredokaOneFontFamily,
                     fontSize = 13.sp,
-                    color = if (unlocked) TextPrimary else TextSecondary,
+                    color = if (unlocked) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                 ),
             )
@@ -173,7 +168,7 @@ private fun BadgeCard(badge: Badge, unlocked: Boolean) {
                     fontFamily = NunitoFontFamily,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,
-                    color = TextSecondary,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
                     lineHeight = 14.sp,
                 ),

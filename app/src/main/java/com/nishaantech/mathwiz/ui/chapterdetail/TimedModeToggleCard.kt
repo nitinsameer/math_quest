@@ -31,11 +31,10 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material3.MaterialTheme
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
 import com.nishaantech.mathwiz.ui.theme.Purple
-import com.nishaantech.mathwiz.ui.theme.TextPrimary
-import com.nishaantech.mathwiz.ui.theme.TextSecondary
 
 @Composable
 fun TimedModeToggleCard(
@@ -48,8 +47,8 @@ fun TimedModeToggleCard(
             .fillMaxWidth()
             .shadow(2.dp, RoundedCornerShape(16.dp), spotColor = Purple.copy(alpha = 0.06f))
             .clip(RoundedCornerShape(16.dp))
-            .background(Color.White)
-            .border(2.dp, Color(0xFFEDE7FF), RoundedCornerShape(16.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(16.dp))
             .padding(horizontal = 16.dp, vertical = 14.dp),
     ) {
         Row(
@@ -69,7 +68,7 @@ fun TimedModeToggleCard(
                         style = TextStyle(
                             fontFamily = FredokaOneFontFamily,
                             fontSize   = 15.sp,
-                            color      = TextPrimary,
+                            color      = MaterialTheme.colorScheme.onBackground,
                         ),
                     )
                     Text(
@@ -78,7 +77,7 @@ fun TimedModeToggleCard(
                             fontFamily  = NunitoFontFamily,
                             fontSize    = 11.sp,
                             fontWeight  = FontWeight.Bold,
-                            color       = TextSecondary,
+                            color       = MaterialTheme.colorScheme.onSurfaceVariant,
                         ),
                     )
                 }
@@ -102,7 +101,7 @@ private fun TimedModeSwitch(isEnabled: Boolean, onToggle: () -> Unit) {
             .width(50.dp)
             .height(28.dp)
             .clip(RoundedCornerShape(14.dp))
-            .background(if (isEnabled) Purple else Color(0xFFE5E7EB))
+            .background(if (isEnabled) Purple else MaterialTheme.colorScheme.surfaceVariant)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication        = null,

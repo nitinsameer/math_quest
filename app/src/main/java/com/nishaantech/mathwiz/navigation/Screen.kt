@@ -19,6 +19,12 @@ sealed class Screen(val route: String) {
         fun createRoute(chapterId: String, setIndex: Int) = "quiz/$chapterId/$setIndex"
     }
 
+    object Practice : Screen("practice/{chapterId}/{chapterName}") {
+        const val ARG_CHAPTER_ID   = "chapterId"
+        const val ARG_CHAPTER_NAME = "chapterName"
+        fun createRoute(chapterId: String, chapterName: String) = "practice/$chapterId/$chapterName"
+    }
+
     object Result : Screen("result/{chapterId}/{setIndex}/{score}/{correct}/{total}/{timedBonusXp}/{timedModeActive}") {
         const val ARG_CHAPTER_ID        = "chapterId"
         const val ARG_SET_INDEX         = "setIndex"

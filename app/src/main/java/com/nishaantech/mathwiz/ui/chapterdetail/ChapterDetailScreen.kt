@@ -44,25 +44,23 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nishaantech.mathwiz.MathWizApp
 import com.nishaantech.mathwiz.data.model.Chapter
 import com.nishaantech.mathwiz.data.model.PlayerState
-import com.nishaantech.mathwiz.ui.theme.BG
+import androidx.compose.material3.MaterialTheme
+import com.nishaantech.mathwiz.navigation.Screen
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
 import com.nishaantech.mathwiz.ui.theme.Purple
-import com.nishaantech.mathwiz.ui.theme.TextPrimary
-import com.nishaantech.mathwiz.ui.theme.TextSecondary
 
-private val BorderIncomplete = Color(0xFFEDE7FF)
 private val DoneGreen = Color(0xFF22C55E)
 private val DoneGreenBg = Color(0xFFDCFCE7)
 private val ProOrange = Color(0xFFFF6B35)
 private val ProOrangeBg = Color(0xFFFFF0EB)
-private val BackBorder = Color(0xFFE8E0F5)
 
 @Composable
 fun ChapterDetailScreen(
     chapterId: String,
     onBack: () -> Unit,
     onSetClick: (setIndex: Int) -> Unit,
+    onPracticeClick: (chapterId: String, chapterName: String) -> Unit = { _, _ -> },
     viewModel: ChapterDetailViewModel = viewModel(
         key = chapterId,
         factory = ChapterDetailViewModel.factory(
@@ -78,13 +76,13 @@ fun ChapterDetailScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(BG)
+            .background(MaterialTheme.colorScheme.background)
             .statusBarsPadding()
             .verticalScroll(rememberScrollState()),
     ) {
         if (chapter == null) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("Chapter not found", color = TextSecondary)
+                Text("Chapter not found", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             return@Column
         }
@@ -129,6 +127,59 @@ fun ChapterDetailScreen(
             onSetClick = onSetClick,
         )
 
+        Spacer(Modifier.height(24.dp))
+
+        // ── Practice Mode Button ──────────────────────────────────────────
+        Box(
+            modifier = Modifier
+                .padding(horizontal = 16.dp)
+                .fillMaxWidth()
+                .shadow(4.dp, RoundedCornerShape(18.dp), spotColor = Color(0xFFF59E0B).copy(alpha = 0.25f))
+                .clip(RoundedCornerShape(18.dp))
+                .background(Color(0xFFFFF7ED))
+                .border(2.dp, Color(0xFFF59E0B).copy(alpha = 0.4f), RoundedCornerShape(18.dp))
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = LocalIndication.current,
+                    onClick = { onPracticeClick(chapter.id, chapter.name) },
+                )
+                .padding(horizontal = 20.dp, vertical = 16.dp),
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Text("🤖", fontSize = 28.sp)
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Practice Mode",
+                        style = TextStyle(
+                            fontFamily = FredokaOneFontFamily,
+                            fontSize = 16.sp,
+                            color = Color(0xFF92400E),
+                        ),
+                    )
+                    Text(
+                        text = "Unlimited AI-generated questions • 3 difficulty levels",
+                        style = TextStyle(
+                            fontFamily = NunitoFontFamily,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFFB45309),
+                        ),
+                    )
+                }
+                Text(
+                    text = "›",
+                    style = TextStyle(
+                        fontSize = 22.sp,
+                        color = Color(0xFFF59E0B),
+                        fontFamily = FredokaOneFontFamily,
+                    ),
+                )
+            }
+        }
+
         Spacer(Modifier.height(32.dp))
     }
 }
@@ -154,7 +205,7 @@ private fun TopBar(chapter: Chapter, onBack: () -> Unit) {
                 style = TextStyle(
                     fontFamily = FredokaOneFontFamily,
                     fontSize = 22.sp,
-                    color = TextPrimary,
+                    color = MaterialTheme.colorScheme.onBackground,
                 ),
             )
             Text(
@@ -163,7 +214,7 @@ private fun TopBar(chapter: Chapter, onBack: () -> Unit) {
                     fontFamily = NunitoFontFamily,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
-                    color = TextSecondary,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
             )
         }
@@ -177,8 +228,8 @@ private fun BackButton(onBack: () -> Unit) {
             .size(42.dp)
             .shadow(2.dp, RoundedCornerShape(14.dp), spotColor = Purple.copy(alpha = 0.12f))
             .clip(RoundedCornerShape(14.dp))
-            .background(Color.White)
-            .border(2.dp, BackBorder, RoundedCornerShape(14.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(14.dp))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -190,7 +241,7 @@ private fun BackButton(onBack: () -> Unit) {
             text = "\u2039",
             style = TextStyle(
                 fontSize = 22.sp,
-                color = TextPrimary,
+                color = MaterialTheme.colorScheme.onBackground,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
             ),
@@ -223,7 +274,7 @@ private fun DifficultySection(
                 style = TextStyle(
                     fontFamily = FredokaOneFontFamily,
                     fontSize = 16.sp,
-                    color = TextPrimary,
+                    color = MaterialTheme.colorScheme.onBackground,
                 ),
             )
             Box(
@@ -252,7 +303,7 @@ private fun DifficultySection(
                 fontFamily = NunitoFontFamily,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = TextSecondary,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             ),
         )
 
@@ -294,8 +345,8 @@ private fun SetTileCard(
         label = "tileScale",
     )
 
-    val bg = if (isDone) DoneGreenBg else Color.White
-    val borderColor = if (isDone) DoneGreen else BorderIncomplete
+    val bg = if (isDone) DoneGreenBg else MaterialTheme.colorScheme.surface
+    val borderColor = if (isDone) DoneGreen else MaterialTheme.colorScheme.surfaceVariant
 
     Box(
         modifier = modifier
@@ -323,7 +374,7 @@ private fun SetTileCard(
                 style = TextStyle(
                     fontFamily = FredokaOneFontFamily,
                     fontSize = 15.sp,
-                    color = TextPrimary,
+                    color = MaterialTheme.colorScheme.onBackground,
                 ),
             )
             Spacer(Modifier.height(2.dp))
@@ -333,7 +384,7 @@ private fun SetTileCard(
                     fontFamily = NunitoFontFamily,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
-                    color = TextSecondary,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 ),
             )
             if (isDone) {

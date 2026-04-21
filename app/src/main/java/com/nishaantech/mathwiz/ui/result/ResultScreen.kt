@@ -21,6 +21,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.withInfiniteAnimationFrameMillis
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -54,14 +55,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
+import androidx.compose.material3.MaterialTheme
 import com.nishaantech.mathwiz.data.SoundManager
-import com.nishaantech.mathwiz.ui.theme.BG
+import com.nishaantech.mathwiz.ui.theme.appGradient
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
-import com.nishaantech.mathwiz.ui.theme.Orange
 import com.nishaantech.mathwiz.ui.theme.Purple
-import com.nishaantech.mathwiz.ui.theme.TextPrimary
-import com.nishaantech.mathwiz.ui.theme.TextSecondary
 
 @Composable
 fun ResultScreen(
@@ -118,7 +117,7 @@ fun ResultScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(BG)
+            .background(MaterialTheme.colorScheme.background)
             .statusBarsPadding()
             .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -136,7 +135,7 @@ fun ResultScreen(
             style = TextStyle(
                 fontFamily = FredokaOneFontFamily,
                 fontSize = 30.sp,
-                color = TextPrimary,
+                color = MaterialTheme.colorScheme.onBackground,
                 textAlign = TextAlign.Center,
             ),
         )
@@ -150,7 +149,7 @@ fun ResultScreen(
                 .fillMaxWidth()
                 .shadow(8.dp, RoundedCornerShape(28.dp), spotColor = Purple.copy(alpha = 0.12f))
                 .clip(RoundedCornerShape(28.dp))
-                .background(Color.White)
+                .background(MaterialTheme.colorScheme.surface)
                 .padding(28.dp),
             contentAlignment = Alignment.Center,
         ) {
@@ -171,7 +170,7 @@ fun ResultScreen(
                         fontFamily = NunitoFontFamily,
                         fontSize = 14.sp,
                         fontWeight = FontWeight.Bold,
-                        color = TextSecondary,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
                     ),
                 )
 
@@ -218,7 +217,7 @@ fun ResultScreen(
                     .fillMaxWidth()
                     .height(54.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(Color.White)
+                    .background(MaterialTheme.colorScheme.surface)
                     .border(2.dp, Purple, RoundedCornerShape(16.dp))
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
@@ -240,7 +239,7 @@ fun ResultScreen(
                     .height(54.dp)
                     .shadow(6.dp, RoundedCornerShape(16.dp), spotColor = Purple.copy(alpha = 0.3f))
                     .clip(RoundedCornerShape(16.dp))
-                    .background(Brush.horizontalGradient(listOf(Purple, Color(0xFF9B59F5))))
+                    .background(appGradient())
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -278,7 +277,7 @@ private fun BadgeToastCard(badge: Badge) {
             .padding(horizontal = 24.dp)
             .shadow(12.dp, RoundedCornerShape(24.dp), spotColor = Color(badge.colorHex).copy(alpha = 0.25f))
             .clip(RoundedCornerShape(24.dp))
-            .background(Color.White)
+            .background(MaterialTheme.colorScheme.surface)
             .border(2.dp, Color(badge.colorHex).copy(alpha = 0.4f), RoundedCornerShape(24.dp))
             .padding(horizontal = 24.dp, vertical = 16.dp),
     ) {
@@ -298,13 +297,13 @@ private fun BadgeToastCard(badge: Badge) {
                 )
                 Text(
                     text = badge.name,
-                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 18.sp, color = TextPrimary),
+                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 18.sp, color = MaterialTheme.colorScheme.onBackground),
                 )
                 Text(
                     text = badge.desc,
                     style = TextStyle(
                         fontFamily = NunitoFontFamily, fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold, color = TextSecondary,
+                        fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     ),
                 )
             }

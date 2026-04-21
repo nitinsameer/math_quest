@@ -32,6 +32,8 @@ data class QuizUiState(
     val showBonusPopup: Boolean = false,
     val bonusPopupValue: Int = 0,
     val isTimeUp: Boolean = false,
+    val currentHintLevel: Int = 0,  // 0 = no hint shown, 1-3 = hint levels
+    val showHintDialog: Boolean = false,
 )
 
 class QuizViewModel(
@@ -153,6 +155,24 @@ class QuizViewModel(
             _state.value = stateAt(nextIndex, s.correctCount, s.timedBonusXp)
             if (timedModeEnabled) startTimer()
         }
+    }
+
+    fun showHint() {
+        val s = _state.value
+        if (s.currentHintLevel < 3) {
+            _state.update { it.copy(
+                currentHintLevel = s.currentHintLevel + 1,
+                showHintDialog = true
+            )}
+        }
+    }
+
+    fun dismissHint() {
+        _state.update { it.copy(showHintDialog = false) }
+    }
+
+    fun getCurrentQuestion(): QuizQuestion? {
+        return questions.getOrNull(_state.value.currentIndex)
     }
 
     override fun onCleared() {

@@ -31,21 +31,22 @@ import com.nishaantech.mathwiz.ui.badges.BadgesScreen
 import com.nishaantech.mathwiz.ui.chapterdetail.ChapterDetailScreen
 import com.nishaantech.mathwiz.ui.home.HomeScreen
 import com.nishaantech.mathwiz.ui.onboarding.OnboardingScreen
+import com.nishaantech.mathwiz.ui.practice.PracticeModeScreen
 import com.nishaantech.mathwiz.ui.profile.ProfileScreen
 import com.nishaantech.mathwiz.ui.progress.ProgressScreen
 import com.nishaantech.mathwiz.ui.quiz.QuizScreen
 import com.nishaantech.mathwiz.ui.result.ResultScreen
-import com.nishaantech.mathwiz.ui.theme.BG
+import androidx.compose.material3.MaterialTheme
 
 @Composable
 fun MathWizNavGraph(
     navController: NavHostController = rememberNavController(),
     startDestination: String = Screen.Onboarding.route,
     modifier: Modifier = Modifier,
-) {
-    val playerViewModel: PlayerViewModel = viewModel(
+    playerViewModel: PlayerViewModel = viewModel(
         factory = PlayerViewModel.factory(LocalContext.current.applicationContext as MathWizApp),
-    )
+    ),
+) {
 
     val currentEntry by navController.currentBackStackEntryAsState()
     val currentRoute = currentEntry?.destination?.route
@@ -57,7 +58,7 @@ fun MathWizNavGraph(
     CompositionLocalProvider(LocalPlayerViewModel provides playerViewModel) {
     Scaffold(
         modifier = modifier,
-        containerColor = BG,
+        containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
             AnimatedVisibility(
                 visible = currentRoute in bottomNavRoutes,
@@ -149,6 +150,9 @@ fun MathWizNavGraph(
                     onBack = { navController.popBackStack() },
                     onSetClick = { setIndex ->
                         navController.navigate(Screen.Quiz.createRoute(chapterId, setIndex))
+                    },
+                    onPracticeClick = { id, name ->
+                        navController.navigate(Screen.Practice.createRoute(id, name))
                     },
                 )
             }
@@ -255,6 +259,23 @@ fun MathWizNavGraph(
             // ── Badges ────────────────────────────────────────────────────────
             composable(Screen.Badges.route) {
                 BadgesScreen(onBack = { navController.popBackStack() })
+            }
+
+            // ── Practice ──────────────────────────────────────────────────────
+            composable(
+                route     = Screen.Practice.route,
+                arguments = listOf(
+                    navArgument(Screen.Practice.ARG_CHAPTER_ID)   { type = NavType.StringType },
+                    navArgument(Screen.Practice.ARG_CHAPTER_NAME) { type = NavType.StringType },
+                ),
+            ) { backStackEntry ->
+                val chapterId   = backStackEntry.arguments?.getString(Screen.Practice.ARG_CHAPTER_ID)   ?: return@composable
+                val chapterName = backStackEntry.arguments?.getString(Screen.Practice.ARG_CHAPTER_NAME) ?: return@composable
+                PracticeModeScreen(
+                    chapterId   = chapterId,
+                    chapterName = chapterName,
+                    onBack      = { navController.popBackStack() },
+                )
             }
         }
     } // Scaffold

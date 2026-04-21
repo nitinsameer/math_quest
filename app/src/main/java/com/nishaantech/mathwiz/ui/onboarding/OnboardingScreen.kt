@@ -58,14 +58,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nishaantech.mathwiz.MathWizApp
+import androidx.compose.material3.MaterialTheme
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
-import com.nishaantech.mathwiz.ui.theme.Orange
 import com.nishaantech.mathwiz.ui.theme.Purple
+import com.nishaantech.mathwiz.ui.theme.appGradient
 
-private val PurpleMid   = Color(0xFF9B59F5)
+private val PurpleMid = Color(0xFF9B59F5)
+
 private val AccentYellow = Color(0xFFFFE066)
-private val FieldBg     = Color(0xFFF5F0FF)
 private val FieldHint   = Color(0xFFC4B5FD)
 
 @Composable
@@ -88,15 +89,7 @@ fun OnboardingScreen(
     val focusManager = LocalFocusManager.current
     val isEnabled = viewModel.nameInput.trim().length >= 2
 
-    val bgBrush = Brush.linearGradient(
-        colorStops = arrayOf(
-            0.00f to Purple,
-            0.55f to PurpleMid,
-            1.00f to Orange,
-        ),
-        start = Offset(0f, Float.POSITIVE_INFINITY),
-        end   = Offset(Float.POSITIVE_INFINITY, 0f),
-    )
+    val bgBrush = appGradient()
 
     val infiniteTransition = rememberInfiniteTransition(label = "wizard")
     val rotation by infiniteTransition.animateFloat(
@@ -181,7 +174,7 @@ fun OnboardingScreen(
                         ambientColor = Purple.copy(alpha = 0.12f),
                     )
                     .clip(RoundedCornerShape(28.dp))
-                    .background(Color.White)
+                    .background(MaterialTheme.colorScheme.surface)
                     .padding(horizontal = 24.dp, vertical = 32.dp),
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -191,7 +184,7 @@ fun OnboardingScreen(
                         style = TextStyle(
                             fontFamily = FredokaOneFontFamily,
                             fontSize   = 24.sp,
-                            color      = Color(0xFF1A1240),
+                            color      = MaterialTheme.colorScheme.onBackground,
                             textAlign  = TextAlign.Center,
                         ),
                     )
@@ -204,7 +197,7 @@ fun OnboardingScreen(
                             fontFamily = NunitoFontFamily,
                             fontSize   = 14.sp,
                             fontWeight = FontWeight.SemiBold,
-                            color      = Color(0xFF64748B),
+                            color      = MaterialTheme.colorScheme.onSurfaceVariant,
                             textAlign  = TextAlign.Center,
                         ),
                     )
@@ -219,7 +212,7 @@ fun OnboardingScreen(
                             fontFamily = FredokaOneFontFamily,
                             fontSize   = 22.sp,
                             textAlign  = TextAlign.Center,
-                            color      = Color(0xFF1A1240),
+                            color      = MaterialTheme.colorScheme.onBackground,
                         ),
                         placeholder = {
                             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -236,8 +229,8 @@ fun OnboardingScreen(
                         singleLine    = true,
                         shape         = RoundedCornerShape(16.dp),
                         colors        = OutlinedTextFieldDefaults.colors(
-                            focusedContainerColor   = FieldBg,
-                            unfocusedContainerColor = FieldBg,
+                            focusedContainerColor   = MaterialTheme.colorScheme.surfaceVariant,
+                            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
                             focusedBorderColor      = Purple,
                             unfocusedBorderColor    = Color.Transparent,
                             cursorColor             = Purple,

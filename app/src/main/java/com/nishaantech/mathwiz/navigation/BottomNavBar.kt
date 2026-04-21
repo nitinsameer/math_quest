@@ -19,6 +19,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -29,7 +30,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
 import com.nishaantech.mathwiz.ui.theme.Purple
-import com.nishaantech.mathwiz.ui.theme.TextSecondary
 
 private data class NavItem(val route: String, val icon: String, val label: String)
 
@@ -46,13 +46,13 @@ fun BottomNavBar(
     modifier: Modifier = Modifier,
 ) {
     val density = LocalDensity.current
-    val borderColor = Color(0xFFF0EAFB)
+    val surface = MaterialTheme.colorScheme.surface
+    val borderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
     val shadowColor = Purple.copy(alpha = 0.13f)
 
     Column(
         modifier = modifier
             .fillMaxWidth()
-            // upward shadow: draw a gradient above the bar
             .drawBehind {
                 val shadowHeight = with(density) { 24.dp.toPx() }
                 for (i in 0..12) {
@@ -64,7 +64,6 @@ fun BottomNavBar(
                         strokeWidth = with(density) { 2.dp.toPx() },
                     )
                 }
-                // top border (drawn inside, on top of shadow)
                 drawLine(
                     color = borderColor,
                     start = Offset(0f, 0f),
@@ -72,7 +71,7 @@ fun BottomNavBar(
                     strokeWidth = with(density) { 2.dp.toPx() },
                 )
             }
-            .background(Color.White),
+            .background(surface),
     ) {
         Row(
             modifier = Modifier
@@ -136,7 +135,7 @@ private fun NavBarItem(
             fontWeight = FontWeight.ExtraBold,
             fontFamily = NunitoFontFamily,
             letterSpacing = 0.5.sp,
-            color = if (isActive) Purple else TextSecondary,
+            color = if (isActive) Purple else MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

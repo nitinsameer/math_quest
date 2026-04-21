@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -30,6 +31,15 @@ class PlayerViewModel(private val repo: PlayerRepository) : ViewModel() {
 
     val playerState: StateFlow<PlayerState> = repo.playerStateFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PlayerState())
+
+    val isDarkMode: StateFlow<Boolean> = repo.playerStateFlow
+        .map { it.darkModeEnabled }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    // Becomes true after DataStore emits the first real value (not the default placeholder)
+    val isStateReady: StateFlow<Boolean> = repo.playerStateFlow
+        .map { true }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
     private val _streakEvent = MutableSharedFlow<Int>(extraBufferCapacity = 1)
     val streakEvent: SharedFlow<Int> = _streakEvent.asSharedFlow()
@@ -59,6 +69,12 @@ class PlayerViewModel(private val repo: PlayerRepository) : ViewModel() {
     fun setTimedMode(enabled: Boolean) {
         viewModelScope.launch {
             repo.savePlayerState(playerState.value.copy(timedModeEnabled = enabled))
+        }
+    }
+
+    fun setDarkMode(enabled: Boolean, manual: Boolean = true) {
+        viewModelScope.launch {
+            repo.savePlayerState(playerState.value.copy(darkModeEnabled = enabled, darkModeManual = manual))
         }
     }
 
