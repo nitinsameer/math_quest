@@ -1,6 +1,13 @@
 package com.nishaantech.mathwiz.ui.progress
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -8,7 +15,9 @@ import android.app.Activity
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import androidx.compose.foundation.layout.Arrangement
@@ -24,7 +33,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -46,9 +55,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nishaantech.mathwiz.MathWizApp
 import com.nishaantech.mathwiz.data.model.Chapter
 import com.nishaantech.mathwiz.data.model.PlayerState
-import androidx.compose.material3.MaterialTheme
+import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
+import kotlinx.coroutines.delay
 
 @Composable
 fun ProgressScreen(
@@ -73,12 +83,13 @@ fun ProgressScreen(
     LazyColumn(modifier = Modifier.fillMaxSize()) {
         item { ProgressHeader() }
 
-        items(chapters, key = { it.id }) { chapter ->
+        itemsIndexed(chapters, key = { _, ch -> ch.id }) { index, chapter ->
             ProgressRow(
                 chapter = chapter,
                 playerState = playerState,
                 onClick = { onChapterClick(chapter.id) },
                 modifier = Modifier.padding(horizontal = 16.dp),
+                index = index,
             )
             Spacer(Modifier.height(10.dp))
         }
@@ -91,6 +102,7 @@ fun ProgressScreen(
 
 @Composable
 private fun ProgressHeader() {
+    val theme = LocalAppTheme.current
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -101,7 +113,7 @@ private fun ProgressHeader() {
             style = TextStyle(
                 fontFamily = FredokaOneFontFamily,
                 fontSize = 26.sp,
-                color = MaterialTheme.colorScheme.onBackground,
+                color = theme.colors.textPrimary,
             ),
         )
         Spacer(Modifier.height(2.dp))
@@ -111,7 +123,7 @@ private fun ProgressHeader() {
                 fontFamily = NunitoFontFamily,
                 fontSize = 13.sp,
                 fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = theme.colors.textSecond,
             ),
         )
     }
@@ -125,7 +137,9 @@ private fun ProgressRow(
     playerState: PlayerState,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    index: Int = 0,
 ) {
+    val theme = LocalAppTheme.current
     val chapterColor = Color(chapter.colorHex)
 
     val chapterProgress = playerState.chapterProgress[chapter.id] ?: emptyList()
@@ -134,18 +148,43 @@ private fun ProgressRow(
     val avgScore = if (setsCompleted > 0) doneSets.sumOf { it.bestScore } / setsCompleted else 0
     val pct = setsCompleted * 25
 
+    // Staggered slide-in from bottom
+    val rowAlpha  = remember { Animatable(0f) }
+    val rowOffset = remember { Animatable(30f) }
+    LaunchedEffect(Unit) {
+        delay((index * 60).toLong())
+        rowAlpha.animateTo(1f, tween(280))
+        rowOffset.animateTo(0f, tween(280, easing = FastOutSlowInEasing))
+    }
+
+    // Percentage count-up
+    val animatedPct by animateIntAsState(
+        targetValue = pct,
+        animationSpec = tween(700, delayMillis = index * 60, easing = FastOutSlowInEasing),
+        label = "pct_${chapter.id}",
+    )
+
     val animatedFraction by animateFloatAsState(
         targetValue = setsCompleted / 4f,
         animationSpec = tween(600),
         label = "rowBar_${chapter.id}",
     )
 
+    // Gold shimmer for 100% chapters
+    val shimmerTransition = rememberInfiniteTransition(label = "shimmer_${chapter.id}")
+    val shimmerAlpha by shimmerTransition.animateFloat(
+        initialValue = 0.6f, targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
+        label = "shimmerAlpha_${chapter.id}",
+    )
+
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .graphicsLayer { alpha = rowAlpha.value; translationY = rowOffset.value }
             .clip(RoundedCornerShape(18.dp))
-            .background(MaterialTheme.colorScheme.surface)
-            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(18.dp))
+            .background(theme.colors.bgCard)
+            .border(2.dp, theme.colors.bgSecondary, RoundedCornerShape(18.dp))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = LocalIndication.current,
@@ -154,57 +193,39 @@ private fun ProgressRow(
             .padding(horizontal = 16.dp, vertical = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // Icon
-        Box(
-            modifier = Modifier.width(44.dp),
-            contentAlignment = Alignment.Center,
-        ) {
+        Box(modifier = Modifier.width(44.dp), contentAlignment = Alignment.Center) {
             Text(text = chapter.icon, fontSize = 28.sp)
         }
 
-        // Info column
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = chapter.name,
-                style = TextStyle(
-                    fontFamily = FredokaOneFontFamily,
-                    fontSize = 14.sp,
-                    color = MaterialTheme.colorScheme.onBackground,
-                ),
+                style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 14.sp, color = theme.colors.textPrimary),
             )
             Spacer(Modifier.height(2.dp))
             Text(
-                text = if (setsCompleted == 0) {
-                    "Not started"
-                } else {
-                    "$setsCompleted/4 sets \u00B7 avg $avgScore%"
-                },
-                style = TextStyle(
-                    fontFamily = NunitoFontFamily,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                ),
+                text = if (setsCompleted == 0) "Not started" else "$setsCompleted/4 sets \u00B7 avg $avgScore%",
+                style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = theme.colors.textSecond),
             )
             Spacer(Modifier.height(6.dp))
             Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(5.dp)
-                    .clip(RoundedCornerShape(5.dp))
-                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                modifier = Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(5.dp)).background(theme.colors.bgSecondary),
             ) {
                 if (animatedFraction > 0f) {
+                    val barBrush = if (pct == 100) {
+                        Brush.horizontalGradient(listOf(
+                            Color(0xFFFFD700).copy(alpha = shimmerAlpha),
+                            chapterColor.copy(alpha = shimmerAlpha),
+                        ))
+                    } else {
+                        Brush.horizontalGradient(listOf(chapterColor, chapterColor.copy(alpha = 0.6f)))
+                    }
                     Box(
                         modifier = Modifier
                             .fillMaxWidth(animatedFraction)
                             .fillMaxHeight()
                             .clip(RoundedCornerShape(5.dp))
-                            .background(
-                                Brush.horizontalGradient(
-                                    listOf(chapterColor, chapterColor.copy(alpha = 0.6f))
-                                )
-                            ),
+                            .background(barBrush),
                     )
                 }
             }
@@ -212,16 +233,20 @@ private fun ProgressRow(
 
         Spacer(Modifier.width(12.dp))
 
-        // Percentage
         Text(
-            text = "$pct%",
+            text = "$animatedPct%",
             modifier = Modifier.widthIn(min = 42.dp),
             style = TextStyle(
                 fontFamily = FredokaOneFontFamily,
                 fontSize = 16.sp,
-                color = chapterColor,
+                color = if (pct == 100) Color(0xFFFFD700) else chapterColor,
                 textAlign = TextAlign.End,
             ),
         )
     }
 }
+
+
+
+
+

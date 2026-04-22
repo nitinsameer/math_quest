@@ -1,6 +1,10 @@
 package com.nishaantech.mathwiz.ui.chapterdetail
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -24,9 +28,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import kotlinx.coroutines.delay
 import com.nishaantech.mathwiz.ui.LocalPlayerViewModel
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,10 +52,11 @@ import com.nishaantech.mathwiz.data.model.Chapter
 import com.nishaantech.mathwiz.data.model.PlayerState
 import androidx.compose.material3.MaterialTheme
 import com.nishaantech.mathwiz.navigation.Screen
+import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
+import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
-import com.nishaantech.mathwiz.ui.theme.Purple
-
+import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
 private val DoneGreen = Color(0xFF22C55E)
 private val DoneGreenBg = Color(0xFFDCFCE7)
 private val ProOrange = Color(0xFFFF6B35)
@@ -69,6 +76,7 @@ fun ChapterDetailScreen(
         ),
     ),
 ) {
+    val theme = LocalAppTheme.current
     val playerVm = LocalPlayerViewModel.current
     val chapter = viewModel.chapter
     val playerState by viewModel.playerState.collectAsState()
@@ -76,13 +84,13 @@ fun ChapterDetailScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(theme.colors.bgPrimary)
             .statusBarsPadding()
             .verticalScroll(rememberScrollState()),
     ) {
         if (chapter == null) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("Chapter not found", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Chapter not found", color = theme.colors.textSecond)
             }
             return@Column
         }
@@ -188,6 +196,16 @@ fun ChapterDetailScreen(
 
 @Composable
 private fun TopBar(chapter: Chapter, onBack: () -> Unit) {
+    val theme = LocalAppTheme.current
+
+    // Chapter icon spin + scale bounce on enter
+    val iconRotation = remember { Animatable(0f) }
+    val iconScale    = remember { Animatable(0.7f) }
+    LaunchedEffect(Unit) {
+        iconRotation.animateTo(360f, tween(500, easing = FastOutSlowInEasing))
+        iconScale.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium))
+    }
+
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -198,14 +216,23 @@ private fun TopBar(chapter: Chapter, onBack: () -> Unit) {
         BackButton(onBack = onBack)
 
         Column {
-            Text(text = chapter.icon, fontSize = 30.sp)
+            Text(
+                text = chapter.icon,
+                fontSize = 30.sp,
+                modifier = Modifier.graphicsLayer {
+                    rotationZ = iconRotation.value
+                    scaleX = iconScale.value
+                    scaleY = iconScale.value
+                    transformOrigin = androidx.compose.ui.graphics.TransformOrigin.Center
+                },
+            )
             Spacer(Modifier.height(2.dp))
             Text(
                 text = chapter.name,
                 style = TextStyle(
                     fontFamily = FredokaOneFontFamily,
                     fontSize = 22.sp,
-                    color = MaterialTheme.colorScheme.onBackground,
+                    color = theme.colors.textPrimary,
                 ),
             )
             Text(
@@ -214,7 +241,7 @@ private fun TopBar(chapter: Chapter, onBack: () -> Unit) {
                     fontFamily = NunitoFontFamily,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = theme.colors.textSecond,
                 ),
             )
         }
@@ -223,13 +250,14 @@ private fun TopBar(chapter: Chapter, onBack: () -> Unit) {
 
 @Composable
 private fun BackButton(onBack: () -> Unit) {
+    val theme = LocalAppTheme.current
     Box(
         modifier = Modifier
             .size(42.dp)
-            .shadow(2.dp, RoundedCornerShape(14.dp), spotColor = Purple.copy(alpha = 0.12f))
+            .shadow(2.dp, RoundedCornerShape(14.dp), spotColor = theme.colors.accentPrimary.copy(alpha = 0.12f))
             .clip(RoundedCornerShape(14.dp))
-            .background(MaterialTheme.colorScheme.surface)
-            .border(2.dp, MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(14.dp))
+            .background(theme.colors.bgCard)
+            .border(2.dp, theme.colors.bgSecondary, RoundedCornerShape(14.dp))
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
@@ -241,7 +269,7 @@ private fun BackButton(onBack: () -> Unit) {
             text = "\u2039",
             style = TextStyle(
                 fontSize = 22.sp,
-                color = MaterialTheme.colorScheme.onBackground,
+                color = theme.colors.textPrimary,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
             ),
@@ -264,6 +292,7 @@ private fun DifficultySection(
     playerState: PlayerState,
     onSetClick: (Int) -> Unit,
 ) {
+    val theme = LocalAppTheme.current
     Column(modifier = Modifier.padding(horizontal = 16.dp)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -274,7 +303,7 @@ private fun DifficultySection(
                 style = TextStyle(
                     fontFamily = FredokaOneFontFamily,
                     fontSize = 16.sp,
-                    color = MaterialTheme.colorScheme.onBackground,
+                    color = theme.colors.textPrimary,
                 ),
             )
             Box(
@@ -303,14 +332,14 @@ private fun DifficultySection(
                 fontFamily = NunitoFontFamily,
                 fontSize = 12.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = theme.colors.textSecond,
             ),
         )
 
         Spacer(Modifier.height(12.dp))
 
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            setIndices.forEach { idx ->
+            setIndices.forEachIndexed { tileIdx, idx ->
                 val setProgress = playerState.getSetProgress(chapter.id, idx)
                 val isDone = setProgress?.done == true
                 val bestScore = setProgress?.bestScore ?: 0
@@ -321,6 +350,7 @@ private fun DifficultySection(
                     isDone = isDone,
                     bestScore = bestScore,
                     onClick = { onSetClick(idx) },
+                    index = tileIdx,
                 )
             }
         }
@@ -336,7 +366,19 @@ private fun SetTileCard(
     isDone: Boolean,
     bestScore: Int,
     onClick: () -> Unit,
+    index: Int = 0,
 ) {
+    val theme = LocalAppTheme.current
+
+    // Staggered slide from right
+    val tileAlpha  = remember { Animatable(0f) }
+    val tileOffset = remember { Animatable(40f) }
+    LaunchedEffect(Unit) {
+        delay((index * 60).toLong())
+        tileAlpha.animateTo(1f, tween(280))
+        tileOffset.animateTo(0f, tween(280, easing = FastOutSlowInEasing))
+    }
+
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
     val scale by animateFloatAsState(
@@ -345,13 +387,13 @@ private fun SetTileCard(
         label = "tileScale",
     )
 
-    val bg = if (isDone) DoneGreenBg else MaterialTheme.colorScheme.surface
-    val borderColor = if (isDone) DoneGreen else MaterialTheme.colorScheme.surfaceVariant
+    val bg = if (isDone) DoneGreenBg else theme.colors.bgCard
+    val borderColor = if (isDone) DoneGreen else theme.colors.bgSecondary
 
     Box(
         modifier = modifier
-            .graphicsLayer { scaleX = scale; scaleY = scale }
-            .shadow(2.dp, RoundedCornerShape(18.dp), spotColor = Purple.copy(alpha = 0.06f))
+            .graphicsLayer { scaleX = scale; scaleY = scale; alpha = tileAlpha.value; translationX = tileOffset.value }
+            .shadow(2.dp, RoundedCornerShape(18.dp), spotColor = theme.colors.accentPrimary.copy(alpha = 0.06f))
             .clip(RoundedCornerShape(18.dp))
             .background(bg)
             .border(2.5.dp, borderColor, RoundedCornerShape(18.dp))
@@ -374,7 +416,7 @@ private fun SetTileCard(
                 style = TextStyle(
                     fontFamily = FredokaOneFontFamily,
                     fontSize = 15.sp,
-                    color = MaterialTheme.colorScheme.onBackground,
+                    color = theme.colors.textPrimary,
                 ),
             )
             Spacer(Modifier.height(2.dp))
@@ -384,7 +426,7 @@ private fun SetTileCard(
                     fontFamily = NunitoFontFamily,
                     fontSize = 11.sp,
                     fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = theme.colors.textSecond,
                 ),
             )
             if (isDone) {
@@ -402,3 +444,9 @@ private fun SetTileCard(
         }
     }
 }
+
+
+
+
+
+

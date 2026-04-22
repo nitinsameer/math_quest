@@ -19,24 +19,22 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
-import com.nishaantech.mathwiz.ui.theme.Purple
 
-private data class NavItem(val route: String, val icon: String, val label: String)
+private data class NavItem(val route: String, val emojiKey: String, val label: String)
 
 private val NAV_ITEMS = listOf(
-    NavItem(Screen.Home.route,     "🏠", "HOME"),
-    NavItem(Screen.Progress.route, "📊", "PROGRESS"),
-    NavItem(Screen.Profile.route,  "👤", "PROFILE"),
+    NavItem(Screen.Home.route,     "home",     "HOME"),
+    NavItem(Screen.Progress.route, "progress", "PROGRESS"),
+    NavItem(Screen.Profile.route,  "profile",  "PROFILE"),
 )
 
 @Composable
@@ -45,33 +43,22 @@ fun BottomNavBar(
     onNavigate: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val theme = LocalAppTheme.current
     val density = LocalDensity.current
-    val surface = MaterialTheme.colorScheme.surface
-    val borderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
-    val shadowColor = Purple.copy(alpha = 0.13f)
 
     Column(
         modifier = modifier
             .fillMaxWidth()
             .drawBehind {
-                val shadowHeight = with(density) { 24.dp.toPx() }
-                for (i in 0..12) {
-                    val fraction = i / 12f
-                    drawLine(
-                        color = shadowColor.copy(alpha = shadowColor.alpha * (1f - fraction)),
-                        start = Offset(0f, -shadowHeight * fraction),
-                        end = Offset(size.width, -shadowHeight * fraction),
-                        strokeWidth = with(density) { 2.dp.toPx() },
-                    )
-                }
+                // Top border
                 drawLine(
-                    color = borderColor,
+                    color = theme.colors.border,
                     start = Offset(0f, 0f),
                     end = Offset(size.width, 0f),
                     strokeWidth = with(density) { 2.dp.toPx() },
                 )
             }
-            .background(surface),
+            .background(theme.colors.navBg),
     ) {
         Row(
             modifier = Modifier
@@ -97,7 +84,16 @@ private fun NavBarItem(
     isActive: Boolean,
     onClick: () -> Unit,
 ) {
+    val theme = LocalAppTheme.current
     val density = LocalDensity.current
+    
+    // Get emoji from theme's navEmojis
+    val emoji = when (item.emojiKey) {
+        "home" -> theme.navEmojis.home
+        "progress" -> theme.navEmojis.progress
+        "profile" -> theme.navEmojis.profile
+        else -> item.emojiKey
+    }
 
     val alpha by animateFloatAsState(
         targetValue = if (isActive) 1f else 0.4f,
@@ -126,7 +122,7 @@ private fun NavBarItem(
         verticalArrangement = Arrangement.spacedBy(2.dp),
     ) {
         Text(
-            text = item.icon,
+            text = emoji,
             fontSize = 24.sp,
         )
         Text(
@@ -135,7 +131,7 @@ private fun NavBarItem(
             fontWeight = FontWeight.ExtraBold,
             fontFamily = NunitoFontFamily,
             letterSpacing = 0.5.sp,
-            color = if (isActive) Purple else MaterialTheme.colorScheme.onSurfaceVariant,
+            color = if (isActive) theme.colors.navActive else theme.colors.navInactive,
         )
     }
 }

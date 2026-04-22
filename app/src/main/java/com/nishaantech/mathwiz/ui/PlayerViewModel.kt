@@ -32,10 +32,6 @@ class PlayerViewModel(private val repo: PlayerRepository) : ViewModel() {
     val playerState: StateFlow<PlayerState> = repo.playerStateFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PlayerState())
 
-    val isDarkMode: StateFlow<Boolean> = repo.playerStateFlow
-        .map { it.darkModeEnabled }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
-
     // Becomes true after DataStore emits the first real value (not the default placeholder)
     val isStateReady: StateFlow<Boolean> = repo.playerStateFlow
         .map { true }
@@ -72,12 +68,6 @@ class PlayerViewModel(private val repo: PlayerRepository) : ViewModel() {
         }
     }
 
-    fun setDarkMode(enabled: Boolean, manual: Boolean = true) {
-        viewModelScope.launch {
-            repo.savePlayerState(playerState.value.copy(darkModeEnabled = enabled, darkModeManual = manual))
-        }
-    }
-
     fun resetProgress() {
         viewModelScope.launch {
             repo.savePlayerState(PlayerState(playerName = playerState.value.playerName))
@@ -104,3 +94,5 @@ class PlayerViewModel(private val repo: PlayerRepository) : ViewModel() {
         }
     }
 }
+
+

@@ -55,12 +55,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
-import androidx.compose.material3.MaterialTheme
 import com.nishaantech.mathwiz.data.SoundManager
-import com.nishaantech.mathwiz.ui.theme.appGradient
+
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
+import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
-import com.nishaantech.mathwiz.ui.theme.Purple
+import com.nishaantech.mathwiz.ui.theme.ThemeKey
+
 
 @Composable
 fun ResultScreen(
@@ -72,6 +73,7 @@ fun ResultScreen(
     onReplay: () -> Unit,
     onBackToChapter: () -> Unit,
 ) {
+    val theme = LocalAppTheme.current
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
@@ -117,7 +119,7 @@ fun ResultScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(theme.colors.bgPrimary)
             .statusBarsPadding()
             .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -135,66 +137,20 @@ fun ResultScreen(
             style = TextStyle(
                 fontFamily = FredokaOneFontFamily,
                 fontSize = 30.sp,
-                color = MaterialTheme.colorScheme.onBackground,
+                color = theme.colors.textPrimary,
                 textAlign = TextAlign.Center,
             ),
         )
 
         Spacer(Modifier.height(24.dp))
 
-        // Score card
-        Box(
-            modifier = Modifier
-                .padding(horizontal = 32.dp)
-                .fillMaxWidth()
-                .shadow(8.dp, RoundedCornerShape(28.dp), spotColor = Purple.copy(alpha = 0.12f))
-                .clip(RoundedCornerShape(28.dp))
-                .background(MaterialTheme.colorScheme.surface)
-                .padding(28.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-
-                // Big score
-                Text(
-                    text = "$score%",
-                    style = TextStyle(
-                        fontFamily = FredokaOneFontFamily,
-                        fontSize = 72.sp,
-                        color = Purple,
-                    ),
-                )
-                Text(
-                    text = "Score",
-                    style = TextStyle(
-                        fontFamily = NunitoFontFamily,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    ),
-                )
-
-                Spacer(Modifier.height(16.dp))
-
-                // Stars
-                Text(
-                    text = "\u2605".repeat(stars) + "\u2606".repeat(3 - stars),
-                    style = TextStyle(fontSize = 32.sp, color = Color(0xFFF59E0B), letterSpacing = 4.sp),
-                )
-
-                Spacer(Modifier.height(16.dp))
-
-                // Correct / Total row
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceEvenly,
-                ) {
-                    StatChip(value = "$correct", label = "CORRECT", bg = Color(0xFFDCFCE7), color = Color(0xFF16A34A))
-                    StatChip(value = "${total - correct}", label = "WRONG", bg = Color(0xFFFEE2E2), color = Color(0xFFDC2626))
-                    StatChip(value = "$total", label = "TOTAL", bg = Color(0xFFEDE7FF), color = Purple)
-                }
-            }
-        }
+        // Duolingo-style Scoreboard
+        DuolingoStyleScoreboard(
+            score = score,
+            correct = correct,
+            total = total,
+            stars = stars,
+        )
 
         if (timedModeActive && timedBonusXp > 0) {
             Spacer(Modifier.height(16.dp))
@@ -217,8 +173,8 @@ fun ResultScreen(
                     .fillMaxWidth()
                     .height(54.dp)
                     .clip(RoundedCornerShape(16.dp))
-                    .background(MaterialTheme.colorScheme.surface)
-                    .border(2.dp, Purple, RoundedCornerShape(16.dp))
+                    .background(theme.colors.bgCard)
+                    .border(2.dp, theme.colors.accentPrimary, RoundedCornerShape(16.dp))
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -228,7 +184,7 @@ fun ResultScreen(
             ) {
                 Text(
                     text = "\uD83D\uDD04  Play Again",
-                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 18.sp, color = Purple),
+                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 18.sp, color = theme.colors.accentPrimary),
                 )
             }
 
@@ -237,9 +193,9 @@ fun ResultScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(54.dp)
-                    .shadow(6.dp, RoundedCornerShape(16.dp), spotColor = Purple.copy(alpha = 0.3f))
+                    .shadow(6.dp, RoundedCornerShape(16.dp), spotColor = theme.colors.accentPrimary.copy(alpha = 0.3f))
                     .clip(RoundedCornerShape(16.dp))
-                    .background(appGradient())
+                    .background(theme.colors.bgHero)
                     .clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null,
@@ -272,12 +228,13 @@ fun ResultScreen(
 
 @Composable
 private fun BadgeToastCard(badge: Badge) {
+    val theme = LocalAppTheme.current
     Box(
         modifier = Modifier
             .padding(horizontal = 24.dp)
             .shadow(12.dp, RoundedCornerShape(24.dp), spotColor = Color(badge.colorHex).copy(alpha = 0.25f))
             .clip(RoundedCornerShape(24.dp))
-            .background(MaterialTheme.colorScheme.surface)
+            .background(theme.colors.bgCard)
             .border(2.dp, Color(badge.colorHex).copy(alpha = 0.4f), RoundedCornerShape(24.dp))
             .padding(horizontal = 24.dp, vertical = 16.dp),
     ) {
@@ -297,16 +254,210 @@ private fun BadgeToastCard(badge: Badge) {
                 )
                 Text(
                     text = badge.name,
-                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 18.sp, color = MaterialTheme.colorScheme.onBackground),
+                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 18.sp, color = theme.colors.textPrimary),
                 )
                 Text(
                     text = badge.desc,
                     style = TextStyle(
                         fontFamily = NunitoFontFamily, fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontWeight = FontWeight.Bold, color = theme.colors.textSecond,
                     ),
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun DuolingoStyleScoreboard(
+    score: Int,
+    correct: Int,
+    total: Int,
+    stars: Int,
+) {
+    val theme = LocalAppTheme.current
+    val themeConfig = theme
+    
+    // Theme-specific colors based on current theme
+    val scoreboardBg: Color
+    val scoreboardBorder: Color
+    val cardBg: Color
+    val cardBorder: Color
+    val titleColor: Color
+    val setsColor: Color
+    val correctColor: Color
+    val questionsColor: Color
+    val overallColor: Color
+    
+    when (themeConfig.key) {
+        ThemeKey.JUNGLE -> {
+            scoreboardBg = Color(0xFF1B3A2F)
+            scoreboardBorder = Color(0xFF4ADE80)
+            cardBg = Color(0xFF0F2419).copy(alpha = 0.6f)
+            cardBorder = Color(0xFF4ADE80).copy(alpha = 0.3f)
+            titleColor = Color(0xFF86EFAC)
+            setsColor = Color(0xFFFBBF24)
+            correctColor = Color(0xFF4ADE80)
+            questionsColor = Color(0xFF60A5FA)
+            overallColor = Color(0xFFFBBF24)
+        }
+        ThemeKey.CANDY -> {
+            scoreboardBg = Color(0xFFFCE7F3)
+            scoreboardBorder = Color(0xFFEC4899)
+            cardBg = Color(0xFFFFF0F9)
+            cardBorder = Color(0xFFF9A8D4).copy(alpha = 0.4f)
+            titleColor = Color(0xFFEC4899)
+            setsColor = Color(0xFFF59E0B)
+            correctColor = Color(0xFF10B981)
+            questionsColor = Color(0xFFEC4899)
+            overallColor = Color(0xFFEC4899)
+        }
+        ThemeKey.CARTOONISH -> {
+            scoreboardBg = Color(0xFFFFFBF4)
+            scoreboardBorder = Color(0xFF58CC02).copy(alpha = 0.3f)
+            cardBg = Color(0xFFFFF9E6)
+            cardBorder = Color(0xFFE9D5FF).copy(alpha = 0.4f)
+            titleColor = Color(0xFF3B82F6)
+            setsColor = Color(0xFFF59E0B)
+            correctColor = Color(0xFF10B981)
+            questionsColor = Color(0xFF3B82F6)
+            overallColor = Color(0xFFEC4899)
+        }
+        else -> { // SPACE (default)
+            scoreboardBg = Color(0xFF1E1E5A)
+            scoreboardBorder = Color(0xFF7C3AED).copy(alpha = 0.5f)
+            cardBg = Color(0xFF12124A)
+            cardBorder = Color(0xFF3A3A9A).copy(alpha = 0.4f)
+            titleColor = Color(0xFFC4B5FD)
+            setsColor = Color(0xFFF59E0B)
+            correctColor = Color(0xFF10B981)
+            questionsColor = Color(0xFF60A5FA)
+            overallColor = Color(0xFFEC4899)
+        }
+    }
+
+    Box(
+        modifier = Modifier
+            .padding(horizontal = 24.dp)
+            .fillMaxWidth()
+            .shadow(8.dp, RoundedCornerShape(24.dp), spotColor = scoreboardBorder.copy(alpha = 0.2f))
+            .clip(RoundedCornerShape(24.dp))
+            .background(scoreboardBg)
+            .border(3.dp, scoreboardBorder, RoundedCornerShape(24.dp))
+            .padding(20.dp),
+    ) {
+        Column {
+            // Title with trophy icon
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                Text(text = "🏆", fontSize = 28.sp)
+                Text(
+                    text = "My scoreboard",
+                    style = TextStyle(
+                        fontFamily = FredokaOneFontFamily,
+                        fontSize = 24.sp,
+                        color = titleColor,
+                    ),
+                )
+            }
+
+            Spacer(Modifier.height(16.dp))
+
+            // Grid of stats (2x2)
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    // Sets done
+                    ScoreboardCard(
+                        value = "1",
+                        label = "sets done",
+                        valueColor = setsColor,
+                        cardBg = cardBg,
+                        cardBorder = cardBorder,
+                        modifier = Modifier.weight(1f),
+                    )
+                    // Correct
+                    ScoreboardCard(
+                        value = "$correct",
+                        label = "correct",
+                        valueColor = correctColor,
+                        cardBg = cardBg,
+                        cardBorder = cardBorder,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    // Questions
+                    ScoreboardCard(
+                        value = "$total",
+                        label = "questions",
+                        valueColor = questionsColor,
+                        cardBg = cardBg,
+                        cardBorder = cardBorder,
+                        modifier = Modifier.weight(1f),
+                    )
+                    // Overall percentage
+                    ScoreboardCard(
+                        value = "$score%",
+                        label = "overall",
+                        valueColor = overallColor,
+                        cardBg = cardBg,
+                        cardBorder = cardBorder,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ScoreboardCard(
+    value: String,
+    label: String,
+    valueColor: Color,
+    cardBg: Color,
+    cardBorder: Color,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier
+            .height(100.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(cardBg)
+            .border(2.dp, cardBorder, RoundedCornerShape(16.dp))
+            .padding(12.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+        ) {
+            Text(
+                text = value,
+                style = TextStyle(
+                    fontFamily = FredokaOneFontFamily,
+                    fontSize = 36.sp,
+                    color = valueColor,
+                ),
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = label,
+                style = TextStyle(
+                    fontFamily = NunitoFontFamily,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color(0xFF94A3B8),
+                ),
+            )
         }
     }
 }
@@ -411,3 +562,5 @@ private fun ConfettiOverlay() {
         }
     }
 }
+
+

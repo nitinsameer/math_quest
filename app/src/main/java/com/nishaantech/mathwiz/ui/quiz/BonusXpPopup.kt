@@ -29,3 +29,5 @@ fun BonusXpPopup(value: Int, modifier: Modifier = Modifier) {
         modifier = modifier.padding(8.dp),
     )
 }
+
+

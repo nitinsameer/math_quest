@@ -16,8 +16,6 @@ data class PlayerState(
     val lastPlayDate: String = "",
     val longestStreak: Int = 0,
     val timedModeEnabled: Boolean = false,
-    val darkModeEnabled: Boolean = false,
-    val darkModeManual: Boolean = false,
 ) {
     val level: Int get() = (totalXp / 100) + 1
 

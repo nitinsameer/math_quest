@@ -3,8 +3,7 @@ package com.nishaantech.mathwiz.ui.quiz
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
+import androidx.compose.material3.*import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -18,9 +17,8 @@ import androidx.compose.ui.window.Dialog
 import com.nishaantech.mathwiz.ai.HintGenerator
 import com.nishaantech.mathwiz.data.model.QuizQuestion
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
+import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
-import com.nishaantech.mathwiz.ui.theme.Purple
-
 /**
  * Hint Dialog - Shows progressive hints for quiz questions
  */
@@ -31,6 +29,7 @@ fun HintDialog(
     onDismiss: () -> Unit,
     onNextHint: () -> Unit
 ) {
+    val theme = LocalAppTheme.current
     val hint = HintGenerator.getHint(question, hintLevel)
     val hasMoreHints = hintLevel < 3
 
@@ -41,7 +40,7 @@ fun HintDialog(
                 .padding(16.dp),
             shape = RoundedCornerShape(20.dp),
             colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surface
+                containerColor = theme.colors.bgCard
             ),
             elevation = CardDefaults.cardElevation(8.dp)
         ) {
@@ -62,7 +61,7 @@ fun HintDialog(
                     style = TextStyle(
                         fontFamily = FredokaOneFontFamily,
                         fontSize = 22.sp,
-                        color = Purple
+                        color = theme.colors.accentPrimary
                     )
                 )
 
@@ -79,7 +78,7 @@ fun HintDialog(
                                 .size(8.dp)
                                 .clip(RoundedCornerShape(4.dp))
                                 .background(
-                                    if (index < hintLevel) Purple else Color.LightGray
+                                    if (index < hintLevel) theme.colors.accentPrimary else Color.LightGray
                                 )
                         )
                     }
@@ -91,7 +90,7 @@ fun HintDialog(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(12.dp))
-                            .background(Purple.copy(alpha = 0.1f))
+                            .background(theme.colors.accentPrimary.copy(alpha = 0.1f))
                             .padding(16.dp)
                     ) {
                         Text(
@@ -100,7 +99,7 @@ fun HintDialog(
                                 fontFamily = NunitoFontFamily,
                                 fontSize = 15.sp,
                                 fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.onBackground,
+                                color = theme.colors.textPrimary,
                                 textAlign = TextAlign.Center
                             ),
                             modifier = Modifier.fillMaxWidth()
@@ -120,7 +119,7 @@ fun HintDialog(
                         onClick = onDismiss,
                         modifier = Modifier.weight(1f),
                         colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = Purple
+                            contentColor = theme.colors.accentPrimary
                         )
                     ) {
                         Text(
@@ -139,7 +138,7 @@ fun HintDialog(
                             },
                             modifier = Modifier.weight(1f),
                             colors = ButtonDefaults.buttonColors(
-                                containerColor = Purple
+                                containerColor = theme.colors.accentPrimary
                             )
                         ) {
                             Text(
@@ -160,7 +159,7 @@ fun HintDialog(
                             fontFamily = NunitoFontFamily,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = theme.colors.textSecond
                         )
                     )
                 }
@@ -200,3 +199,5 @@ fun HintButton(
         }
     }
 }
+
+

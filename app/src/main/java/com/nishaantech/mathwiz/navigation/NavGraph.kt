@@ -46,6 +46,7 @@ fun MathWizNavGraph(
     playerViewModel: PlayerViewModel = viewModel(
         factory = PlayerViewModel.factory(LocalContext.current.applicationContext as MathWizApp),
     ),
+    themeViewModel: com.nishaantech.mathwiz.ui.theme.ThemeViewModel,
 ) {
 
     val currentEntry by navController.currentBackStackEntryAsState()
@@ -56,9 +57,10 @@ fun MathWizNavGraph(
     }
 
     CompositionLocalProvider(LocalPlayerViewModel provides playerViewModel) {
+    val theme = com.nishaantech.mathwiz.ui.theme.LocalAppTheme.current
     Scaffold(
         modifier = modifier,
-        containerColor = MaterialTheme.colorScheme.background,
+        containerColor = theme.colors.bgPrimary,
         bottomBar = {
             AnimatedVisibility(
                 visible = currentRoute in bottomNavRoutes,
@@ -253,6 +255,7 @@ fun MathWizNavGraph(
             ) {
                 ProfileScreen(
                     onBadgesClick = { navController.navigate(Screen.Badges.route) },
+                    themeViewModel = themeViewModel,
                 )
             }
 
