@@ -1,0 +1,1917 @@
+{
+  "subject": "Computer",
+  "chapters": [
+    {
+      "chapterId": "comp_basics",
+      "chapterName": "Computer Basics",
+      "chapterNumber": 1,
+      "icon": "💻",
+      "subtitle": "Parts, input/output, hardware/software",
+      "colorHex": "0xFF8B5CF6",
+      "backgroundColorHex": "0xFFEDE7FF",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "What is a computer?",
+                  "correctAnswer": "Electronic machine",
+                  "options": [
+                    "Electronic machine",
+                    "Toy",
+                    "Book",
+                    "Pen"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Electronic machine."
+                  ]
+                },
+                {
+                  "question": "Which is an input device?",
+                  "correctAnswer": "Keyboard",
+                  "options": [
+                    "Keyboard",
+                    "Monitor",
+                    "Printer",
+                    "Speaker"
+                  ],
+                  "hints": [
+                    "Input devices send data INTO the computer.",
+                    "Examples: keyboard, mouse, scanner, microphone.",
+                    "The answer is Keyboard."
+                  ]
+                },
+                {
+                  "question": "Which is an output device?",
+                  "correctAnswer": "Monitor",
+                  "options": [
+                    "Monitor",
+                    "Keyboard",
+                    "Mouse",
+                    "Scanner"
+                  ],
+                  "hints": [
+                    "Output devices show or produce results FROM the computer.",
+                    "Examples: monitor, printer, speaker.",
+                    "The answer is Monitor."
+                  ]
+                },
+                {
+                  "question": "What is the brain of computer?",
+                  "correctAnswer": "CPU",
+                  "options": [
+                    "CPU",
+                    "Monitor",
+                    "Keyboard",
+                    "Mouse"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is CPU."
+                  ]
+                },
+                {
+                  "question": "Which device is used to type?",
+                  "correctAnswer": "Keyboard",
+                  "options": [
+                    "Keyboard",
+                    "Mouse",
+                    "Monitor",
+                    "Printer"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Keyboard."
+                  ]
+                },
+                {
+                  "question": "Which device is used to point and click?",
+                  "correctAnswer": "Mouse",
+                  "options": [
+                    "Mouse",
+                    "Keyboard",
+                    "Monitor",
+                    "Printer"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Mouse."
+                  ]
+                },
+                {
+                  "question": "Which device shows output on screen?",
+                  "correctAnswer": "Monitor",
+                  "options": [
+                    "Monitor",
+                    "Keyboard",
+                    "Mouse",
+                    "Scanner"
+                  ],
+                  "hints": [
+                    "Output devices show or produce results FROM the computer.",
+                    "Examples: monitor, printer, speaker.",
+                    "The answer is Monitor."
+                  ]
+                },
+                {
+                  "question": "Which device prints on paper?",
+                  "correctAnswer": "Printer",
+                  "options": [
+                    "Printer",
+                    "Monitor",
+                    "Keyboard",
+                    "Mouse"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Printer."
+                  ]
+                },
+                {
+                  "question": "What is the full form of CPU?",
+                  "correctAnswer": "Central Processing Unit",
+                  "options": [
+                    "Central Processing Unit",
+                    "Computer Personal Unit",
+                    "Central Program Unit",
+                    "Computer Processing Unit"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'CPU' stands for.",
+                    "'CPU' is a common computer/technology abbreviation.",
+                    "The full form of CPU is: Central Processing Unit."
+                  ]
+                },
+                {
+                  "question": "Which is a storage device?",
+                  "correctAnswer": "Hard disk",
+                  "options": [
+                    "Hard disk",
+                    "Monitor",
+                    "Keyboard",
+                    "Mouse"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Hard disk."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What is hardware?",
+                  "correctAnswer": "Physical parts of computer",
+                  "options": [
+                    "Physical parts of computer",
+                    "Programs",
+                    "Games",
+                    "Internet"
+                  ],
+                  "hints": [
+                    "Hardware = physical parts of the computer you can touch.",
+                    "Examples: monitor, keyboard, CPU, RAM.",
+                    "The answer is Physical parts of computer."
+                  ]
+                },
+                {
+                  "question": "What is software?",
+                  "correctAnswer": "Programs and applications",
+                  "options": [
+                    "Programs and applications",
+                    "Physical parts",
+                    "Monitor",
+                    "Keyboard"
+                  ],
+                  "hints": [
+                    "Software = programs and applications that run on the computer.",
+                    "Examples: Windows, MS Word, games, browsers.",
+                    "The answer is Programs and applications."
+                  ]
+                },
+                {
+                  "question": "Which is an example of hardware?",
+                  "correctAnswer": "Monitor",
+                  "options": [
+                    "Monitor",
+                    "MS Word",
+                    "Game",
+                    "Windows"
+                  ],
+                  "hints": [
+                    "Hardware = physical parts of the computer you can touch.",
+                    "Examples: monitor, keyboard, CPU, RAM.",
+                    "The answer is Monitor."
+                  ]
+                },
+                {
+                  "question": "Which is an example of software?",
+                  "correctAnswer": "MS Paint",
+                  "options": [
+                    "MS Paint",
+                    "Monitor",
+                    "Keyboard",
+                    "Mouse"
+                  ],
+                  "hints": [
+                    "Software = programs and applications that run on the computer.",
+                    "Examples: Windows, MS Word, games, browsers.",
+                    "The answer is MS Paint."
+                  ]
+                },
+                {
+                  "question": "What is the full form of RAM?",
+                  "correctAnswer": "Random Access Memory",
+                  "options": [
+                    "Random Access Memory",
+                    "Read Access Memory",
+                    "Random Application Memory",
+                    "Read Application Memory"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'RAM' stands for.",
+                    "'RAM' is a common computer/technology abbreviation.",
+                    "The full form of RAM is: Random Access Memory."
+                  ]
+                },
+                {
+                  "question": "What is the full form of ROM?",
+                  "correctAnswer": "Read Only Memory",
+                  "options": [
+                    "Read Only Memory",
+                    "Random Only Memory",
+                    "Read Open Memory",
+                    "Random Open Memory"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'ROM' stands for.",
+                    "'ROM' is a common computer/technology abbreviation.",
+                    "The full form of ROM is: Read Only Memory."
+                  ]
+                },
+                {
+                  "question": "Which device produces sound?",
+                  "correctAnswer": "Speaker",
+                  "options": [
+                    "Speaker",
+                    "Monitor",
+                    "Keyboard",
+                    "Mouse"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Speaker."
+                  ]
+                },
+                {
+                  "question": "Which device is used to scan documents?",
+                  "correctAnswer": "Scanner",
+                  "options": [
+                    "Scanner",
+                    "Printer",
+                    "Monitor",
+                    "Keyboard"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Scanner."
+                  ]
+                },
+                {
+                  "question": "What is an operating system?",
+                  "correctAnswer": "System software",
+                  "options": [
+                    "System software",
+                    "Hardware",
+                    "Input device",
+                    "Output device"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is System software."
+                  ]
+                },
+                {
+                  "question": "Which is an operating system?",
+                  "correctAnswer": "Windows",
+                  "options": [
+                    "Windows",
+                    "MS Word",
+                    "MS Paint",
+                    "Calculator"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Windows."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "INTERMEDIATE",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "What are the main parts of computer?",
+                  "correctAnswer": "Input, Output, CPU, Memory",
+                  "options": [
+                    "Input, Output, CPU, Memory",
+                    "Only Monitor",
+                    "Only Keyboard",
+                    "Only Mouse"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Input, Output, CPU, Memory."
+                  ]
+                },
+                {
+                  "question": "What is the function of CPU?",
+                  "correctAnswer": "Process data",
+                  "options": [
+                    "Process data",
+                    "Display output",
+                    "Take input",
+                    "Print"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Process data."
+                  ]
+                },
+                {
+                  "question": "What is the function of RAM?",
+                  "correctAnswer": "Temporary storage",
+                  "options": [
+                    "Temporary storage",
+                    "Permanent storage",
+                    "Display",
+                    "Input"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Temporary storage."
+                  ]
+                },
+                {
+                  "question": "What is the function of ROM?",
+                  "correctAnswer": "Permanent storage",
+                  "options": [
+                    "Permanent storage",
+                    "Temporary storage",
+                    "Display",
+                    "Input"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Permanent storage."
+                  ]
+                },
+                {
+                  "question": "What is the difference between RAM and ROM?",
+                  "correctAnswer": "RAM is temporary, ROM is permanent",
+                  "options": [
+                    "RAM is temporary, ROM is permanent",
+                    "Both are same",
+                    "RAM is permanent",
+                    "ROM is temporary"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is RAM is temporary, ROM is permanent."
+                  ]
+                },
+                {
+                  "question": "What is a hard disk?",
+                  "correctAnswer": "Storage device",
+                  "options": [
+                    "Storage device",
+                    "Input device",
+                    "Output device",
+                    "Processing device"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Storage device."
+                  ]
+                },
+                {
+                  "question": "What is a pen drive?",
+                  "correctAnswer": "Portable storage device",
+                  "options": [
+                    "Portable storage device",
+                    "Input device",
+                    "Output device",
+                    "Processing device"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Portable storage device."
+                  ]
+                },
+                {
+                  "question": "What is a CD?",
+                  "correctAnswer": "Optical storage device",
+                  "options": [
+                    "Optical storage device",
+                    "Input device",
+                    "Output device",
+                    "Processing device"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Optical storage device."
+                  ]
+                },
+                {
+                  "question": "What is a DVD?",
+                  "correctAnswer": "Optical storage device",
+                  "options": [
+                    "Optical storage device",
+                    "Input device",
+                    "Output device",
+                    "Processing device"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Optical storage device."
+                  ]
+                },
+                {
+                  "question": "What is the full form of USB?",
+                  "correctAnswer": "Universal Serial Bus",
+                  "options": [
+                    "Universal Serial Bus",
+                    "Universal System Bus",
+                    "Unique Serial Bus",
+                    "Unique System Bus"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'USB' stands for.",
+                    "'USB' is a common computer/technology abbreviation.",
+                    "The full form of USB is: Universal Serial Bus."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What is the full form of LCD?",
+                  "correctAnswer": "Liquid Crystal Display",
+                  "options": [
+                    "Liquid Crystal Display",
+                    "Light Crystal Display",
+                    "Liquid Computer Display",
+                    "Light Computer Display"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'LCD' stands for.",
+                    "'LCD' is a common computer/technology abbreviation.",
+                    "The full form of LCD is: Liquid Crystal Display."
+                  ]
+                },
+                {
+                  "question": "What is the full form of LED?",
+                  "correctAnswer": "Light Emitting Diode",
+                  "options": [
+                    "Light Emitting Diode",
+                    "Light Electronic Diode",
+                    "Liquid Emitting Diode",
+                    "Liquid Electronic Diode"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'LED' stands for.",
+                    "'LED' is a common computer/technology abbreviation.",
+                    "The full form of LED is: Light Emitting Diode."
+                  ]
+                },
+                {
+                  "question": "What is a motherboard?",
+                  "correctAnswer": "Main circuit board",
+                  "options": [
+                    "Main circuit board",
+                    "Storage device",
+                    "Input device",
+                    "Output device"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Main circuit board."
+                  ]
+                },
+                {
+                  "question": "What is a processor?",
+                  "correctAnswer": "Brain of computer",
+                  "options": [
+                    "Brain of computer",
+                    "Storage device",
+                    "Input device",
+                    "Output device"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Brain of computer."
+                  ]
+                },
+                {
+                  "question": "What is the unit of computer memory?",
+                  "correctAnswer": "Byte",
+                  "options": [
+                    "Byte",
+                    "Meter",
+                    "Gram",
+                    "Liter"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Byte."
+                  ]
+                },
+                {
+                  "question": "How many bits in 1 byte?",
+                  "correctAnswer": "8",
+                  "options": [
+                    "8",
+                    "4",
+                    "16",
+                    "32"
+                  ],
+                  "hints": [
+                    "8 bits = 1 byte. 1024 bytes = 1 KB. 1024 KB = 1 MB.",
+                    "Memory units go: bit < byte < KB < MB < GB < TB.",
+                    "The answer is 8."
+                  ]
+                },
+                {
+                  "question": "What is 1024 bytes called?",
+                  "correctAnswer": "1 Kilobyte",
+                  "options": [
+                    "1 Kilobyte",
+                    "1 Megabyte",
+                    "1 Gigabyte",
+                    "1 Terabyte"
+                  ],
+                  "hints": [
+                    "8 bits = 1 byte. 1024 bytes = 1 KB. 1024 KB = 1 MB.",
+                    "Memory units go: bit < byte < KB < MB < GB < TB.",
+                    "The answer is 1 Kilobyte."
+                  ]
+                },
+                {
+                  "question": "What is 1024 KB called?",
+                  "correctAnswer": "1 Megabyte",
+                  "options": [
+                    "1 Megabyte",
+                    "1 Kilobyte",
+                    "1 Gigabyte",
+                    "1 Terabyte"
+                  ],
+                  "hints": [
+                    "8 bits = 1 byte. 1024 bytes = 1 KB. 1024 KB = 1 MB.",
+                    "Memory units go: bit < byte < KB < MB < GB < TB.",
+                    "The answer is 1 Megabyte."
+                  ]
+                },
+                {
+                  "question": "What is 1024 MB called?",
+                  "correctAnswer": "1 Gigabyte",
+                  "options": [
+                    "1 Gigabyte",
+                    "1 Kilobyte",
+                    "1 Megabyte",
+                    "1 Terabyte"
+                  ],
+                  "hints": [
+                    "8 bits = 1 byte. 1024 bytes = 1 KB. 1024 KB = 1 MB.",
+                    "Memory units go: bit < byte < KB < MB < GB < TB.",
+                    "The answer is 1 Gigabyte."
+                  ]
+                },
+                {
+                  "question": "What is 1024 GB called?",
+                  "correctAnswer": "1 Terabyte",
+                  "options": [
+                    "1 Terabyte",
+                    "1 Kilobyte",
+                    "1 Megabyte",
+                    "1 Gigabyte"
+                  ],
+                  "hints": [
+                    "8 bits = 1 byte. 1024 bytes = 1 KB. 1024 KB = 1 MB.",
+                    "Memory units go: bit < byte < KB < MB < GB < TB.",
+                    "The answer is 1 Terabyte."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "What is the full form of BIOS?",
+                  "correctAnswer": "Basic Input Output System",
+                  "options": [
+                    "Basic Input Output System",
+                    "Binary Input Output System",
+                    "Basic Internal Output System",
+                    "Binary Internal Output System"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'BIOS' stands for.",
+                    "'BIOS' is a common computer/technology abbreviation.",
+                    "The full form of BIOS is: Basic Input Output System."
+                  ]
+                },
+                {
+                  "question": "What is cache memory?",
+                  "correctAnswer": "High-speed memory",
+                  "options": [
+                    "High-speed memory",
+                    "Slow memory",
+                    "Storage device",
+                    "Input device"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is High-speed memory."
+                  ]
+                },
+                {
+                  "question": "What is virtual memory?",
+                  "correctAnswer": "Hard disk used as RAM",
+                  "options": [
+                    "Hard disk used as RAM",
+                    "RAM used as hard disk",
+                    "Cache memory",
+                    "ROM"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Hard disk used as RAM."
+                  ]
+                },
+                {
+                  "question": "What is the function of ALU?",
+                  "correctAnswer": "Arithmetic and Logic operations",
+                  "options": [
+                    "Arithmetic and Logic operations",
+                    "Storage",
+                    "Display",
+                    "Input"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Arithmetic and Logic operations."
+                  ]
+                },
+                {
+                  "question": "What is the function of Control Unit?",
+                  "correctAnswer": "Control operations",
+                  "options": [
+                    "Control operations",
+                    "Storage",
+                    "Display",
+                    "Input"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Control operations."
+                  ]
+                },
+                {
+                  "question": "What are the types of software?",
+                  "correctAnswer": "System and Application",
+                  "options": [
+                    "System and Application",
+                    "Hardware and Software",
+                    "Input and Output",
+                    "RAM and ROM"
+                  ],
+                  "hints": [
+                    "Software = programs and applications that run on the computer.",
+                    "Examples: Windows, MS Word, games, browsers.",
+                    "The answer is System and Application."
+                  ]
+                },
+                {
+                  "question": "What is system software?",
+                  "correctAnswer": "Manages computer resources",
+                  "options": [
+                    "Manages computer resources",
+                    "User applications",
+                    "Games",
+                    "Internet"
+                  ],
+                  "hints": [
+                    "Software = programs and applications that run on the computer.",
+                    "Examples: Windows, MS Word, games, browsers.",
+                    "The answer is Manages computer resources."
+                  ]
+                },
+                {
+                  "question": "What is application software?",
+                  "correctAnswer": "User programs",
+                  "options": [
+                    "User programs",
+                    "Operating system",
+                    "BIOS",
+                    "Drivers"
+                  ],
+                  "hints": [
+                    "Software = programs and applications that run on the computer.",
+                    "Examples: Windows, MS Word, games, browsers.",
+                    "The answer is User programs."
+                  ]
+                },
+                {
+                  "question": "What is a compiler?",
+                  "correctAnswer": "Translates program to machine code",
+                  "options": [
+                    "Translates program to machine code",
+                    "Storage device",
+                    "Input device",
+                    "Output device"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Translates program to machine code."
+                  ]
+                },
+                {
+                  "question": "What is an interpreter?",
+                  "correctAnswer": "Executes program line by line",
+                  "options": [
+                    "Executes program line by line",
+                    "Storage device",
+                    "Input device",
+                    "Output device"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Executes program line by line."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What is the difference between compiler and interpreter?",
+                  "correctAnswer": "Compiler translates all, interpreter line by line",
+                  "options": [
+                    "Compiler translates all, interpreter line by line",
+                    "Both are same",
+                    "Compiler is slower",
+                    "Interpreter translates all"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Compiler translates all, interpreter line by line."
+                  ]
+                },
+                {
+                  "question": "What is firmware?",
+                  "correctAnswer": "Software in ROM",
+                  "options": [
+                    "Software in ROM",
+                    "Hardware",
+                    "Application software",
+                    "Operating system"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Software in ROM."
+                  ]
+                },
+                {
+                  "question": "What is a device driver?",
+                  "correctAnswer": "Software to control hardware",
+                  "options": [
+                    "Software to control hardware",
+                    "Hardware device",
+                    "Application software",
+                    "Operating system"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Software to control hardware."
+                  ]
+                },
+                {
+                  "question": "What is booting?",
+                  "correctAnswer": "Starting computer",
+                  "options": [
+                    "Starting computer",
+                    "Shutting down",
+                    "Installing software",
+                    "Deleting files"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Starting computer."
+                  ]
+                },
+                {
+                  "question": "What are the types of booting?",
+                  "correctAnswer": "Cold boot and Warm boot",
+                  "options": [
+                    "Cold boot and Warm boot",
+                    "Hot boot and Cool boot",
+                    "Fast boot and Slow boot",
+                    "Hard boot and Soft boot"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Cold boot and Warm boot."
+                  ]
+                },
+                {
+                  "question": "What is cold booting?",
+                  "correctAnswer": "Starting from power off",
+                  "options": [
+                    "Starting from power off",
+                    "Restarting",
+                    "Shutting down",
+                    "Sleep mode"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Starting from power off."
+                  ]
+                },
+                {
+                  "question": "What is warm booting?",
+                  "correctAnswer": "Restarting",
+                  "options": [
+                    "Restarting",
+                    "Starting from power off",
+                    "Shutting down",
+                    "Sleep mode"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Restarting."
+                  ]
+                },
+                {
+                  "question": "What is the full form of GUI?",
+                  "correctAnswer": "Graphical User Interface",
+                  "options": [
+                    "Graphical User Interface",
+                    "General User Interface",
+                    "Graphical Unique Interface",
+                    "General Unique Interface"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'GUI' stands for.",
+                    "'GUI' is a common computer/technology abbreviation.",
+                    "The full form of GUI is: Graphical User Interface."
+                  ]
+                },
+                {
+                  "question": "What is the full form of CLI?",
+                  "correctAnswer": "Command Line Interface",
+                  "options": [
+                    "Command Line Interface",
+                    "Computer Line Interface",
+                    "Command Level Interface",
+                    "Computer Level Interface"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'CLI' stands for.",
+                    "'CLI' is a common computer/technology abbreviation.",
+                    "The full form of CLI is: Command Line Interface."
+                  ]
+                },
+                {
+                  "question": "What is multitasking?",
+                  "correctAnswer": "Running multiple programs",
+                  "options": [
+                    "Running multiple programs",
+                    "Running one program",
+                    "Shutting down",
+                    "Booting"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Running multiple programs."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "comp_internet",
+      "chapterName": "Internet and Applications",
+      "chapterNumber": 2,
+      "icon": "🌐",
+      "subtitle": "Internet, email, web, safety",
+      "colorHex": "0xFF8B5CF6",
+      "backgroundColorHex": "0xFFEDE7FF",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "What is Internet?",
+                  "correctAnswer": "Network of networks",
+                  "options": [
+                    "Network of networks",
+                    "Single computer",
+                    "Software",
+                    "Hardware"
+                  ],
+                  "hints": [
+                    "The internet is a global network connecting computers worldwide.",
+                    "WWW = World Wide Web. A browser is used to access websites.",
+                    "The answer is Network of networks."
+                  ]
+                },
+                {
+                  "question": "What is a web browser?",
+                  "correctAnswer": "Software to access internet",
+                  "options": [
+                    "Software to access internet",
+                    "Hardware",
+                    "Operating system",
+                    "Game"
+                  ],
+                  "hints": [
+                    "The internet is a global network connecting computers worldwide.",
+                    "WWW = World Wide Web. A browser is used to access websites.",
+                    "The answer is Software to access internet."
+                  ]
+                },
+                {
+                  "question": "Which is a web browser?",
+                  "correctAnswer": "Google Chrome",
+                  "options": [
+                    "Google Chrome",
+                    "MS Word",
+                    "MS Paint",
+                    "Calculator"
+                  ],
+                  "hints": [
+                    "The internet is a global network connecting computers worldwide.",
+                    "WWW = World Wide Web. A browser is used to access websites.",
+                    "The answer is Google Chrome."
+                  ]
+                },
+                {
+                  "question": "What is a website?",
+                  "correctAnswer": "Collection of web pages",
+                  "options": [
+                    "Collection of web pages",
+                    "Hardware",
+                    "Software",
+                    "Operating system"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Collection of web pages."
+                  ]
+                },
+                {
+                  "question": "What is a search engine?",
+                  "correctAnswer": "Tool to search information",
+                  "options": [
+                    "Tool to search information",
+                    "Hardware",
+                    "Operating system",
+                    "Game"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Tool to search information."
+                  ]
+                },
+                {
+                  "question": "Which is a search engine?",
+                  "correctAnswer": "Google",
+                  "options": [
+                    "Google",
+                    "MS Word",
+                    "Windows",
+                    "Calculator"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Google."
+                  ]
+                },
+                {
+                  "question": "What is email?",
+                  "correctAnswer": "Electronic mail",
+                  "options": [
+                    "Electronic mail",
+                    "Hardware",
+                    "Software",
+                    "Operating system"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Electronic mail."
+                  ]
+                },
+                {
+                  "question": "What is the symbol in email address?",
+                  "correctAnswer": "@",
+                  "options": [
+                    "@",
+                    "#",
+                    "$",
+                    "%"
+                  ],
+                  "hints": [
+                    "8 bits = 1 byte. 1024 bytes = 1 KB. 1024 KB = 1 MB.",
+                    "Memory units go: bit < byte < KB < MB < GB < TB.",
+                    "The answer is @."
+                  ]
+                },
+                {
+                  "question": "What is WWW?",
+                  "correctAnswer": "World Wide Web",
+                  "options": [
+                    "World Wide Web",
+                    "World Web Wide",
+                    "Wide World Web",
+                    "Web World Wide"
+                  ],
+                  "hints": [
+                    "The internet is a global network connecting computers worldwide.",
+                    "WWW = World Wide Web. A browser is used to access websites.",
+                    "The answer is World Wide Web."
+                  ]
+                },
+                {
+                  "question": "What is a URL?",
+                  "correctAnswer": "Web address",
+                  "options": [
+                    "Web address",
+                    "Hardware",
+                    "Software",
+                    "Operating system"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Web address."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What should you not share online?",
+                  "correctAnswer": "Personal information",
+                  "options": [
+                    "Personal information",
+                    "Homework",
+                    "Projects",
+                    "Drawings"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Personal information."
+                  ]
+                },
+                {
+                  "question": "What is a password?",
+                  "correctAnswer": "Secret code",
+                  "options": [
+                    "Secret code",
+                    "Username",
+                    "Email",
+                    "Website"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Secret code."
+                  ]
+                },
+                {
+                  "question": "Should you share your password?",
+                  "correctAnswer": "No",
+                  "options": [
+                    "No",
+                    "Yes",
+                    "Sometimes",
+                    "Always"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is No."
+                  ]
+                },
+                {
+                  "question": "What is cyberbullying?",
+                  "correctAnswer": "Bullying online",
+                  "options": [
+                    "Bullying online",
+                    "Playing games",
+                    "Studying",
+                    "Chatting"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Bullying online."
+                  ]
+                },
+                {
+                  "question": "What should you do if someone bullies you online?",
+                  "correctAnswer": "Tell parents or teacher",
+                  "options": [
+                    "Tell parents or teacher",
+                    "Ignore",
+                    "Reply back",
+                    "Delete account"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Tell parents or teacher."
+                  ]
+                },
+                {
+                  "question": "What is a virus?",
+                  "correctAnswer": "Harmful program",
+                  "options": [
+                    "Harmful program",
+                    "Good program",
+                    "Hardware",
+                    "Operating system"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Harmful program."
+                  ]
+                },
+                {
+                  "question": "What is antivirus?",
+                  "correctAnswer": "Software to protect from virus",
+                  "options": [
+                    "Software to protect from virus",
+                    "Hardware",
+                    "Operating system",
+                    "Game"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Software to protect from virus."
+                  ]
+                },
+                {
+                  "question": "What is spam?",
+                  "correctAnswer": "Unwanted emails",
+                  "options": [
+                    "Unwanted emails",
+                    "Good emails",
+                    "Hardware",
+                    "Software"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Unwanted emails."
+                  ]
+                },
+                {
+                  "question": "What should you do with spam emails?",
+                  "correctAnswer": "Delete them",
+                  "options": [
+                    "Delete them",
+                    "Reply to them",
+                    "Forward them",
+                    "Open attachments"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Delete them."
+                  ]
+                },
+                {
+                  "question": "What is a download?",
+                  "correctAnswer": "Getting files from internet",
+                  "options": [
+                    "Getting files from internet",
+                    "Sending files",
+                    "Deleting files",
+                    "Creating files"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Getting files from internet."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "INTERMEDIATE",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "What is the full form of HTTP?",
+                  "correctAnswer": "HyperText Transfer Protocol",
+                  "options": [
+                    "HyperText Transfer Protocol",
+                    "HyperText Transmission Protocol",
+                    "HighText Transfer Protocol",
+                    "HighText Transmission Protocol"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'HTTP' stands for.",
+                    "'HTTP' is a common computer/technology abbreviation.",
+                    "The full form of HTTP is: HyperText Transfer Protocol."
+                  ]
+                },
+                {
+                  "question": "What is the full form of HTTPS?",
+                  "correctAnswer": "HyperText Transfer Protocol Secure",
+                  "options": [
+                    "HyperText Transfer Protocol Secure",
+                    "HyperText Transmission Protocol Secure",
+                    "HighText Transfer Protocol Secure",
+                    "HighText Transmission Protocol Secure"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'HTTPS' stands for.",
+                    "'HTTPS' is a common computer/technology abbreviation.",
+                    "The full form of HTTPS is: HyperText Transfer Protocol Secure."
+                  ]
+                },
+                {
+                  "question": "What is the difference between HTTP and HTTPS?",
+                  "correctAnswer": "HTTPS is secure",
+                  "options": [
+                    "HTTPS is secure",
+                    "HTTP is secure",
+                    "Both are same",
+                    "HTTPS is faster"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is HTTPS is secure."
+                  ]
+                },
+                {
+                  "question": "What is a domain name?",
+                  "correctAnswer": "Website name",
+                  "options": [
+                    "Website name",
+                    "Email address",
+                    "Password",
+                    "Username"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Website name."
+                  ]
+                },
+                {
+                  "question": "What is an IP address?",
+                  "correctAnswer": "Unique address of device",
+                  "options": [
+                    "Unique address of device",
+                    "Email address",
+                    "Website name",
+                    "Password"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Unique address of device."
+                  ]
+                },
+                {
+                  "question": "What is a server?",
+                  "correctAnswer": "Computer that provides services",
+                  "options": [
+                    "Computer that provides services",
+                    "Client computer",
+                    "Personal computer",
+                    "Mobile phone"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Computer that provides services."
+                  ]
+                },
+                {
+                  "question": "What is a client?",
+                  "correctAnswer": "Computer that uses services",
+                  "options": [
+                    "Computer that uses services",
+                    "Server computer",
+                    "Website",
+                    "Email"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Computer that uses services."
+                  ]
+                },
+                {
+                  "question": "What is cloud computing?",
+                  "correctAnswer": "Storing data on internet",
+                  "options": [
+                    "Storing data on internet",
+                    "Storing data on computer",
+                    "Deleting data",
+                    "Creating data"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Storing data on internet."
+                  ]
+                },
+                {
+                  "question": "What is social media?",
+                  "correctAnswer": "Online platforms to connect",
+                  "options": [
+                    "Online platforms to connect",
+                    "Hardware",
+                    "Software",
+                    "Operating system"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Online platforms to connect."
+                  ]
+                },
+                {
+                  "question": "Which is a social media platform?",
+                  "correctAnswer": "Facebook",
+                  "options": [
+                    "Facebook",
+                    "MS Word",
+                    "Windows",
+                    "Calculator"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Facebook."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What is a blog?",
+                  "correctAnswer": "Online journal",
+                  "options": [
+                    "Online journal",
+                    "Hardware",
+                    "Software",
+                    "Operating system"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Online journal."
+                  ]
+                },
+                {
+                  "question": "What is e-commerce?",
+                  "correctAnswer": "Online shopping",
+                  "options": [
+                    "Online shopping",
+                    "Offline shopping",
+                    "Hardware",
+                    "Software"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Online shopping."
+                  ]
+                },
+                {
+                  "question": "What is online banking?",
+                  "correctAnswer": "Banking through internet",
+                  "options": [
+                    "Banking through internet",
+                    "Banking at branch",
+                    "Hardware",
+                    "Software"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Banking through internet."
+                  ]
+                },
+                {
+                  "question": "What is video conferencing?",
+                  "correctAnswer": "Video call meeting",
+                  "options": [
+                    "Video call meeting",
+                    "Audio call",
+                    "Email",
+                    "Chat"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Video call meeting."
+                  ]
+                },
+                {
+                  "question": "What is a firewall?",
+                  "correctAnswer": "Security system",
+                  "options": [
+                    "Security system",
+                    "Hardware",
+                    "Operating system",
+                    "Game"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Security system."
+                  ]
+                },
+                {
+                  "question": "What is phishing?",
+                  "correctAnswer": "Fake emails to steal information",
+                  "options": [
+                    "Fake emails to steal information",
+                    "Good emails",
+                    "Hardware",
+                    "Software"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Fake emails to steal information."
+                  ]
+                },
+                {
+                  "question": "What is malware?",
+                  "correctAnswer": "Malicious software",
+                  "options": [
+                    "Malicious software",
+                    "Good software",
+                    "Hardware",
+                    "Operating system"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Malicious software."
+                  ]
+                },
+                {
+                  "question": "What is a cookie?",
+                  "correctAnswer": "Small data file",
+                  "options": [
+                    "Small data file",
+                    "Hardware",
+                    "Software",
+                    "Operating system"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Small data file."
+                  ]
+                },
+                {
+                  "question": "What is bandwidth?",
+                  "correctAnswer": "Data transfer speed",
+                  "options": [
+                    "Data transfer speed",
+                    "Storage capacity",
+                    "Processing speed",
+                    "Memory size"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Data transfer speed."
+                  ]
+                },
+                {
+                  "question": "What is a router?",
+                  "correctAnswer": "Device to connect networks",
+                  "options": [
+                    "Device to connect networks",
+                    "Storage device",
+                    "Input device",
+                    "Output device"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Device to connect networks."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "What is the full form of ISP?",
+                  "correctAnswer": "Internet Service Provider",
+                  "options": [
+                    "Internet Service Provider",
+                    "Internet System Provider",
+                    "Internal Service Provider",
+                    "Internal System Provider"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'ISP' stands for.",
+                    "'ISP' is a common computer/technology abbreviation.",
+                    "The full form of ISP is: Internet Service Provider."
+                  ]
+                },
+                {
+                  "question": "What is the full form of LAN?",
+                  "correctAnswer": "Local Area Network",
+                  "options": [
+                    "Local Area Network",
+                    "Large Area Network",
+                    "Long Area Network",
+                    "Limited Area Network"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'LAN' stands for.",
+                    "'LAN' is a common computer/technology abbreviation.",
+                    "The full form of LAN is: Local Area Network."
+                  ]
+                },
+                {
+                  "question": "What is the full form of WAN?",
+                  "correctAnswer": "Wide Area Network",
+                  "options": [
+                    "Wide Area Network",
+                    "World Area Network",
+                    "Wireless Area Network",
+                    "Web Area Network"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'WAN' stands for.",
+                    "'WAN' is a common computer/technology abbreviation.",
+                    "The full form of WAN is: Wide Area Network."
+                  ]
+                },
+                {
+                  "question": "What is the full form of MAN?",
+                  "correctAnswer": "Metropolitan Area Network",
+                  "options": [
+                    "Metropolitan Area Network",
+                    "Main Area Network",
+                    "Major Area Network",
+                    "Multiple Area Network"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'MAN' stands for.",
+                    "'MAN' is a common computer/technology abbreviation.",
+                    "The full form of MAN is: Metropolitan Area Network."
+                  ]
+                },
+                {
+                  "question": "What is the full form of VPN?",
+                  "correctAnswer": "Virtual Private Network",
+                  "options": [
+                    "Virtual Private Network",
+                    "Virtual Public Network",
+                    "Visual Private Network",
+                    "Visual Public Network"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'VPN' stands for.",
+                    "'VPN' is a common computer/technology abbreviation.",
+                    "The full form of VPN is: Virtual Private Network."
+                  ]
+                },
+                {
+                  "question": "What is the full form of FTP?",
+                  "correctAnswer": "File Transfer Protocol",
+                  "options": [
+                    "File Transfer Protocol",
+                    "Fast Transfer Protocol",
+                    "File Transmission Protocol",
+                    "Fast Transmission Protocol"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'FTP' stands for.",
+                    "'FTP' is a common computer/technology abbreviation.",
+                    "The full form of FTP is: File Transfer Protocol."
+                  ]
+                },
+                {
+                  "question": "What is the full form of DNS?",
+                  "correctAnswer": "Domain Name System",
+                  "options": [
+                    "Domain Name System",
+                    "Domain Network System",
+                    "Data Name System",
+                    "Data Network System"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'DNS' stands for.",
+                    "'DNS' is a common computer/technology abbreviation.",
+                    "The full form of DNS is: Domain Name System."
+                  ]
+                },
+                {
+                  "question": "What is the full form of HTML?",
+                  "correctAnswer": "HyperText Markup Language",
+                  "options": [
+                    "HyperText Markup Language",
+                    "HyperText Machine Language",
+                    "HighText Markup Language",
+                    "HighText Machine Language"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'HTML' stands for.",
+                    "'HTML' is a common computer/technology abbreviation.",
+                    "The full form of HTML is: HyperText Markup Language."
+                  ]
+                },
+                {
+                  "question": "What is the full form of CSS?",
+                  "correctAnswer": "Cascading Style Sheets",
+                  "options": [
+                    "Cascading Style Sheets",
+                    "Computer Style Sheets",
+                    "Cascading System Sheets",
+                    "Computer System Sheets"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'CSS' stands for.",
+                    "'CSS' is a common computer/technology abbreviation.",
+                    "The full form of CSS is: Cascading Style Sheets."
+                  ]
+                },
+                {
+                  "question": "What is the full form of XML?",
+                  "correctAnswer": "Extensible Markup Language",
+                  "options": [
+                    "Extensible Markup Language",
+                    "Extended Markup Language",
+                    "Extensible Machine Language",
+                    "Extended Machine Language"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'XML' stands for.",
+                    "'XML' is a common computer/technology abbreviation.",
+                    "The full form of XML is: Extensible Markup Language."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What is the full form of SQL?",
+                  "correctAnswer": "Structured Query Language",
+                  "options": [
+                    "Structured Query Language",
+                    "Standard Query Language",
+                    "Structured Question Language",
+                    "Standard Question Language"
+                  ],
+                  "hints": [
+                    "Think about what each letter in 'SQL' stands for.",
+                    "'SQL' is a common computer/technology abbreviation.",
+                    "The full form of SQL is: Structured Query Language."
+                  ]
+                },
+                {
+                  "question": "What is encryption?",
+                  "correctAnswer": "Converting data to secret code",
+                  "options": [
+                    "Converting data to secret code",
+                    "Deleting data",
+                    "Copying data",
+                    "Moving data"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Converting data to secret code."
+                  ]
+                },
+                {
+                  "question": "What is decryption?",
+                  "correctAnswer": "Converting secret code to data",
+                  "options": [
+                    "Converting secret code to data",
+                    "Deleting data",
+                    "Copying data",
+                    "Moving data"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Converting secret code to data."
+                  ]
+                },
+                {
+                  "question": "What is two-factor authentication?",
+                  "correctAnswer": "Two-step verification",
+                  "options": [
+                    "Two-step verification",
+                    "One-step verification",
+                    "Three-step verification",
+                    "No verification"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Two-step verification."
+                  ]
+                },
+                {
+                  "question": "What is a captcha?",
+                  "correctAnswer": "Test to verify human",
+                  "options": [
+                    "Test to verify human",
+                    "Password",
+                    "Username",
+                    "Email"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Test to verify human."
+                  ]
+                },
+                {
+                  "question": "What is IoT?",
+                  "correctAnswer": "Internet of Things",
+                  "options": [
+                    "Internet of Things",
+                    "Internet of Technology",
+                    "Internal of Things",
+                    "Internal of Technology"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Internet of Things."
+                  ]
+                },
+                {
+                  "question": "What is AI?",
+                  "correctAnswer": "Artificial Intelligence",
+                  "options": [
+                    "Artificial Intelligence",
+                    "Automatic Intelligence",
+                    "Advanced Intelligence",
+                    "Applied Intelligence"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Artificial Intelligence."
+                  ]
+                },
+                {
+                  "question": "What is machine learning?",
+                  "correctAnswer": "Computer learning from data",
+                  "options": [
+                    "Computer learning from data",
+                    "Human learning",
+                    "Machine manufacturing",
+                    "Computer hardware"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Computer learning from data."
+                  ]
+                },
+                {
+                  "question": "What is big data?",
+                  "correctAnswer": "Large amount of data",
+                  "options": [
+                    "Large amount of data",
+                    "Small amount of data",
+                    "No data",
+                    "Medium data"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Large amount of data."
+                  ]
+                },
+                {
+                  "question": "What is blockchain?",
+                  "correctAnswer": "Distributed ledger technology",
+                  "options": [
+                    "Distributed ledger technology",
+                    "Single database",
+                    "Hardware",
+                    "Software"
+                  ],
+                  "hints": [
+                    "Think about what you know about computers and technology.",
+                    "Consider the function or purpose of what is being asked.",
+                    "The answer is Distributed ledger technology."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

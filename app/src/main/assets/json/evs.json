@@ -1,0 +1,2873 @@
+{
+  "subject": "Environmental Studies",
+  "chapters": [
+    {
+      "chapterId": "evs_plants",
+      "chapterName": "Plants and Animals",
+      "chapterNumber": 1,
+      "icon": "🌱",
+      "subtitle": "Living things, habitats, food chains",
+      "colorHex": "0xFF059669",
+      "backgroundColorHex": "0xFFD1FAE5",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "What do plants need to make food?",
+                  "correctAnswer": "Sunlight, water, air",
+                  "options": [
+                    "Sunlight, water, air",
+                    "Only water",
+                    "Only sunlight",
+                    "Only soil"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Sunlight, water, air."
+                  ]
+                },
+                {
+                  "question": "Which part of plant takes in water?",
+                  "correctAnswer": "Roots",
+                  "options": [
+                    "Roots",
+                    "Leaves",
+                    "Stem",
+                    "Flowers"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Roots."
+                  ]
+                },
+                {
+                  "question": "What is the process by which plants make food?",
+                  "correctAnswer": "Photosynthesis",
+                  "options": [
+                    "Photosynthesis",
+                    "Respiration",
+                    "Digestion",
+                    "Absorption"
+                  ],
+                  "hints": [
+                    "Plants make their own food using sunlight, water, and carbon dioxide.",
+                    "The green pigment chlorophyll in leaves captures sunlight.",
+                    "The process is called Photosynthesis."
+                  ]
+                },
+                {
+                  "question": "Which animal gives us milk?",
+                  "correctAnswer": "Cow",
+                  "options": [
+                    "Cow",
+                    "Hen",
+                    "Goat",
+                    "Both Cow and Goat"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Cow."
+                  ]
+                },
+                {
+                  "question": "What do we call animals that eat only plants?",
+                  "correctAnswer": "Herbivores",
+                  "options": [
+                    "Herbivores",
+                    "Carnivores",
+                    "Omnivores",
+                    "Insectivores"
+                  ],
+                  "hints": [
+                    "Think about what the animal eats.",
+                    "Herbivores eat plants, carnivores eat animals, omnivores eat both.",
+                    "The answer is Herbivores."
+                  ]
+                },
+                {
+                  "question": "Which bird cannot fly?",
+                  "correctAnswer": "Ostrich",
+                  "options": [
+                    "Ostrich",
+                    "Sparrow",
+                    "Parrot",
+                    "Crow"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Ostrich."
+                  ]
+                },
+                {
+                  "question": "What do we call animals that eat other animals?",
+                  "correctAnswer": "Carnivores",
+                  "options": [
+                    "Carnivores",
+                    "Herbivores",
+                    "Omnivores",
+                    "Vegetarians"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Carnivores."
+                  ]
+                },
+                {
+                  "question": "Which part of plant makes food?",
+                  "correctAnswer": "Leaves",
+                  "options": [
+                    "Leaves",
+                    "Roots",
+                    "Stem",
+                    "Flowers"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Leaves."
+                  ]
+                },
+                {
+                  "question": "What do we call baby frog?",
+                  "correctAnswer": "Tadpole",
+                  "options": [
+                    "Tadpole",
+                    "Calf",
+                    "Kitten",
+                    "Puppy"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Tadpole."
+                  ]
+                },
+                {
+                  "question": "Which animal is known as 'Ship of the Desert'?",
+                  "correctAnswer": "Camel",
+                  "options": [
+                    "Camel",
+                    "Horse",
+                    "Elephant",
+                    "Donkey"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Camel."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What do we call animals that eat both plants and animals?",
+                  "correctAnswer": "Omnivores",
+                  "options": [
+                    "Omnivores",
+                    "Herbivores",
+                    "Carnivores",
+                    "Insectivores"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Omnivores."
+                  ]
+                },
+                {
+                  "question": "Which is the largest land animal?",
+                  "correctAnswer": "Elephant",
+                  "options": [
+                    "Elephant",
+                    "Giraffe",
+                    "Rhinoceros",
+                    "Hippopotamus"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Elephant."
+                  ]
+                },
+                {
+                  "question": "What color is chlorophyll?",
+                  "correctAnswer": "Green",
+                  "options": [
+                    "Green",
+                    "Yellow",
+                    "Red",
+                    "Blue"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Green."
+                  ]
+                },
+                {
+                  "question": "Which animal is known as 'King of Jungle'?",
+                  "correctAnswer": "Lion",
+                  "options": [
+                    "Lion",
+                    "Tiger",
+                    "Elephant",
+                    "Bear"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Lion."
+                  ]
+                },
+                {
+                  "question": "What do we call the home of a bird?",
+                  "correctAnswer": "Nest",
+                  "options": [
+                    "Nest",
+                    "Den",
+                    "Burrow",
+                    "Hive"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Nest."
+                  ]
+                },
+                {
+                  "question": "Which is the fastest land animal?",
+                  "correctAnswer": "Cheetah",
+                  "options": [
+                    "Cheetah",
+                    "Lion",
+                    "Horse",
+                    "Deer"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Cheetah."
+                  ]
+                },
+                {
+                  "question": "What do we call baby cat?",
+                  "correctAnswer": "Kitten",
+                  "options": [
+                    "Kitten",
+                    "Puppy",
+                    "Calf",
+                    "Cub"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Kitten."
+                  ]
+                },
+                {
+                  "question": "Which part of plant holds it in the ground?",
+                  "correctAnswer": "Roots",
+                  "options": [
+                    "Roots",
+                    "Stem",
+                    "Leaves",
+                    "Flowers"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Roots."
+                  ]
+                },
+                {
+                  "question": "What do we call baby dog?",
+                  "correctAnswer": "Puppy",
+                  "options": [
+                    "Puppy",
+                    "Kitten",
+                    "Calf",
+                    "Cub"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Puppy."
+                  ]
+                },
+                {
+                  "question": "Which is the tallest animal?",
+                  "correctAnswer": "Giraffe",
+                  "options": [
+                    "Giraffe",
+                    "Elephant",
+                    "Camel",
+                    "Horse"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Giraffe."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "INTERMEDIATE",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "What is the main source of energy for plants?",
+                  "correctAnswer": "Sun",
+                  "options": [
+                    "Sun",
+                    "Water",
+                    "Soil",
+                    "Air"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Sun."
+                  ]
+                },
+                {
+                  "question": "Which gas do plants release during photosynthesis?",
+                  "correctAnswer": "Oxygen",
+                  "options": [
+                    "Oxygen",
+                    "Carbon dioxide",
+                    "Nitrogen",
+                    "Hydrogen"
+                  ],
+                  "hints": [
+                    "Plants make their own food using sunlight, water, and carbon dioxide.",
+                    "The green pigment chlorophyll in leaves captures sunlight.",
+                    "The process is called Oxygen."
+                  ]
+                },
+                {
+                  "question": "What do we call animals that live in water?",
+                  "correctAnswer": "Aquatic animals",
+                  "options": [
+                    "Aquatic animals",
+                    "Terrestrial animals",
+                    "Aerial animals",
+                    "Amphibians"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Aquatic animals."
+                  ]
+                },
+                {
+                  "question": "Which is the largest mammal?",
+                  "correctAnswer": "Blue whale",
+                  "options": [
+                    "Blue whale",
+                    "Elephant",
+                    "Giraffe",
+                    "Hippopotamus"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Blue whale."
+                  ]
+                },
+                {
+                  "question": "What do we call animals that live both on land and water?",
+                  "correctAnswer": "Amphibians",
+                  "options": [
+                    "Amphibians",
+                    "Reptiles",
+                    "Mammals",
+                    "Birds"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Amphibians."
+                  ]
+                },
+                {
+                  "question": "Which part of plant reproduces?",
+                  "correctAnswer": "Flower",
+                  "options": [
+                    "Flower",
+                    "Leaf",
+                    "Root",
+                    "Stem"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Flower."
+                  ]
+                },
+                {
+                  "question": "What do we call the process of shedding skin in snakes?",
+                  "correctAnswer": "Moulting",
+                  "options": [
+                    "Moulting",
+                    "Hibernation",
+                    "Migration",
+                    "Camouflage"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Moulting."
+                  ]
+                },
+                {
+                  "question": "Which gas do plants take in during photosynthesis?",
+                  "correctAnswer": "Carbon dioxide",
+                  "options": [
+                    "Carbon dioxide",
+                    "Oxygen",
+                    "Nitrogen",
+                    "Hydrogen"
+                  ],
+                  "hints": [
+                    "Plants make their own food using sunlight, water, and carbon dioxide.",
+                    "The green pigment chlorophyll in leaves captures sunlight.",
+                    "The process is called Carbon dioxide."
+                  ]
+                },
+                {
+                  "question": "What do we call animals with backbone?",
+                  "correctAnswer": "Vertebrates",
+                  "options": [
+                    "Vertebrates",
+                    "Invertebrates",
+                    "Mammals",
+                    "Reptiles"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Vertebrates."
+                  ]
+                },
+                {
+                  "question": "Which is the smallest bird?",
+                  "correctAnswer": "Hummingbird",
+                  "options": [
+                    "Hummingbird",
+                    "Sparrow",
+                    "Parrot",
+                    "Crow"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Hummingbird."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What do we call the green pigment in plants?",
+                  "correctAnswer": "Chlorophyll",
+                  "options": [
+                    "Chlorophyll",
+                    "Hemoglobin",
+                    "Melanin",
+                    "Carotene"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Chlorophyll."
+                  ]
+                },
+                {
+                  "question": "Which animal can change its color?",
+                  "correctAnswer": "Chameleon",
+                  "options": [
+                    "Chameleon",
+                    "Lizard",
+                    "Snake",
+                    "Frog"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Chameleon."
+                  ]
+                },
+                {
+                  "question": "What do we call plants that grow in deserts?",
+                  "correctAnswer": "Xerophytes",
+                  "options": [
+                    "Xerophytes",
+                    "Hydrophytes",
+                    "Mesophytes",
+                    "Epiphytes"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Xerophytes."
+                  ]
+                },
+                {
+                  "question": "Which is the only mammal that can fly?",
+                  "correctAnswer": "Bat",
+                  "options": [
+                    "Bat",
+                    "Flying squirrel",
+                    "Bird",
+                    "Butterfly"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Bat."
+                  ]
+                },
+                {
+                  "question": "What do we call the process of seed germination?",
+                  "correctAnswer": "Sprouting",
+                  "options": [
+                    "Sprouting",
+                    "Flowering",
+                    "Pollination",
+                    "Fertilization"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Sprouting."
+                  ]
+                },
+                {
+                  "question": "Which animal has the longest lifespan?",
+                  "correctAnswer": "Tortoise",
+                  "options": [
+                    "Tortoise",
+                    "Elephant",
+                    "Whale",
+                    "Parrot"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Tortoise."
+                  ]
+                },
+                {
+                  "question": "What do we call plants that grow in water?",
+                  "correctAnswer": "Hydrophytes",
+                  "options": [
+                    "Hydrophytes",
+                    "Xerophytes",
+                    "Mesophytes",
+                    "Epiphytes"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Hydrophytes."
+                  ]
+                },
+                {
+                  "question": "Which is the largest bird?",
+                  "correctAnswer": "Ostrich",
+                  "options": [
+                    "Ostrich",
+                    "Eagle",
+                    "Albatross",
+                    "Condor"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Ostrich."
+                  ]
+                },
+                {
+                  "question": "What do we call the transfer of pollen?",
+                  "correctAnswer": "Pollination",
+                  "options": [
+                    "Pollination",
+                    "Fertilization",
+                    "Germination",
+                    "Photosynthesis"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Pollination."
+                  ]
+                },
+                {
+                  "question": "Which animal sleeps standing up?",
+                  "correctAnswer": "Horse",
+                  "options": [
+                    "Horse",
+                    "Cow",
+                    "Elephant",
+                    "All of these"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Horse."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "What is the scientific name of human?",
+                  "correctAnswer": "Homo sapiens",
+                  "options": [
+                    "Homo sapiens",
+                    "Homo erectus",
+                    "Homo habilis",
+                    "Homo neanderthalensis"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Homo sapiens."
+                  ]
+                },
+                {
+                  "question": "Which plant is known as 'Living Fossil'?",
+                  "correctAnswer": "Ginkgo",
+                  "options": [
+                    "Ginkgo",
+                    "Cycas",
+                    "Fern",
+                    "Moss"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Ginkgo."
+                  ]
+                },
+                {
+                  "question": "What do we call animals without backbone?",
+                  "correctAnswer": "Invertebrates",
+                  "options": [
+                    "Invertebrates",
+                    "Vertebrates",
+                    "Mammals",
+                    "Reptiles"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Invertebrates."
+                  ]
+                },
+                {
+                  "question": "Which is the largest flower in the world?",
+                  "correctAnswer": "Rafflesia",
+                  "options": [
+                    "Rafflesia",
+                    "Sunflower",
+                    "Lotus",
+                    "Rose"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Rafflesia."
+                  ]
+                },
+                {
+                  "question": "What do we call the study of birds?",
+                  "correctAnswer": "Ornithology",
+                  "options": [
+                    "Ornithology",
+                    "Zoology",
+                    "Botany",
+                    "Entomology"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Ornithology."
+                  ]
+                },
+                {
+                  "question": "Which plant is known as 'King of Fruits'?",
+                  "correctAnswer": "Mango",
+                  "options": [
+                    "Mango",
+                    "Apple",
+                    "Banana",
+                    "Orange"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Mango."
+                  ]
+                },
+                {
+                  "question": "What do we call the study of insects?",
+                  "correctAnswer": "Entomology",
+                  "options": [
+                    "Entomology",
+                    "Ornithology",
+                    "Zoology",
+                    "Botany"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Entomology."
+                  ]
+                },
+                {
+                  "question": "Which is the smallest mammal?",
+                  "correctAnswer": "Bumblebee bat",
+                  "options": [
+                    "Bumblebee bat",
+                    "Shrew",
+                    "Mouse",
+                    "Hamster"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Bumblebee bat."
+                  ]
+                },
+                {
+                  "question": "What do we call plants that complete life cycle in one year?",
+                  "correctAnswer": "Annuals",
+                  "options": [
+                    "Annuals",
+                    "Biennials",
+                    "Perennials",
+                    "Evergreens"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Annuals."
+                  ]
+                },
+                {
+                  "question": "Which animal has three hearts?",
+                  "correctAnswer": "Octopus",
+                  "options": [
+                    "Octopus",
+                    "Squid",
+                    "Cuttlefish",
+                    "All of these"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Octopus."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What is the scientific name of tiger?",
+                  "correctAnswer": "Panthera tigris",
+                  "options": [
+                    "Panthera tigris",
+                    "Panthera leo",
+                    "Felis catus",
+                    "Canis lupus"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Panthera tigris."
+                  ]
+                },
+                {
+                  "question": "Which plant is known as 'Queen of Flowers'?",
+                  "correctAnswer": "Rose",
+                  "options": [
+                    "Rose",
+                    "Lotus",
+                    "Lily",
+                    "Jasmine"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Rose."
+                  ]
+                },
+                {
+                  "question": "What do we call the study of plants?",
+                  "correctAnswer": "Botany",
+                  "options": [
+                    "Botany",
+                    "Zoology",
+                    "Biology",
+                    "Ecology"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Botany."
+                  ]
+                },
+                {
+                  "question": "Which is the fastest bird?",
+                  "correctAnswer": "Peregrine falcon",
+                  "options": [
+                    "Peregrine falcon",
+                    "Eagle",
+                    "Hawk",
+                    "Swift"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Peregrine falcon."
+                  ]
+                },
+                {
+                  "question": "What do we call plants that live for two years?",
+                  "correctAnswer": "Biennials",
+                  "options": [
+                    "Biennials",
+                    "Annuals",
+                    "Perennials",
+                    "Evergreens"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Biennials."
+                  ]
+                },
+                {
+                  "question": "Which animal has the longest neck?",
+                  "correctAnswer": "Giraffe",
+                  "options": [
+                    "Giraffe",
+                    "Ostrich",
+                    "Camel",
+                    "Llama"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Giraffe."
+                  ]
+                },
+                {
+                  "question": "What do we call the study of animals?",
+                  "correctAnswer": "Zoology",
+                  "options": [
+                    "Zoology",
+                    "Botany",
+                    "Biology",
+                    "Ecology"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Zoology."
+                  ]
+                },
+                {
+                  "question": "Which is the most intelligent animal?",
+                  "correctAnswer": "Dolphin",
+                  "options": [
+                    "Dolphin",
+                    "Chimpanzee",
+                    "Elephant",
+                    "Dog"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Dolphin."
+                  ]
+                },
+                {
+                  "question": "What do we call plants that live for many years?",
+                  "correctAnswer": "Perennials",
+                  "options": [
+                    "Perennials",
+                    "Annuals",
+                    "Biennials",
+                    "Evergreens"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Perennials."
+                  ]
+                },
+                {
+                  "question": "Which animal can survive without water the longest?",
+                  "correctAnswer": "Camel",
+                  "options": [
+                    "Camel",
+                    "Kangaroo rat",
+                    "Desert tortoise",
+                    "Giraffe"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Camel."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "evs_env",
+      "chapterName": "Our Environment",
+      "chapterNumber": 2,
+      "icon": "🌍",
+      "subtitle": "Air, water, soil, pollution",
+      "colorHex": "0xFF059669",
+      "backgroundColorHex": "0xFFD1FAE5",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "What do we breathe in?",
+                  "correctAnswer": "Air",
+                  "options": [
+                    "Air",
+                    "Water",
+                    "Food",
+                    "Soil"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Air."
+                  ]
+                },
+                {
+                  "question": "Which gas do we need to breathe?",
+                  "correctAnswer": "Oxygen",
+                  "options": [
+                    "Oxygen",
+                    "Carbon dioxide",
+                    "Nitrogen",
+                    "Hydrogen"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Oxygen."
+                  ]
+                },
+                {
+                  "question": "What is the main source of water?",
+                  "correctAnswer": "Rain",
+                  "options": [
+                    "Rain",
+                    "River",
+                    "Well",
+                    "Tap"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Rain."
+                  ]
+                },
+                {
+                  "question": "Which is a natural resource?",
+                  "correctAnswer": "Water",
+                  "options": [
+                    "Water",
+                    "Plastic",
+                    "Glass",
+                    "Paper"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Water."
+                  ]
+                },
+                {
+                  "question": "What should we do to save water?",
+                  "correctAnswer": "Turn off tap when not in use",
+                  "options": [
+                    "Turn off tap when not in use",
+                    "Keep tap running",
+                    "Waste water",
+                    "Use more water"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Turn off tap when not in use."
+                  ]
+                },
+                {
+                  "question": "Which is a renewable resource?",
+                  "correctAnswer": "Solar energy",
+                  "options": [
+                    "Solar energy",
+                    "Coal",
+                    "Petrol",
+                    "Natural gas"
+                  ],
+                  "hints": [
+                    "Renewable resources can be replenished naturally.",
+                    "Solar, wind, and water are renewable. Coal and petrol are not.",
+                    "The answer is Solar energy."
+                  ]
+                },
+                {
+                  "question": "What causes air pollution?",
+                  "correctAnswer": "Smoke from vehicles",
+                  "options": [
+                    "Smoke from vehicles",
+                    "Trees",
+                    "Rain",
+                    "Wind"
+                  ],
+                  "hints": [
+                    "Think about what harms the air, water, or soil.",
+                    "Renewable: solar, wind. Non-renewable: coal, petrol.",
+                    "The answer is Smoke from vehicles."
+                  ]
+                },
+                {
+                  "question": "Which is good for environment?",
+                  "correctAnswer": "Planting trees",
+                  "options": [
+                    "Planting trees",
+                    "Cutting trees",
+                    "Burning plastic",
+                    "Wasting water"
+                  ],
+                  "hints": [
+                    "Think about what harms the air, water, or soil.",
+                    "Renewable: solar, wind. Non-renewable: coal, petrol.",
+                    "The answer is Planting trees."
+                  ]
+                },
+                {
+                  "question": "What should we do with waste?",
+                  "correctAnswer": "Throw in dustbin",
+                  "options": [
+                    "Throw in dustbin",
+                    "Throw on road",
+                    "Burn it",
+                    "Leave it anywhere"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Throw in dustbin."
+                  ]
+                },
+                {
+                  "question": "Which is a non-renewable resource?",
+                  "correctAnswer": "Coal",
+                  "options": [
+                    "Coal",
+                    "Wind",
+                    "Water",
+                    "Sunlight"
+                  ],
+                  "hints": [
+                    "Renewable resources can be replenished naturally.",
+                    "Solar, wind, and water are renewable. Coal and petrol are not.",
+                    "The answer is Coal."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What is the main cause of water pollution?",
+                  "correctAnswer": "Throwing garbage in water",
+                  "options": [
+                    "Throwing garbage in water",
+                    "Rain",
+                    "Fish",
+                    "Boats"
+                  ],
+                  "hints": [
+                    "Think about what harms the air, water, or soil.",
+                    "Renewable: solar, wind. Non-renewable: coal, petrol.",
+                    "The answer is Throwing garbage in water."
+                  ]
+                },
+                {
+                  "question": "Which gas do plants give out?",
+                  "correctAnswer": "Oxygen",
+                  "options": [
+                    "Oxygen",
+                    "Carbon dioxide",
+                    "Nitrogen",
+                    "Hydrogen"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Oxygen."
+                  ]
+                },
+                {
+                  "question": "What is the three R's of environment?",
+                  "correctAnswer": "Reduce, Reuse, Recycle",
+                  "options": [
+                    "Reduce, Reuse, Recycle",
+                    "Run, Rest, Relax",
+                    "Read, Write, Remember",
+                    "Rain, River, Road"
+                  ],
+                  "hints": [
+                    "Think about what harms the air, water, or soil.",
+                    "Renewable: solar, wind. Non-renewable: coal, petrol.",
+                    "The answer is Reduce, Reuse, Recycle."
+                  ]
+                },
+                {
+                  "question": "Which is biodegradable waste?",
+                  "correctAnswer": "Fruit peels",
+                  "options": [
+                    "Fruit peels",
+                    "Plastic bag",
+                    "Glass bottle",
+                    "Metal can"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Fruit peels."
+                  ]
+                },
+                {
+                  "question": "What should we use instead of plastic bags?",
+                  "correctAnswer": "Cloth bags",
+                  "options": [
+                    "Cloth bags",
+                    "More plastic bags",
+                    "Paper bags",
+                    "Both cloth and paper bags"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Cloth bags."
+                  ]
+                },
+                {
+                  "question": "Which day is celebrated as World Environment Day?",
+                  "correctAnswer": "June 5",
+                  "options": [
+                    "June 5",
+                    "April 22",
+                    "March 21",
+                    "May 1"
+                  ],
+                  "hints": [
+                    "Think about what harms the air, water, or soil.",
+                    "Renewable: solar, wind. Non-renewable: coal, petrol.",
+                    "The answer is June 5."
+                  ]
+                },
+                {
+                  "question": "What causes soil pollution?",
+                  "correctAnswer": "Throwing garbage on land",
+                  "options": [
+                    "Throwing garbage on land",
+                    "Planting trees",
+                    "Rain",
+                    "Wind"
+                  ],
+                  "hints": [
+                    "Think about what harms the air, water, or soil.",
+                    "Renewable: solar, wind. Non-renewable: coal, petrol.",
+                    "The answer is Throwing garbage on land."
+                  ]
+                },
+                {
+                  "question": "Which is a clean source of energy?",
+                  "correctAnswer": "Solar energy",
+                  "options": [
+                    "Solar energy",
+                    "Coal",
+                    "Petrol",
+                    "Diesel"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Solar energy."
+                  ]
+                },
+                {
+                  "question": "What should we do to reduce air pollution?",
+                  "correctAnswer": "Use bicycle",
+                  "options": [
+                    "Use bicycle",
+                    "Use more cars",
+                    "Burn garbage",
+                    "Cut trees"
+                  ],
+                  "hints": [
+                    "Think about what harms the air, water, or soil.",
+                    "Renewable: solar, wind. Non-renewable: coal, petrol.",
+                    "The answer is Use bicycle."
+                  ]
+                },
+                {
+                  "question": "Which is non-biodegradable waste?",
+                  "correctAnswer": "Plastic",
+                  "options": [
+                    "Plastic",
+                    "Paper",
+                    "Food waste",
+                    "Leaves"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Plastic."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "INTERMEDIATE",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "What is the percentage of oxygen in air?",
+                  "correctAnswer": "21%",
+                  "options": [
+                    "21%",
+                    "78%",
+                    "1%",
+                    "50%"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is 21%."
+                  ]
+                },
+                {
+                  "question": "What is the percentage of nitrogen in air?",
+                  "correctAnswer": "78%",
+                  "options": [
+                    "78%",
+                    "21%",
+                    "1%",
+                    "50%"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is 78%."
+                  ]
+                },
+                {
+                  "question": "What is the ozone layer?",
+                  "correctAnswer": "Protective layer in atmosphere",
+                  "options": [
+                    "Protective layer in atmosphere",
+                    "Layer of water",
+                    "Layer of soil",
+                    "Layer of rocks"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Protective layer in atmosphere."
+                  ]
+                },
+                {
+                  "question": "What causes global warming?",
+                  "correctAnswer": "Greenhouse gases",
+                  "options": [
+                    "Greenhouse gases",
+                    "Trees",
+                    "Rain",
+                    "Wind"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Greenhouse gases."
+                  ]
+                },
+                {
+                  "question": "What is acid rain?",
+                  "correctAnswer": "Rain with harmful chemicals",
+                  "options": [
+                    "Rain with harmful chemicals",
+                    "Normal rain",
+                    "Heavy rain",
+                    "Light rain"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Rain with harmful chemicals."
+                  ]
+                },
+                {
+                  "question": "What is the main greenhouse gas?",
+                  "correctAnswer": "Carbon dioxide",
+                  "options": [
+                    "Carbon dioxide",
+                    "Oxygen",
+                    "Nitrogen",
+                    "Hydrogen"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Carbon dioxide."
+                  ]
+                },
+                {
+                  "question": "What is deforestation?",
+                  "correctAnswer": "Cutting down forests",
+                  "options": [
+                    "Cutting down forests",
+                    "Planting trees",
+                    "Growing forests",
+                    "Protecting forests"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Cutting down forests."
+                  ]
+                },
+                {
+                  "question": "What is the water cycle?",
+                  "correctAnswer": "Continuous movement of water",
+                  "options": [
+                    "Continuous movement of water",
+                    "Water storage",
+                    "Water pollution",
+                    "Water treatment"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Continuous movement of water."
+                  ]
+                },
+                {
+                  "question": "What is composting?",
+                  "correctAnswer": "Converting waste to manure",
+                  "options": [
+                    "Converting waste to manure",
+                    "Burning waste",
+                    "Throwing waste",
+                    "Burying waste"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Converting waste to manure."
+                  ]
+                },
+                {
+                  "question": "What is the main cause of deforestation?",
+                  "correctAnswer": "Human activities",
+                  "options": [
+                    "Human activities",
+                    "Natural disasters",
+                    "Animals",
+                    "Rain"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Human activities."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What is the greenhouse effect?",
+                  "correctAnswer": "Trapping of heat in atmosphere",
+                  "options": [
+                    "Trapping of heat in atmosphere",
+                    "Cooling of Earth",
+                    "Rain formation",
+                    "Wind formation"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Trapping of heat in atmosphere."
+                  ]
+                },
+                {
+                  "question": "What is biodiversity?",
+                  "correctAnswer": "Variety of life on Earth",
+                  "options": [
+                    "Variety of life on Earth",
+                    "Only plants",
+                    "Only animals",
+                    "Only humans"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Variety of life on Earth."
+                  ]
+                },
+                {
+                  "question": "What is conservation?",
+                  "correctAnswer": "Protection of natural resources",
+                  "options": [
+                    "Protection of natural resources",
+                    "Wasting resources",
+                    "Destroying resources",
+                    "Ignoring resources"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Protection of natural resources."
+                  ]
+                },
+                {
+                  "question": "What is the main source of air pollution in cities?",
+                  "correctAnswer": "Vehicles",
+                  "options": [
+                    "Vehicles",
+                    "Trees",
+                    "Rain",
+                    "Birds"
+                  ],
+                  "hints": [
+                    "Think about what harms the air, water, or soil.",
+                    "Renewable: solar, wind. Non-renewable: coal, petrol.",
+                    "The answer is Vehicles."
+                  ]
+                },
+                {
+                  "question": "What is renewable energy?",
+                  "correctAnswer": "Energy that can be replenished",
+                  "options": [
+                    "Energy that can be replenished",
+                    "Energy that runs out",
+                    "Only solar energy",
+                    "Only wind energy"
+                  ],
+                  "hints": [
+                    "Renewable resources can be replenished naturally.",
+                    "Solar, wind, and water are renewable. Coal and petrol are not.",
+                    "The answer is Energy that can be replenished."
+                  ]
+                },
+                {
+                  "question": "What is the main cause of water scarcity?",
+                  "correctAnswer": "Overuse and pollution",
+                  "options": [
+                    "Overuse and pollution",
+                    "Too much rain",
+                    "Too many rivers",
+                    "Too many lakes"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Overuse and pollution."
+                  ]
+                },
+                {
+                  "question": "What is organic farming?",
+                  "correctAnswer": "Farming without chemicals",
+                  "options": [
+                    "Farming without chemicals",
+                    "Farming with chemicals",
+                    "Only growing vegetables",
+                    "Only growing fruits"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Farming without chemicals."
+                  ]
+                },
+                {
+                  "question": "What is the main effect of deforestation?",
+                  "correctAnswer": "Loss of habitat",
+                  "options": [
+                    "Loss of habitat",
+                    "More rain",
+                    "Cooler climate",
+                    "More oxygen"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Loss of habitat."
+                  ]
+                },
+                {
+                  "question": "What is sustainable development?",
+                  "correctAnswer": "Development without harming environment",
+                  "options": [
+                    "Development without harming environment",
+                    "Fast development",
+                    "Only economic growth",
+                    "Ignoring environment"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Development without harming environment."
+                  ]
+                },
+                {
+                  "question": "What is the main cause of soil erosion?",
+                  "correctAnswer": "Deforestation",
+                  "options": [
+                    "Deforestation",
+                    "Planting trees",
+                    "Rain",
+                    "Wind"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Deforestation."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "What is the Kyoto Protocol?",
+                  "correctAnswer": "Agreement to reduce greenhouse gases",
+                  "options": [
+                    "Agreement to reduce greenhouse gases",
+                    "Water treaty",
+                    "Forest protection law",
+                    "Wildlife protection act"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Agreement to reduce greenhouse gases."
+                  ]
+                },
+                {
+                  "question": "What is eutrophication?",
+                  "correctAnswer": "Excess nutrients in water",
+                  "options": [
+                    "Excess nutrients in water",
+                    "Water shortage",
+                    "Water purification",
+                    "Water storage"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Excess nutrients in water."
+                  ]
+                },
+                {
+                  "question": "What is the Paris Agreement?",
+                  "correctAnswer": "Climate change agreement",
+                  "options": [
+                    "Climate change agreement",
+                    "Trade agreement",
+                    "Peace treaty",
+                    "Cultural exchange"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Climate change agreement."
+                  ]
+                },
+                {
+                  "question": "What is biomagnification?",
+                  "correctAnswer": "Increase of toxins in food chain",
+                  "options": [
+                    "Increase of toxins in food chain",
+                    "Decrease of toxins",
+                    "Food production",
+                    "Food storage"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Increase of toxins in food chain."
+                  ]
+                },
+                {
+                  "question": "What is the Montreal Protocol?",
+                  "correctAnswer": "Agreement to protect ozone layer",
+                  "options": [
+                    "Agreement to protect ozone layer",
+                    "Water treaty",
+                    "Forest protection",
+                    "Wildlife protection"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Agreement to protect ozone layer."
+                  ]
+                },
+                {
+                  "question": "What is carbon footprint?",
+                  "correctAnswer": "Amount of CO2 emissions",
+                  "options": [
+                    "Amount of CO2 emissions",
+                    "Foot size",
+                    "Walking distance",
+                    "Carbon storage"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Amount of CO2 emissions."
+                  ]
+                },
+                {
+                  "question": "What is afforestation?",
+                  "correctAnswer": "Planting trees in new areas",
+                  "options": [
+                    "Planting trees in new areas",
+                    "Cutting trees",
+                    "Burning forests",
+                    "Protecting existing forests"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Planting trees in new areas."
+                  ]
+                },
+                {
+                  "question": "What is the main cause of ozone depletion?",
+                  "correctAnswer": "CFCs",
+                  "options": [
+                    "CFCs",
+                    "Oxygen",
+                    "Nitrogen",
+                    "Water vapor"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is CFCs."
+                  ]
+                },
+                {
+                  "question": "What is ecological footprint?",
+                  "correctAnswer": "Impact on environment",
+                  "options": [
+                    "Impact on environment",
+                    "Foot size",
+                    "Walking distance",
+                    "Shoe size"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Impact on environment."
+                  ]
+                },
+                {
+                  "question": "What is the main effect of global warming?",
+                  "correctAnswer": "Rising sea levels",
+                  "options": [
+                    "Rising sea levels",
+                    "Falling sea levels",
+                    "More forests",
+                    "Less pollution"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Rising sea levels."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What is the main cause of coral bleaching?",
+                  "correctAnswer": "Rising ocean temperature",
+                  "options": [
+                    "Rising ocean temperature",
+                    "Too much oxygen",
+                    "Too many fish",
+                    "Clean water"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Rising ocean temperature."
+                  ]
+                },
+                {
+                  "question": "What is the main component of smog?",
+                  "correctAnswer": "Particulate matter",
+                  "options": [
+                    "Particulate matter",
+                    "Oxygen",
+                    "Nitrogen",
+                    "Water vapor"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Particulate matter."
+                  ]
+                },
+                {
+                  "question": "What is the main cause of desertification?",
+                  "correctAnswer": "Overgrazing and deforestation",
+                  "options": [
+                    "Overgrazing and deforestation",
+                    "Too much rain",
+                    "Planting trees",
+                    "Conservation"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Overgrazing and deforestation."
+                  ]
+                },
+                {
+                  "question": "What is the main effect of acid rain?",
+                  "correctAnswer": "Damage to plants and buildings",
+                  "options": [
+                    "Damage to plants and buildings",
+                    "Helps plants grow",
+                    "Cleans buildings",
+                    "Purifies water"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Damage to plants and buildings."
+                  ]
+                },
+                {
+                  "question": "What is the main source of methane?",
+                  "correctAnswer": "Livestock and wetlands",
+                  "options": [
+                    "Livestock and wetlands",
+                    "Cars",
+                    "Factories",
+                    "Trees"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Livestock and wetlands."
+                  ]
+                },
+                {
+                  "question": "What is the main cause of ocean acidification?",
+                  "correctAnswer": "Absorption of CO2",
+                  "options": [
+                    "Absorption of CO2",
+                    "Too much oxygen",
+                    "Too many fish",
+                    "Clean water"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Absorption of CO2."
+                  ]
+                },
+                {
+                  "question": "What is the main effect of plastic pollution?",
+                  "correctAnswer": "Harm to marine life",
+                  "options": [
+                    "Harm to marine life",
+                    "Helps marine life",
+                    "Cleans ocean",
+                    "Purifies water"
+                  ],
+                  "hints": [
+                    "Think about what harms the air, water, or soil.",
+                    "Renewable: solar, wind. Non-renewable: coal, petrol.",
+                    "The answer is Harm to marine life."
+                  ]
+                },
+                {
+                  "question": "What is the main cause of urban heat island?",
+                  "correctAnswer": "Concrete and lack of trees",
+                  "options": [
+                    "Concrete and lack of trees",
+                    "Too many trees",
+                    "Too much rain",
+                    "Clean air"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Concrete and lack of trees."
+                  ]
+                },
+                {
+                  "question": "What is the main effect of noise pollution?",
+                  "correctAnswer": "Hearing loss and stress",
+                  "options": [
+                    "Hearing loss and stress",
+                    "Better hearing",
+                    "Relaxation",
+                    "Better sleep"
+                  ],
+                  "hints": [
+                    "Think about what harms the air, water, or soil.",
+                    "Renewable: solar, wind. Non-renewable: coal, petrol.",
+                    "The answer is Hearing loss and stress."
+                  ]
+                },
+                {
+                  "question": "What is the main cause of light pollution?",
+                  "correctAnswer": "Excessive artificial light",
+                  "options": [
+                    "Excessive artificial light",
+                    "Sunlight",
+                    "Moonlight",
+                    "Stars"
+                  ],
+                  "hints": [
+                    "Think about what harms the air, water, or soil.",
+                    "Renewable: solar, wind. Non-renewable: coal, petrol.",
+                    "The answer is Excessive artificial light."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "evs_health",
+      "chapterName": "Health and Hygiene",
+      "chapterNumber": 3,
+      "icon": "🏥",
+      "subtitle": "Cleanliness, nutrition, diseases",
+      "colorHex": "0xFF059669",
+      "backgroundColorHex": "0xFFD1FAE5",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "How many times should we brush our teeth daily?",
+                  "correctAnswer": "Twice",
+                  "options": [
+                    "Twice",
+                    "Once",
+                    "Thrice",
+                    "Never"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Twice."
+                  ]
+                },
+                {
+                  "question": "When should we wash our hands?",
+                  "correctAnswer": "Before eating",
+                  "options": [
+                    "Before eating",
+                    "Never",
+                    "Only at night",
+                    "Only in morning"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Before eating."
+                  ]
+                },
+                {
+                  "question": "What should we drink to stay healthy?",
+                  "correctAnswer": "Clean water",
+                  "options": [
+                    "Clean water",
+                    "Dirty water",
+                    "Only juice",
+                    "Only milk"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Clean water."
+                  ]
+                },
+                {
+                  "question": "How many hours should we sleep?",
+                  "correctAnswer": "8-10 hours",
+                  "options": [
+                    "8-10 hours",
+                    "2-3 hours",
+                    "15 hours",
+                    "1 hour"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is 8-10 hours."
+                  ]
+                },
+                {
+                  "question": "What should we eat to stay healthy?",
+                  "correctAnswer": "Fruits and vegetables",
+                  "options": [
+                    "Fruits and vegetables",
+                    "Only junk food",
+                    "Only sweets",
+                    "Only chips"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Fruits and vegetables."
+                  ]
+                },
+                {
+                  "question": "When should we cut our nails?",
+                  "correctAnswer": "Regularly",
+                  "options": [
+                    "Regularly",
+                    "Never",
+                    "Once a year",
+                    "Only when very long"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Regularly."
+                  ]
+                },
+                {
+                  "question": "What should we do after using toilet?",
+                  "correctAnswer": "Wash hands with soap",
+                  "options": [
+                    "Wash hands with soap",
+                    "Nothing",
+                    "Only rinse with water",
+                    "Wipe on clothes"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Wash hands with soap."
+                  ]
+                },
+                {
+                  "question": "How often should we take bath?",
+                  "correctAnswer": "Daily",
+                  "options": [
+                    "Daily",
+                    "Once a week",
+                    "Once a month",
+                    "Never"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Daily."
+                  ]
+                },
+                {
+                  "question": "What should we cover our mouth with while sneezing?",
+                  "correctAnswer": "Handkerchief",
+                  "options": [
+                    "Handkerchief",
+                    "Hand",
+                    "Nothing",
+                    "Clothes"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Handkerchief."
+                  ]
+                },
+                {
+                  "question": "What should we do to our teeth after eating sweets?",
+                  "correctAnswer": "Rinse mouth",
+                  "options": [
+                    "Rinse mouth",
+                    "Nothing",
+                    "Eat more sweets",
+                    "Sleep immediately"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Rinse mouth."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "Which vitamin do we get from sunlight?",
+                  "correctAnswer": "Vitamin D",
+                  "options": [
+                    "Vitamin D",
+                    "Vitamin A",
+                    "Vitamin C",
+                    "Vitamin B"
+                  ],
+                  "hints": [
+                    "Think about which disease or benefit is linked to Vitamin DO.",
+                    "Vitamin C=scurvy, D=rickets, A=night blindness, B1=beriberi.",
+                    "The answer is Vitamin D."
+                  ]
+                },
+                {
+                  "question": "What should we do to keep our surroundings clean?",
+                  "correctAnswer": "Throw garbage in dustbin",
+                  "options": [
+                    "Throw garbage in dustbin",
+                    "Throw garbage anywhere",
+                    "Burn garbage",
+                    "Leave garbage on road"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Throw garbage in dustbin."
+                  ]
+                },
+                {
+                  "question": "Which food gives us energy?",
+                  "correctAnswer": "Carbohydrates",
+                  "options": [
+                    "Carbohydrates",
+                    "Water",
+                    "Air",
+                    "Plastic"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Carbohydrates."
+                  ]
+                },
+                {
+                  "question": "What should we do before cooking food?",
+                  "correctAnswer": "Wash hands",
+                  "options": [
+                    "Wash hands",
+                    "Nothing",
+                    "Eat something",
+                    "Sleep"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Wash hands."
+                  ]
+                },
+                {
+                  "question": "Which disease is caused by mosquito bite?",
+                  "correctAnswer": "Malaria",
+                  "options": [
+                    "Malaria",
+                    "Cold",
+                    "Cough",
+                    "Headache"
+                  ],
+                  "hints": [
+                    "Think about the type of organism that causes this disease.",
+                    "Bacteria: typhoid, cholera. Virus: cold, flu. Protozoa: malaria.",
+                    "The answer is Malaria."
+                  ]
+                },
+                {
+                  "question": "What should we do to prevent mosquitoes?",
+                  "correctAnswer": "Not let water stagnate",
+                  "options": [
+                    "Not let water stagnate",
+                    "Keep water everywhere",
+                    "Leave garbage",
+                    "Nothing"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Not let water stagnate."
+                  ]
+                },
+                {
+                  "question": "Which food makes our bones strong?",
+                  "correctAnswer": "Milk",
+                  "options": [
+                    "Milk",
+                    "Chips",
+                    "Candy",
+                    "Soda"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is Milk."
+                  ]
+                },
+                {
+                  "question": "What should we do when we are sick?",
+                  "correctAnswer": "Visit doctor",
+                  "options": [
+                    "Visit doctor",
+                    "Ignore it",
+                    "Eat junk food",
+                    "Play outside"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Visit doctor."
+                  ]
+                },
+                {
+                  "question": "Which fruit is rich in Vitamin C?",
+                  "correctAnswer": "Orange",
+                  "options": [
+                    "Orange",
+                    "Potato",
+                    "Rice",
+                    "Bread"
+                  ],
+                  "hints": [
+                    "Think about which disease or benefit is linked to Vitamin C.",
+                    "Vitamin C=scurvy, D=rickets, A=night blindness, B1=beriberi.",
+                    "The answer is Orange."
+                  ]
+                },
+                {
+                  "question": "What should we do to our clothes?",
+                  "correctAnswer": "Wash regularly",
+                  "options": [
+                    "Wash regularly",
+                    "Never wash",
+                    "Wear dirty clothes",
+                    "Throw away"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Wash regularly."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "INTERMEDIATE",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "What is the full form of WHO?",
+                  "correctAnswer": "World Health Organization",
+                  "options": [
+                    "World Health Organization",
+                    "World Hygiene Organization",
+                    "World Hospital Organization",
+                    "World Help Organization"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is World Health Organization."
+                  ]
+                },
+                {
+                  "question": "Which disease is caused by lack of Vitamin C?",
+                  "correctAnswer": "Scurvy",
+                  "options": [
+                    "Scurvy",
+                    "Rickets",
+                    "Beriberi",
+                    "Anemia"
+                  ],
+                  "hints": [
+                    "Think about which disease or benefit is linked to Vitamin C.",
+                    "Vitamin C=scurvy, D=rickets, A=night blindness, B1=beriberi.",
+                    "The answer is Scurvy."
+                  ]
+                },
+                {
+                  "question": "What is the normal body temperature?",
+                  "correctAnswer": "37°C or 98.6°F",
+                  "options": [
+                    "37°C or 98.6°F",
+                    "40°C",
+                    "35°C",
+                    "30°C"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is 37°C or 98.6°F."
+                  ]
+                },
+                {
+                  "question": "Which disease is caused by lack of Vitamin D?",
+                  "correctAnswer": "Rickets",
+                  "options": [
+                    "Rickets",
+                    "Scurvy",
+                    "Beriberi",
+                    "Anemia"
+                  ],
+                  "hints": [
+                    "Think about which disease or benefit is linked to Vitamin D.",
+                    "Vitamin C=scurvy, D=rickets, A=night blindness, B1=beriberi.",
+                    "The answer is Rickets."
+                  ]
+                },
+                {
+                  "question": "What is the main function of proteins?",
+                  "correctAnswer": "Body building",
+                  "options": [
+                    "Body building",
+                    "Giving energy",
+                    "Storing fat",
+                    "Making blood"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Body building."
+                  ]
+                },
+                {
+                  "question": "Which disease is caused by contaminated water?",
+                  "correctAnswer": "Cholera",
+                  "options": [
+                    "Cholera",
+                    "Malaria",
+                    "Dengue",
+                    "Tuberculosis"
+                  ],
+                  "hints": [
+                    "Think about the type of organism that causes this disease.",
+                    "Bacteria: typhoid, cholera. Virus: cold, flu. Protozoa: malaria.",
+                    "The answer is Cholera."
+                  ]
+                },
+                {
+                  "question": "What is the main function of carbohydrates?",
+                  "correctAnswer": "Providing energy",
+                  "options": [
+                    "Providing energy",
+                    "Body building",
+                    "Storing vitamins",
+                    "Making bones"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Providing energy."
+                  ]
+                },
+                {
+                  "question": "Which disease is caused by lack of iron?",
+                  "correctAnswer": "Anemia",
+                  "options": [
+                    "Anemia",
+                    "Rickets",
+                    "Scurvy",
+                    "Beriberi"
+                  ],
+                  "hints": [
+                    "Think about the type of organism that causes this disease.",
+                    "Bacteria: typhoid, cholera. Virus: cold, flu. Protozoa: malaria.",
+                    "The answer is Anemia."
+                  ]
+                },
+                {
+                  "question": "What is the main function of fats?",
+                  "correctAnswer": "Storing energy",
+                  "options": [
+                    "Storing energy",
+                    "Body building",
+                    "Making blood",
+                    "Cleaning body"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Storing energy."
+                  ]
+                },
+                {
+                  "question": "Which disease is prevented by vaccination?",
+                  "correctAnswer": "Polio",
+                  "options": [
+                    "Polio",
+                    "Cold",
+                    "Headache",
+                    "Fever"
+                  ],
+                  "hints": [
+                    "Think about the type of organism that causes this disease.",
+                    "Bacteria: typhoid, cholera. Virus: cold, flu. Protozoa: malaria.",
+                    "The answer is Polio."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What is the main cause of tooth decay?",
+                  "correctAnswer": "Bacteria and sugar",
+                  "options": [
+                    "Bacteria and sugar",
+                    "Brushing",
+                    "Milk",
+                    "Fruits"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Bacteria and sugar."
+                  ]
+                },
+                {
+                  "question": "Which organ pumps blood in our body?",
+                  "correctAnswer": "Heart",
+                  "options": [
+                    "Heart",
+                    "Lungs",
+                    "Liver",
+                    "Kidney"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Heart."
+                  ]
+                },
+                {
+                  "question": "What is the main function of vitamins?",
+                  "correctAnswer": "Protecting from diseases",
+                  "options": [
+                    "Protecting from diseases",
+                    "Giving energy",
+                    "Body building",
+                    "Storing fat"
+                  ],
+                  "hints": [
+                    "Think about which disease or benefit is linked to Vitamin .",
+                    "Vitamin C=scurvy, D=rickets, A=night blindness, B1=beriberi.",
+                    "The answer is Protecting from diseases."
+                  ]
+                },
+                {
+                  "question": "Which disease is caused by tobacco?",
+                  "correctAnswer": "Cancer",
+                  "options": [
+                    "Cancer",
+                    "Malaria",
+                    "Dengue",
+                    "Cholera"
+                  ],
+                  "hints": [
+                    "Think about the type of organism that causes this disease.",
+                    "Bacteria: typhoid, cholera. Virus: cold, flu. Protozoa: malaria.",
+                    "The answer is Cancer."
+                  ]
+                },
+                {
+                  "question": "What is the main function of minerals?",
+                  "correctAnswer": "Regulating body functions",
+                  "options": [
+                    "Regulating body functions",
+                    "Giving energy",
+                    "Body building",
+                    "Storing fat"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Regulating body functions."
+                  ]
+                },
+                {
+                  "question": "Which disease spreads through air?",
+                  "correctAnswer": "Tuberculosis",
+                  "options": [
+                    "Tuberculosis",
+                    "Cholera",
+                    "Typhoid",
+                    "Malaria"
+                  ],
+                  "hints": [
+                    "Think about the type of organism that causes this disease.",
+                    "Bacteria: typhoid, cholera. Virus: cold, flu. Protozoa: malaria.",
+                    "The answer is Tuberculosis."
+                  ]
+                },
+                {
+                  "question": "What is the main function of water in body?",
+                  "correctAnswer": "Regulating temperature",
+                  "options": [
+                    "Regulating temperature",
+                    "Giving energy",
+                    "Body building",
+                    "Storing fat"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Regulating temperature."
+                  ]
+                },
+                {
+                  "question": "Which disease is caused by virus?",
+                  "correctAnswer": "Common cold",
+                  "options": [
+                    "Common cold",
+                    "Cholera",
+                    "Typhoid",
+                    "Tuberculosis"
+                  ],
+                  "hints": [
+                    "Think about the type of organism that causes this disease.",
+                    "Bacteria: typhoid, cholera. Virus: cold, flu. Protozoa: malaria.",
+                    "The answer is Common cold."
+                  ]
+                },
+                {
+                  "question": "What is the main cause of obesity?",
+                  "correctAnswer": "Overeating and lack of exercise",
+                  "options": [
+                    "Overeating and lack of exercise",
+                    "Eating fruits",
+                    "Drinking water",
+                    "Sleeping"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Overeating and lack of exercise."
+                  ]
+                },
+                {
+                  "question": "Which disease is caused by bacteria?",
+                  "correctAnswer": "Typhoid",
+                  "options": [
+                    "Typhoid",
+                    "Common cold",
+                    "Flu",
+                    "Measles"
+                  ],
+                  "hints": [
+                    "Think about the type of organism that causes this disease.",
+                    "Bacteria: typhoid, cholera. Virus: cold, flu. Protozoa: malaria.",
+                    "The answer is Typhoid."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "What is the full form of AIDS?",
+                  "correctAnswer": "Acquired Immuno Deficiency Syndrome",
+                  "options": [
+                    "Acquired Immuno Deficiency Syndrome",
+                    "Automatic Immune Disease Syndrome",
+                    "Active Immune Deficiency System",
+                    "Advanced Immune Disease Syndrome"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Acquired Immuno Deficiency Syndrome."
+                  ]
+                },
+                {
+                  "question": "Which organ filters blood in our body?",
+                  "correctAnswer": "Kidney",
+                  "options": [
+                    "Kidney",
+                    "Heart",
+                    "Lungs",
+                    "Liver"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Kidney."
+                  ]
+                },
+                {
+                  "question": "What is the main cause of diabetes?",
+                  "correctAnswer": "Insulin deficiency",
+                  "options": [
+                    "Insulin deficiency",
+                    "Too much water",
+                    "Too much exercise",
+                    "Too many fruits"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Insulin deficiency."
+                  ]
+                },
+                {
+                  "question": "Which disease is caused by deficiency of Vitamin B1?",
+                  "correctAnswer": "Beriberi",
+                  "options": [
+                    "Beriberi",
+                    "Scurvy",
+                    "Rickets",
+                    "Anemia"
+                  ],
+                  "hints": [
+                    "Think about which disease or benefit is linked to Vitamin B1.",
+                    "Vitamin C=scurvy, D=rickets, A=night blindness, B1=beriberi.",
+                    "The answer is Beriberi."
+                  ]
+                },
+                {
+                  "question": "What is the main function of liver?",
+                  "correctAnswer": "Detoxification",
+                  "options": [
+                    "Detoxification",
+                    "Pumping blood",
+                    "Filtering blood",
+                    "Breathing"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Detoxification."
+                  ]
+                },
+                {
+                  "question": "Which disease is caused by deficiency of iodine?",
+                  "correctAnswer": "Goiter",
+                  "options": [
+                    "Goiter",
+                    "Anemia",
+                    "Rickets",
+                    "Scurvy"
+                  ],
+                  "hints": [
+                    "Think about the type of organism that causes this disease.",
+                    "Bacteria: typhoid, cholera. Virus: cold, flu. Protozoa: malaria.",
+                    "The answer is Goiter."
+                  ]
+                },
+                {
+                  "question": "What is the main function of lungs?",
+                  "correctAnswer": "Gas exchange",
+                  "options": [
+                    "Gas exchange",
+                    "Pumping blood",
+                    "Filtering blood",
+                    "Digestion"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Gas exchange."
+                  ]
+                },
+                {
+                  "question": "Which disease is caused by protozoa?",
+                  "correctAnswer": "Malaria",
+                  "options": [
+                    "Malaria",
+                    "Tuberculosis",
+                    "Typhoid",
+                    "Cholera"
+                  ],
+                  "hints": [
+                    "Think about the type of organism that causes this disease.",
+                    "Bacteria: typhoid, cholera. Virus: cold, flu. Protozoa: malaria.",
+                    "The answer is Malaria."
+                  ]
+                },
+                {
+                  "question": "What is the main cause of heart attack?",
+                  "correctAnswer": "Blocked arteries",
+                  "options": [
+                    "Blocked arteries",
+                    "Too much water",
+                    "Too much exercise",
+                    "Too many fruits"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Blocked arteries."
+                  ]
+                },
+                {
+                  "question": "Which disease is caused by fungus?",
+                  "correctAnswer": "Ringworm",
+                  "options": [
+                    "Ringworm",
+                    "Malaria",
+                    "Tuberculosis",
+                    "Typhoid"
+                  ],
+                  "hints": [
+                    "Think about the type of organism that causes this disease.",
+                    "Bacteria: typhoid, cholera. Virus: cold, flu. Protozoa: malaria.",
+                    "The answer is Ringworm."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What is the full form of BMI?",
+                  "correctAnswer": "Body Mass Index",
+                  "options": [
+                    "Body Mass Index",
+                    "Body Muscle Index",
+                    "Body Metabolism Index",
+                    "Body Movement Index"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Body Mass Index."
+                  ]
+                },
+                {
+                  "question": "Which organ produces insulin?",
+                  "correctAnswer": "Pancreas",
+                  "options": [
+                    "Pancreas",
+                    "Liver",
+                    "Kidney",
+                    "Heart"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Pancreas."
+                  ]
+                },
+                {
+                  "question": "What is the main cause of stroke?",
+                  "correctAnswer": "Blood clot in brain",
+                  "options": [
+                    "Blood clot in brain",
+                    "Too much water",
+                    "Too much exercise",
+                    "Too many fruits"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Blood clot in brain."
+                  ]
+                },
+                {
+                  "question": "Which disease is caused by deficiency of Vitamin A?",
+                  "correctAnswer": "Night blindness",
+                  "options": [
+                    "Night blindness",
+                    "Scurvy",
+                    "Rickets",
+                    "Anemia"
+                  ],
+                  "hints": [
+                    "Think about which disease or benefit is linked to Vitamin A.",
+                    "Vitamin C=scurvy, D=rickets, A=night blindness, B1=beriberi.",
+                    "The answer is Night blindness."
+                  ]
+                },
+                {
+                  "question": "What is the main function of white blood cells?",
+                  "correctAnswer": "Fighting infections",
+                  "options": [
+                    "Fighting infections",
+                    "Carrying oxygen",
+                    "Clotting blood",
+                    "Digesting food"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Fighting infections."
+                  ]
+                },
+                {
+                  "question": "Which disease is caused by deficiency of Vitamin K?",
+                  "correctAnswer": "Blood clotting disorder",
+                  "options": [
+                    "Blood clotting disorder",
+                    "Scurvy",
+                    "Rickets",
+                    "Anemia"
+                  ],
+                  "hints": [
+                    "Think about which disease or benefit is linked to Vitamin K.",
+                    "Vitamin C=scurvy, D=rickets, A=night blindness, B1=beriberi.",
+                    "The answer is Blood clotting disorder."
+                  ]
+                },
+                {
+                  "question": "What is the main function of red blood cells?",
+                  "correctAnswer": "Carrying oxygen",
+                  "options": [
+                    "Carrying oxygen",
+                    "Fighting infections",
+                    "Clotting blood",
+                    "Digesting food"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Carrying oxygen."
+                  ]
+                },
+                {
+                  "question": "Which disease is caused by excessive alcohol?",
+                  "correctAnswer": "Liver cirrhosis",
+                  "options": [
+                    "Liver cirrhosis",
+                    "Malaria",
+                    "Tuberculosis",
+                    "Typhoid"
+                  ],
+                  "hints": [
+                    "Think about the type of organism that causes this disease.",
+                    "Bacteria: typhoid, cholera. Virus: cold, flu. Protozoa: malaria.",
+                    "The answer is Liver cirrhosis."
+                  ]
+                },
+                {
+                  "question": "What is the main cause of asthma?",
+                  "correctAnswer": "Airway inflammation",
+                  "options": [
+                    "Airway inflammation",
+                    "Too much water",
+                    "Too much exercise",
+                    "Too many fruits"
+                  ],
+                  "hints": [
+                    "Think about living things and their environment.",
+                    "Consider the relationship between plants, animals, and nature.",
+                    "The answer is Airway inflammation."
+                  ]
+                },
+                {
+                  "question": "Which disease is caused by deficiency of calcium?",
+                  "correctAnswer": "Osteoporosis",
+                  "options": [
+                    "Osteoporosis",
+                    "Scurvy",
+                    "Beriberi",
+                    "Anemia"
+                  ],
+                  "hints": [
+                    "Think about the type of organism that causes this disease.",
+                    "Bacteria: typhoid, cholera. Virus: cold, flu. Protozoa: malaria.",
+                    "The answer is Osteoporosis."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

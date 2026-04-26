@@ -2,6 +2,7 @@ package com.nishaantech.mathwiz.data.model
 
 data class Chapter(
     val id: String,
+    val subject: String,                // e.g. "Mathematics"
     val icon: String,                   // emoji
     val name: String,
     val subtitle: String,

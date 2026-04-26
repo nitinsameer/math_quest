@@ -14,16 +14,16 @@ import kotlinx.serialization.json.Json
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "player_prefs")
 
-class PlayerRepository(private val context: Context) {
+open class PlayerRepository(private val context: Context) {
 
     private val PLAYER_STATE_KEY = stringPreferencesKey("player_state")
 
-    val playerStateFlow: Flow<PlayerState> = context.dataStore.data.map { prefs ->
+    open val playerStateFlow: Flow<PlayerState> = context.dataStore.data.map { prefs ->
         val json = prefs[PLAYER_STATE_KEY]
         if (json != null) Json.decodeFromString<PlayerState>(json) else PlayerState()
     }
 
-    suspend fun savePlayerName(name: String) {
+    open suspend fun savePlayerName(name: String) {
         context.dataStore.edit { prefs ->
             val current = prefs[PLAYER_STATE_KEY]
                 ?.let { runCatching { Json.decodeFromString<PlayerState>(it) }.getOrNull() }
@@ -32,13 +32,13 @@ class PlayerRepository(private val context: Context) {
         }
     }
 
-    suspend fun savePlayerState(state: PlayerState) {
+    open suspend fun savePlayerState(state: PlayerState) {
         context.dataStore.edit { prefs ->
             prefs[PLAYER_STATE_KEY] = Json.encodeToString(state)
         }
     }
 
-    suspend fun clearAll() {
+    open suspend fun clearAll() {
         context.dataStore.edit { it.clear() }
     }
 }

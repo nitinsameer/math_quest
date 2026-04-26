@@ -14,7 +14,10 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 
-class ProgressViewModel(repo: PlayerRepository) : ViewModel() {
+class ProgressViewModel(
+    repo: PlayerRepository,
+    app: MathWizApp
+) : ViewModel() {
 
     val playerState: StateFlow<PlayerState> = repo.playerStateFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PlayerState())
@@ -23,7 +26,7 @@ class ProgressViewModel(repo: PlayerRepository) : ViewModel() {
 
     companion object {
         fun factory(app: MathWizApp): ViewModelProvider.Factory = viewModelFactory {
-            initializer { ProgressViewModel(app.playerRepository) }
+            initializer { ProgressViewModel(app.playerRepository, app) }
         }
     }
 }

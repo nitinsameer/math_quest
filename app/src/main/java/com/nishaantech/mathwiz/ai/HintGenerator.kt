@@ -15,10 +15,28 @@ object HintGenerator {
     )
 
     /**
-     * Generate progressive hints for a question
-     * Returns 3 hints of increasing helpfulness
+     * Generate progressive hints for a question.
+     * Uses question's own hints if available, otherwise falls back to rule-based generation.
+     * Returns 3 hints of increasing helpfulness.
      */
     fun generateHints(question: QuizQuestion): List<Hint> {
+        // Use embedded hints from the question if present
+        if (question.hints.isNotEmpty()) {
+            return question.hints.mapIndexed { index, text ->
+                Hint(level = index + 1, text = text, visual = hintEmoji(index))
+            }.take(3)
+        }
+        // Fall back to rule-based generation
+        return generateRuleBasedHints(question)
+    }
+
+    private fun hintEmoji(index: Int) = when (index) {
+        0 -> "💡"
+        1 -> "🔍"
+        else -> "🎯"
+    }
+
+    private fun generateRuleBasedHints(question: QuizQuestion): List<Hint> {
         val questionText = question.question.lowercase()
         
         return when {
@@ -43,14 +61,14 @@ object HintGenerator {
             }
             
             // Division
-            questionText.contains("÷") || questionText.contains("/") || 
-            questionText.contains("divide") || questionText.contains("share") ||
-            questionText.contains("equally") -> {
+            questionText.contains("÷") || questionText.contains("divide") || 
+            questionText.contains("share") || questionText.contains("equally") -> {
                 generateDivisionHints(question)
             }
             
             // Fractions
-            questionText.contains("/") && !questionText.contains("÷") -> {
+            questionText.contains("fraction") || questionText.contains("half") ||
+            questionText.contains("quarter") || questionText.contains("simplify") -> {
                 generateFractionHints(question)
             }
             
@@ -81,6 +99,42 @@ object HintGenerator {
             questionText.contains("perimeter") || questionText.contains("area") ||
             questionText.contains("square") || questionText.contains("rectangle") -> {
                 generateGeometryHints(question)
+            }
+
+            // English — grammar / parts of speech
+            questionText.contains("noun") || questionText.contains("verb") ||
+            questionText.contains("adjective") || questionText.contains("pronoun") ||
+            questionText.contains("adverb") || questionText.contains("tense") ||
+            questionText.contains("plural") || questionText.contains("article") -> {
+                generateEnglishGrammarHints(question)
+            }
+
+            // GK — capitals / countries / science
+            questionText.contains("capital") || questionText.contains("country") ||
+            questionText.contains("planet") || questionText.contains("invented") ||
+            questionText.contains("discovered") -> {
+                generateGKHints(question)
+            }
+
+            // EVS — environment / health
+            questionText.contains("plant") || questionText.contains("animal") ||
+            questionText.contains("oxygen") || questionText.contains("pollution") ||
+            questionText.contains("vitamin") || questionText.contains("disease") -> {
+                generateEVSHints(question)
+            }
+
+            // Hindi
+            questionText.contains("संज्ञा") || questionText.contains("सर्वनाम") ||
+            questionText.contains("क्रिया") || questionText.contains("वर्णमाला") ||
+            questionText.contains("काल") -> {
+                generateHindiHints(question)
+            }
+
+            // Computer
+            questionText.contains("computer") || questionText.contains("internet") ||
+            questionText.contains("software") || questionText.contains("hardware") ||
+            questionText.contains("full form") -> {
+                generateComputerHints(question)
             }
             
             else -> generateGenericHints(question)
@@ -365,6 +419,146 @@ object HintGenerator {
                 Hint(1, "Identify the shape and what you need to find.", "🔍"),
                 Hint(2, "Use the correct formula for that shape.", "📐"),
                 Hint(3, "Remember your geometry formulas!", "📚")
+            )
+        }
+    }
+
+    // ── English Grammar Hints ─────────────────────────────────────────────
+
+    private fun generateEnglishGrammarHints(question: QuizQuestion): List<Hint> {
+        val q = question.question.lowercase()
+        return when {
+            q.contains("plural") -> listOf(
+                Hint(1, "Think about how we make words mean 'more than one'.", "📝"),
+                Hint(2, "Most words just add -s. Words ending in -x, -ch, -sh add -es.", "🔤"),
+                Hint(3, "Some words change completely: child→children, mouse→mice, man→men.", "💡"),
+            )
+            q.contains("tense") || q.contains("past") || q.contains("present") || q.contains("future") -> listOf(
+                Hint(1, "Think about WHEN the action happens — past, now, or future.", "⏰"),
+                Hint(2, "Past tense often ends in -ed (regular) or changes form (irregular).", "📖"),
+                Hint(3, "Future uses 'will'. Present continuous uses 'is/am/are + -ing'.", "💡"),
+            )
+            q.contains("article") -> listOf(
+                Hint(1, "Articles are 'a', 'an', and 'the'.", "📌"),
+                Hint(2, "Use 'an' before vowel sounds (a, e, i, o, u). Use 'a' before consonant sounds.", "🔤"),
+                Hint(3, "Trick: say it aloud — 'an apple' sounds right, 'a apple' doesn't.", "💡"),
+            )
+            else -> listOf(
+                Hint(1, "Think about the role of the word in the sentence.", "📖"),
+                Hint(2, "Nouns = names, Verbs = actions, Adjectives = describe nouns.", "🔤"),
+                Hint(3, "Read the sentence and ask: what is this word doing?", "💡"),
+            )
+        }
+    }
+
+    // ── GK Hints ──────────────────────────────────────────────────────────
+
+    private fun generateGKHints(question: QuizQuestion): List<Hint> {
+        val q = question.question.lowercase()
+        return when {
+            q.contains("capital") -> listOf(
+                Hint(1, "A capital city is where the government of a country is located.", "🏛️"),
+                Hint(2, "Think about which city is the most important/official city of that country.", "🌍"),
+                Hint(3, "Eliminate options that are famous cities but not capitals (e.g. Mumbai is not India's capital).", "💡"),
+            )
+            q.contains("planet") -> listOf(
+                Hint(1, "Our solar system has 8 planets orbiting the Sun.", "🌌"),
+                Hint(2, "Order from Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.", "🔭"),
+                Hint(3, "Use the mnemonic: My Very Educated Mother Just Served Us Nachos.", "💡"),
+            )
+            q.contains("invented") || q.contains("discovered") -> listOf(
+                Hint(1, "Think about the time period and field of the invention.", "🔬"),
+                Hint(2, "Eliminate options that are from a different era or field.", "🧪"),
+                Hint(3, "Famous inventors: Edison=bulb, Bell=telephone, Wright Brothers=airplane.", "💡"),
+            )
+            else -> listOf(
+                Hint(1, "Think about what you know about this topic from your studies.", "📚"),
+                Hint(2, "Eliminate the options that are clearly wrong first.", "❌"),
+                Hint(3, "Use process of elimination to narrow down to the right answer.", "💡"),
+            )
+        }
+    }
+
+    // ── EVS Hints ─────────────────────────────────────────────────────────
+
+    private fun generateEVSHints(question: QuizQuestion): List<Hint> {
+        val q = question.question.lowercase()
+        return when {
+            q.contains("plant") || q.contains("photosynthesis") -> listOf(
+                Hint(1, "Plants make their own food using sunlight, water, and air.", "🌱"),
+                Hint(2, "The green part of plants (chlorophyll) captures sunlight.", "☀️"),
+                Hint(3, "Roots absorb water, leaves make food, stems transport nutrients.", "💡"),
+            )
+            q.contains("vitamin") || q.contains("disease") || q.contains("health") -> listOf(
+                Hint(1, "Think about which vitamin or nutrient is associated with this.", "🏥"),
+                Hint(2, "Vitamin C = scurvy, Vitamin D = rickets, Iron = anemia.", "💊"),
+                Hint(3, "Diseases caused by bacteria (typhoid), virus (cold), protozoa (malaria).", "💡"),
+            )
+            q.contains("pollution") || q.contains("environment") -> listOf(
+                Hint(1, "Think about what causes harm to air, water, or soil.", "🌍"),
+                Hint(2, "Renewable = solar, wind, water. Non-renewable = coal, petrol.", "♻️"),
+                Hint(3, "3 R's: Reduce, Reuse, Recycle to protect the environment.", "💡"),
+            )
+            else -> listOf(
+                Hint(1, "Think about living things and their environment.", "🌿"),
+                Hint(2, "Consider the relationship between plants, animals, and nature.", "🔗"),
+                Hint(3, "Use what you know about science and nature to find the answer.", "💡"),
+            )
+        }
+    }
+
+    // ── Hindi Hints ───────────────────────────────────────────────────────
+
+    private fun generateHindiHints(question: QuizQuestion): List<Hint> {
+        val q = question.question
+        return when {
+            q.contains("संज्ञा") -> listOf(
+                Hint(1, "संज्ञा = किसी व्यक्ति, स्थान, वस्तु या भाव का नाम।", "📝"),
+                Hint(2, "राम, दिल्ली, किताब — ये सब संज्ञा हैं।", "🔤"),
+                Hint(3, "जो शब्द किसी का नाम बताए, वह संज्ञा है।", "💡"),
+            )
+            q.contains("काल") -> listOf(
+                Hint(1, "काल = क्रिया के होने का समय।", "⏰"),
+                Hint(2, "तीन काल: भूत (हुआ), वर्तमान (हो रहा है), भविष्य (होगा)।", "📖"),
+                Hint(3, "'खाता है' = वर्तमान, 'खाया' = भूत, 'खाएगा' = भविष्य।", "💡"),
+            )
+            q.contains("वर्णमाला") || q.contains("स्वर") || q.contains("व्यंजन") -> listOf(
+                Hint(1, "हिंदी वर्णमाला में 11 स्वर और 33 व्यंजन होते हैं।", "अ"),
+                Hint(2, "स्वर = अ, आ, इ, ई, उ, ऊ, ए, ऐ, ओ, औ, अं।", "🔤"),
+                Hint(3, "व्यंजन = क, ख, ग... (33 व्यंजन, 4 संयुक्त व्यंजन)।", "💡"),
+            )
+            else -> listOf(
+                Hint(1, "प्रश्न को ध्यान से पढ़ें और सोचें।", "📖"),
+                Hint(2, "व्याकरण के नियमों को याद करें।", "🔤"),
+                Hint(3, "गलत विकल्पों को हटाकर सही उत्तर खोजें।", "💡"),
+            )
+        }
+    }
+
+    // ── Computer Hints ────────────────────────────────────────────────────
+
+    private fun generateComputerHints(question: QuizQuestion): List<Hint> {
+        val q = question.question.lowercase()
+        return when {
+            q.contains("full form") -> listOf(
+                Hint(1, "Think about what each letter in the abbreviation stands for.", "💻"),
+                Hint(2, "Common full forms: CPU=Central Processing Unit, RAM=Random Access Memory.", "🔤"),
+                Hint(3, "HTTP=HyperText Transfer Protocol, HTML=HyperText Markup Language.", "💡"),
+            )
+            q.contains("input") || q.contains("output") -> listOf(
+                Hint(1, "Input devices send data INTO the computer. Output devices show results.", "⌨️"),
+                Hint(2, "Input: keyboard, mouse, scanner. Output: monitor, printer, speaker.", "🖥️"),
+                Hint(3, "Ask: does this device give information TO the computer or FROM it?", "💡"),
+            )
+            q.contains("software") || q.contains("hardware") -> listOf(
+                Hint(1, "Hardware = physical parts you can touch. Software = programs you run.", "🖥️"),
+                Hint(2, "Hardware: monitor, keyboard, CPU. Software: Windows, MS Word, games.", "💾"),
+                Hint(3, "If you can touch it, it's hardware. If it's a program, it's software.", "💡"),
+            )
+            else -> listOf(
+                Hint(1, "Think about what you know about computers and technology.", "💻"),
+                Hint(2, "Consider the function or purpose of what's being asked.", "🔍"),
+                Hint(3, "Eliminate clearly wrong options and choose the most logical answer.", "💡"),
             )
         }
     }

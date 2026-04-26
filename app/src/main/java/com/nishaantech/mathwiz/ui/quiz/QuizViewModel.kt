@@ -40,6 +40,7 @@ class QuizViewModel(
     val chapterId: String,
     val setIndex: Int,
     private val timedModeEnabled: Boolean = false,
+    private val app: MathWizApp,
 ) : ViewModel() {
 
     private val questions: List<QuizQuestion> = run {
@@ -185,10 +186,10 @@ class QuizViewModel(
             chapterId: String,
             setIndex: Int,
             timedModeEnabled: Boolean,
-            @Suppress("UNUSED_PARAMETER") app: MathWizApp,
+            app: MathWizApp,
         ): ViewModelProvider.Factory =
             viewModelFactory {
-                initializer { QuizViewModel(chapterId, setIndex, timedModeEnabled) }
+                initializer { QuizViewModel(chapterId, setIndex, timedModeEnabled, app) }
             }
     }
 }

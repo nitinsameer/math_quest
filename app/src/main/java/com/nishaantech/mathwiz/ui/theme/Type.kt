@@ -2,32 +2,29 @@ package com.nishaantech.mathwiz.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.googlefonts.Font
-import androidx.compose.ui.text.googlefonts.GoogleFont
 import androidx.compose.ui.unit.sp
 import com.nishaantech.mathwiz.R
 
-private val fontProvider = GoogleFont.Provider(
-    providerAuthority = "com.google.android.gms.fonts",
-    providerPackage = "com.google.android.gms",
-    certificates = R.array.com_google_android_gms_fonts_certs,
-)
-
-private val fredokaOneFont = GoogleFont("Fredoka One")
-private val nunitoFont     = GoogleFont("Nunito")
-
+// Bundled fonts - guaranteed to work offline
+// Display font - Baloo 2 (playful, rounded, perfect for headings)
 val FredokaOneFontFamily = FontFamily(
-    Font(googleFont = fredokaOneFont, fontProvider = fontProvider),
+    Font(R.font.baloo2_regular, FontWeight.Normal),
+    Font(R.font.baloo2_medium, FontWeight.Medium),
+    Font(R.font.baloo2_semibold, FontWeight.SemiBold),
+    Font(R.font.baloo2_bold, FontWeight.Bold),
+    Font(R.font.baloo2_extrabold, FontWeight.ExtraBold),
 )
 
+// Body font - Quicksand (clean, rounded, excellent readability)
 val NunitoFontFamily = FontFamily(
-    Font(googleFont = nunitoFont, fontProvider = fontProvider, weight = FontWeight.Normal),
-    Font(googleFont = nunitoFont, fontProvider = fontProvider, weight = FontWeight.Medium),
-    Font(googleFont = nunitoFont, fontProvider = fontProvider, weight = FontWeight.SemiBold),
-    Font(googleFont = nunitoFont, fontProvider = fontProvider, weight = FontWeight.Bold),
-    Font(googleFont = nunitoFont, fontProvider = fontProvider, weight = FontWeight.ExtraBold),
+    Font(R.font.quicksand_light, FontWeight.Light),
+    Font(R.font.quicksand_regular, FontWeight.Normal),
+    Font(R.font.quicksand_medium, FontWeight.Medium),
+    Font(R.font.quicksand_semibold, FontWeight.SemiBold),
+    Font(R.font.quicksand_bold, FontWeight.Bold),
 )
 
 val MathWizTypography = Typography(

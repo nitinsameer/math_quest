@@ -20,13 +20,33 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.TextStyle
@@ -35,30 +55,43 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nishaantech.mathwiz.ai.QuestionGenerator
-import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
+import com.nishaantech.mathwiz.data.model.QuizQuestion
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
+import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
 import kotlinx.coroutines.delay
 
+private val subjectMeta = mapOf(
+    "Mathematics"           to Pair("🔢", Color(0xFF6C35DE)),
+    "English Grammar"       to Pair("📝", Color(0xFF10B981)),
+    "General Knowledge"     to Pair("🌍", Color(0xFF0EA5E9)),
+    "Environmental Studies" to Pair("🌱", Color(0xFF059669)),
+    "Hindi Grammar"         to Pair("🇮🇳", Color(0xFFFF6B35)),
+    "Computer"              to Pair("💻", Color(0xFF8B5CF6)),
+)
+
 @Composable
 fun PracticeModeScreen(
-    chapterId: String,
-    chapterName: String,
-    onBack: () -> Unit
+    subjectName: String,
+    onBack: () -> Unit,
 ) {
     val theme = LocalAppTheme.current
+    val decoded = subjectName.replace("|", "/")
+    val (subjectIcon, _) = subjectMeta[decoded] ?: Pair("🤖", theme.colors.accentPrimary)
+    val accentColor = theme.colors.accentPrimary
+
     var difficulty by remember { mutableStateOf(QuestionGenerator.Difficulty.EASY) }
-    var currentQuestionIndex by remember { mutableStateOf(0) }
-    var questions by remember { mutableStateOf(
-        QuestionGenerator.generateQuestionSet(chapterId, difficulty, 10)
+    var currentIndex by remember { mutableIntStateOf(0) }
+    var questions by remember { mutableStateOf<List<QuizQuestion>>(
+        QuestionGenerator.generateQuestionSet(decoded, difficulty, 10)
     ) }
     var selectedAnswer by remember { mutableStateOf<String?>(null) }
     var isAnswered by remember { mutableStateOf(false) }
-    var correctCount by remember { mutableStateOf(0) }
+    var correctCount by remember { mutableIntStateOf(0) }
 
-    val currentQuestion = questions.getOrNull(currentQuestionIndex)
+    val currentQuestion = questions.getOrNull(currentIndex)
 
-    // Score bounce on correct
+    // Score bounce
     val scoreScale = remember { Animatable(1f) }
     LaunchedEffect(correctCount) {
         if (correctCount > 0) {
@@ -67,10 +100,10 @@ fun PracticeModeScreen(
         }
     }
 
-    // AI banner shimmer
-    val shimmerTransition = rememberInfiniteTransition(label = "aiShimmer")
-    val shimmerAlpha by shimmerTransition.animateFloat(
-        initialValue = 0.65f, targetValue = 1f,
+    // AI shimmer
+    val shimmer = rememberInfiniteTransition(label = "shimmer")
+    val shimmerAlpha by shimmer.animateFloat(
+        initialValue = 0.6f, targetValue = 1f,
         animationSpec = infiniteRepeatable(tween(1100), RepeatMode.Reverse),
         label = "shimmerAlpha",
     )
@@ -79,181 +112,237 @@ fun PracticeModeScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(theme.colors.bgPrimary)
-            .padding(16.dp)
+            .statusBarsPadding(),
     ) {
-        // Header
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
+        // ── Header ────────────────────────────────────────────────────────
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(theme.colors.bgHero)
+                .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 20.dp),
         ) {
-            TextButton(onClick = onBack) {
-                Text("← Back", fontFamily = NunitoFontFamily, fontWeight = FontWeight.Bold,
-                    color = theme.colors.accentPrimary)
+            Column {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(theme.colors.btnText.copy(alpha = 0.2f))
+                            .clickable(onClick = onBack)
+                            .padding(horizontal = 12.dp, vertical = 6.dp),
+                    ) {
+                        Text(
+                            "‹ Back",
+                            style = TextStyle(fontFamily = NunitoFontFamily, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = theme.colors.btnText),
+                        )
+                    }
+                    Spacer(Modifier.weight(1f))
+                    // Score pill
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(theme.colors.btnText.copy(alpha = 0.2f))
+                            .padding(horizontal = 14.dp, vertical = 6.dp)
+                            .graphicsLayer { scaleX = scoreScale.value; scaleY = scoreScale.value },
+                    ) {
+                        Text(
+                            text = "⭐ $correctCount / ${currentIndex + if (isAnswered) 1 else 0}",
+                            style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 14.sp, color = theme.colors.btnText),
+                        )
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Text(subjectIcon, fontSize = 32.sp)
+                    Column {
+                        Text(
+                            text = "AI Practice",
+                            style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 22.sp, color = theme.colors.btnText),
+                        )
+                        Text(
+                            text = "$decoded • Grade 2",
+                            style = TextStyle(fontFamily = NunitoFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp, color = theme.colors.btnText.copy(alpha = 0.85f)),
+                        )
+                    }
+                }
             }
-            Spacer(Modifier.weight(1f))
-            Text(
-                text = "Practice Mode",
-                style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 20.sp, color = theme.colors.accentPrimary)
-            )
         }
 
-        Spacer(Modifier.height(8.dp))
-
-        Text(
-            text = chapterName,
-            style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 16.sp, fontWeight = FontWeight.Bold, color = theme.colors.textPrimary)
-        )
-
-        Spacer(Modifier.height(16.dp))
-
-        // Difficulty chips — staggered slide from left
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
         ) {
-            listOf(
-                "Easy"   to QuestionGenerator.Difficulty.EASY,
-                "Medium" to QuestionGenerator.Difficulty.MEDIUM,
-                "Hard"   to QuestionGenerator.Difficulty.HARD,
-            ).forEachIndexed { idx, (label, diff) ->
-                DifficultyChip(
-                    label = label,
-                    isSelected = difficulty == diff,
-                    index = idx,
-                    onClick = {
-                        difficulty = diff
-                        currentQuestionIndex = 0
-                        questions = QuestionGenerator.generateQuestionSet(chapterId, diff, 10)
-                        selectedAnswer = null
-                        isAnswered = false
-                        correctCount = 0
-                    }
+            // ── Difficulty chips ──────────────────────────────────────────
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                listOf(
+                    "Easy"   to QuestionGenerator.Difficulty.EASY,
+                    "Medium" to QuestionGenerator.Difficulty.MEDIUM,
+                    "Hard"   to QuestionGenerator.Difficulty.HARD,
+                ).forEachIndexed { idx, (label, diff) ->
+                    DifficultyChip(
+                        label = label,
+                        isSelected = difficulty == diff,
+                        index = idx,
+                        onClick = {
+                            difficulty = diff
+                            currentIndex = 0
+                            questions = QuestionGenerator.generateQuestionSet(decoded, diff, 10)
+                            selectedAnswer = null
+                            isAnswered = false
+                            correctCount = 0
+                        },
+                    )
+                }
+            }
+
+            Spacer(Modifier.height(16.dp))
+
+            // Progress bar
+            val progress = (currentIndex + if (isAnswered) 1 else 0).toFloat() / questions.size
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(6.dp)
+                    .clip(RoundedCornerShape(6.dp))
+                    .background(theme.colors.bgSecondary),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth(progress)
+                        .height(6.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(theme.colors.accentPrimary),
                 )
             }
-        }
 
-        Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(6.dp))
 
-        Text(
-            text = "Question ${currentQuestionIndex + 1} of ${questions.size}",
-            style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = theme.colors.textSecond)
-        )
+            Text(
+                text = "Question ${currentIndex + 1} of ${questions.size}",
+                style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = theme.colors.textSecond),
+            )
 
-        Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(16.dp))
 
-        // Score with bounce
-        Text(
-            text = "Score: $correctCount / ${currentQuestionIndex + if (isAnswered) 1 else 0}",
-            modifier = Modifier.graphicsLayer { scaleX = scoreScale.value; scaleY = scoreScale.value },
-            style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 14.sp, fontWeight = FontWeight.Bold, color = theme.colors.accentPrimary)
-        )
-
-        Spacer(Modifier.height(24.dp))
-
-        if (currentQuestion != null) {
-            // Question card — AnimatedContent slide on question change
-            AnimatedContent(
-                targetState = currentQuestionIndex,
-                transitionSpec = {
-                    if (targetState > initialState) {
-                        slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) togetherWith
-                            slideOutHorizontally(tween(220)) { -it / 3 } + fadeOut(tween(180))
-                    } else {
-                        slideInHorizontally(tween(280)) { -it } + fadeIn(tween(280)) togetherWith
-                            slideOutHorizontally(tween(220)) { it / 3 } + fadeOut(tween(180))
-                    }
-                },
-                label = "practiceQuestion",
-            ) { _ ->
-                Card(
-                    modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp),
-                    colors = CardDefaults.cardColors(containerColor = theme.colors.bgCard),
-                    elevation = CardDefaults.cardElevation(4.dp),
-                    shape = RoundedCornerShape(16.dp),
-                ) {
-                    Column(modifier = Modifier.padding(20.dp)) {
+            if (currentQuestion != null) {
+                // Question card
+                AnimatedContent(
+                    targetState = currentIndex,
+                    transitionSpec = {
+                        if (targetState > initialState)
+                            slideInHorizontally(tween(280)) { it } + fadeIn(tween(280)) togetherWith slideOutHorizontally(tween(220)) { -it / 3 } + fadeOut(tween(180))
+                        else
+                            slideInHorizontally(tween(280)) { -it } + fadeIn(tween(280)) togetherWith slideOutHorizontally(tween(220)) { it / 3 } + fadeOut(tween(180))
+                    },
+                    label = "questionSlide",
+                ) { _ ->
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .shadow(4.dp, RoundedCornerShape(20.dp), spotColor = theme.colors.accentPrimary.copy(alpha = 0.12f))
+                            .clip(RoundedCornerShape(20.dp))
+                            .background(theme.colors.bgCard)
+                            .border(2.dp, theme.colors.accentPrimary.copy(alpha = 0.4f), RoundedCornerShape(20.dp))
+                            .padding(24.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
                         Text(
                             text = currentQuestion.question,
-                            style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 18.sp,
-                                color = theme.colors.textPrimary, textAlign = TextAlign.Center),
-                            modifier = Modifier.fillMaxWidth()
+                            style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 20.sp, color = theme.colors.textPrimary, textAlign = TextAlign.Center, lineHeight = 28.sp),
+                        )
+                    }
+                }
+
+                Spacer(Modifier.height(16.dp))
+
+                // Options
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    currentQuestion.options.forEachIndexed { optIdx, option ->
+                        OptionButton(
+                            text = option,
+                            isCorrect = isAnswered && option == currentQuestion.correctAnswer,
+                            isWrong = isAnswered && selectedAnswer == option && option != currentQuestion.correctAnswer,
+                            enabled = !isAnswered,
+                            index = optIdx,
+                            onClick = {
+                                if (!isAnswered) {
+                                    selectedAnswer = option
+                                    isAnswered = true
+                                    if (option == currentQuestion.correctAnswer) correctCount++
+                                }
+                            },
+                        )
+                    }
+                }
+
+                Spacer(Modifier.height(20.dp))
+
+                // Next button
+                AnimatedVisibility(
+                    visible = isAnswered,
+                    enter = slideInVertically(spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium)) { it } + fadeIn(tween(200)),
+                    exit  = fadeOut(tween(150)),
+                ) {
+                    val isLast = currentIndex == questions.size - 1
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(54.dp)
+                            .shadow(6.dp, RoundedCornerShape(16.dp), spotColor = theme.colors.accentPrimary.copy(alpha = 0.3f))
+                            .clip(RoundedCornerShape(16.dp))
+                            .background(Brush.horizontalGradient(listOf(theme.colors.accentPrimary, theme.colors.accentPrimary.copy(alpha = 0.7f))))
+                            .clickable {
+                                if (!isLast) {
+                                    currentIndex++
+                                    selectedAnswer = null
+                                    isAnswered = false
+                                } else {
+                                    currentIndex = 0
+                                    questions = QuestionGenerator.generateQuestionSet(decoded, difficulty, 10)
+                                    selectedAnswer = null
+                                    isAnswered = false
+                                    correctCount = 0
+                                }
+                            },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = if (!isLast) "Next Question →" else "New Set 🤖",
+                            style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 18.sp, color = Color.White),
                         )
                     }
                 }
             }
 
-            // Options — staggered
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                currentQuestion.options.forEachIndexed { optIdx, option ->
-                    OptionButton(
-                        text = option,
-                        isSelected = selectedAnswer == option,
-                        isCorrect = isAnswered && option == currentQuestion.correctAnswer,
-                        isWrong = isAnswered && selectedAnswer == option && option != currentQuestion.correctAnswer,
-                        enabled = !isAnswered,
-                        index = optIdx,
-                        onClick = {
-                            if (!isAnswered) {
-                                selectedAnswer = option
-                                isAnswered = true
-                                if (option == currentQuestion.correctAnswer) correctCount++
-                            }
-                        }
-                    )
-                }
-            }
-
             Spacer(Modifier.height(24.dp))
 
-            // Next button — bounces in from below
-            AnimatedVisibility(
-                visible = isAnswered,
-                enter = slideInVertically(spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium)) { it } + fadeIn(tween(200)),
-                exit  = fadeOut(tween(150)),
+            // AI badge
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(theme.colors.accentPrimary.copy(alpha = 0.08f))
+                    .padding(12.dp)
+                    .graphicsLayer { alpha = shimmerAlpha },
             ) {
-                Button(
-                    onClick = {
-                        if (currentQuestionIndex < questions.size - 1) {
-                            currentQuestionIndex++
-                            selectedAnswer = null
-                            isAnswered = false
-                        } else {
-                            currentQuestionIndex = 0
-                            questions = QuestionGenerator.generateQuestionSet(chapterId, difficulty, 10)
-                            selectedAnswer = null
-                            isAnswered = false
-                            correctCount = 0
-                        }
-                    },
+                Text(
+                    text = "🤖 AI-Generated • Grade 2 • Unlimited Practice • No Internet Required",
+                    style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = theme.colors.accentPrimary, textAlign = TextAlign.Center),
                     modifier = Modifier.fillMaxWidth(),
-                    colors = ButtonDefaults.buttonColors(containerColor = theme.colors.accentPrimary)
-                ) {
-                    Text(
-                        text = if (currentQuestionIndex < questions.size - 1) "Next Question" else "New Set \uD83E\uDD16",
-                        fontFamily = NunitoFontFamily,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
+                )
             }
-        }
 
-        Spacer(Modifier.weight(1f))
-
-        // AI banner with shimmer
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(12.dp))
-                .background(theme.colors.accentPrimary.copy(alpha = 0.1f))
-                .padding(12.dp)
-                .graphicsLayer { alpha = shimmerAlpha }
-        ) {
-            Text(
-                text = "\uD83E\uDD16 AI-Generated Questions \u2022 Unlimited Practice \u2022 No Internet Required",
-                style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 11.sp, fontWeight = FontWeight.Bold,
-                    color = theme.colors.accentPrimary, textAlign = TextAlign.Center),
-                modifier = Modifier.fillMaxWidth()
-            )
+            Spacer(Modifier.height(80.dp))
         }
     }
 }
@@ -263,11 +352,9 @@ private fun DifficultyChip(
     label: String,
     isSelected: Boolean,
     index: Int = 0,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     val theme = LocalAppTheme.current
-
-    // Staggered slide from left
     val chipAlpha  = remember { Animatable(0f) }
     val chipOffset = remember { Animatable(-40f) }
     LaunchedEffect(Unit) {
@@ -275,19 +362,19 @@ private fun DifficultyChip(
         chipAlpha.animateTo(1f, tween(260))
         chipOffset.animateTo(0f, tween(260, easing = FastOutSlowInEasing))
     }
-
     Box(
         modifier = Modifier
             .graphicsLayer { alpha = chipAlpha.value; translationX = chipOffset.value }
             .clip(RoundedCornerShape(20.dp))
             .background(if (isSelected) theme.colors.accentPrimary else theme.colors.bgSecondary)
+            .border(1.5.dp, if (isSelected) theme.colors.accentPrimary else theme.colors.border, RoundedCornerShape(20.dp))
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .padding(horizontal = 18.dp, vertical = 8.dp),
     ) {
         Text(
             text = label,
             style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 13.sp, fontWeight = FontWeight.Bold,
-                color = if (isSelected) Color.White else theme.colors.textSecond)
+                color = if (isSelected) theme.colors.btnText else theme.colors.textSecond),
         )
     }
 }
@@ -295,16 +382,13 @@ private fun DifficultyChip(
 @Composable
 private fun OptionButton(
     text: String,
-    isSelected: Boolean,
     isCorrect: Boolean,
     isWrong: Boolean,
     enabled: Boolean,
     index: Int = 0,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     val theme = LocalAppTheme.current
-
-    // Staggered entrance
     val optAlpha  = remember(text) { Animatable(0f) }
     val optOffset = remember(text) { Animatable(20f) }
     LaunchedEffect(text) {
@@ -314,42 +398,41 @@ private fun OptionButton(
         optOffset.animateTo(0f, tween(240, easing = FastOutSlowInEasing))
     }
 
-    val backgroundColor = when {
-        isCorrect -> Color(0xFF22C55E).copy(alpha = 0.2f)
-        isWrong   -> Color(0xFFEF4444).copy(alpha = 0.2f)
-        isSelected -> theme.colors.accentPrimary.copy(alpha = 0.1f)
-        else       -> theme.colors.bgCard
+    val bg = when {
+        isCorrect -> Color(0xFF22C55E).copy(alpha = 0.15f)
+        isWrong   -> Color(0xFFEF4444).copy(alpha = 0.15f)
+        else      -> theme.colors.bgCard
     }
-    val borderColor = when {
-        isCorrect  -> Color(0xFF22C55E)
-        isWrong    -> Color(0xFFEF4444)
-        isSelected -> theme.colors.accentPrimary
-        else       -> theme.colors.bgSecondary
+    val border = when {
+        isCorrect -> Color(0xFF22C55E)
+        isWrong   -> Color(0xFFEF4444)
+        else      -> theme.colors.bgSecondary
     }
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .graphicsLayer { alpha = optAlpha.value; translationY = optOffset.value }
-            .clip(RoundedCornerShape(12.dp))
-            .background(backgroundColor)
-            .border(2.dp, borderColor, RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(14.dp))
+            .background(bg)
+            .border(2.dp, border, RoundedCornerShape(14.dp))
             .clickable(enabled = enabled, onClick = onClick)
-            .padding(16.dp)
+            .padding(horizontal = 18.dp, vertical = 14.dp),
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Text(
                 text = text,
-                style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 16.sp, fontWeight = FontWeight.Bold,
-                    color = theme.colors.textPrimary),
-                modifier = Modifier.weight(1f)
+                style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = theme.colors.textPrimary),
+                modifier = Modifier.weight(1f),
             )
-            if (isCorrect) Text("✓", fontSize = 20.sp, color = Color(0xFF22C55E))
-            else if (isWrong) Text("✗", fontSize = 20.sp, color = Color(0xFFEF4444))
+            when {
+                isCorrect -> Text("✓", fontSize = 18.sp, color = Color(0xFF22C55E))
+                isWrong   -> Text("✗", fontSize = 18.sp, color = Color(0xFFEF4444))
+            }
         }
     }
 }

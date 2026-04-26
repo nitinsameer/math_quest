@@ -157,8 +157,8 @@ object AIFeaturesDemo {
             "frac" to "Fractions",
             "num" to "Numbers",
             "time" to "Time",
-            "mon" to "Money",
-            "shp" to "Shapes"
+            "money" to "Money",
+            "shapes" to "Shapes"
         )
 
         chapters.forEach { (id, name) ->

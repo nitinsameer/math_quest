@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.stateIn
 class ChapterDetailViewModel(
     chapterId: String,
     repo: PlayerRepository,
+    app: MathWizApp
 ) : ViewModel() {
 
     val chapter: Chapter? = QuizDataSource.getAllChapters().find { it.id == chapterId }
@@ -26,7 +27,7 @@ class ChapterDetailViewModel(
 
     companion object {
         fun factory(chapterId: String, app: MathWizApp): ViewModelProvider.Factory = viewModelFactory {
-            initializer { ChapterDetailViewModel(chapterId, app.playerRepository) }
+            initializer { ChapterDetailViewModel(chapterId, app.playerRepository, app) }
         }
     }
 }

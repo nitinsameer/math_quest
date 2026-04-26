@@ -84,6 +84,7 @@ import androidx.compose.material3.MaterialTheme
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
 import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
+import com.nishaantech.mathwiz.data.AdaptiveDifficultyManager
 
 @Composable
 fun HomeScreen(
@@ -176,6 +177,7 @@ fun HomeScreen(
             item { StreakCard(playerState) }
             item { ScoreboardCard(playerState, onResetClick = { showResetDialog = true }) }
             item { BadgePreviewStrip(playerState, onBadgesClick) }
+            item { WeakTopicsSection(chapters, playerState, onChapterClick) }
             item { ChapterShelf(chapters, playerState, onChapterClick) }
             item { Spacer(Modifier.height(100.dp)) }
         }
@@ -472,7 +474,141 @@ private fun ScoreTile(
     }
 }
 
+// ── Weak Topics Section ───────────────────────────────────────────────────────
+
+@Composable
+private fun WeakTopicsSection(
+    chapters: List<Chapter>,
+    playerState: PlayerState,
+    onChapterClick: (String) -> Unit,
+) {
+    val theme = LocalAppTheme.current
+    val weakTopics = AdaptiveDifficultyManager.getWeakTopics(playerState)
+    if (weakTopics.isEmpty()) return
+
+    val cardAlpha = remember { Animatable(0f) }
+    LaunchedEffect(Unit) { cardAlpha.animateTo(1f, tween(350)) }
+
+    Column(
+        modifier = Modifier
+            .padding(horizontal = 16.dp)
+            .padding(bottom = 16.dp)
+            .graphicsLayer { alpha = cardAlpha.value },
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.padding(bottom = 10.dp),
+        ) {
+            Text("⚠️", fontSize = 16.sp)
+            Spacer(Modifier.size(6.dp))
+            Text(
+                text = "NEEDS PRACTICE",
+                style = TextStyle(
+                    fontFamily = NunitoFontFamily,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Black,
+                    color = Color(0xFFEF4444),
+                    letterSpacing = 1.5.sp,
+                ),
+            )
+            Spacer(Modifier.weight(1f))
+            Text(
+                text = "< 60% accuracy",
+                style = TextStyle(
+                    fontFamily = NunitoFontFamily,
+                    fontSize = 10.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = theme.colors.textSecond,
+                ),
+            )
+        }
+
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            weakTopics.take(3).forEach { (chapterId, accuracy) ->
+                val chapter = chapters.find { it.id == chapterId } ?: return@forEach
+                WeakChapterRow(
+                    chapter = chapter,
+                    accuracy = accuracy,
+                    onClick = { onChapterClick(chapter.subject) },
+                )
+            }
+            if (weakTopics.size > 3) {
+                Text(
+                    text = "+${weakTopics.size - 3} more weak topics",
+                    style = TextStyle(
+                        fontFamily = NunitoFontFamily,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = theme.colors.textSecond,
+                    ),
+                    modifier = Modifier.padding(start = 4.dp, top = 2.dp),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun WeakChapterRow(
+    chapter: Chapter,
+    accuracy: Int,
+    onClick: () -> Unit,
+) {
+    val theme = LocalAppTheme.current
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(Color(0xFFEF4444).copy(alpha = 0.07f))
+            .border(1.5.dp, Color(0xFFEF4444).copy(alpha = 0.3f), RoundedCornerShape(14.dp))
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = LocalIndication.current,
+                onClick = onClick,
+            )
+            .padding(horizontal = 14.dp, vertical = 10.dp),
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(chapter.icon, fontSize = 22.sp)
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = chapter.name,
+                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 14.sp, color = theme.colors.textPrimary),
+                )
+                Text(
+                    text = chapter.subject,
+                    style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = theme.colors.textSecond),
+                )
+            }
+            // Accuracy pill
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(Color(0xFFEF4444).copy(alpha = 0.15f))
+                    .padding(horizontal = 10.dp, vertical = 4.dp),
+            ) {
+                Text(
+                    text = "$accuracy%",
+                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 13.sp, color = Color(0xFFEF4444)),
+                )
+            }
+        }
+    }
+}
+
 // ── Chapter Shelf ─────────────────────────────────────────────────────────────
+
+private val subjectMeta = mapOf(
+    "Mathematics"           to Pair("🔢", Color(0xFF6C35DE)),
+    "English Grammar"       to Pair("📝", Color(0xFF10B981)),
+    "General Knowledge"     to Pair("🌍", Color(0xFF0EA5E9)),
+    "Environmental Studies" to Pair("🌱", Color(0xFF059669)),
+    "Hindi Grammar"         to Pair("🇮🇳", Color(0xFFFF6B35)),
+    "Computer"              to Pair("💻", Color(0xFF8B5CF6)),
+)
 
 @Composable
 private fun ChapterShelf(
@@ -481,6 +617,9 @@ private fun ChapterShelf(
     onChapterClick: (String) -> Unit,
 ) {
     val theme = LocalAppTheme.current
+    // Group chapters by subject, preserving insertion order
+    val grouped = chapters.groupBy { it.subject }
+
     Column(modifier = Modifier.padding(horizontal = 16.dp)) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -489,7 +628,7 @@ private fun ChapterShelf(
             Text(text = "🪐", fontSize = 16.sp)
             Spacer(Modifier.size(6.dp))
             Text(
-                text = "ALL CHAPTERS",
+                text = "SUBJECTS",
                 style = TextStyle(
                     fontFamily = NunitoFontFamily,
                     fontSize = 12.sp,
@@ -500,33 +639,47 @@ private fun ChapterShelf(
             )
         }
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            chapters.forEachIndexed { index, chapter ->
-                ChapterCard(chapter, playerState, onChapterClick, index)
+            grouped.entries.forEachIndexed { index, (subject, subjectChapters) ->
+                SubjectCard(
+                    subject = subject,
+                    chapters = subjectChapters,
+                    playerState = playerState,
+                    onSubjectClick = { onChapterClick(subject) },
+                    index = index,
+                )
             }
         }
     }
 }
 
 @Composable
-private fun ChapterCard(
-    chapter: Chapter,
+private fun SubjectCard(
+    subject: String,
+    chapters: List<Chapter>,
     playerState: PlayerState,
-    onChapterClick: (String) -> Unit,
+    onSubjectClick: () -> Unit,
     index: Int = 0,
 ) {
     val theme = LocalAppTheme.current
-    val chapterColor = Color(chapter.colorHex)
-    val setsCompleted = playerState.chapterProgress[chapter.id]?.count { it.done } ?: 0
+    val (icon, accentColor) = subjectMeta[subject] ?: Pair("📚", theme.colors.accentPrimary)
 
-    // Staggered fade + slide up
+    val totalSets = chapters.sumOf { it.sets.size }
+    val completedSets = chapters.sumOf { ch ->
+        playerState.chapterProgress[ch.id]?.count { it.done } ?: 0
+    }
+    val completedChapters = chapters.count { ch ->
+        val done = playerState.chapterProgress[ch.id]?.count { it.done } ?: 0
+        done > 0
+    }
+    val weakCount = chapters.count { ch ->
+        playerState.chapterAccuracy[ch.id]?.isWeakTopic == true
+    }
+
     val cardAlpha = remember { Animatable(0f) }
     val cardOffset = remember { Animatable(40f) }
     LaunchedEffect(Unit) {
         delay((index * 80).toLong())
         cardAlpha.animateTo(1f, tween(300))
-    }
-    LaunchedEffect(Unit) {
-        delay((index * 80).toLong())
         cardOffset.animateTo(0f, tween(300, easing = FastOutSlowInEasing))
     }
 
@@ -535,91 +688,128 @@ private fun ChapterCard(
     val scale by animateFloatAsState(
         targetValue = if (isPressed) 0.97f else 1f,
         animationSpec = tween(120),
-        label = "cardScale",
+        label = "subjectScale",
     )
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
             .graphicsLayer { scaleX = scale; scaleY = scale; alpha = cardAlpha.value; translationY = cardOffset.value }
-            .clip(RoundedCornerShape(18.dp))
+            .shadow(4.dp, RoundedCornerShape(20.dp), spotColor = accentColor.copy(alpha = 0.15f))
+            .clip(RoundedCornerShape(20.dp))
             .background(theme.colors.bgCard)
             .border(
-                width = if (setsCompleted > 0) 2.dp else 1.dp,
-                color = if (setsCompleted > 0) chapterColor.copy(alpha = 0.6f)
-                        else theme.colors.bgSecondary,
-                shape = RoundedCornerShape(18.dp),
+                width = if (completedSets > 0) 2.dp else 1.dp,
+                color = if (completedSets > 0) accentColor.copy(alpha = 0.5f) else theme.colors.bgSecondary,
+                shape = RoundedCornerShape(20.dp),
             )
             .clickable(
                 interactionSource = interactionSource,
                 indication = LocalIndication.current,
-                onClick = { onChapterClick(chapter.id) },
+                onClick = onSubjectClick,
             )
-            .padding(horizontal = 16.dp, vertical = 14.dp),
+            .padding(horizontal = 16.dp, vertical = 16.dp),
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            // Chapter icon box
-            Box(
-                modifier = Modifier
-                    .size(52.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(chapterColor.copy(alpha = 0.15f)),
-                contentAlignment = Alignment.Center,
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                Text(text = chapter.icon, fontSize = 28.sp)
-            }
+                // Subject icon
+                Box(
+                    modifier = Modifier
+                        .size(56.dp)
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(accentColor.copy(alpha = 0.15f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(text = icon, fontSize = 30.sp)
+                }
 
-            // Chapter info
-            Column(modifier = Modifier.weight(1f)) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Text(
+                            text = subject,
+                            style = TextStyle(
+                                fontFamily = FredokaOneFontFamily,
+                                fontSize = 18.sp,
+                                color = theme.colors.textPrimary,
+                            ),
+                        )
+                        if (weakCount > 0) {
+                            Box(
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(20.dp))
+                                    .background(Color(0xFFEF4444).copy(alpha = 0.12f))
+                                    .padding(horizontal = 7.dp, vertical = 2.dp),
+                            ) {
+                                Text(
+                                    text = "⚠️ $weakCount weak",
+                                    style = TextStyle(
+                                        fontFamily = NunitoFontFamily,
+                                        fontSize = 10.sp,
+                                        fontWeight = FontWeight.ExtraBold,
+                                        color = Color(0xFFEF4444),
+                                    ),
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = "${chapters.size} chapters  •  $totalSets sets",
+                        style = TextStyle(
+                            fontFamily = NunitoFontFamily,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = theme.colors.textSecond,
+                        ),
+                    )
+                }
+
+                // Arrow
                 Text(
-                    text = chapter.name,
+                    text = "›",
                     style = TextStyle(
                         fontFamily = FredokaOneFontFamily,
-                        fontSize = 16.sp,
-                        color = theme.colors.textPrimary,
+                        fontSize = 26.sp,
+                        color = accentColor,
                     ),
                 )
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    text = chapter.subtitle,
-                    style = TextStyle(
-                        fontFamily = NunitoFontFamily,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = theme.colors.textSecond,
-                    ),
-                )
-                Spacer(Modifier.height(6.dp))
-                // Star rating
-                Text(
-                    text = "★".repeat(setsCompleted) + "☆".repeat(4 - setsCompleted),
-                    style = TextStyle(
-                        fontSize = 13.sp,
-                        letterSpacing = 2.sp,
-                        color = Color(0xFFF59E0B),
-                    ),
-                )
-                // Progress bar
-                if (setsCompleted > 0) {
-                    Spacer(Modifier.height(6.dp))
+            }
+
+            // Progress bar + label
+            if (totalSets > 0) {
+                val progress = completedSets.toFloat() / totalSets
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(4.dp)
-                            .clip(RoundedCornerShape(4.dp))
+                            .height(6.dp)
+                            .clip(RoundedCornerShape(6.dp))
                             .background(theme.colors.bgSecondary),
                     ) {
                         Box(
                             modifier = Modifier
-                                .fillMaxWidth(setsCompleted / 4f)
-                                .height(4.dp)
-                                .clip(RoundedCornerShape(4.dp))
-                                .background(chapterColor),
+                                .fillMaxWidth(progress)
+                                .height(6.dp)
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(accentColor),
                         )
                     }
+                    Text(
+                        text = if (completedSets == 0) "Not started"
+                               else "$completedSets / $totalSets sets done  •  $completedChapters chapters started",
+                        style = TextStyle(
+                            fontFamily = NunitoFontFamily,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = theme.colors.textSecond,
+                        ),
+                    )
                 }
             }
         }

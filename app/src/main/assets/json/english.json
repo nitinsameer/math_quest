@@ -1,0 +1,2873 @@
+{
+  "subject": "English Grammar",
+  "chapters": [
+    {
+      "chapterId": "eng_ch01",
+      "chapterName": "Parts of Speech",
+      "chapterNumber": 1,
+      "icon": "📝",
+      "subtitle": "Nouns, Verbs, Adjectives",
+      "colorHex": "0xFF10B981",
+      "backgroundColorHex": "0xFFD1FAE5",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "Which is a NOUN?",
+                  "correctAnswer": "Book",
+                  "options": [
+                    "Book",
+                    "Run",
+                    "Happy",
+                    "Quickly"
+                  ],
+                  "hints": [
+                    "A noun is the name of a person, place, thing, or idea.",
+                    "Ask: can you put 'the' or 'a' before this word?",
+                    "The answer is 'Book'."
+                  ]
+                },
+                {
+                  "question": "Which is a VERB?",
+                  "correctAnswer": "Jump",
+                  "options": [
+                    "Jump",
+                    "Table",
+                    "Beautiful",
+                    "Slowly"
+                  ],
+                  "hints": [
+                    "A verb shows an action or a state of being.",
+                    "Ask: can this word describe what someone does?",
+                    "The answer is 'Jump'."
+                  ]
+                },
+                {
+                  "question": "Which is an ADJECTIVE?",
+                  "correctAnswer": "Beautiful",
+                  "options": [
+                    "Beautiful",
+                    "Run",
+                    "Book",
+                    "Quickly"
+                  ],
+                  "hints": [
+                    "An adjective describes or modifies a noun.",
+                    "Ask: does this word describe how something looks, feels, or is?",
+                    "The answer is 'Beautiful'."
+                  ]
+                },
+                {
+                  "question": "Which word names a person, place or thing?",
+                  "correctAnswer": "Noun",
+                  "options": [
+                    "Noun",
+                    "Verb",
+                    "Adjective",
+                    "Adverb"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Noun'."
+                  ]
+                },
+                {
+                  "question": "Which is a PRONOUN?",
+                  "correctAnswer": "She",
+                  "options": [
+                    "She",
+                    "Book",
+                    "Run",
+                    "Happy"
+                  ],
+                  "hints": [
+                    "A noun is the name of a person, place, thing, or idea.",
+                    "Ask: can you put 'the' or 'a' before this word?",
+                    "The answer is 'She'."
+                  ]
+                },
+                {
+                  "question": "Which word shows action?",
+                  "correctAnswer": "Verb",
+                  "options": [
+                    "Verb",
+                    "Noun",
+                    "Adjective",
+                    "Pronoun"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Verb'."
+                  ]
+                },
+                {
+                  "question": "Which is an ADVERB?",
+                  "correctAnswer": "Quickly",
+                  "options": [
+                    "Quickly",
+                    "Quick",
+                    "Book",
+                    "Happy"
+                  ],
+                  "hints": [
+                    "A verb shows an action or a state of being.",
+                    "Ask: can this word describe what someone does?",
+                    "The answer is 'Quickly'."
+                  ]
+                },
+                {
+                  "question": "Which word describes a noun?",
+                  "correctAnswer": "Adjective",
+                  "options": [
+                    "Adjective",
+                    "Verb",
+                    "Noun",
+                    "Adverb"
+                  ],
+                  "hints": [
+                    "A noun is the name of a person, place, thing, or idea.",
+                    "Ask: can you put 'the' or 'a' before this word?",
+                    "The answer is 'Adjective'."
+                  ]
+                },
+                {
+                  "question": "Which is a PREPOSITION?",
+                  "correctAnswer": "On",
+                  "options": [
+                    "On",
+                    "Run",
+                    "Happy",
+                    "Book"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'On'."
+                  ]
+                },
+                {
+                  "question": "Which is a CONJUNCTION?",
+                  "correctAnswer": "And",
+                  "options": [
+                    "And",
+                    "Run",
+                    "Happy",
+                    "Book"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'And'."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "Identify the noun: The cat is sleeping.",
+                  "correctAnswer": "Cat",
+                  "options": [
+                    "Cat",
+                    "Is",
+                    "Sleeping",
+                    "The"
+                  ],
+                  "hints": [
+                    "A noun is the name of a person, place, thing, or idea.",
+                    "Ask: can you put 'the' or 'a' before this word?",
+                    "The answer is 'Cat'."
+                  ]
+                },
+                {
+                  "question": "Identify the verb: Birds fly in the sky.",
+                  "correctAnswer": "Fly",
+                  "options": [
+                    "Fly",
+                    "Birds",
+                    "Sky",
+                    "In"
+                  ],
+                  "hints": [
+                    "A verb shows an action or a state of being.",
+                    "Ask: can this word describe what someone does?",
+                    "The answer is 'Fly'."
+                  ]
+                },
+                {
+                  "question": "Identify the adjective: The red ball is big.",
+                  "correctAnswer": "Red",
+                  "options": [
+                    "Red",
+                    "Ball",
+                    "Is",
+                    "Big"
+                  ],
+                  "hints": [
+                    "An adjective describes or modifies a noun.",
+                    "Ask: does this word describe how something looks, feels, or is?",
+                    "The answer is 'Red'."
+                  ]
+                },
+                {
+                  "question": "Which replaces a noun?",
+                  "correctAnswer": "Pronoun",
+                  "options": [
+                    "Pronoun",
+                    "Verb",
+                    "Adjective",
+                    "Noun"
+                  ],
+                  "hints": [
+                    "A noun is the name of a person, place, thing, or idea.",
+                    "Ask: can you put 'the' or 'a' before this word?",
+                    "The answer is 'Pronoun'."
+                  ]
+                },
+                {
+                  "question": "Identify the pronoun: He is my friend.",
+                  "correctAnswer": "He",
+                  "options": [
+                    "He",
+                    "Is",
+                    "My",
+                    "Friend"
+                  ],
+                  "hints": [
+                    "A noun is the name of a person, place, thing, or idea.",
+                    "Ask: can you put 'the' or 'a' before this word?",
+                    "The answer is 'He'."
+                  ]
+                },
+                {
+                  "question": "Which word tells 'how' an action is done?",
+                  "correctAnswer": "Adverb",
+                  "options": [
+                    "Adverb",
+                    "Verb",
+                    "Adjective",
+                    "Noun"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Adverb'."
+                  ]
+                },
+                {
+                  "question": "Identify the adverb: She runs fast.",
+                  "correctAnswer": "Fast",
+                  "options": [
+                    "Fast",
+                    "She",
+                    "Runs",
+                    "She runs"
+                  ],
+                  "hints": [
+                    "A verb shows an action or a state of being.",
+                    "Ask: can this word describe what someone does?",
+                    "The answer is 'Fast'."
+                  ]
+                },
+                {
+                  "question": "Which shows position or direction?",
+                  "correctAnswer": "Preposition",
+                  "options": [
+                    "Preposition",
+                    "Verb",
+                    "Noun",
+                    "Adjective"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Preposition'."
+                  ]
+                },
+                {
+                  "question": "Which joins words or sentences?",
+                  "correctAnswer": "Conjunction",
+                  "options": [
+                    "Conjunction",
+                    "Verb",
+                    "Noun",
+                    "Adjective"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Conjunction'."
+                  ]
+                },
+                {
+                  "question": "Identify the conjunction: I like tea and coffee.",
+                  "correctAnswer": "And",
+                  "options": [
+                    "And",
+                    "Like",
+                    "Tea",
+                    "Coffee"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'And'."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "INTERMEDIATE",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "Which type of noun is 'Delhi'?",
+                  "correctAnswer": "Proper noun",
+                  "options": [
+                    "Proper noun",
+                    "Common noun",
+                    "Collective noun",
+                    "Abstract noun"
+                  ],
+                  "hints": [
+                    "A noun is the name of a person, place, thing, or idea.",
+                    "Ask: can you put 'the' or 'a' before this word?",
+                    "The answer is 'Proper noun'."
+                  ]
+                },
+                {
+                  "question": "Which type of noun is 'happiness'?",
+                  "correctAnswer": "Abstract noun",
+                  "options": [
+                    "Abstract noun",
+                    "Proper noun",
+                    "Common noun",
+                    "Collective noun"
+                  ],
+                  "hints": [
+                    "A noun is the name of a person, place, thing, or idea.",
+                    "Ask: can you put 'the' or 'a' before this word?",
+                    "The answer is 'Abstract noun'."
+                  ]
+                },
+                {
+                  "question": "Which type of noun is 'team'?",
+                  "correctAnswer": "Collective noun",
+                  "options": [
+                    "Collective noun",
+                    "Proper noun",
+                    "Common noun",
+                    "Abstract noun"
+                  ],
+                  "hints": [
+                    "A noun is the name of a person, place, thing, or idea.",
+                    "Ask: can you put 'the' or 'a' before this word?",
+                    "The answer is 'Collective noun'."
+                  ]
+                },
+                {
+                  "question": "Identify the helping verb: She is reading.",
+                  "correctAnswer": "Is",
+                  "options": [
+                    "Is",
+                    "She",
+                    "Reading",
+                    "She is"
+                  ],
+                  "hints": [
+                    "A verb shows an action or a state of being.",
+                    "Ask: can this word describe what someone does?",
+                    "The answer is 'Is'."
+                  ]
+                },
+                {
+                  "question": "Which adjective shows 'how many'?",
+                  "correctAnswer": "Adjective of number",
+                  "options": [
+                    "Adjective of number",
+                    "Adjective of quality",
+                    "Adjective of quantity",
+                    "Demonstrative adjective"
+                  ],
+                  "hints": [
+                    "An adjective describes or modifies a noun.",
+                    "Ask: does this word describe how something looks, feels, or is?",
+                    "The answer is 'Adjective of number'."
+                  ]
+                },
+                {
+                  "question": "Which pronoun is used for things?",
+                  "correctAnswer": "It",
+                  "options": [
+                    "It",
+                    "He",
+                    "She",
+                    "They"
+                  ],
+                  "hints": [
+                    "A noun is the name of a person, place, thing, or idea.",
+                    "Ask: can you put 'the' or 'a' before this word?",
+                    "The answer is 'It'."
+                  ]
+                },
+                {
+                  "question": "Identify the adverb of time: I will go tomorrow.",
+                  "correctAnswer": "Tomorrow",
+                  "options": [
+                    "Tomorrow",
+                    "Will",
+                    "Go",
+                    "I"
+                  ],
+                  "hints": [
+                    "A verb shows an action or a state of being.",
+                    "Ask: can this word describe what someone does?",
+                    "The answer is 'Tomorrow'."
+                  ]
+                },
+                {
+                  "question": "Which preposition shows time?",
+                  "correctAnswer": "At",
+                  "options": [
+                    "At",
+                    "Under",
+                    "Between",
+                    "Behind"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'At'."
+                  ]
+                },
+                {
+                  "question": "Which conjunction shows reason?",
+                  "correctAnswer": "Because",
+                  "options": [
+                    "Because",
+                    "And",
+                    "But",
+                    "Or"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Because'."
+                  ]
+                },
+                {
+                  "question": "Identify the interjection: Wow! That's amazing.",
+                  "correctAnswer": "Wow",
+                  "options": [
+                    "Wow",
+                    "That's",
+                    "Amazing",
+                    "That"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Wow'."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "Plural of 'child'?",
+                  "correctAnswer": "Children",
+                  "options": [
+                    "Children",
+                    "Childs",
+                    "Childes",
+                    "Childrens"
+                  ],
+                  "hints": [
+                    "Think about how to make 'child' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'child' is Children."
+                  ]
+                },
+                {
+                  "question": "Plural of 'mouse'?",
+                  "correctAnswer": "Mice",
+                  "options": [
+                    "Mice",
+                    "Mouses",
+                    "Mices",
+                    "Mousies"
+                  ],
+                  "hints": [
+                    "Think about how to make 'mouse' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'mouse' is Mice."
+                  ]
+                },
+                {
+                  "question": "Which is a transitive verb?",
+                  "correctAnswer": "Eat",
+                  "options": [
+                    "Eat",
+                    "Sleep",
+                    "Run",
+                    "Sit"
+                  ],
+                  "hints": [
+                    "A verb shows an action or a state of being.",
+                    "Ask: can this word describe what someone does?",
+                    "The answer is 'Eat'."
+                  ]
+                },
+                {
+                  "question": "Which is an intransitive verb?",
+                  "correctAnswer": "Sleep",
+                  "options": [
+                    "Sleep",
+                    "Eat",
+                    "Read",
+                    "Write"
+                  ],
+                  "hints": [
+                    "A verb shows an action or a state of being.",
+                    "Ask: can this word describe what someone does?",
+                    "The answer is 'Sleep'."
+                  ]
+                },
+                {
+                  "question": "Comparative form of 'big'?",
+                  "correctAnswer": "Bigger",
+                  "options": [
+                    "Bigger",
+                    "Biggest",
+                    "More big",
+                    "Most big"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Bigger'."
+                  ]
+                },
+                {
+                  "question": "Superlative form of 'good'?",
+                  "correctAnswer": "Best",
+                  "options": [
+                    "Best",
+                    "Better",
+                    "Goodest",
+                    "More good"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Best'."
+                  ]
+                },
+                {
+                  "question": "Which pronoun shows possession?",
+                  "correctAnswer": "My",
+                  "options": [
+                    "My",
+                    "I",
+                    "Me",
+                    "Mine"
+                  ],
+                  "hints": [
+                    "A noun is the name of a person, place, thing, or idea.",
+                    "Ask: can you put 'the' or 'a' before this word?",
+                    "The answer is 'My'."
+                  ]
+                },
+                {
+                  "question": "Identify adverb of place: She looked everywhere.",
+                  "correctAnswer": "Everywhere",
+                  "options": [
+                    "Everywhere",
+                    "She",
+                    "Looked",
+                    "She looked"
+                  ],
+                  "hints": [
+                    "A verb shows an action or a state of being.",
+                    "Ask: can this word describe what someone does?",
+                    "The answer is 'Everywhere'."
+                  ]
+                },
+                {
+                  "question": "Which preposition shows place?",
+                  "correctAnswer": "In",
+                  "options": [
+                    "In",
+                    "Before",
+                    "After",
+                    "During"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'In'."
+                  ]
+                },
+                {
+                  "question": "Which conjunction shows contrast?",
+                  "correctAnswer": "But",
+                  "options": [
+                    "But",
+                    "And",
+                    "Or",
+                    "So"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'But'."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "Which is a material noun?",
+                  "correctAnswer": "Gold",
+                  "options": [
+                    "Gold",
+                    "Book",
+                    "Team",
+                    "Love"
+                  ],
+                  "hints": [
+                    "A noun is the name of a person, place, thing, or idea.",
+                    "Ask: can you put 'the' or 'a' before this word?",
+                    "The answer is 'Gold'."
+                  ]
+                },
+                {
+                  "question": "Convert to abstract noun: 'brave'",
+                  "correctAnswer": "Bravery",
+                  "options": [
+                    "Bravery",
+                    "Braver",
+                    "Bravest",
+                    "Braving"
+                  ],
+                  "hints": [
+                    "A noun is the name of a person, place, thing, or idea.",
+                    "Ask: can you put 'the' or 'a' before this word?",
+                    "The answer is 'Bravery'."
+                  ]
+                },
+                {
+                  "question": "Which is a modal verb?",
+                  "correctAnswer": "Can",
+                  "options": [
+                    "Can",
+                    "Run",
+                    "Jump",
+                    "Eat"
+                  ],
+                  "hints": [
+                    "A verb shows an action or a state of being.",
+                    "Ask: can this word describe what someone does?",
+                    "The answer is 'Can'."
+                  ]
+                },
+                {
+                  "question": "Identify the participle: The broken glass is sharp.",
+                  "correctAnswer": "Broken",
+                  "options": [
+                    "Broken",
+                    "Glass",
+                    "Sharp",
+                    "Is"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Broken'."
+                  ]
+                },
+                {
+                  "question": "Which is a demonstrative adjective?",
+                  "correctAnswer": "This",
+                  "options": [
+                    "This",
+                    "Beautiful",
+                    "Many",
+                    "Good"
+                  ],
+                  "hints": [
+                    "An adjective describes or modifies a noun.",
+                    "Ask: does this word describe how something looks, feels, or is?",
+                    "The answer is 'This'."
+                  ]
+                },
+                {
+                  "question": "Which is a reflexive pronoun?",
+                  "correctAnswer": "Myself",
+                  "options": [
+                    "Myself",
+                    "Me",
+                    "My",
+                    "Mine"
+                  ],
+                  "hints": [
+                    "A noun is the name of a person, place, thing, or idea.",
+                    "Ask: can you put 'the' or 'a' before this word?",
+                    "The answer is 'Myself'."
+                  ]
+                },
+                {
+                  "question": "Which is an adverb of frequency?",
+                  "correctAnswer": "Always",
+                  "options": [
+                    "Always",
+                    "Here",
+                    "Fast",
+                    "Tomorrow"
+                  ],
+                  "hints": [
+                    "A verb shows an action or a state of being.",
+                    "Ask: can this word describe what someone does?",
+                    "The answer is 'Always'."
+                  ]
+                },
+                {
+                  "question": "Which is a compound preposition?",
+                  "correctAnswer": "In front of",
+                  "options": [
+                    "In front of",
+                    "On",
+                    "At",
+                    "In"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'In front of'."
+                  ]
+                },
+                {
+                  "question": "Which is a correlative conjunction?",
+                  "correctAnswer": "Either...or",
+                  "options": [
+                    "Either...or",
+                    "And",
+                    "But",
+                    "Because"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Either...or'."
+                  ]
+                },
+                {
+                  "question": "Identify the article: An apple a day keeps doctor away.",
+                  "correctAnswer": "An",
+                  "options": [
+                    "An",
+                    "Apple",
+                    "Day",
+                    "Doctor"
+                  ],
+                  "hints": [
+                    "Articles are 'a', 'an', and 'the'.",
+                    "Use 'an' before vowel sounds (a,e,i,o,u). '' starts with a consonant.",
+                    "The correct article is 'An'."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "Gender of 'author'?",
+                  "correctAnswer": "Common gender",
+                  "options": [
+                    "Common gender",
+                    "Masculine",
+                    "Feminine",
+                    "Neuter"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Common gender'."
+                  ]
+                },
+                {
+                  "question": "Feminine of 'hero'?",
+                  "correctAnswer": "Heroine",
+                  "options": [
+                    "Heroine",
+                    "Heros",
+                    "Heroess",
+                    "Heroina"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Heroine'."
+                  ]
+                },
+                {
+                  "question": "Which verb form: I ___ to school daily.",
+                  "correctAnswer": "Go",
+                  "options": [
+                    "Go",
+                    "Goes",
+                    "Going",
+                    "Gone"
+                  ],
+                  "hints": [
+                    "Articles are 'a', 'an', and 'the'.",
+                    "Use 'an' before vowel sounds (a,e,i,o,u). 'to' starts with a consonant.",
+                    "The correct article is 'Go'."
+                  ]
+                },
+                {
+                  "question": "Past participle of 'write'?",
+                  "correctAnswer": "Written",
+                  "options": [
+                    "Written",
+                    "Wrote",
+                    "Writing",
+                    "Writes"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Written'."
+                  ]
+                },
+                {
+                  "question": "Which is a possessive adjective?",
+                  "correctAnswer": "Her",
+                  "options": [
+                    "Her",
+                    "She",
+                    "Hers",
+                    "Herself"
+                  ],
+                  "hints": [
+                    "An adjective describes or modifies a noun.",
+                    "Ask: does this word describe how something looks, feels, or is?",
+                    "The answer is 'Her'."
+                  ]
+                },
+                {
+                  "question": "Which is an interrogative pronoun?",
+                  "correctAnswer": "Who",
+                  "options": [
+                    "Who",
+                    "He",
+                    "She",
+                    "It"
+                  ],
+                  "hints": [
+                    "A noun is the name of a person, place, thing, or idea.",
+                    "Ask: can you put 'the' or 'a' before this word?",
+                    "The answer is 'Who'."
+                  ]
+                },
+                {
+                  "question": "Which is an adverb of manner?",
+                  "correctAnswer": "Carefully",
+                  "options": [
+                    "Carefully",
+                    "Tomorrow",
+                    "Here",
+                    "Always"
+                  ],
+                  "hints": [
+                    "A verb shows an action or a state of being.",
+                    "Ask: can this word describe what someone does?",
+                    "The answer is 'Carefully'."
+                  ]
+                },
+                {
+                  "question": "Which preposition shows movement?",
+                  "correctAnswer": "Across",
+                  "options": [
+                    "Across",
+                    "At",
+                    "In",
+                    "On"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Across'."
+                  ]
+                },
+                {
+                  "question": "Which is a subordinating conjunction?",
+                  "correctAnswer": "Although",
+                  "options": [
+                    "Although",
+                    "And",
+                    "But",
+                    "Or"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Although'."
+                  ]
+                },
+                {
+                  "question": "Which article is used before vowel sounds?",
+                  "correctAnswer": "An",
+                  "options": [
+                    "An",
+                    "A",
+                    "The",
+                    "No article"
+                  ],
+                  "hints": [
+                    "Articles are 'a', 'an', and 'the'.",
+                    "Use 'an' before vowel sounds (a,e,i,o,u). '' starts with a consonant.",
+                    "The correct article is 'An'."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "eng_ch02",
+      "chapterName": "Tenses & Sentences",
+      "chapterNumber": 2,
+      "icon": "⏰",
+      "subtitle": "Past, Present, Future",
+      "colorHex": "0xFF10B981",
+      "backgroundColorHex": "0xFFD1FAE5",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "Which is correct?",
+                  "correctAnswer": "I am happy",
+                  "options": [
+                    "I am happy",
+                    "I is happy",
+                    "I are happy",
+                    "I be happy"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'I am happy'."
+                  ]
+                },
+                {
+                  "question": "Past tense of 'go'?",
+                  "correctAnswer": "Went",
+                  "options": [
+                    "Went",
+                    "Goed",
+                    "Gone",
+                    "Going"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is Went."
+                  ]
+                },
+                {
+                  "question": "Past tense of 'eat'?",
+                  "correctAnswer": "Ate",
+                  "options": [
+                    "Ate",
+                    "Eated",
+                    "Eaten",
+                    "Eating"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is Ate."
+                  ]
+                },
+                {
+                  "question": "Which is correct?",
+                  "correctAnswer": "She is a teacher",
+                  "options": [
+                    "She is a teacher",
+                    "She are a teacher",
+                    "She am a teacher",
+                    "She be a teacher"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'She is a teacher'."
+                  ]
+                },
+                {
+                  "question": "Which is correct?",
+                  "correctAnswer": "They are playing",
+                  "options": [
+                    "They are playing",
+                    "They is playing",
+                    "They am playing",
+                    "They be playing"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'They are playing'."
+                  ]
+                },
+                {
+                  "question": "Future tense: I ___ go tomorrow.",
+                  "correctAnswer": "Will",
+                  "options": [
+                    "Will",
+                    "Am",
+                    "Was",
+                    "Have"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is Will."
+                  ]
+                },
+                {
+                  "question": "Which is correct?",
+                  "correctAnswer": "He has two books",
+                  "options": [
+                    "He has two books",
+                    "He have two books",
+                    "He haves two books",
+                    "He having two books"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'He has two books'."
+                  ]
+                },
+                {
+                  "question": "Present tense of 'ran'?",
+                  "correctAnswer": "Run",
+                  "options": [
+                    "Run",
+                    "Runs",
+                    "Running",
+                    "Runned"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is Run."
+                  ]
+                },
+                {
+                  "question": "Which shows past action?",
+                  "correctAnswer": "I played",
+                  "options": [
+                    "I played",
+                    "I play",
+                    "I will play",
+                    "I am playing"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'I played'."
+                  ]
+                },
+                {
+                  "question": "Which shows future action?",
+                  "correctAnswer": "I will read",
+                  "options": [
+                    "I will read",
+                    "I read",
+                    "I am reading",
+                    "I have read"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'I will read'."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "Complete: She ___ to school daily.",
+                  "correctAnswer": "Goes",
+                  "options": [
+                    "Goes",
+                    "Go",
+                    "Going",
+                    "Gone"
+                  ],
+                  "hints": [
+                    "Articles are 'a', 'an', and 'the'.",
+                    "Use 'an' before vowel sounds (a,e,i,o,u). 'to' starts with a consonant.",
+                    "The correct article is 'Goes'."
+                  ]
+                },
+                {
+                  "question": "Complete: They ___ football yesterday.",
+                  "correctAnswer": "Played",
+                  "options": [
+                    "Played",
+                    "Play",
+                    "Playing",
+                    "Plays"
+                  ],
+                  "hints": [
+                    "Articles are 'a', 'an', and 'the'.",
+                    "Use 'an' before vowel sounds (a,e,i,o,u). 'football' starts with a consonant.",
+                    "The correct article is 'Played'."
+                  ]
+                },
+                {
+                  "question": "Complete: I ___ my homework now.",
+                  "correctAnswer": "Am doing",
+                  "options": [
+                    "Am doing",
+                    "Do",
+                    "Did",
+                    "Will do"
+                  ],
+                  "hints": [
+                    "Articles are 'a', 'an', and 'the'.",
+                    "Use 'an' before vowel sounds (a,e,i,o,u). 'my' starts with a consonant.",
+                    "The correct article is 'Am doing'."
+                  ]
+                },
+                {
+                  "question": "Complete: We ___ to the park tomorrow.",
+                  "correctAnswer": "Will go",
+                  "options": [
+                    "Will go",
+                    "Go",
+                    "Went",
+                    "Going"
+                  ],
+                  "hints": [
+                    "Articles are 'a', 'an', and 'the'.",
+                    "Use 'an' before vowel sounds (a,e,i,o,u). 'to' starts with a consonant.",
+                    "The correct article is 'Will go'."
+                  ]
+                },
+                {
+                  "question": "Which is a statement?",
+                  "correctAnswer": "The sky is blue",
+                  "options": [
+                    "The sky is blue",
+                    "Is the sky blue?",
+                    "How blue!",
+                    "Go away"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'The sky is blue'."
+                  ]
+                },
+                {
+                  "question": "Which is a question?",
+                  "correctAnswer": "What is your name?",
+                  "options": [
+                    "What is your name?",
+                    "My name is Ram",
+                    "Hello!",
+                    "Sit down"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'What is your name?'."
+                  ]
+                },
+                {
+                  "question": "Which is a command?",
+                  "correctAnswer": "Close the door",
+                  "options": [
+                    "Close the door",
+                    "The door is closed",
+                    "Is the door closed?",
+                    "What a door!"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Close the door'."
+                  ]
+                },
+                {
+                  "question": "Which is an exclamation?",
+                  "correctAnswer": "What a beautiful day!",
+                  "options": [
+                    "What a beautiful day!",
+                    "It is a beautiful day",
+                    "Is it beautiful?",
+                    "Make it beautiful"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'What a beautiful day!'."
+                  ]
+                },
+                {
+                  "question": "Past tense of 'write'?",
+                  "correctAnswer": "Wrote",
+                  "options": [
+                    "Wrote",
+                    "Written",
+                    "Writing",
+                    "Writes"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is Wrote."
+                  ]
+                },
+                {
+                  "question": "Past tense of 'come'?",
+                  "correctAnswer": "Came",
+                  "options": [
+                    "Came",
+                    "Comed",
+                    "Coming",
+                    "Comes"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is Came."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "INTERMEDIATE",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "Which is PRESENT CONTINUOUS tense?",
+                  "correctAnswer": "I am reading",
+                  "options": [
+                    "I am reading",
+                    "I read",
+                    "I will read",
+                    "I have read"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is I am reading."
+                  ]
+                },
+                {
+                  "question": "Which is PAST CONTINUOUS tense?",
+                  "correctAnswer": "I was reading",
+                  "options": [
+                    "I was reading",
+                    "I read",
+                    "I am reading",
+                    "I will read"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is I was reading."
+                  ]
+                },
+                {
+                  "question": "Which is FUTURE CONTINUOUS tense?",
+                  "correctAnswer": "I will be studying",
+                  "options": [
+                    "I will be studying",
+                    "I study",
+                    "I studied",
+                    "I have studied"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is I will be studying."
+                  ]
+                },
+                {
+                  "question": "Complete: He ___ his homework when I called.",
+                  "correctAnswer": "Was doing",
+                  "options": [
+                    "Was doing",
+                    "Did",
+                    "Does",
+                    "Will do"
+                  ],
+                  "hints": [
+                    "Articles are 'a', 'an', and 'the'.",
+                    "Use 'an' before vowel sounds (a,e,i,o,u). 'his' starts with a consonant.",
+                    "The correct article is 'Was doing'."
+                  ]
+                },
+                {
+                  "question": "Complete: She ___ in this school since 2020.",
+                  "correctAnswer": "Has been studying",
+                  "options": [
+                    "Has been studying",
+                    "Studies",
+                    "Studied",
+                    "Will study"
+                  ],
+                  "hints": [
+                    "Articles are 'a', 'an', and 'the'.",
+                    "Use 'an' before vowel sounds (a,e,i,o,u). 'in' starts with a vowel.",
+                    "The correct article is 'Has been studying'."
+                  ]
+                },
+                {
+                  "question": "Identify the SUBJECT: The cat drinks milk.",
+                  "correctAnswer": "The cat",
+                  "options": [
+                    "The cat",
+                    "Drinks",
+                    "Milk",
+                    "The"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'The cat'."
+                  ]
+                },
+                {
+                  "question": "Identify the OBJECT: She reads books.",
+                  "correctAnswer": "Books",
+                  "options": [
+                    "Books",
+                    "She",
+                    "Reads",
+                    "She reads"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Books'."
+                  ]
+                },
+                {
+                  "question": "Which is a COMPOUND sentence?",
+                  "correctAnswer": "I ran and he walked",
+                  "options": [
+                    "I ran and he walked",
+                    "I ran",
+                    "He walked",
+                    "Running fast"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'I ran and he walked'."
+                  ]
+                },
+                {
+                  "question": "Which is a COMPLEX sentence?",
+                  "correctAnswer": "Although it rained, we played",
+                  "options": [
+                    "Although it rained, we played",
+                    "It rained",
+                    "We played",
+                    "Raining hard"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Although it rained, we played'."
+                  ]
+                },
+                {
+                  "question": "Which is a SIMPLE sentence?",
+                  "correctAnswer": "The dog barks",
+                  "options": [
+                    "The dog barks",
+                    "The dog barks and cat meows",
+                    "When dog barks",
+                    "Dog barking loudly"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'The dog barks'."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "Past tense of 'sing'?",
+                  "correctAnswer": "Sang",
+                  "options": [
+                    "Sang",
+                    "Singed",
+                    "Sung",
+                    "Singing"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is Sang."
+                  ]
+                },
+                {
+                  "question": "Past tense of 'drink'?",
+                  "correctAnswer": "Drank",
+                  "options": [
+                    "Drank",
+                    "Drinked",
+                    "Drunk",
+                    "Drinking"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is Drank."
+                  ]
+                },
+                {
+                  "question": "Past tense of 'swim'?",
+                  "correctAnswer": "Swam",
+                  "options": [
+                    "Swam",
+                    "Swimmed",
+                    "Swum",
+                    "Swimming"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is Swam."
+                  ]
+                },
+                {
+                  "question": "Complete: By next year, I ___ this book.",
+                  "correctAnswer": "Will have read",
+                  "options": [
+                    "Will have read",
+                    "Read",
+                    "Am reading",
+                    "Have read"
+                  ],
+                  "hints": [
+                    "Articles are 'a', 'an', and 'the'.",
+                    "Use 'an' before vowel sounds (a,e,i,o,u). 'this' starts with a consonant.",
+                    "The correct article is 'Will have read'."
+                  ]
+                },
+                {
+                  "question": "Which sentence is in ACTIVE voice?",
+                  "correctAnswer": "He kicked the ball",
+                  "options": [
+                    "He kicked the ball",
+                    "The ball was kicked",
+                    "Ball being kicked",
+                    "Kicked by him"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'He kicked the ball'."
+                  ]
+                },
+                {
+                  "question": "Which sentence is in PASSIVE voice?",
+                  "correctAnswer": "The ball was kicked by him",
+                  "options": [
+                    "The ball was kicked by him",
+                    "He kicked the ball",
+                    "He kicks the ball",
+                    "He will kick"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'The ball was kicked by him'."
+                  ]
+                },
+                {
+                  "question": "Change to negative: I like apples.",
+                  "correctAnswer": "I do not like apples",
+                  "options": [
+                    "I do not like apples",
+                    "I not like apples",
+                    "I don't likes apples",
+                    "Not I like apples"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'I do not like apples'."
+                  ]
+                },
+                {
+                  "question": "Change to question: She is happy.",
+                  "correctAnswer": "Is she happy?",
+                  "options": [
+                    "Is she happy?",
+                    "She is happy?",
+                    "Happy she is?",
+                    "She happy is?"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Is she happy?'."
+                  ]
+                },
+                {
+                  "question": "Which is an IMPERATIVE sentence?",
+                  "correctAnswer": "Please sit down",
+                  "options": [
+                    "Please sit down",
+                    "He is sitting",
+                    "Is he sitting?",
+                    "What a seat!"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Please sit down'."
+                  ]
+                },
+                {
+                  "question": "Which is an INTERROGATIVE sentence?",
+                  "correctAnswer": "Where are you going?",
+                  "options": [
+                    "Where are you going?",
+                    "I am going home",
+                    "Go home",
+                    "What a journey!"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Where are you going?'."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "Which is PRESENT PERFECT tense?",
+                  "correctAnswer": "I have eaten",
+                  "options": [
+                    "I have eaten",
+                    "I eat",
+                    "I ate",
+                    "I am eating"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is I have eaten."
+                  ]
+                },
+                {
+                  "question": "Which is PAST PERFECT tense?",
+                  "correctAnswer": "I had finished",
+                  "options": [
+                    "I had finished",
+                    "I finish",
+                    "I finished",
+                    "I am finishing"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is I had finished."
+                  ]
+                },
+                {
+                  "question": "Which is FUTURE PERFECT tense?",
+                  "correctAnswer": "I will have completed",
+                  "options": [
+                    "I will have completed",
+                    "I complete",
+                    "I completed",
+                    "I am completing"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is I will have completed."
+                  ]
+                },
+                {
+                  "question": "Identify the CLAUSE: When it rains, I stay home.",
+                  "correctAnswer": "When it rains",
+                  "options": [
+                    "When it rains",
+                    "I stay",
+                    "Home",
+                    "Rains"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'When it rains'."
+                  ]
+                },
+                {
+                  "question": "Identify the PHRASE: The book on the table is mine.",
+                  "correctAnswer": "On the table",
+                  "options": [
+                    "On the table",
+                    "The book",
+                    "Is mine",
+                    "Book is"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'On the table'."
+                  ]
+                },
+                {
+                  "question": "Which is DIRECT speech?",
+                  "correctAnswer": "He said, \"I am tired\"",
+                  "options": [
+                    "He said, \"I am tired\"",
+                    "He said that he was tired",
+                    "He says he is tired",
+                    "He is tired"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'He said, \"I am tired\"'."
+                  ]
+                },
+                {
+                  "question": "Which is INDIRECT speech?",
+                  "correctAnswer": "He said that he was tired",
+                  "options": [
+                    "He said that he was tired",
+                    "He said I am tired",
+                    "He says I am tired",
+                    "He is tired"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'He said that he was tired'."
+                  ]
+                },
+                {
+                  "question": "Convert to passive: She writes a letter.",
+                  "correctAnswer": "A letter is written by her",
+                  "options": [
+                    "A letter is written by her",
+                    "A letter was written",
+                    "She is writing",
+                    "Letter written"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'A letter is written by her'."
+                  ]
+                },
+                {
+                  "question": "Convert to active: The cake was baked by mom.",
+                  "correctAnswer": "Mom baked the cake",
+                  "options": [
+                    "Mom baked the cake",
+                    "Mom is baking",
+                    "Cake is baked",
+                    "Baking by mom"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Mom baked the cake'."
+                  ]
+                },
+                {
+                  "question": "Which is a CONDITIONAL sentence?",
+                  "correctAnswer": "If it rains, I will stay home",
+                  "options": [
+                    "If it rains, I will stay home",
+                    "It rains",
+                    "I stay home",
+                    "Raining now"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'If it rains, I will stay home'."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "Past participle of 'break'?",
+                  "correctAnswer": "Broken",
+                  "options": [
+                    "Broken",
+                    "Broke",
+                    "Breaking",
+                    "Breaks"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Broken'."
+                  ]
+                },
+                {
+                  "question": "Past participle of 'choose'?",
+                  "correctAnswer": "Chosen",
+                  "options": [
+                    "Chosen",
+                    "Chose",
+                    "Choosing",
+                    "Chooses"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Chosen'."
+                  ]
+                },
+                {
+                  "question": "Past participle of 'speak'?",
+                  "correctAnswer": "Spoken",
+                  "options": [
+                    "Spoken",
+                    "Spoke",
+                    "Speaking",
+                    "Speaks"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Spoken'."
+                  ]
+                },
+                {
+                  "question": "Which tense: I have been waiting for an hour.",
+                  "correctAnswer": "Present perfect continuous",
+                  "options": [
+                    "Present perfect continuous",
+                    "Present continuous",
+                    "Past continuous",
+                    "Future continuous"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is Present perfect continuous."
+                  ]
+                },
+                {
+                  "question": "Which tense: She had been studying before exam.",
+                  "correctAnswer": "Past perfect continuous",
+                  "options": [
+                    "Past perfect continuous",
+                    "Past continuous",
+                    "Present perfect continuous",
+                    "Future perfect"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is Past perfect continuous."
+                  ]
+                },
+                {
+                  "question": "Identify the ADVERB CLAUSE: I will call when I reach.",
+                  "correctAnswer": "When I reach",
+                  "options": [
+                    "When I reach",
+                    "I will call",
+                    "Will call",
+                    "I reach"
+                  ],
+                  "hints": [
+                    "A verb shows an action or a state of being.",
+                    "Ask: can this word describe what someone does?",
+                    "The answer is 'When I reach'."
+                  ]
+                },
+                {
+                  "question": "Identify the ADJECTIVE CLAUSE: The book that I read was good.",
+                  "correctAnswer": "That I read",
+                  "options": [
+                    "That I read",
+                    "The book",
+                    "Was good",
+                    "I read"
+                  ],
+                  "hints": [
+                    "An adjective describes or modifies a noun.",
+                    "Ask: does this word describe how something looks, feels, or is?",
+                    "The answer is 'That I read'."
+                  ]
+                },
+                {
+                  "question": "Which is a GERUND?",
+                  "correctAnswer": "Swimming is fun",
+                  "options": [
+                    "Swimming is fun",
+                    "I swim",
+                    "Swam yesterday",
+                    "Will swim"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'Swimming is fun'."
+                  ]
+                },
+                {
+                  "question": "Which is an INFINITIVE?",
+                  "correctAnswer": "To read",
+                  "options": [
+                    "To read",
+                    "Reading",
+                    "Read",
+                    "Reads"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'To read'."
+                  ]
+                },
+                {
+                  "question": "Which shows HABITUAL action?",
+                  "correctAnswer": "I wake up at 6 AM daily",
+                  "options": [
+                    "I wake up at 6 AM daily",
+                    "I am waking up",
+                    "I woke up",
+                    "I will wake up"
+                  ],
+                  "hints": [
+                    "Read the question carefully and think about grammar rules.",
+                    "Eliminate the options that are clearly wrong.",
+                    "The answer is 'I wake up at 6 AM daily'."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "eng_ch03",
+      "chapterName": "Grammar Basics",
+      "chapterNumber": 3,
+      "icon": "✏️",
+      "subtitle": "Articles, Plurals, Opposites",
+      "colorHex": "0xFF10B981",
+      "backgroundColorHex": "0xFFD1FAE5",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "Which article is correct: ___ apple?",
+                  "correctAnswer": "An",
+                  "options": [
+                    "An",
+                    "A",
+                    "The",
+                    "No article"
+                  ],
+                  "hints": [
+                    "Articles are 'a', 'an', and 'the'.",
+                    "Use 'an' before vowel sounds (a,e,i,o,u). 'apple' starts with a vowel.",
+                    "The correct article is 'An'."
+                  ]
+                },
+                {
+                  "question": "Which article is correct: ___ book?",
+                  "correctAnswer": "A",
+                  "options": [
+                    "A",
+                    "An",
+                    "The",
+                    "No article"
+                  ],
+                  "hints": [
+                    "Articles are 'a', 'an', and 'the'.",
+                    "Use 'an' before vowel sounds (a,e,i,o,u). 'book' starts with a consonant.",
+                    "The correct article is 'A'."
+                  ]
+                },
+                {
+                  "question": "Plural of 'cat'?",
+                  "correctAnswer": "Cats",
+                  "options": [
+                    "Cats",
+                    "Cates",
+                    "Caties",
+                    "Catses"
+                  ],
+                  "hints": [
+                    "Think about how to make 'cat' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'cat' is Cats."
+                  ]
+                },
+                {
+                  "question": "Plural of 'box'?",
+                  "correctAnswer": "Boxes",
+                  "options": [
+                    "Boxes",
+                    "Boxs",
+                    "Boxies",
+                    "Boxen"
+                  ],
+                  "hints": [
+                    "Think about how to make 'box' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'box' is Boxes."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'hot'?",
+                  "correctAnswer": "Cold",
+                  "options": [
+                    "Cold",
+                    "Warm",
+                    "Cool",
+                    "Heat"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'hot'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'hot' is Cold."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'big'?",
+                  "correctAnswer": "Small",
+                  "options": [
+                    "Small",
+                    "Large",
+                    "Huge",
+                    "Tiny"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'big'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'big' is Small."
+                  ]
+                },
+                {
+                  "question": "Synonym of 'happy'?",
+                  "correctAnswer": "Joyful",
+                  "options": [
+                    "Joyful",
+                    "Sad",
+                    "Angry",
+                    "Tired"
+                  ],
+                  "hints": [
+                    "A synonym means a word with the same or similar meaning as 'happy'.",
+                    "Think of another word that could replace 'happy' in a sentence.",
+                    "A synonym of 'happy' is Joyful."
+                  ]
+                },
+                {
+                  "question": "Synonym of 'big'?",
+                  "correctAnswer": "Large",
+                  "options": [
+                    "Large",
+                    "Small",
+                    "Tiny",
+                    "Little"
+                  ],
+                  "hints": [
+                    "A synonym means a word with the same or similar meaning as 'big'.",
+                    "Think of another word that could replace 'big' in a sentence.",
+                    "A synonym of 'big' is Large."
+                  ]
+                },
+                {
+                  "question": "Which is correct: ___ sun rises in the east.",
+                  "correctAnswer": "The",
+                  "options": [
+                    "The",
+                    "A",
+                    "An",
+                    "No article"
+                  ],
+                  "hints": [
+                    "Articles are 'a', 'an', and 'the'.",
+                    "Use 'an' before vowel sounds (a,e,i,o,u). 'sun' starts with a consonant.",
+                    "The correct article is 'The'."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'day'?",
+                  "correctAnswer": "Night",
+                  "options": [
+                    "Night",
+                    "Morning",
+                    "Evening",
+                    "Afternoon"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'day'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'day' is Night."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "Plural of 'baby'?",
+                  "correctAnswer": "Babies",
+                  "options": [
+                    "Babies",
+                    "Babys",
+                    "Babyes",
+                    "Babyies"
+                  ],
+                  "hints": [
+                    "Think about how to make 'baby' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'baby' is Babies."
+                  ]
+                },
+                {
+                  "question": "Plural of 'leaf'?",
+                  "correctAnswer": "Leaves",
+                  "options": [
+                    "Leaves",
+                    "Leafs",
+                    "Leafes",
+                    "Leavs"
+                  ],
+                  "hints": [
+                    "Think about how to make 'leaf' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'leaf' is Leaves."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'up'?",
+                  "correctAnswer": "Down",
+                  "options": [
+                    "Down",
+                    "Top",
+                    "High",
+                    "Above"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'up'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'up' is Down."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'fast'?",
+                  "correctAnswer": "Slow",
+                  "options": [
+                    "Slow",
+                    "Quick",
+                    "Rapid",
+                    "Swift"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'fast'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'fast' is Slow."
+                  ]
+                },
+                {
+                  "question": "Synonym of 'small'?",
+                  "correctAnswer": "Little",
+                  "options": [
+                    "Little",
+                    "Big",
+                    "Large",
+                    "Huge"
+                  ],
+                  "hints": [
+                    "A synonym means a word with the same or similar meaning as 'small'.",
+                    "Think of another word that could replace 'small' in a sentence.",
+                    "A synonym of 'small' is Little."
+                  ]
+                },
+                {
+                  "question": "Synonym of 'beautiful'?",
+                  "correctAnswer": "Pretty",
+                  "options": [
+                    "Pretty",
+                    "Ugly",
+                    "Bad",
+                    "Poor"
+                  ],
+                  "hints": [
+                    "A synonym means a word with the same or similar meaning as 'beautiful'.",
+                    "Think of another word that could replace 'beautiful' in a sentence.",
+                    "A synonym of 'beautiful' is Pretty."
+                  ]
+                },
+                {
+                  "question": "Which article: ___ honest man?",
+                  "correctAnswer": "An",
+                  "options": [
+                    "An",
+                    "A",
+                    "The",
+                    "No article"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is An."
+                  ]
+                },
+                {
+                  "question": "Which article: ___ university?",
+                  "correctAnswer": "A",
+                  "options": [
+                    "A",
+                    "An",
+                    "The",
+                    "No article"
+                  ],
+                  "hints": [
+                    "Articles are 'a', 'an', and 'the'.",
+                    "Use 'an' before vowel sounds (a,e,i,o,u). 'university' starts with a vowel.",
+                    "The correct article is 'A'."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'old'?",
+                  "correctAnswer": "Young",
+                  "options": [
+                    "Young",
+                    "New",
+                    "Fresh",
+                    "Modern"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'old'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'old' is Young."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'good'?",
+                  "correctAnswer": "Bad",
+                  "options": [
+                    "Bad",
+                    "Better",
+                    "Best",
+                    "Nice"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'good'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'good' is Bad."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "INTERMEDIATE",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "Plural of 'child'?",
+                  "correctAnswer": "Children",
+                  "options": [
+                    "Children",
+                    "Childs",
+                    "Childes",
+                    "Childrens"
+                  ],
+                  "hints": [
+                    "Think about how to make 'child' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'child' is Children."
+                  ]
+                },
+                {
+                  "question": "Plural of 'mouse'?",
+                  "correctAnswer": "Mice",
+                  "options": [
+                    "Mice",
+                    "Mouses",
+                    "Mices",
+                    "Mousies"
+                  ],
+                  "hints": [
+                    "Think about how to make 'mouse' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'mouse' is Mice."
+                  ]
+                },
+                {
+                  "question": "Plural of 'tooth'?",
+                  "correctAnswer": "Teeth",
+                  "options": [
+                    "Teeth",
+                    "Tooths",
+                    "Toothes",
+                    "Teeths"
+                  ],
+                  "hints": [
+                    "Think about how to make 'tooth' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'tooth' is Teeth."
+                  ]
+                },
+                {
+                  "question": "Plural of 'man'?",
+                  "correctAnswer": "Men",
+                  "options": [
+                    "Men",
+                    "Mans",
+                    "Manes",
+                    "Mens"
+                  ],
+                  "hints": [
+                    "Think about how to make 'man' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'man' is Men."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'strong'?",
+                  "correctAnswer": "Weak",
+                  "options": [
+                    "Weak",
+                    "Powerful",
+                    "Mighty",
+                    "Tough"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'strong'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'strong' is Weak."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'empty'?",
+                  "correctAnswer": "Full",
+                  "options": [
+                    "Full",
+                    "Vacant",
+                    "Blank",
+                    "Hollow"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'empty'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'empty' is Full."
+                  ]
+                },
+                {
+                  "question": "Synonym of 'clever'?",
+                  "correctAnswer": "Smart",
+                  "options": [
+                    "Smart",
+                    "Dull",
+                    "Stupid",
+                    "Foolish"
+                  ],
+                  "hints": [
+                    "A synonym means a word with the same or similar meaning as 'clever'.",
+                    "Think of another word that could replace 'clever' in a sentence.",
+                    "A synonym of 'clever' is Smart."
+                  ]
+                },
+                {
+                  "question": "Synonym of 'quick'?",
+                  "correctAnswer": "Fast",
+                  "options": [
+                    "Fast",
+                    "Slow",
+                    "Lazy",
+                    "Dull"
+                  ],
+                  "hints": [
+                    "A synonym means a word with the same or similar meaning as 'quick'.",
+                    "Think of another word that could replace 'quick' in a sentence.",
+                    "A synonym of 'quick' is Fast."
+                  ]
+                },
+                {
+                  "question": "Which article: ___ European country?",
+                  "correctAnswer": "A",
+                  "options": [
+                    "A",
+                    "An",
+                    "The",
+                    "No article"
+                  ],
+                  "hints": [
+                    "Articles are 'a', 'an', and 'the'.",
+                    "Use 'an' before vowel sounds (a,e,i,o,u). 'european' starts with a vowel.",
+                    "The correct article is 'A'."
+                  ]
+                },
+                {
+                  "question": "Which article: ___ hour?",
+                  "correctAnswer": "An",
+                  "options": [
+                    "An",
+                    "A",
+                    "The",
+                    "No article"
+                  ],
+                  "hints": [
+                    "Articles are 'a', 'an', and 'the'.",
+                    "Use 'an' before vowel sounds (a,e,i,o,u). 'hour' starts with a consonant.",
+                    "The correct article is 'An'."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "Plural of 'foot'?",
+                  "correctAnswer": "Feet",
+                  "options": [
+                    "Feet",
+                    "Foots",
+                    "Footes",
+                    "Feets"
+                  ],
+                  "hints": [
+                    "Think about how to make 'foot' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'foot' is Feet."
+                  ]
+                },
+                {
+                  "question": "Plural of 'goose'?",
+                  "correctAnswer": "Geese",
+                  "options": [
+                    "Geese",
+                    "Gooses",
+                    "Goosies",
+                    "Geeses"
+                  ],
+                  "hints": [
+                    "Think about how to make 'goose' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'goose' is Geese."
+                  ]
+                },
+                {
+                  "question": "Plural of 'sheep'?",
+                  "correctAnswer": "Sheep",
+                  "options": [
+                    "Sheep",
+                    "Sheeps",
+                    "Sheepes",
+                    "Sheepies"
+                  ],
+                  "hints": [
+                    "Think about how to make 'sheep' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'sheep' is Sheep."
+                  ]
+                },
+                {
+                  "question": "Plural of 'deer'?",
+                  "correctAnswer": "Deer",
+                  "options": [
+                    "Deer",
+                    "Deers",
+                    "Deeres",
+                    "Deeries"
+                  ],
+                  "hints": [
+                    "Think about how to make 'deer' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'deer' is Deer."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'rich'?",
+                  "correctAnswer": "Poor",
+                  "options": [
+                    "Poor",
+                    "Wealthy",
+                    "Prosperous",
+                    "Affluent"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'rich'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'rich' is Poor."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'brave'?",
+                  "correctAnswer": "Coward",
+                  "options": [
+                    "Coward",
+                    "Courageous",
+                    "Bold",
+                    "Fearless"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'brave'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'brave' is Coward."
+                  ]
+                },
+                {
+                  "question": "Synonym of 'angry'?",
+                  "correctAnswer": "Furious",
+                  "options": [
+                    "Furious",
+                    "Happy",
+                    "Calm",
+                    "Peaceful"
+                  ],
+                  "hints": [
+                    "A synonym means a word with the same or similar meaning as 'angry'.",
+                    "Think of another word that could replace 'angry' in a sentence.",
+                    "A synonym of 'angry' is Furious."
+                  ]
+                },
+                {
+                  "question": "Synonym of 'sad'?",
+                  "correctAnswer": "Unhappy",
+                  "options": [
+                    "Unhappy",
+                    "Joyful",
+                    "Cheerful",
+                    "Merry"
+                  ],
+                  "hints": [
+                    "A synonym means a word with the same or similar meaning as 'sad'.",
+                    "Think of another word that could replace 'sad' in a sentence.",
+                    "A synonym of 'sad' is Unhappy."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'clean'?",
+                  "correctAnswer": "Dirty",
+                  "options": [
+                    "Dirty",
+                    "Pure",
+                    "Neat",
+                    "Tidy"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'clean'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'clean' is Dirty."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'hard'?",
+                  "correctAnswer": "Soft",
+                  "options": [
+                    "Soft",
+                    "Tough",
+                    "Firm",
+                    "Solid"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'hard'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'hard' is Soft."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "Plural of 'ox'?",
+                  "correctAnswer": "Oxen",
+                  "options": [
+                    "Oxen",
+                    "Oxes",
+                    "Oxs",
+                    "Oxies"
+                  ],
+                  "hints": [
+                    "Think about how to make 'ox' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'ox' is Oxen."
+                  ]
+                },
+                {
+                  "question": "Plural of 'crisis'?",
+                  "correctAnswer": "Crises",
+                  "options": [
+                    "Crises",
+                    "Crisises",
+                    "Crisis",
+                    "Crisies"
+                  ],
+                  "hints": [
+                    "Think about how to make 'crisis' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'crisis' is Crises."
+                  ]
+                },
+                {
+                  "question": "Plural of 'phenomenon'?",
+                  "correctAnswer": "Phenomena",
+                  "options": [
+                    "Phenomena",
+                    "Phenomenons",
+                    "Phenomenas",
+                    "Phenomenes"
+                  ],
+                  "hints": [
+                    "Think about how to make 'phenomenon' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'phenomenon' is Phenomena."
+                  ]
+                },
+                {
+                  "question": "Plural of 'analysis'?",
+                  "correctAnswer": "Analyses",
+                  "options": [
+                    "Analyses",
+                    "Analysises",
+                    "Analysis",
+                    "Analysies"
+                  ],
+                  "hints": [
+                    "Think about how to make 'analysis' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'analysis' is Analyses."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'ancient'?",
+                  "correctAnswer": "Modern",
+                  "options": [
+                    "Modern",
+                    "Old",
+                    "Antique",
+                    "Historic"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'ancient'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'ancient' is Modern."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'generous'?",
+                  "correctAnswer": "Selfish",
+                  "options": [
+                    "Selfish",
+                    "Kind",
+                    "Giving",
+                    "Charitable"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'generous'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'generous' is Selfish."
+                  ]
+                },
+                {
+                  "question": "Synonym of 'enormous'?",
+                  "correctAnswer": "Huge",
+                  "options": [
+                    "Huge",
+                    "Tiny",
+                    "Small",
+                    "Little"
+                  ],
+                  "hints": [
+                    "A synonym means a word with the same or similar meaning as 'enormous'.",
+                    "Think of another word that could replace 'enormous' in a sentence.",
+                    "A synonym of 'enormous' is Huge."
+                  ]
+                },
+                {
+                  "question": "Synonym of 'difficult'?",
+                  "correctAnswer": "Hard",
+                  "options": [
+                    "Hard",
+                    "Easy",
+                    "Simple",
+                    "Effortless"
+                  ],
+                  "hints": [
+                    "A synonym means a word with the same or similar meaning as 'difficult'.",
+                    "Think of another word that could replace 'difficult' in a sentence.",
+                    "A synonym of 'difficult' is Hard."
+                  ]
+                },
+                {
+                  "question": "Which article: ___ one-eyed man?",
+                  "correctAnswer": "A",
+                  "options": [
+                    "A",
+                    "An",
+                    "The",
+                    "No article"
+                  ],
+                  "hints": [
+                    "Articles are 'a', 'an', and 'the'.",
+                    "Use 'an' before vowel sounds (a,e,i,o,u). 'one' starts with a vowel.",
+                    "The correct article is 'A'."
+                  ]
+                },
+                {
+                  "question": "Which article: ___ unique opportunity?",
+                  "correctAnswer": "A",
+                  "options": [
+                    "A",
+                    "An",
+                    "The",
+                    "No article"
+                  ],
+                  "hints": [
+                    "Articles are 'a', 'an', and 'the'.",
+                    "Use 'an' before vowel sounds (a,e,i,o,u). 'unique' starts with a vowel.",
+                    "The correct article is 'A'."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "Plural of 'cactus'?",
+                  "correctAnswer": "Cacti",
+                  "options": [
+                    "Cacti",
+                    "Cactuses",
+                    "Cactus",
+                    "Cactusies"
+                  ],
+                  "hints": [
+                    "Think about how to make 'cactus' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'cactus' is Cacti."
+                  ]
+                },
+                {
+                  "question": "Plural of 'fungus'?",
+                  "correctAnswer": "Fungi",
+                  "options": [
+                    "Fungi",
+                    "Funguses",
+                    "Fungus",
+                    "Fungies"
+                  ],
+                  "hints": [
+                    "Think about how to make 'fungus' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'fungus' is Fungi."
+                  ]
+                },
+                {
+                  "question": "Plural of 'radius'?",
+                  "correctAnswer": "Radii",
+                  "options": [
+                    "Radii",
+                    "Radiuses",
+                    "Radius",
+                    "Radiies"
+                  ],
+                  "hints": [
+                    "Think about how to make 'radius' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'radius' is Radii."
+                  ]
+                },
+                {
+                  "question": "Plural of 'datum'?",
+                  "correctAnswer": "Data",
+                  "options": [
+                    "Data",
+                    "Datums",
+                    "Datas",
+                    "Datumes"
+                  ],
+                  "hints": [
+                    "Think about how to make 'datum' mean more than one.",
+                    "Most words add -s. Words ending in -x, -ch, -sh, -s add -es.",
+                    "The plural of 'datum' is Data."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'artificial'?",
+                  "correctAnswer": "Natural",
+                  "options": [
+                    "Natural",
+                    "Fake",
+                    "Synthetic",
+                    "Man-made"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'artificial'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'artificial' is Natural."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'permanent'?",
+                  "correctAnswer": "Temporary",
+                  "options": [
+                    "Temporary",
+                    "Lasting",
+                    "Eternal",
+                    "Enduring"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'permanent'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'permanent' is Temporary."
+                  ]
+                },
+                {
+                  "question": "Synonym of 'intelligent'?",
+                  "correctAnswer": "Brilliant",
+                  "options": [
+                    "Brilliant",
+                    "Stupid",
+                    "Dull",
+                    "Ignorant"
+                  ],
+                  "hints": [
+                    "A synonym means a word with the same or similar meaning as 'intelligent'.",
+                    "Think of another word that could replace 'intelligent' in a sentence.",
+                    "A synonym of 'intelligent' is Brilliant."
+                  ]
+                },
+                {
+                  "question": "Synonym of 'courageous'?",
+                  "correctAnswer": "Brave",
+                  "options": [
+                    "Brave",
+                    "Coward",
+                    "Timid",
+                    "Fearful"
+                  ],
+                  "hints": [
+                    "A synonym means a word with the same or similar meaning as 'courageous'.",
+                    "Think of another word that could replace 'courageous' in a sentence.",
+                    "A synonym of 'courageous' is Brave."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'victory'?",
+                  "correctAnswer": "Defeat",
+                  "options": [
+                    "Defeat",
+                    "Win",
+                    "Success",
+                    "Triumph"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'victory'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'victory' is Defeat."
+                  ]
+                },
+                {
+                  "question": "Opposite of 'expand'?",
+                  "correctAnswer": "Contract",
+                  "options": [
+                    "Contract",
+                    "Grow",
+                    "Enlarge",
+                    "Increase"
+                  ],
+                  "hints": [
+                    "Think of a word that means the complete opposite of 'expand'.",
+                    "Opposites are also called antonyms.",
+                    "The opposite of 'expand' is Contract."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

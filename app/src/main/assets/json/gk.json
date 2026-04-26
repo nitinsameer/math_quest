@@ -1,0 +1,2873 @@
+{
+  "subject": "General Knowledge",
+  "chapters": [
+    {
+      "chapterId": "gk_india",
+      "chapterName": "India - Our Country",
+      "chapterNumber": 1,
+      "icon": "🇮🇳",
+      "subtitle": "States, capitals, national symbols",
+      "colorHex": "0xFF0EA5E9",
+      "backgroundColorHex": "0xFFE0F2FE",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "What is the capital of India?",
+                  "correctAnswer": "New Delhi",
+                  "options": [
+                    "New Delhi",
+                    "Mumbai",
+                    "Kolkata",
+                    "Chennai"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of India.",
+                    "Think about the most important political city of India.",
+                    "The capital of India is New Delhi."
+                  ]
+                },
+                {
+                  "question": "What is India's national bird?",
+                  "correctAnswer": "Peacock",
+                  "options": [
+                    "Peacock",
+                    "Parrot",
+                    "Eagle",
+                    "Sparrow"
+                  ],
+                  "hints": [
+                    "India's national bird is a well-known symbol of the country.",
+                    "Think about which bird is most associated with India.",
+                    "India's national bird is the Peacock."
+                  ]
+                },
+                {
+                  "question": "What is India's national animal?",
+                  "correctAnswer": "Tiger",
+                  "options": [
+                    "Tiger",
+                    "Lion",
+                    "Elephant",
+                    "Leopard"
+                  ],
+                  "hints": [
+                    "India's national animal is a well-known symbol of the country.",
+                    "Think about which animal is most associated with India.",
+                    "India's national animal is the Tiger."
+                  ]
+                },
+                {
+                  "question": "What is India's national flower?",
+                  "correctAnswer": "Lotus",
+                  "options": [
+                    "Lotus",
+                    "Rose",
+                    "Sunflower",
+                    "Jasmine"
+                  ],
+                  "hints": [
+                    "India's national flower is a well-known symbol of the country.",
+                    "Think about which flower is most associated with India.",
+                    "India's national flower is the Lotus."
+                  ]
+                },
+                {
+                  "question": "How many colors are in the Indian flag?",
+                  "correctAnswer": "3",
+                  "options": [
+                    "3",
+                    "2",
+                    "4",
+                    "5"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is 3."
+                  ]
+                },
+                {
+                  "question": "What is the national anthem of India?",
+                  "correctAnswer": "Jana Gana Mana",
+                  "options": [
+                    "Jana Gana Mana",
+                    "Vande Mataram",
+                    "Saare Jahan Se Achha",
+                    "Jai Hind"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Jana Gana Mana."
+                  ]
+                },
+                {
+                  "question": "Which river is called the 'Ganga of the South'?",
+                  "correctAnswer": "Godavari",
+                  "options": [
+                    "Godavari",
+                    "Krishna",
+                    "Kaveri",
+                    "Narmada"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Godavari."
+                  ]
+                },
+                {
+                  "question": "What is the national game of India?",
+                  "correctAnswer": "Hockey",
+                  "options": [
+                    "Hockey",
+                    "Cricket",
+                    "Football",
+                    "Kabaddi"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Hockey."
+                  ]
+                },
+                {
+                  "question": "Which is the largest state in India by area?",
+                  "correctAnswer": "Rajasthan",
+                  "options": [
+                    "Rajasthan",
+                    "Maharashtra",
+                    "Uttar Pradesh",
+                    "Madhya Pradesh"
+                  ],
+                  "hints": [
+                    "Identify the shape and what you need to find.",
+                    "Perimeter = add all sides. Area = length x width.",
+                    "The answer is Rajasthan."
+                  ]
+                },
+                {
+                  "question": "What is the currency of India?",
+                  "correctAnswer": "Rupee",
+                  "options": [
+                    "Rupee",
+                    "Dollar",
+                    "Pound",
+                    "Euro"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Rupee."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "Who wrote the national anthem?",
+                  "correctAnswer": "Rabindranath Tagore",
+                  "options": [
+                    "Rabindranath Tagore",
+                    "Mahatma Gandhi",
+                    "Jawaharlal Nehru",
+                    "Subhash Chandra Bose"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Rabindranath Tagore."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Maharashtra?",
+                  "correctAnswer": "Mumbai",
+                  "options": [
+                    "Mumbai",
+                    "Pune",
+                    "Nagpur",
+                    "Nashik"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Maharashtra.",
+                    "Think about the most important political city of Maharashtra.",
+                    "The capital of Maharashtra is Mumbai."
+                  ]
+                },
+                {
+                  "question": "Which monument is called the 'Symbol of Love'?",
+                  "correctAnswer": "Taj Mahal",
+                  "options": [
+                    "Taj Mahal",
+                    "Red Fort",
+                    "Qutub Minar",
+                    "India Gate"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Taj Mahal."
+                  ]
+                },
+                {
+                  "question": "What is India's national fruit?",
+                  "correctAnswer": "Mango",
+                  "options": [
+                    "Mango",
+                    "Apple",
+                    "Banana",
+                    "Orange"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Mango."
+                  ]
+                },
+                {
+                  "question": "Which is the longest river in India?",
+                  "correctAnswer": "Ganga",
+                  "options": [
+                    "Ganga",
+                    "Yamuna",
+                    "Brahmaputra",
+                    "Godavari"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Ganga."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Tamil Nadu?",
+                  "correctAnswer": "Chennai",
+                  "options": [
+                    "Chennai",
+                    "Coimbatore",
+                    "Madurai",
+                    "Trichy"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Tamil Nadu.",
+                    "Think about the most important political city of Tamil Nadu.",
+                    "The capital of Tamil Nadu is Chennai."
+                  ]
+                },
+                {
+                  "question": "Which festival is called the 'Festival of Lights'?",
+                  "correctAnswer": "Diwali",
+                  "options": [
+                    "Diwali",
+                    "Holi",
+                    "Eid",
+                    "Christmas"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Diwali."
+                  ]
+                },
+                {
+                  "question": "What is India's national tree?",
+                  "correctAnswer": "Banyan",
+                  "options": [
+                    "Banyan",
+                    "Neem",
+                    "Peepal",
+                    "Mango"
+                  ],
+                  "hints": [
+                    "India's national tree is a well-known symbol of the country.",
+                    "Think about which tree is most associated with India.",
+                    "India's national tree is the Banyan."
+                  ]
+                },
+                {
+                  "question": "Which is the smallest state in India?",
+                  "correctAnswer": "Goa",
+                  "options": [
+                    "Goa",
+                    "Sikkim",
+                    "Tripura",
+                    "Manipur"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Goa."
+                  ]
+                },
+                {
+                  "question": "What is the capital of West Bengal?",
+                  "correctAnswer": "Kolkata",
+                  "options": [
+                    "Kolkata",
+                    "Darjeeling",
+                    "Siliguri",
+                    "Asansol"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of West Bengal.",
+                    "Think about the most important political city of West Bengal.",
+                    "The capital of West Bengal is Kolkata."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "INTERMEDIATE",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "How many states are there in India?",
+                  "correctAnswer": "28",
+                  "options": [
+                    "28",
+                    "29",
+                    "27",
+                    "30"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is 28."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Karnataka?",
+                  "correctAnswer": "Bengaluru",
+                  "options": [
+                    "Bengaluru",
+                    "Mysuru",
+                    "Mangaluru",
+                    "Hubballi"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Karnataka.",
+                    "Think about the most important political city of Karnataka.",
+                    "The capital of Karnataka is Bengaluru."
+                  ]
+                },
+                {
+                  "question": "Which Indian state is known as 'God's Own Country'?",
+                  "correctAnswer": "Kerala",
+                  "options": [
+                    "Kerala",
+                    "Goa",
+                    "Kashmir",
+                    "Himachal Pradesh"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Kerala."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Rajasthan?",
+                  "correctAnswer": "Jaipur",
+                  "options": [
+                    "Jaipur",
+                    "Jodhpur",
+                    "Udaipur",
+                    "Ajmer"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Rajasthan.",
+                    "Think about the most important political city of Rajasthan.",
+                    "The capital of Rajasthan is Jaipur."
+                  ]
+                },
+                {
+                  "question": "Which mountain range separates India from China?",
+                  "correctAnswer": "Himalayas",
+                  "options": [
+                    "Himalayas",
+                    "Vindhyas",
+                    "Aravalli",
+                    "Western Ghats"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Himalayas."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Gujarat?",
+                  "correctAnswer": "Gandhinagar",
+                  "options": [
+                    "Gandhinagar",
+                    "Ahmedabad",
+                    "Surat",
+                    "Vadodara"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Gujarat.",
+                    "Think about the most important political city of Gujarat.",
+                    "The capital of Gujarat is Gandhinagar."
+                  ]
+                },
+                {
+                  "question": "Which is the highest mountain peak in India?",
+                  "correctAnswer": "Kanchenjunga",
+                  "options": [
+                    "Kanchenjunga",
+                    "Nanda Devi",
+                    "K2",
+                    "Mount Everest"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Kanchenjunga."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Punjab?",
+                  "correctAnswer": "Chandigarh",
+                  "options": [
+                    "Chandigarh",
+                    "Amritsar",
+                    "Ludhiana",
+                    "Jalandhar"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Punjab.",
+                    "Think about the most important political city of Punjab.",
+                    "The capital of Punjab is Chandigarh."
+                  ]
+                },
+                {
+                  "question": "Which Indian state has the longest coastline?",
+                  "correctAnswer": "Gujarat",
+                  "options": [
+                    "Gujarat",
+                    "Maharashtra",
+                    "Tamil Nadu",
+                    "Andhra Pradesh"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Gujarat."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Madhya Pradesh?",
+                  "correctAnswer": "Bhopal",
+                  "options": [
+                    "Bhopal",
+                    "Indore",
+                    "Gwalior",
+                    "Jabalpur"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Madhya Pradesh.",
+                    "Think about the most important political city of Madhya Pradesh.",
+                    "The capital of Madhya Pradesh is Bhopal."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "Which river is known as 'Sorrow of Bihar'?",
+                  "correctAnswer": "Kosi",
+                  "options": [
+                    "Kosi",
+                    "Ganga",
+                    "Gandak",
+                    "Sone"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Kosi."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Assam?",
+                  "correctAnswer": "Dispur",
+                  "options": [
+                    "Dispur",
+                    "Guwahati",
+                    "Jorhat",
+                    "Dibrugarh"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Assam.",
+                    "Think about the most important political city of Assam.",
+                    "The capital of Assam is Dispur."
+                  ]
+                },
+                {
+                  "question": "Which Indian city is called the 'Pink City'?",
+                  "correctAnswer": "Jaipur",
+                  "options": [
+                    "Jaipur",
+                    "Jodhpur",
+                    "Udaipur",
+                    "Bikaner"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Jaipur."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Odisha?",
+                  "correctAnswer": "Bhubaneswar",
+                  "options": [
+                    "Bhubaneswar",
+                    "Cuttack",
+                    "Puri",
+                    "Rourkela"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Odisha.",
+                    "Think about the most important political city of Odisha.",
+                    "The capital of Odisha is Bhubaneswar."
+                  ]
+                },
+                {
+                  "question": "Which is the largest desert in India?",
+                  "correctAnswer": "Thar",
+                  "options": [
+                    "Thar",
+                    "Ladakh",
+                    "Kutch",
+                    "Deccan"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Thar."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Kerala?",
+                  "correctAnswer": "Thiruvananthapuram",
+                  "options": [
+                    "Thiruvananthapuram",
+                    "Kochi",
+                    "Kozhikode",
+                    "Thrissur"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Kerala.",
+                    "Think about the most important political city of Kerala.",
+                    "The capital of Kerala is Thiruvananthapuram."
+                  ]
+                },
+                {
+                  "question": "Which Indian state is famous for tea gardens?",
+                  "correctAnswer": "Assam",
+                  "options": [
+                    "Assam",
+                    "Kerala",
+                    "Tamil Nadu",
+                    "West Bengal"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Assam."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Uttarakhand?",
+                  "correctAnswer": "Dehradun",
+                  "options": [
+                    "Dehradun",
+                    "Haridwar",
+                    "Nainital",
+                    "Rishikesh"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Uttarakhand.",
+                    "Think about the most important political city of Uttarakhand.",
+                    "The capital of Uttarakhand is Dehradun."
+                  ]
+                },
+                {
+                  "question": "Which is the largest freshwater lake in India?",
+                  "correctAnswer": "Wular Lake",
+                  "options": [
+                    "Wular Lake",
+                    "Dal Lake",
+                    "Chilika Lake",
+                    "Vembanad Lake"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Wular Lake."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Himachal Pradesh?",
+                  "correctAnswer": "Shimla",
+                  "options": [
+                    "Shimla",
+                    "Manali",
+                    "Dharamshala",
+                    "Kullu"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Himachal Pradesh.",
+                    "Think about the most important political city of Himachal Pradesh.",
+                    "The capital of Himachal Pradesh is Shimla."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "How many Union Territories are there in India?",
+                  "correctAnswer": "8",
+                  "options": [
+                    "8",
+                    "7",
+                    "9",
+                    "6"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is 8."
+                  ]
+                },
+                {
+                  "question": "Which Indian state was formed most recently?",
+                  "correctAnswer": "Telangana",
+                  "options": [
+                    "Telangana",
+                    "Chhattisgarh",
+                    "Jharkhand",
+                    "Uttarakhand"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Telangana."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Chhattisgarh?",
+                  "correctAnswer": "Raipur",
+                  "options": [
+                    "Raipur",
+                    "Bilaspur",
+                    "Durg",
+                    "Bhilai"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Chhattisgarh.",
+                    "Think about the most important political city of Chhattisgarh.",
+                    "The capital of Chhattisgarh is Raipur."
+                  ]
+                },
+                {
+                  "question": "Which Indian state shares border with maximum states?",
+                  "correctAnswer": "Uttar Pradesh",
+                  "options": [
+                    "Uttar Pradesh",
+                    "Madhya Pradesh",
+                    "Maharashtra",
+                    "Assam"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Uttar Pradesh."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Jharkhand?",
+                  "correctAnswer": "Ranchi",
+                  "options": [
+                    "Ranchi",
+                    "Jamshedpur",
+                    "Dhanbad",
+                    "Bokaro"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Jharkhand.",
+                    "Think about the most important political city of Jharkhand.",
+                    "The capital of Jharkhand is Ranchi."
+                  ]
+                },
+                {
+                  "question": "Which is the southernmost point of India?",
+                  "correctAnswer": "Indira Point",
+                  "options": [
+                    "Indira Point",
+                    "Kanyakumari",
+                    "Rameshwaram",
+                    "Trivandrum"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Indira Point."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Tripura?",
+                  "correctAnswer": "Agartala",
+                  "options": [
+                    "Agartala",
+                    "Udaipur",
+                    "Dharmanagar",
+                    "Kailashahar"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Tripura.",
+                    "Think about the most important political city of Tripura.",
+                    "The capital of Tripura is Agartala."
+                  ]
+                },
+                {
+                  "question": "Which Indian state has the highest literacy rate?",
+                  "correctAnswer": "Kerala",
+                  "options": [
+                    "Kerala",
+                    "Goa",
+                    "Mizoram",
+                    "Himachal Pradesh"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Kerala."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Meghalaya?",
+                  "correctAnswer": "Shillong",
+                  "options": [
+                    "Shillong",
+                    "Tura",
+                    "Cherrapunji",
+                    "Jowai"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Meghalaya.",
+                    "Think about the most important political city of Meghalaya.",
+                    "The capital of Meghalaya is Shillong."
+                  ]
+                },
+                {
+                  "question": "Which is the wettest place on Earth located in India?",
+                  "correctAnswer": "Mawsynram",
+                  "options": [
+                    "Mawsynram",
+                    "Cherrapunji",
+                    "Agumbe",
+                    "Mahabaleshwar"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Mawsynram."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What is the capital of Manipur?",
+                  "correctAnswer": "Imphal",
+                  "options": [
+                    "Imphal",
+                    "Churachandpur",
+                    "Thoubal",
+                    "Bishnupur"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Manipur.",
+                    "Think about the most important political city of Manipur.",
+                    "The capital of Manipur is Imphal."
+                  ]
+                },
+                {
+                  "question": "Which Indian state has two capitals?",
+                  "correctAnswer": "Jammu and Kashmir",
+                  "options": [
+                    "Jammu and Kashmir",
+                    "Maharashtra",
+                    "Punjab",
+                    "Andhra Pradesh"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of the country.",
+                    "Think about the most important political city of the country.",
+                    "The capital of the country is Jammu and Kashmir."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Nagaland?",
+                  "correctAnswer": "Kohima",
+                  "options": [
+                    "Kohima",
+                    "Dimapur",
+                    "Mokokchung",
+                    "Tuensang"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Nagaland.",
+                    "Think about the most important political city of Nagaland.",
+                    "The capital of Nagaland is Kohima."
+                  ]
+                },
+                {
+                  "question": "Which is the largest saltwater lake in India?",
+                  "correctAnswer": "Chilika Lake",
+                  "options": [
+                    "Chilika Lake",
+                    "Sambhar Lake",
+                    "Pulicat Lake",
+                    "Vembanad Lake"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Chilika Lake."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Mizoram?",
+                  "correctAnswer": "Aizawl",
+                  "options": [
+                    "Aizawl",
+                    "Lunglei",
+                    "Champhai",
+                    "Serchhip"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Mizoram.",
+                    "Think about the most important political city of Mizoram.",
+                    "The capital of Mizoram is Aizawl."
+                  ]
+                },
+                {
+                  "question": "Which Indian state has the highest population?",
+                  "correctAnswer": "Uttar Pradesh",
+                  "options": [
+                    "Uttar Pradesh",
+                    "Maharashtra",
+                    "Bihar",
+                    "West Bengal"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Uttar Pradesh."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Arunachal Pradesh?",
+                  "correctAnswer": "Itanagar",
+                  "options": [
+                    "Itanagar",
+                    "Tawang",
+                    "Ziro",
+                    "Pasighat"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Arunachal Pradesh.",
+                    "Think about the most important political city of Arunachal Pradesh.",
+                    "The capital of Arunachal Pradesh is Itanagar."
+                  ]
+                },
+                {
+                  "question": "Which is the oldest mountain range in India?",
+                  "correctAnswer": "Aravalli",
+                  "options": [
+                    "Aravalli",
+                    "Himalayas",
+                    "Vindhyas",
+                    "Satpura"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Aravalli."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Sikkim?",
+                  "correctAnswer": "Gangtok",
+                  "options": [
+                    "Gangtok",
+                    "Pelling",
+                    "Namchi",
+                    "Gyalshing"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Sikkim.",
+                    "Think about the most important political city of Sikkim.",
+                    "The capital of Sikkim is Gangtok."
+                  ]
+                },
+                {
+                  "question": "Which Indian state is known as the 'Land of Seven Sisters'?",
+                  "correctAnswer": "Northeast states",
+                  "options": [
+                    "Northeast states",
+                    "Kerala",
+                    "Goa",
+                    "Punjab"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Northeast states."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "gk_world",
+      "chapterName": "World Around Us",
+      "chapterNumber": 2,
+      "icon": "🌍",
+      "subtitle": "Countries, continents, oceans",
+      "colorHex": "0xFF0EA5E9",
+      "backgroundColorHex": "0xFFE0F2FE",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "How many continents are there in the world?",
+                  "correctAnswer": "7",
+                  "options": [
+                    "7",
+                    "5",
+                    "6",
+                    "8"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is 7."
+                  ]
+                },
+                {
+                  "question": "Which is the largest continent?",
+                  "correctAnswer": "Asia",
+                  "options": [
+                    "Asia",
+                    "Africa",
+                    "Europe",
+                    "North America"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Asia."
+                  ]
+                },
+                {
+                  "question": "Which is the largest ocean?",
+                  "correctAnswer": "Pacific Ocean",
+                  "options": [
+                    "Pacific Ocean",
+                    "Atlantic Ocean",
+                    "Indian Ocean",
+                    "Arctic Ocean"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Pacific Ocean."
+                  ]
+                },
+                {
+                  "question": "What is the capital of USA?",
+                  "correctAnswer": "Washington D.C.",
+                  "options": [
+                    "Washington D.C.",
+                    "New York",
+                    "Los Angeles",
+                    "Chicago"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of USA.",
+                    "Think about the most important political city of USA.",
+                    "The capital of USA is Washington D.C.."
+                  ]
+                },
+                {
+                  "question": "Which country is known as the 'Land of Rising Sun'?",
+                  "correctAnswer": "Japan",
+                  "options": [
+                    "Japan",
+                    "China",
+                    "Korea",
+                    "Thailand"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Japan."
+                  ]
+                },
+                {
+                  "question": "What is the largest country by area?",
+                  "correctAnswer": "Russia",
+                  "options": [
+                    "Russia",
+                    "Canada",
+                    "China",
+                    "USA"
+                  ],
+                  "hints": [
+                    "Identify the shape and what you need to find.",
+                    "Perimeter = add all sides. Area = length x width.",
+                    "The answer is Russia."
+                  ]
+                },
+                {
+                  "question": "Which is the smallest continent?",
+                  "correctAnswer": "Australia",
+                  "options": [
+                    "Australia",
+                    "Europe",
+                    "Antarctica",
+                    "South America"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Australia."
+                  ]
+                },
+                {
+                  "question": "What is the capital of England?",
+                  "correctAnswer": "London",
+                  "options": [
+                    "London",
+                    "Paris",
+                    "Berlin",
+                    "Rome"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of England.",
+                    "Think about the most important political city of England.",
+                    "The capital of England is London."
+                  ]
+                },
+                {
+                  "question": "Which planet is known as the 'Red Planet'?",
+                  "correctAnswer": "Mars",
+                  "options": [
+                    "Mars",
+                    "Venus",
+                    "Jupiter",
+                    "Saturn"
+                  ],
+                  "hints": [
+                    "Our solar system has 8 planets orbiting the Sun.",
+                    "Order from Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+                    "The answer is Mars."
+                  ]
+                },
+                {
+                  "question": "How many oceans are there?",
+                  "correctAnswer": "5",
+                  "options": [
+                    "5",
+                    "4",
+                    "6",
+                    "3"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is 5."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What is the capital of France?",
+                  "correctAnswer": "Paris",
+                  "options": [
+                    "Paris",
+                    "London",
+                    "Berlin",
+                    "Madrid"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of France.",
+                    "Think about the most important political city of France.",
+                    "The capital of France is Paris."
+                  ]
+                },
+                {
+                  "question": "Which country has the most population?",
+                  "correctAnswer": "China",
+                  "options": [
+                    "China",
+                    "India",
+                    "USA",
+                    "Indonesia"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is China."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Australia?",
+                  "correctAnswer": "Canberra",
+                  "options": [
+                    "Canberra",
+                    "Sydney",
+                    "Melbourne",
+                    "Brisbane"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Australia.",
+                    "Think about the most important political city of Australia.",
+                    "The capital of Australia is Canberra."
+                  ]
+                },
+                {
+                  "question": "Which is the hottest continent?",
+                  "correctAnswer": "Africa",
+                  "options": [
+                    "Africa",
+                    "Asia",
+                    "Australia",
+                    "South America"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Africa."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Japan?",
+                  "correctAnswer": "Tokyo",
+                  "options": [
+                    "Tokyo",
+                    "Osaka",
+                    "Kyoto",
+                    "Hiroshima"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Japan.",
+                    "Think about the most important political city of Japan.",
+                    "The capital of Japan is Tokyo."
+                  ]
+                },
+                {
+                  "question": "Which is the coldest continent?",
+                  "correctAnswer": "Antarctica",
+                  "options": [
+                    "Antarctica",
+                    "Arctic",
+                    "Europe",
+                    "Asia"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Antarctica."
+                  ]
+                },
+                {
+                  "question": "What is the capital of China?",
+                  "correctAnswer": "Beijing",
+                  "options": [
+                    "Beijing",
+                    "Shanghai",
+                    "Hong Kong",
+                    "Guangzhou"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of China.",
+                    "Think about the most important political city of China.",
+                    "The capital of China is Beijing."
+                  ]
+                },
+                {
+                  "question": "Which ocean is between Africa and Australia?",
+                  "correctAnswer": "Indian Ocean",
+                  "options": [
+                    "Indian Ocean",
+                    "Pacific Ocean",
+                    "Atlantic Ocean",
+                    "Arctic Ocean"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Indian Ocean."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Canada?",
+                  "correctAnswer": "Ottawa",
+                  "options": [
+                    "Ottawa",
+                    "Toronto",
+                    "Vancouver",
+                    "Montreal"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Canada.",
+                    "Think about the most important political city of Canada.",
+                    "The capital of Canada is Ottawa."
+                  ]
+                },
+                {
+                  "question": "Which country is shaped like a boot?",
+                  "correctAnswer": "Italy",
+                  "options": [
+                    "Italy",
+                    "Spain",
+                    "Greece",
+                    "Portugal"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Italy."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "INTERMEDIATE",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "What is the capital of Germany?",
+                  "correctAnswer": "Berlin",
+                  "options": [
+                    "Berlin",
+                    "Munich",
+                    "Hamburg",
+                    "Frankfurt"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Germany.",
+                    "Think about the most important political city of Germany.",
+                    "The capital of Germany is Berlin."
+                  ]
+                },
+                {
+                  "question": "Which country is known as the 'Land of Thousand Lakes'?",
+                  "correctAnswer": "Finland",
+                  "options": [
+                    "Finland",
+                    "Sweden",
+                    "Norway",
+                    "Canada"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Finland."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Brazil?",
+                  "correctAnswer": "Brasília",
+                  "options": [
+                    "Brasília",
+                    "Rio de Janeiro",
+                    "São Paulo",
+                    "Salvador"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Brazil.",
+                    "Think about the most important political city of Brazil.",
+                    "The capital of Brazil is Brasília."
+                  ]
+                },
+                {
+                  "question": "Which is the longest river in the world?",
+                  "correctAnswer": "Nile",
+                  "options": [
+                    "Nile",
+                    "Amazon",
+                    "Yangtze",
+                    "Mississippi"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Nile."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Egypt?",
+                  "correctAnswer": "Cairo",
+                  "options": [
+                    "Cairo",
+                    "Alexandria",
+                    "Giza",
+                    "Luxor"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Egypt.",
+                    "Think about the most important political city of Egypt.",
+                    "The capital of Egypt is Cairo."
+                  ]
+                },
+                {
+                  "question": "Which country has the most time zones?",
+                  "correctAnswer": "France",
+                  "options": [
+                    "France",
+                    "Russia",
+                    "USA",
+                    "China"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is France."
+                  ]
+                },
+                {
+                  "question": "What is the capital of South Africa?",
+                  "correctAnswer": "Pretoria",
+                  "options": [
+                    "Pretoria",
+                    "Cape Town",
+                    "Johannesburg",
+                    "Durban"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of South Africa.",
+                    "Think about the most important political city of South Africa.",
+                    "The capital of South Africa is Pretoria."
+                  ]
+                },
+                {
+                  "question": "Which is the highest mountain in the world?",
+                  "correctAnswer": "Mount Everest",
+                  "options": [
+                    "Mount Everest",
+                    "K2",
+                    "Kanchenjunga",
+                    "Makalu"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Mount Everest."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Spain?",
+                  "correctAnswer": "Madrid",
+                  "options": [
+                    "Madrid",
+                    "Barcelona",
+                    "Valencia",
+                    "Seville"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Spain.",
+                    "Think about the most important political city of Spain.",
+                    "The capital of Spain is Madrid."
+                  ]
+                },
+                {
+                  "question": "Which country is both in Europe and Asia?",
+                  "correctAnswer": "Turkey",
+                  "options": [
+                    "Turkey",
+                    "Russia",
+                    "Egypt",
+                    "Georgia"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Turkey."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What is the capital of Argentina?",
+                  "correctAnswer": "Buenos Aires",
+                  "options": [
+                    "Buenos Aires",
+                    "Córdoba",
+                    "Rosario",
+                    "Mendoza"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Argentina.",
+                    "Think about the most important political city of Argentina.",
+                    "The capital of Argentina is Buenos Aires."
+                  ]
+                },
+                {
+                  "question": "Which is the largest island in the world?",
+                  "correctAnswer": "Greenland",
+                  "options": [
+                    "Greenland",
+                    "Australia",
+                    "Borneo",
+                    "Madagascar"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Greenland."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Thailand?",
+                  "correctAnswer": "Bangkok",
+                  "options": [
+                    "Bangkok",
+                    "Phuket",
+                    "Chiang Mai",
+                    "Pattaya"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Thailand.",
+                    "Think about the most important political city of Thailand.",
+                    "The capital of Thailand is Bangkok."
+                  ]
+                },
+                {
+                  "question": "Which country is known as the 'Land of Midnight Sun'?",
+                  "correctAnswer": "Norway",
+                  "options": [
+                    "Norway",
+                    "Sweden",
+                    "Finland",
+                    "Iceland"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Norway."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Mexico?",
+                  "correctAnswer": "Mexico City",
+                  "options": [
+                    "Mexico City",
+                    "Guadalajara",
+                    "Monterrey",
+                    "Cancún"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Mexico.",
+                    "Think about the most important political city of Mexico.",
+                    "The capital of Mexico is Mexico City."
+                  ]
+                },
+                {
+                  "question": "Which is the largest desert in the world?",
+                  "correctAnswer": "Sahara",
+                  "options": [
+                    "Sahara",
+                    "Arabian",
+                    "Gobi",
+                    "Kalahari"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Sahara."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Saudi Arabia?",
+                  "correctAnswer": "Riyadh",
+                  "options": [
+                    "Riyadh",
+                    "Jeddah",
+                    "Mecca",
+                    "Medina"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Saudi Arabia.",
+                    "Think about the most important political city of Saudi Arabia.",
+                    "The capital of Saudi Arabia is Riyadh."
+                  ]
+                },
+                {
+                  "question": "Which country has the longest coastline?",
+                  "correctAnswer": "Canada",
+                  "options": [
+                    "Canada",
+                    "Russia",
+                    "Indonesia",
+                    "Australia"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Canada."
+                  ]
+                },
+                {
+                  "question": "What is the capital of New Zealand?",
+                  "correctAnswer": "Wellington",
+                  "options": [
+                    "Wellington",
+                    "Auckland",
+                    "Christchurch",
+                    "Hamilton"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of New Zealand.",
+                    "Think about the most important political city of New Zealand.",
+                    "The capital of New Zealand is Wellington."
+                  ]
+                },
+                {
+                  "question": "Which is the smallest country in the world?",
+                  "correctAnswer": "Vatican City",
+                  "options": [
+                    "Vatican City",
+                    "Monaco",
+                    "San Marino",
+                    "Liechtenstein"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Vatican City."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "What is the capital of Switzerland?",
+                  "correctAnswer": "Bern",
+                  "options": [
+                    "Bern",
+                    "Zurich",
+                    "Geneva",
+                    "Basel"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Switzerland.",
+                    "Think about the most important political city of Switzerland.",
+                    "The capital of Switzerland is Bern."
+                  ]
+                },
+                {
+                  "question": "Which country has the most UNESCO World Heritage Sites?",
+                  "correctAnswer": "Italy",
+                  "options": [
+                    "Italy",
+                    "China",
+                    "Spain",
+                    "France"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Italy."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Norway?",
+                  "correctAnswer": "Oslo",
+                  "options": [
+                    "Oslo",
+                    "Bergen",
+                    "Trondheim",
+                    "Stavanger"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Norway.",
+                    "Think about the most important political city of Norway.",
+                    "The capital of Norway is Oslo."
+                  ]
+                },
+                {
+                  "question": "Which is the deepest ocean trench?",
+                  "correctAnswer": "Mariana Trench",
+                  "options": [
+                    "Mariana Trench",
+                    "Tonga Trench",
+                    "Philippine Trench",
+                    "Java Trench"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Mariana Trench."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Austria?",
+                  "correctAnswer": "Vienna",
+                  "options": [
+                    "Vienna",
+                    "Salzburg",
+                    "Innsbruck",
+                    "Graz"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Austria.",
+                    "Think about the most important political city of Austria.",
+                    "The capital of Austria is Vienna."
+                  ]
+                },
+                {
+                  "question": "Which country is known as the 'Land of Fire and Ice'?",
+                  "correctAnswer": "Iceland",
+                  "options": [
+                    "Iceland",
+                    "Norway",
+                    "Finland",
+                    "Greenland"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Iceland."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Portugal?",
+                  "correctAnswer": "Lisbon",
+                  "options": [
+                    "Lisbon",
+                    "Porto",
+                    "Faro",
+                    "Coimbra"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Portugal.",
+                    "Think about the most important political city of Portugal.",
+                    "The capital of Portugal is Lisbon."
+                  ]
+                },
+                {
+                  "question": "Which is the largest lake in the world?",
+                  "correctAnswer": "Caspian Sea",
+                  "options": [
+                    "Caspian Sea",
+                    "Lake Superior",
+                    "Lake Victoria",
+                    "Lake Baikal"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Caspian Sea."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Netherlands?",
+                  "correctAnswer": "Amsterdam",
+                  "options": [
+                    "Amsterdam",
+                    "Rotterdam",
+                    "The Hague",
+                    "Utrecht"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Netherlands.",
+                    "Think about the most important political city of Netherlands.",
+                    "The capital of Netherlands is Amsterdam."
+                  ]
+                },
+                {
+                  "question": "Which country has the most islands?",
+                  "correctAnswer": "Sweden",
+                  "options": [
+                    "Sweden",
+                    "Finland",
+                    "Norway",
+                    "Canada"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Sweden."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What is the capital of Belgium?",
+                  "correctAnswer": "Brussels",
+                  "options": [
+                    "Brussels",
+                    "Antwerp",
+                    "Bruges",
+                    "Ghent"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Belgium.",
+                    "Think about the most important political city of Belgium.",
+                    "The capital of Belgium is Brussels."
+                  ]
+                },
+                {
+                  "question": "Which is the longest mountain range in the world?",
+                  "correctAnswer": "Andes",
+                  "options": [
+                    "Andes",
+                    "Himalayas",
+                    "Rockies",
+                    "Alps"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Andes."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Denmark?",
+                  "correctAnswer": "Copenhagen",
+                  "options": [
+                    "Copenhagen",
+                    "Aarhus",
+                    "Odense",
+                    "Aalborg"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Denmark.",
+                    "Think about the most important political city of Denmark.",
+                    "The capital of Denmark is Copenhagen."
+                  ]
+                },
+                {
+                  "question": "Which country is the largest producer of coffee?",
+                  "correctAnswer": "Brazil",
+                  "options": [
+                    "Brazil",
+                    "Vietnam",
+                    "Colombia",
+                    "Ethiopia"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Brazil."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Greece?",
+                  "correctAnswer": "Athens",
+                  "options": [
+                    "Athens",
+                    "Thessaloniki",
+                    "Patras",
+                    "Heraklion"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Greece.",
+                    "Think about the most important political city of Greece.",
+                    "The capital of Greece is Athens."
+                  ]
+                },
+                {
+                  "question": "Which is the driest place on Earth?",
+                  "correctAnswer": "Atacama Desert",
+                  "options": [
+                    "Atacama Desert",
+                    "Sahara Desert",
+                    "Death Valley",
+                    "Antarctica"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Atacama Desert."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Poland?",
+                  "correctAnswer": "Warsaw",
+                  "options": [
+                    "Warsaw",
+                    "Kraków",
+                    "Gdańsk",
+                    "Wrocław"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Poland.",
+                    "Think about the most important political city of Poland.",
+                    "The capital of Poland is Warsaw."
+                  ]
+                },
+                {
+                  "question": "Which country spans the most longitudes?",
+                  "correctAnswer": "Russia",
+                  "options": [
+                    "Russia",
+                    "USA",
+                    "Canada",
+                    "China"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Russia."
+                  ]
+                },
+                {
+                  "question": "What is the capital of Czech Republic?",
+                  "correctAnswer": "Prague",
+                  "options": [
+                    "Prague",
+                    "Brno",
+                    "Ostrava",
+                    "Plzeň"
+                  ],
+                  "hints": [
+                    "The capital is the official government city of Czech Republic.",
+                    "Think about the most important political city of Czech Republic.",
+                    "The capital of Czech Republic is Prague."
+                  ]
+                },
+                {
+                  "question": "Which is the largest coral reef system?",
+                  "correctAnswer": "Great Barrier Reef",
+                  "options": [
+                    "Great Barrier Reef",
+                    "Red Sea Coral Reef",
+                    "New Caledonia Barrier Reef",
+                    "Mesoamerican Reef"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Great Barrier Reef."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "gk_science",
+      "chapterName": "Science and Technology",
+      "chapterNumber": 3,
+      "icon": "🔬",
+      "subtitle": "Inventions, scientists, discoveries",
+      "colorHex": "0xFF0EA5E9",
+      "backgroundColorHex": "0xFFE0F2FE",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "Who invented the telephone?",
+                  "correctAnswer": "Alexander Graham Bell",
+                  "options": [
+                    "Alexander Graham Bell",
+                    "Thomas Edison",
+                    "Nikola Tesla",
+                    "Guglielmo Marconi"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Alexander Graham Bell."
+                  ]
+                },
+                {
+                  "question": "How many planets are in our solar system?",
+                  "correctAnswer": "8",
+                  "options": [
+                    "8",
+                    "9",
+                    "7",
+                    "10"
+                  ],
+                  "hints": [
+                    "Our solar system has 8 planets orbiting the Sun.",
+                    "Order from Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+                    "The answer is 8."
+                  ]
+                },
+                {
+                  "question": "What is the largest planet?",
+                  "correctAnswer": "Jupiter",
+                  "options": [
+                    "Jupiter",
+                    "Saturn",
+                    "Earth",
+                    "Mars"
+                  ],
+                  "hints": [
+                    "Our solar system has 8 planets orbiting the Sun.",
+                    "Order from Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+                    "The answer is Jupiter."
+                  ]
+                },
+                {
+                  "question": "Who invented the light bulb?",
+                  "correctAnswer": "Thomas Edison",
+                  "options": [
+                    "Thomas Edison",
+                    "Nikola Tesla",
+                    "Benjamin Franklin",
+                    "Alexander Graham Bell"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Thomas Edison."
+                  ]
+                },
+                {
+                  "question": "What is the smallest planet?",
+                  "correctAnswer": "Mercury",
+                  "options": [
+                    "Mercury",
+                    "Mars",
+                    "Venus",
+                    "Pluto"
+                  ],
+                  "hints": [
+                    "Our solar system has 8 planets orbiting the Sun.",
+                    "Order from Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+                    "The answer is Mercury."
+                  ]
+                },
+                {
+                  "question": "Who is known as the 'Father of Computers'?",
+                  "correctAnswer": "Charles Babbage",
+                  "options": [
+                    "Charles Babbage",
+                    "Alan Turing",
+                    "Bill Gates",
+                    "Steve Jobs"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Charles Babbage."
+                  ]
+                },
+                {
+                  "question": "What is the center of our solar system?",
+                  "correctAnswer": "Sun",
+                  "options": [
+                    "Sun",
+                    "Earth",
+                    "Moon",
+                    "Jupiter"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Sun."
+                  ]
+                },
+                {
+                  "question": "Who invented the airplane?",
+                  "correctAnswer": "Wright Brothers",
+                  "options": [
+                    "Wright Brothers",
+                    "Henry Ford",
+                    "Thomas Edison",
+                    "Leonardo da Vinci"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Wright Brothers."
+                  ]
+                },
+                {
+                  "question": "Which planet is known as the 'Blue Planet'?",
+                  "correctAnswer": "Earth",
+                  "options": [
+                    "Earth",
+                    "Neptune",
+                    "Uranus",
+                    "Mars"
+                  ],
+                  "hints": [
+                    "Our solar system has 8 planets orbiting the Sun.",
+                    "Order from Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+                    "The answer is Earth."
+                  ]
+                },
+                {
+                  "question": "Who discovered electricity?",
+                  "correctAnswer": "Benjamin Franklin",
+                  "options": [
+                    "Benjamin Franklin",
+                    "Thomas Edison",
+                    "Nikola Tesla",
+                    "Michael Faraday"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Benjamin Franklin."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What is the natural satellite of Earth?",
+                  "correctAnswer": "Moon",
+                  "options": [
+                    "Moon",
+                    "Sun",
+                    "Mars",
+                    "Venus"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Moon."
+                  ]
+                },
+                {
+                  "question": "Who invented the radio?",
+                  "correctAnswer": "Guglielmo Marconi",
+                  "options": [
+                    "Guglielmo Marconi",
+                    "Nikola Tesla",
+                    "Thomas Edison",
+                    "Alexander Graham Bell"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Guglielmo Marconi."
+                  ]
+                },
+                {
+                  "question": "Which planet has rings?",
+                  "correctAnswer": "Saturn",
+                  "options": [
+                    "Saturn",
+                    "Jupiter",
+                    "Uranus",
+                    "All of these"
+                  ],
+                  "hints": [
+                    "Our solar system has 8 planets orbiting the Sun.",
+                    "Order from Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+                    "The answer is Saturn."
+                  ]
+                },
+                {
+                  "question": "Who is known as the 'Father of Medicine'?",
+                  "correctAnswer": "Hippocrates",
+                  "options": [
+                    "Hippocrates",
+                    "Louis Pasteur",
+                    "Alexander Fleming",
+                    "Edward Jenner"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Hippocrates."
+                  ]
+                },
+                {
+                  "question": "What is the hottest planet?",
+                  "correctAnswer": "Venus",
+                  "options": [
+                    "Venus",
+                    "Mercury",
+                    "Mars",
+                    "Jupiter"
+                  ],
+                  "hints": [
+                    "Our solar system has 8 planets orbiting the Sun.",
+                    "Order from Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+                    "The answer is Venus."
+                  ]
+                },
+                {
+                  "question": "Who invented the printing press?",
+                  "correctAnswer": "Johannes Gutenberg",
+                  "options": [
+                    "Johannes Gutenberg",
+                    "Benjamin Franklin",
+                    "Thomas Edison",
+                    "Alexander Graham Bell"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Johannes Gutenberg."
+                  ]
+                },
+                {
+                  "question": "Which is the closest planet to the Sun?",
+                  "correctAnswer": "Mercury",
+                  "options": [
+                    "Mercury",
+                    "Venus",
+                    "Earth",
+                    "Mars"
+                  ],
+                  "hints": [
+                    "Our solar system has 8 planets orbiting the Sun.",
+                    "Order from Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+                    "The answer is Mercury."
+                  ]
+                },
+                {
+                  "question": "Who discovered penicillin?",
+                  "correctAnswer": "Alexander Fleming",
+                  "options": [
+                    "Alexander Fleming",
+                    "Louis Pasteur",
+                    "Edward Jenner",
+                    "Robert Koch"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Alexander Fleming."
+                  ]
+                },
+                {
+                  "question": "How many moons does Earth have?",
+                  "correctAnswer": "1",
+                  "options": [
+                    "1",
+                    "2",
+                    "0",
+                    "3"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is 1."
+                  ]
+                },
+                {
+                  "question": "Who is known as the 'Father of Modern Physics'?",
+                  "correctAnswer": "Albert Einstein",
+                  "options": [
+                    "Albert Einstein",
+                    "Isaac Newton",
+                    "Galileo Galilei",
+                    "Stephen Hawking"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Albert Einstein."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "INTERMEDIATE",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "Who developed the theory of relativity?",
+                  "correctAnswer": "Albert Einstein",
+                  "options": [
+                    "Albert Einstein",
+                    "Isaac Newton",
+                    "Stephen Hawking",
+                    "Niels Bohr"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Albert Einstein."
+                  ]
+                },
+                {
+                  "question": "What is the speed of light?",
+                  "correctAnswer": "300,000 km/s",
+                  "options": [
+                    "300,000 km/s",
+                    "150,000 km/s",
+                    "500,000 km/s",
+                    "200,000 km/s"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is 300,000 km/s."
+                  ]
+                },
+                {
+                  "question": "Who discovered gravity?",
+                  "correctAnswer": "Isaac Newton",
+                  "options": [
+                    "Isaac Newton",
+                    "Albert Einstein",
+                    "Galileo Galilei",
+                    "Johannes Kepler"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Isaac Newton."
+                  ]
+                },
+                {
+                  "question": "What is the largest organ in human body?",
+                  "correctAnswer": "Skin",
+                  "options": [
+                    "Skin",
+                    "Liver",
+                    "Brain",
+                    "Heart"
+                  ],
+                  "hints": [
+                    "Think about geography and world records.",
+                    "Eliminate options that are clearly not the largest/smallest.",
+                    "The answer is Skin."
+                  ]
+                },
+                {
+                  "question": "Who invented the World Wide Web?",
+                  "correctAnswer": "Tim Berners-Lee",
+                  "options": [
+                    "Tim Berners-Lee",
+                    "Bill Gates",
+                    "Steve Jobs",
+                    "Mark Zuckerberg"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Tim Berners-Lee."
+                  ]
+                },
+                {
+                  "question": "How many bones are in the human body?",
+                  "correctAnswer": "206",
+                  "options": [
+                    "206",
+                    "208",
+                    "204",
+                    "210"
+                  ],
+                  "hints": [
+                    "Count digit positions from the right: ones, tens, hundreds.",
+                    "The rightmost digit is always the ones place.",
+                    "The answer is 206."
+                  ]
+                },
+                {
+                  "question": "Who discovered X-rays?",
+                  "correctAnswer": "Wilhelm Röntgen",
+                  "options": [
+                    "Wilhelm Röntgen",
+                    "Marie Curie",
+                    "Henri Becquerel",
+                    "Ernest Rutherford"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Wilhelm Röntgen."
+                  ]
+                },
+                {
+                  "question": "What is the powerhouse of the cell?",
+                  "correctAnswer": "Mitochondria",
+                  "options": [
+                    "Mitochondria",
+                    "Nucleus",
+                    "Ribosome",
+                    "Chloroplast"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Mitochondria."
+                  ]
+                },
+                {
+                  "question": "Who invented the steam engine?",
+                  "correctAnswer": "James Watt",
+                  "options": [
+                    "James Watt",
+                    "George Stephenson",
+                    "Thomas Newcomen",
+                    "Richard Trevithick"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is James Watt."
+                  ]
+                },
+                {
+                  "question": "What is the hardest natural substance?",
+                  "correctAnswer": "Diamond",
+                  "options": [
+                    "Diamond",
+                    "Gold",
+                    "Iron",
+                    "Platinum"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Diamond."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "Who discovered radium?",
+                  "correctAnswer": "Marie Curie",
+                  "options": [
+                    "Marie Curie",
+                    "Henri Becquerel",
+                    "Ernest Rutherford",
+                    "Wilhelm Röntgen"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Marie Curie."
+                  ]
+                },
+                {
+                  "question": "What is the chemical symbol for gold?",
+                  "correctAnswer": "Au",
+                  "options": [
+                    "Au",
+                    "Ag",
+                    "Go",
+                    "Gd"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Au."
+                  ]
+                },
+                {
+                  "question": "Who invented the telescope?",
+                  "correctAnswer": "Galileo Galilei",
+                  "options": [
+                    "Galileo Galilei",
+                    "Isaac Newton",
+                    "Johannes Kepler",
+                    "Hans Lippershey"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Galileo Galilei."
+                  ]
+                },
+                {
+                  "question": "What is the boiling point of water?",
+                  "correctAnswer": "100°C",
+                  "options": [
+                    "100°C",
+                    "90°C",
+                    "110°C",
+                    "120°C"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is 100°C."
+                  ]
+                },
+                {
+                  "question": "Who discovered DNA structure?",
+                  "correctAnswer": "Watson and Crick",
+                  "options": [
+                    "Watson and Crick",
+                    "Gregor Mendel",
+                    "Charles Darwin",
+                    "Louis Pasteur"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Watson and Crick."
+                  ]
+                },
+                {
+                  "question": "What is the chemical formula for water?",
+                  "correctAnswer": "H2O",
+                  "options": [
+                    "H2O",
+                    "CO2",
+                    "O2",
+                    "H2O2"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is H2O."
+                  ]
+                },
+                {
+                  "question": "Who invented the microscope?",
+                  "correctAnswer": "Zacharias Janssen",
+                  "options": [
+                    "Zacharias Janssen",
+                    "Anton van Leeuwenhoek",
+                    "Robert Hooke",
+                    "Galileo Galilei"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Zacharias Janssen."
+                  ]
+                },
+                {
+                  "question": "What is the freezing point of water?",
+                  "correctAnswer": "0°C",
+                  "options": [
+                    "0°C",
+                    "-10°C",
+                    "10°C",
+                    "5°C"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is 0°C."
+                  ]
+                },
+                {
+                  "question": "Who is known as the 'Father of Biology'?",
+                  "correctAnswer": "Aristotle",
+                  "options": [
+                    "Aristotle",
+                    "Charles Darwin",
+                    "Gregor Mendel",
+                    "Louis Pasteur"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Aristotle."
+                  ]
+                },
+                {
+                  "question": "What is the chemical symbol for iron?",
+                  "correctAnswer": "Fe",
+                  "options": [
+                    "Fe",
+                    "Ir",
+                    "In",
+                    "Fr"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Fe."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "Who proposed the Big Bang Theory?",
+                  "correctAnswer": "Georges Lemaître",
+                  "options": [
+                    "Georges Lemaître",
+                    "Edwin Hubble",
+                    "Stephen Hawking",
+                    "Albert Einstein"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Georges Lemaître."
+                  ]
+                },
+                {
+                  "question": "What is the atomic number of carbon?",
+                  "correctAnswer": "6",
+                  "options": [
+                    "6",
+                    "12",
+                    "8",
+                    "14"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is 6."
+                  ]
+                },
+                {
+                  "question": "Who discovered the electron?",
+                  "correctAnswer": "J.J. Thomson",
+                  "options": [
+                    "J.J. Thomson",
+                    "Ernest Rutherford",
+                    "Niels Bohr",
+                    "James Chadwick"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is J.J. Thomson."
+                  ]
+                },
+                {
+                  "question": "What is the speed of sound in air?",
+                  "correctAnswer": "343 m/s",
+                  "options": [
+                    "343 m/s",
+                    "300 m/s",
+                    "400 m/s",
+                    "500 m/s"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is 343 m/s."
+                  ]
+                },
+                {
+                  "question": "Who invented the periodic table?",
+                  "correctAnswer": "Dmitri Mendeleev",
+                  "options": [
+                    "Dmitri Mendeleev",
+                    "Antoine Lavoisier",
+                    "John Dalton",
+                    "Ernest Rutherford"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Dmitri Mendeleev."
+                  ]
+                },
+                {
+                  "question": "What is Avogadro's number?",
+                  "correctAnswer": "6.022 × 10²³",
+                  "options": [
+                    "6.022 × 10²³",
+                    "3.14 × 10²³",
+                    "9.8 × 10²³",
+                    "1.6 × 10²³"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is 6.022 × 10²³."
+                  ]
+                },
+                {
+                  "question": "Who discovered the neutron?",
+                  "correctAnswer": "James Chadwick",
+                  "options": [
+                    "James Chadwick",
+                    "Ernest Rutherford",
+                    "J.J. Thomson",
+                    "Niels Bohr"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is James Chadwick."
+                  ]
+                },
+                {
+                  "question": "What is the pH of pure water?",
+                  "correctAnswer": "7",
+                  "options": [
+                    "7",
+                    "0",
+                    "14",
+                    "10"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is 7."
+                  ]
+                },
+                {
+                  "question": "Who formulated the laws of motion?",
+                  "correctAnswer": "Isaac Newton",
+                  "options": [
+                    "Isaac Newton",
+                    "Galileo Galilei",
+                    "Johannes Kepler",
+                    "Albert Einstein"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Isaac Newton."
+                  ]
+                },
+                {
+                  "question": "What is the most abundant gas in Earth's atmosphere?",
+                  "correctAnswer": "Nitrogen",
+                  "options": [
+                    "Nitrogen",
+                    "Oxygen",
+                    "Carbon dioxide",
+                    "Argon"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Nitrogen."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "Who discovered the proton?",
+                  "correctAnswer": "Ernest Rutherford",
+                  "options": [
+                    "Ernest Rutherford",
+                    "J.J. Thomson",
+                    "James Chadwick",
+                    "Niels Bohr"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Ernest Rutherford."
+                  ]
+                },
+                {
+                  "question": "What is the chemical formula for table salt?",
+                  "correctAnswer": "NaCl",
+                  "options": [
+                    "NaCl",
+                    "KCl",
+                    "CaCl2",
+                    "MgCl2"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is NaCl."
+                  ]
+                },
+                {
+                  "question": "Who proposed the quantum theory?",
+                  "correctAnswer": "Max Planck",
+                  "options": [
+                    "Max Planck",
+                    "Niels Bohr",
+                    "Werner Heisenberg",
+                    "Erwin Schrödinger"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is Max Planck."
+                  ]
+                },
+                {
+                  "question": "What is the molecular weight of water?",
+                  "correctAnswer": "18",
+                  "options": [
+                    "18",
+                    "16",
+                    "20",
+                    "22"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is 18."
+                  ]
+                },
+                {
+                  "question": "Who discovered radioactivity?",
+                  "correctAnswer": "Henri Becquerel",
+                  "options": [
+                    "Henri Becquerel",
+                    "Marie Curie",
+                    "Ernest Rutherford",
+                    "Wilhelm Röntgen"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Henri Becquerel."
+                  ]
+                },
+                {
+                  "question": "What is the charge of an electron?",
+                  "correctAnswer": "-1.6 × 10⁻¹⁹ C",
+                  "options": [
+                    "-1.6 × 10⁻¹⁹ C",
+                    "+1.6 × 10⁻¹⁹ C",
+                    "0",
+                    "-3.2 × 10⁻¹⁹ C"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is -1.6 × 10⁻¹⁹ C."
+                  ]
+                },
+                {
+                  "question": "Who invented the first computer?",
+                  "correctAnswer": "Charles Babbage",
+                  "options": [
+                    "Charles Babbage",
+                    "Alan Turing",
+                    "John von Neumann",
+                    "Konrad Zuse"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Charles Babbage."
+                  ]
+                },
+                {
+                  "question": "What is the universal gas constant (R)?",
+                  "correctAnswer": "8.314 J/mol·K",
+                  "options": [
+                    "8.314 J/mol·K",
+                    "6.022 J/mol·K",
+                    "9.8 J/mol·K",
+                    "3.14 J/mol·K"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is 8.314 J/mol·K."
+                  ]
+                },
+                {
+                  "question": "Who discovered the law of electromagnetic induction?",
+                  "correctAnswer": "Michael Faraday",
+                  "options": [
+                    "Michael Faraday",
+                    "James Clerk Maxwell",
+                    "André-Marie Ampère",
+                    "Georg Ohm"
+                  ],
+                  "hints": [
+                    "Think about the time period and field of this invention.",
+                    "Eliminate options from the wrong era or field.",
+                    "The answer is Michael Faraday."
+                  ]
+                },
+                {
+                  "question": "What is the escape velocity from Earth?",
+                  "correctAnswer": "11.2 km/s",
+                  "options": [
+                    "11.2 km/s",
+                    "9.8 km/s",
+                    "15.5 km/s",
+                    "7.9 km/s"
+                  ],
+                  "hints": [
+                    "Think about what you know about this topic.",
+                    "Eliminate the clearly wrong options first.",
+                    "The answer is 11.2 km/s."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

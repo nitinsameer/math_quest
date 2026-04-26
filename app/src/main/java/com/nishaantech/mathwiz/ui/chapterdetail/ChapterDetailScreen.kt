@@ -67,7 +67,6 @@ fun ChapterDetailScreen(
     chapterId: String,
     onBack: () -> Unit,
     onSetClick: (setIndex: Int) -> Unit,
-    onPracticeClick: (chapterId: String, chapterName: String) -> Unit = { _, _ -> },
     viewModel: ChapterDetailViewModel = viewModel(
         key = chapterId,
         factory = ChapterDetailViewModel.factory(
@@ -98,6 +97,13 @@ fun ChapterDetailScreen(
         TopBar(chapter = chapter, onBack = onBack)
 
         Spacer(Modifier.height(16.dp))
+
+        // Accuracy / weak area card — only shown after first attempt
+        AdaptiveDifficultyCard(
+            playerState = playerState,
+            chapterId = chapter.id,
+            modifier = Modifier.padding(horizontal = 16.dp),
+        )
 
         TimedModeToggleCard(
             isEnabled = playerState.timedModeEnabled,
@@ -134,59 +140,6 @@ fun ChapterDetailScreen(
             playerState = playerState,
             onSetClick = onSetClick,
         )
-
-        Spacer(Modifier.height(24.dp))
-
-        // ── Practice Mode Button ──────────────────────────────────────────
-        Box(
-            modifier = Modifier
-                .padding(horizontal = 16.dp)
-                .fillMaxWidth()
-                .shadow(4.dp, RoundedCornerShape(18.dp), spotColor = Color(0xFFF59E0B).copy(alpha = 0.25f))
-                .clip(RoundedCornerShape(18.dp))
-                .background(Color(0xFFFFF7ED))
-                .border(2.dp, Color(0xFFF59E0B).copy(alpha = 0.4f), RoundedCornerShape(18.dp))
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = LocalIndication.current,
-                    onClick = { onPracticeClick(chapter.id, chapter.name) },
-                )
-                .padding(horizontal = 20.dp, vertical = 16.dp),
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                Text("🤖", fontSize = 28.sp)
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "Practice Mode",
-                        style = TextStyle(
-                            fontFamily = FredokaOneFontFamily,
-                            fontSize = 16.sp,
-                            color = Color(0xFF92400E),
-                        ),
-                    )
-                    Text(
-                        text = "Unlimited AI-generated questions • 3 difficulty levels",
-                        style = TextStyle(
-                            fontFamily = NunitoFontFamily,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color(0xFFB45309),
-                        ),
-                    )
-                }
-                Text(
-                    text = "›",
-                    style = TextStyle(
-                        fontSize = 22.sp,
-                        color = Color(0xFFF59E0B),
-                        fontFamily = FredokaOneFontFamily,
-                    ),
-                )
-            }
-        }
 
         Spacer(Modifier.height(32.dp))
     }

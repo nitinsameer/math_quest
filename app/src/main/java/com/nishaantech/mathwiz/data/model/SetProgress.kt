@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 
 @Serializable
 data class SetProgress(
-    val bestScore: Int,   // 0–100
-    val done: Boolean,
+    val bestScore: Int = 0,
+    val done: Boolean = false,
     val improved: Boolean = false,
 )

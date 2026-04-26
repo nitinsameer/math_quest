@@ -79,19 +79,35 @@ fun ProgressScreen(
 
     val playerState by viewModel.playerState.collectAsState()
     val chapters = viewModel.chapters
+    val grouped = chapters.groupBy { it.subject }
 
     LazyColumn(modifier = Modifier.fillMaxSize()) {
-        item { ProgressHeader() }
+        item { ProgressHeader(chapters.size) }
 
-        itemsIndexed(chapters, key = { _, ch -> ch.id }) { index, chapter ->
-            ProgressRow(
-                chapter = chapter,
-                playerState = playerState,
-                onClick = { onChapterClick(chapter.id) },
-                modifier = Modifier.padding(horizontal = 16.dp),
-                index = index,
-            )
-            Spacer(Modifier.height(10.dp))
+        grouped.forEach { (subject, subjectChapters) ->
+            item {
+                Text(
+                    text = subject.uppercase(),
+                    modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 6.dp),
+                    style = TextStyle(
+                        fontFamily = NunitoFontFamily,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Black,
+                        color = LocalAppTheme.current.colors.textSecond,
+                        letterSpacing = 1.5.sp,
+                    ),
+                )
+            }
+            itemsIndexed(subjectChapters, key = { _, ch -> ch.id }) { index, chapter ->
+                ProgressRow(
+                    chapter = chapter,
+                    playerState = playerState,
+                    onClick = { onChapterClick(chapter.id) },
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    index = index,
+                )
+                Spacer(Modifier.height(10.dp))
+            }
         }
 
         item { Spacer(Modifier.height(8.dp)) }
@@ -101,7 +117,7 @@ fun ProgressScreen(
 // ── Header ────────────────────────────────────────────────────────────────────
 
 @Composable
-private fun ProgressHeader() {
+private fun ProgressHeader(chapterCount: Int) {
     val theme = LocalAppTheme.current
     Column(
         modifier = Modifier
@@ -118,7 +134,7 @@ private fun ProgressHeader() {
         )
         Spacer(Modifier.height(2.dp))
         Text(
-            text = "Track all 11 chapters",
+            text = "Track all $chapterCount chapters",
             style = TextStyle(
                 fontFamily = NunitoFontFamily,
                 fontSize = 13.sp,

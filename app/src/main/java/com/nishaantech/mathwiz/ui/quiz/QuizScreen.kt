@@ -316,6 +316,28 @@ fun QuizScreen(
                 TimeUpFeedback(correctAnswer = state.correctAnswer)
             }
 
+            // Hint button — shown before answering (not in timed mode)
+            if (!state.isAnswered && !state.timedModeActive && state.currentHintLevel < 3) {
+                HintButton(
+                    onClick = { viewModel.showHint() },
+                    hintLevel = state.currentHintLevel,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+
+            // Hint dialog
+            if (state.showHintDialog) {
+                val currentQ = viewModel.getCurrentQuestion()
+                if (currentQ != null) {
+                    HintDialog(
+                        question = currentQ,
+                        hintLevel = state.currentHintLevel,
+                        onDismiss = { viewModel.dismissHint() },
+                        onNextHint = { viewModel.showHint() },
+                    )
+                }
+            }
+
             // Next button — bounces in from below after answering
             AnimatedVisibility(
                 visible = state.isAnswered,

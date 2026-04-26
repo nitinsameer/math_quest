@@ -15,7 +15,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-class HomeViewModel(private val repo: PlayerRepository) : ViewModel() {
+class HomeViewModel(
+    private val repo: PlayerRepository,
+    private val app: MathWizApp
+) : ViewModel() {
 
     val playerState: StateFlow<PlayerState> = repo.playerStateFlow
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PlayerState())
@@ -30,7 +33,7 @@ class HomeViewModel(private val repo: PlayerRepository) : ViewModel() {
 
     companion object {
         fun factory(app: MathWizApp): ViewModelProvider.Factory = viewModelFactory {
-            initializer { HomeViewModel(app.playerRepository) }
+            initializer { HomeViewModel(app.playerRepository, app) }
         }
     }
 }
