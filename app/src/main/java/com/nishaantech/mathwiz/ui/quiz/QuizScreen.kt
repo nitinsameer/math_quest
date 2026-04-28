@@ -272,10 +272,10 @@ fun QuizScreen(
                         text  = state.questionText,
                         style = TextStyle(
                             fontFamily  = FredokaOneFontFamily,
-                            fontSize    = 22.sp,
+                            fontSize    = 26.sp,
                             color       = theme.colors.textPrimary,
                             textAlign   = TextAlign.Center,
-                            lineHeight  = 30.sp,
+                            lineHeight  = 34.sp,
                         ),
                     )
                 }
@@ -317,10 +317,10 @@ fun QuizScreen(
             }
 
             // Hint button — shown before answering (not in timed mode)
-            if (!state.isAnswered && !state.timedModeActive && state.currentHintLevel < 3) {
+            if (!state.isAnswered && !state.timedModeActive && state.hintsRemaining > 0) {
                 HintButton(
                     onClick = { viewModel.showHint() },
-                    hintLevel = state.currentHintLevel,
+                    hintsRemaining = state.hintsRemaining,
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -332,8 +332,8 @@ fun QuizScreen(
                     HintDialog(
                         question = currentQ,
                         hintLevel = state.currentHintLevel,
+                        hintsRemaining = state.hintsRemaining,
                         onDismiss = { viewModel.dismissHint() },
-                        onNextHint = { viewModel.showHint() },
                     )
                 }
             }
@@ -493,7 +493,8 @@ private fun OptionButton(text: String, state: OptionState, onClick: () -> Unit, 
             text  = "$prefix$text",
             style = TextStyle(
                 fontFamily = FredokaOneFontFamily,
-                fontSize   = 17.sp,
+                fontSize   = 20.sp,
+                fontWeight = FontWeight.SemiBold,
                 color      = textColor,
             ),
         )

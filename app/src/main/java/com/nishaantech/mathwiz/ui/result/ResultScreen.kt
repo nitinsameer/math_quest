@@ -232,10 +232,10 @@ private fun BadgeToastCard(badge: Badge) {
     Box(
         modifier = Modifier
             .padding(horizontal = 24.dp)
-            .shadow(12.dp, RoundedCornerShape(24.dp), spotColor = Color(badge.colorHex).copy(alpha = 0.25f))
+            .shadow(12.dp, RoundedCornerShape(24.dp), spotColor = badge.color.copy(alpha = 0.25f))
             .clip(RoundedCornerShape(24.dp))
             .background(theme.colors.bgCard)
-            .border(2.dp, Color(badge.colorHex).copy(alpha = 0.4f), RoundedCornerShape(24.dp))
+            .border(2.dp, badge.color.copy(alpha = 0.4f), RoundedCornerShape(24.dp))
             .padding(horizontal = 24.dp, vertical = 16.dp),
     ) {
         Row(
@@ -248,7 +248,7 @@ private fun BadgeToastCard(badge: Badge) {
                     text = "BADGE UNLOCKED",
                     style = TextStyle(
                         fontFamily = NunitoFontFamily, fontSize = 9.sp,
-                        fontWeight = FontWeight.Black, color = Color(badge.colorHex),
+                        fontWeight = FontWeight.Black, color = badge.color,
                         letterSpacing = 1.sp,
                     ),
                 )
@@ -257,7 +257,7 @@ private fun BadgeToastCard(badge: Badge) {
                     style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 18.sp, color = theme.colors.textPrimary),
                 )
                 Text(
-                    text = badge.desc,
+                    text = badge.description,
                     style = TextStyle(
                         fontFamily = NunitoFontFamily, fontSize = 11.sp,
                         fontWeight = FontWeight.Bold, color = theme.colors.textSecond,

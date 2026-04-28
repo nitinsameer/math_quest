@@ -20,18 +20,18 @@ import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
 import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
 /**
- * Hint Dialog - Shows progressive hints for quiz questions
+ * Hint Dialog - Shows progressive hints for quiz questions (ONE at a time)
+ * Each hint closes after viewing, and hint count decrements
  */
 @Composable
 fun HintDialog(
     question: QuizQuestion,
     hintLevel: Int,
+    hintsRemaining: Int,
     onDismiss: () -> Unit,
-    onNextHint: () -> Unit
 ) {
     val theme = LocalAppTheme.current
     val hint = HintGenerator.getHint(question, hintLevel)
-    val hasMoreHints = hintLevel < 3
 
     Dialog(onDismissRequest = onDismiss) {
         Card(
@@ -55,9 +55,9 @@ fun HintDialog(
                     modifier = Modifier.padding(bottom = 16.dp)
                 )
 
-                // Title
+                // Title with hint count
                 Text(
-                    text = "Hint ${hintLevel}/3",
+                    text = "Hint $hintLevel/3",
                     style = TextStyle(
                         fontFamily = FredokaOneFontFamily,
                         fontSize = 22.sp,
@@ -65,9 +65,21 @@ fun HintDialog(
                     )
                 )
 
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(4.dp))
 
-                // Hint level indicator
+                // Remaining hints indicator
+                Text(
+                    text = "($hintsRemaining remaining)",
+                    style = TextStyle(
+                        fontFamily = NunitoFontFamily,
+                        fontSize = 12.sp,
+                        color = theme.colors.textSecond
+                    )
+                )
+
+                Spacer(Modifier.height(12.dp))
+
+                // Hint level indicator (visual dots)
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                     modifier = Modifier.padding(bottom = 16.dp)
@@ -84,7 +96,7 @@ fun HintDialog(
                     }
                 }
 
-                // Hint text
+                // Hint text - ONLY CURRENT HINT
                 if (hint != null) {
                     Box(
                         modifier = Modifier
@@ -109,57 +121,35 @@ fun HintDialog(
 
                 Spacer(Modifier.height(24.dp))
 
-                // Buttons
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                // Single button: "Got it" - closes dialog
+                Button(
+                    onClick = onDismiss,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(48.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = theme.colors.accentPrimary
+                    ),
+                    shape = RoundedCornerShape(12.dp)
                 ) {
-                    // Close button
-                    OutlinedButton(
-                        onClick = onDismiss,
-                        modifier = Modifier.weight(1f),
-                        colors = ButtonDefaults.outlinedButtonColors(
-                            contentColor = theme.colors.accentPrimary
-                        )
-                    ) {
-                        Text(
-                            "Close",
-                            fontFamily = NunitoFontFamily,
-                            fontWeight = FontWeight.Bold
-                        )
-                    }
-
-                    // Next hint button
-                    if (hasMoreHints) {
-                        Button(
-                            onClick = {
-                                onDismiss()
-                                onNextHint()
-                            },
-                            modifier = Modifier.weight(1f),
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = theme.colors.accentPrimary
-                            )
-                        ) {
-                            Text(
-                                "Next Hint",
-                                fontFamily = NunitoFontFamily,
-                                fontWeight = FontWeight.Bold
-                            )
-                        }
-                    }
+                    Text(
+                        "Got it!",
+                        fontFamily = FredokaOneFontFamily,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 16.sp
+                    )
                 }
 
-                // Warning for last hint
-                if (hintLevel == 3) {
+                // Warning when no more hints
+                if (hintsRemaining == 0) {
                     Spacer(Modifier.height(12.dp))
                     Text(
-                        text = "This was the last hint!",
+                        text = "⚠️ No more hints available!",
                         style = TextStyle(
                             fontFamily = NunitoFontFamily,
-                            fontSize = 11.sp,
+                            fontSize = 12.sp,
                             fontWeight = FontWeight.Bold,
-                            color = theme.colors.textSecond
+                            color = Color(0xFFEF4444)
                         )
                     )
                 }
@@ -170,18 +160,21 @@ fun HintDialog(
 
 /**
  * Hint Button - Shows on quiz screen when answer is wrong
+ * Displays remaining hints count
  */
 @Composable
 fun HintButton(
     onClick: () -> Unit,
-    hintLevel: Int,
+    hintsRemaining: Int,
     modifier: Modifier = Modifier
 ) {
     Button(
         onClick = onClick,
         modifier = modifier,
+        enabled = hintsRemaining > 0,  // Disable when no hints left
         colors = ButtonDefaults.buttonColors(
-            containerColor = Color(0xFFF59E0B)
+            containerColor = Color(0xFFF59E0B),
+            disabledContainerColor = Color(0xFFCCCCCC)
         ),
         shape = RoundedCornerShape(12.dp)
     ) {
@@ -191,7 +184,10 @@ fun HintButton(
         ) {
             Text("💡", fontSize = 18.sp)
             Text(
-                text = if (hintLevel == 0) "Get Hint" else "Next Hint ($hintLevel/3)",
+                text = if (hintsRemaining > 0) 
+                    "Hint (${3 - hintsRemaining + 1}/3)" 
+                else 
+                    "No hints left",
                 fontFamily = NunitoFontFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = 14.sp

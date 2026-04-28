@@ -34,6 +34,7 @@ data class QuizUiState(
     val isTimeUp: Boolean = false,
     val currentHintLevel: Int = 0,  // 0 = no hint shown, 1-3 = hint levels
     val showHintDialog: Boolean = false,
+    val hintsRemaining: Int = 3,   // NEW: Track remaining hints (3 per question)
 )
 
 class QuizViewModel(
@@ -160,10 +161,11 @@ class QuizViewModel(
 
     fun showHint() {
         val s = _state.value
-        if (s.currentHintLevel < 3) {
+        if (s.hintsRemaining > 0) {
             _state.update { it.copy(
                 currentHintLevel = s.currentHintLevel + 1,
-                showHintDialog = true
+                showHintDialog = true,
+                hintsRemaining = it.hintsRemaining - 1  // Decrement immediately
             )}
         }
     }

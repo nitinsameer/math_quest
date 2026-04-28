@@ -76,6 +76,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nishaantech.mathwiz.MathWizApp
 import com.nishaantech.mathwiz.data.BadgeDefinitions
+import com.nishaantech.mathwiz.data.model.Badge
 import com.nishaantech.mathwiz.data.model.Chapter
 import com.nishaantech.mathwiz.data.model.PlayerState
 import com.nishaantech.mathwiz.data.model.streakDateKey
@@ -89,7 +90,7 @@ import com.nishaantech.mathwiz.data.AdaptiveDifficultyManager
 @Composable
 fun HomeScreen(
     onChapterClick: (String) -> Unit,
-    onBadgesClick: () -> Unit = {},
+    onBadgesClick: () -> Unit = {}, 
     viewModel: HomeViewModel = viewModel(
         factory = HomeViewModel.factory(
             LocalContext.current.applicationContext as MathWizApp
@@ -248,7 +249,8 @@ private fun HomeHeader(playerState: PlayerState) {
                 text = "Hi ${playerState.playerName}! \uD83D\uDC4B",
                 style = TextStyle(
                     fontFamily = FredokaOneFontFamily,
-                    fontSize = 30.sp,
+                    fontSize = 34.sp,
+                    fontWeight = FontWeight.ExtraBold,
                     color = Color.White,
                 ),
             )
@@ -264,12 +266,12 @@ private fun HomeHeader(playerState: PlayerState) {
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Text(text = "\u2B50", fontSize = 14.sp)
+                    Text(text = "\u2B50", fontSize = 18.sp)
                     Text(
                         text = "${playerState.totalXp} XP",
                         style = TextStyle(
                             fontFamily = NunitoFontFamily,
-                            fontSize = 13.sp,
+                            fontSize = 16.sp,
                             fontWeight = FontWeight.Black,
                             color = Color.White,
                         ),
@@ -284,12 +286,12 @@ private fun HomeHeader(playerState: PlayerState) {
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Text(text = "\uD83D\uDE80", fontSize = 14.sp)
+                    Text(text = "\uD83D\uDE80", fontSize = 18.sp)
                     Text(
                         text = "Level ${playerState.level}",
                         style = TextStyle(
                             fontFamily = NunitoFontFamily,
-                            fontSize = 13.sp,
+                            fontSize = 16.sp,
                             fontWeight = FontWeight.Black,
                             color = Color.White,
                         ),
@@ -576,11 +578,11 @@ private fun WeakChapterRow(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = chapter.name,
-                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 14.sp, color = theme.colors.textPrimary),
+                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = theme.colors.textPrimary),
                 )
                 Text(
                     text = chapter.subject,
-                    style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 10.sp, fontWeight = FontWeight.Bold, color = theme.colors.textSecond),
+                    style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = theme.colors.textSecond),
                 )
             }
             // Accuracy pill
@@ -735,7 +737,8 @@ private fun SubjectCard(
                             text = subject,
                             style = TextStyle(
                                 fontFamily = FredokaOneFontFamily,
-                                fontSize = 18.sp,
+                                fontSize = 22.sp,
+                                fontWeight = FontWeight.Bold,
                                 color = theme.colors.textPrimary,
                             ),
                         )

@@ -85,11 +85,9 @@ class PlayerViewModel(private val repo: PlayerRepository) : ViewModel() {
     }
 
     private fun checkAndApplyBadges(state: PlayerState): Pair<PlayerState, List<Badge>> {
-        val newBadges = BadgeDefinitions.ALL.filter {
-            it.id !in state.unlockedBadges && it.check(state)
-        }
-        return if (newBadges.isEmpty()) state to emptyList()
-        else state.copy(unlockedBadges = state.unlockedBadges + newBadges.map { it.id }) to newBadges
+        // Badge checking logic will be implemented based on chapter completion
+        // For now, return empty list
+        return state to emptyList()
     }
 
     companion object {

@@ -283,7 +283,7 @@ fun MathWizNavGraph(
 
             // ── Badges ────────────────────────────────────────────────────────
             composable(Screen.Badges.route) {
-                BadgesScreen(onBack = { navController.popBackStack() })
+                BadgesScreen()
             }
 
             // ── Practice ──────────────────────────────────────────────────────
