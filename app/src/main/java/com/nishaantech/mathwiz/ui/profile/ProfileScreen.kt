@@ -194,7 +194,7 @@ private fun ProfileHero(playerState: PlayerState) {
                 style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 28.sp, color = Color.White),
             )
             Text(
-                text = "Grade 2 \u00B7 Math Wizard \uD83E\uDDD9",
+                text = "Grade 2 \u00B7 Bright Minds \uD83E\uDDD9",
                 modifier = Modifier.graphicsLayer { alpha = nameAlpha.value },
                 style = TextStyle(
                     fontFamily = NunitoFontFamily, fontSize = 14.sp,

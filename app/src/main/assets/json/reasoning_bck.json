@@ -1,0 +1,4492 @@
+{
+  "subject": "Logical Reasoning",
+  "chapters": [
+    {
+      "chapterId": "lr_ch01",
+      "chapterName": "Patterns and Sequences",
+      "chapterNumber": 1,
+      "icon": "🔢",
+      "subtitle": "Number and shape patterns",
+      "colorHex": "0xFF8B5CF6",
+      "backgroundColorHex": "0xFFEDE9FE",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "What comes next: 2, 4, 6, 8, ?",
+                  "correctAnswer": "10",
+                  "options": [
+                    "10",
+                    "9",
+                    "12",
+                    "7"
+                  ],
+                  "hints": [
+                    "Look at the pattern - each number increases by 2.",
+                    "Add 2 to the last number.",
+                    "The answer is 10."
+                  ]
+                },
+                {
+                  "question": "What comes next: 1, 3, 5, 7, ?",
+                  "correctAnswer": "9",
+                  "options": [
+                    "9",
+                    "8",
+                    "10",
+                    "11"
+                  ],
+                  "hints": [
+                    "These are odd numbers.",
+                    "Add 2 to the last number.",
+                    "The answer is 9."
+                  ]
+                },
+                {
+                  "question": "What comes next: 10, 20, 30, 40, ?",
+                  "correctAnswer": "50",
+                  "options": [
+                    "50",
+                    "45",
+                    "60",
+                    "35"
+                  ],
+                  "hints": [
+                    "Each number increases by 10.",
+                    "Add 10 to the last number.",
+                    "The answer is 50."
+                  ]
+                },
+                {
+                  "question": "What comes next: 5, 10, 15, 20, ?",
+                  "correctAnswer": "25",
+                  "options": [
+                    "25",
+                    "30",
+                    "22",
+                    "28"
+                  ],
+                  "hints": [
+                    "Count by fives.",
+                    "Add 5 to the last number.",
+                    "The answer is 25."
+                  ]
+                },
+                {
+                  "question": "What comes next: 100, 90, 80, 70, ?",
+                  "correctAnswer": "60",
+                  "options": [
+                    "60",
+                    "50",
+                    "65",
+                    "75"
+                  ],
+                  "hints": [
+                    "The numbers are decreasing.",
+                    "Subtract 10 from the last number.",
+                    "The answer is 60."
+                  ]
+                },
+                {
+                  "question": "What comes next: 3, 6, 9, 12, ?",
+                  "correctAnswer": "15",
+                  "options": [
+                    "15",
+                    "18",
+                    "14",
+                    "16"
+                  ],
+                  "hints": [
+                    "These are multiples of 3.",
+                    "Add 3 to the last number.",
+                    "The answer is 15."
+                  ]
+                },
+                {
+                  "question": "What comes next: 11, 13, 15, 17, ?",
+                  "correctAnswer": "19",
+                  "options": [
+                    "19",
+                    "20",
+                    "18",
+                    "21"
+                  ],
+                  "hints": [
+                    "These are odd numbers.",
+                    "Add 2 to the last number.",
+                    "The answer is 19."
+                  ]
+                },
+                {
+                  "question": "What comes next: 50, 45, 40, 35, ?",
+                  "correctAnswer": "30",
+                  "options": [
+                    "30",
+                    "25",
+                    "32",
+                    "28"
+                  ],
+                  "hints": [
+                    "The numbers are decreasing by 5.",
+                    "Subtract 5 from the last number.",
+                    "The answer is 30."
+                  ]
+                },
+                {
+                  "question": "What comes next: 4, 8, 12, 16, ?",
+                  "correctAnswer": "20",
+                  "options": [
+                    "20",
+                    "24",
+                    "18",
+                    "22"
+                  ],
+                  "hints": [
+                    "These are multiples of 4.",
+                    "Add 4 to the last number.",
+                    "The answer is 20."
+                  ]
+                },
+                {
+                  "question": "What comes next: 15, 20, 25, 30, ?",
+                  "correctAnswer": "35",
+                  "options": [
+                    "35",
+                    "40",
+                    "32",
+                    "38"
+                  ],
+                  "hints": [
+                    "Count by fives.",
+                    "Add 5 to the last number.",
+                    "The answer is 35."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "What comes next: 2, 4, 6, 8, ?",
+                  "correctAnswer": "10",
+                  "options": [
+                    "10",
+                    "9",
+                    "12",
+                    "7"
+                  ],
+                  "hints": [
+                    "Look at the pattern - each number increases by 2.",
+                    "Add 2 to the last number.",
+                    "The answer is 10."
+                  ]
+                },
+                {
+                  "question": "What comes next: 1, 3, 5, 7, ?",
+                  "correctAnswer": "9",
+                  "options": [
+                    "9",
+                    "8",
+                    "10",
+                    "11"
+                  ],
+                  "hints": [
+                    "These are odd numbers.",
+                    "Add 2 to the last number.",
+                    "The answer is 9."
+                  ]
+                },
+                {
+                  "question": "What comes next: 10, 20, 30, 40, ?",
+                  "correctAnswer": "50",
+                  "options": [
+                    "50",
+                    "45",
+                    "60",
+                    "35"
+                  ],
+                  "hints": [
+                    "Each number increases by 10.",
+                    "Add 10 to the last number.",
+                    "The answer is 50."
+                  ]
+                },
+                {
+                  "question": "What comes next: 5, 10, 15, 20, ?",
+                  "correctAnswer": "25",
+                  "options": [
+                    "25",
+                    "30",
+                    "22",
+                    "28"
+                  ],
+                  "hints": [
+                    "Count by fives.",
+                    "Add 5 to the last number.",
+                    "The answer is 25."
+                  ]
+                },
+                {
+                  "question": "What comes next: 100, 90, 80, 70, ?",
+                  "correctAnswer": "60",
+                  "options": [
+                    "60",
+                    "50",
+                    "65",
+                    "75"
+                  ],
+                  "hints": [
+                    "The numbers are decreasing.",
+                    "Subtract 10 from the last number.",
+                    "The answer is 60."
+                  ]
+                },
+                {
+                  "question": "What comes next: 3, 6, 9, 12, ?",
+                  "correctAnswer": "15",
+                  "options": [
+                    "15",
+                    "18",
+                    "14",
+                    "16"
+                  ],
+                  "hints": [
+                    "These are multiples of 3.",
+                    "Add 3 to the last number.",
+                    "The answer is 15."
+                  ]
+                },
+                {
+                  "question": "What comes next: 11, 13, 15, 17, ?",
+                  "correctAnswer": "19",
+                  "options": [
+                    "19",
+                    "20",
+                    "18",
+                    "21"
+                  ],
+                  "hints": [
+                    "These are odd numbers.",
+                    "Add 2 to the last number.",
+                    "The answer is 19."
+                  ]
+                },
+                {
+                  "question": "What comes next: 50, 45, 40, 35, ?",
+                  "correctAnswer": "30",
+                  "options": [
+                    "30",
+                    "25",
+                    "32",
+                    "28"
+                  ],
+                  "hints": [
+                    "The numbers are decreasing by 5.",
+                    "Subtract 5 from the last number.",
+                    "The answer is 30."
+                  ]
+                },
+                {
+                  "question": "What comes next: 4, 8, 12, 16, ?",
+                  "correctAnswer": "20",
+                  "options": [
+                    "20",
+                    "24",
+                    "18",
+                    "22"
+                  ],
+                  "hints": [
+                    "These are multiples of 4.",
+                    "Add 4 to the last number.",
+                    "The answer is 20."
+                  ]
+                },
+                {
+                  "question": "What comes next: 15, 20, 25, 30, ?",
+                  "correctAnswer": "35",
+                  "options": [
+                    "35",
+                    "40",
+                    "32",
+                    "38"
+                  ],
+                  "hints": [
+                    "Count by fives.",
+                    "Add 5 to the last number.",
+                    "The answer is 35."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 3,
+              "questions": [
+                {
+                  "question": "What comes next: 2, 4, 6, 8, ?",
+                  "correctAnswer": "10",
+                  "options": [
+                    "10",
+                    "9",
+                    "12",
+                    "7"
+                  ],
+                  "hints": [
+                    "Look at the pattern - each number increases by 2.",
+                    "Add 2 to the last number.",
+                    "The answer is 10."
+                  ]
+                },
+                {
+                  "question": "What comes next: 1, 3, 5, 7, ?",
+                  "correctAnswer": "9",
+                  "options": [
+                    "9",
+                    "8",
+                    "10",
+                    "11"
+                  ],
+                  "hints": [
+                    "These are odd numbers.",
+                    "Add 2 to the last number.",
+                    "The answer is 9."
+                  ]
+                },
+                {
+                  "question": "What comes next: 10, 20, 30, 40, ?",
+                  "correctAnswer": "50",
+                  "options": [
+                    "50",
+                    "45",
+                    "60",
+                    "35"
+                  ],
+                  "hints": [
+                    "Each number increases by 10.",
+                    "Add 10 to the last number.",
+                    "The answer is 50."
+                  ]
+                },
+                {
+                  "question": "What comes next: 5, 10, 15, 20, ?",
+                  "correctAnswer": "25",
+                  "options": [
+                    "25",
+                    "30",
+                    "22",
+                    "28"
+                  ],
+                  "hints": [
+                    "Count by fives.",
+                    "Add 5 to the last number.",
+                    "The answer is 25."
+                  ]
+                },
+                {
+                  "question": "What comes next: 100, 90, 80, 70, ?",
+                  "correctAnswer": "60",
+                  "options": [
+                    "60",
+                    "50",
+                    "65",
+                    "75"
+                  ],
+                  "hints": [
+                    "The numbers are decreasing.",
+                    "Subtract 10 from the last number.",
+                    "The answer is 60."
+                  ]
+                },
+                {
+                  "question": "What comes next: 3, 6, 9, 12, ?",
+                  "correctAnswer": "15",
+                  "options": [
+                    "15",
+                    "18",
+                    "14",
+                    "16"
+                  ],
+                  "hints": [
+                    "These are multiples of 3.",
+                    "Add 3 to the last number.",
+                    "The answer is 15."
+                  ]
+                },
+                {
+                  "question": "What comes next: 11, 13, 15, 17, ?",
+                  "correctAnswer": "19",
+                  "options": [
+                    "19",
+                    "20",
+                    "18",
+                    "21"
+                  ],
+                  "hints": [
+                    "These are odd numbers.",
+                    "Add 2 to the last number.",
+                    "The answer is 19."
+                  ]
+                },
+                {
+                  "question": "What comes next: 50, 45, 40, 35, ?",
+                  "correctAnswer": "30",
+                  "options": [
+                    "30",
+                    "25",
+                    "32",
+                    "28"
+                  ],
+                  "hints": [
+                    "The numbers are decreasing by 5.",
+                    "Subtract 5 from the last number.",
+                    "The answer is 30."
+                  ]
+                },
+                {
+                  "question": "What comes next: 4, 8, 12, 16, ?",
+                  "correctAnswer": "20",
+                  "options": [
+                    "20",
+                    "24",
+                    "18",
+                    "22"
+                  ],
+                  "hints": [
+                    "These are multiples of 4.",
+                    "Add 4 to the last number.",
+                    "The answer is 20."
+                  ]
+                },
+                {
+                  "question": "What comes next: 15, 20, 25, 30, ?",
+                  "correctAnswer": "35",
+                  "options": [
+                    "35",
+                    "40",
+                    "32",
+                    "38"
+                  ],
+                  "hints": [
+                    "Count by fives.",
+                    "Add 5 to the last number.",
+                    "The answer is 35."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 4,
+              "questions": [
+                {
+                  "question": "What comes next: 2, 4, 6, 8, ?",
+                  "correctAnswer": "10",
+                  "options": [
+                    "10",
+                    "9",
+                    "12",
+                    "7"
+                  ],
+                  "hints": [
+                    "Look at the pattern - each number increases by 2.",
+                    "Add 2 to the last number.",
+                    "The answer is 10."
+                  ]
+                },
+                {
+                  "question": "What comes next: 1, 3, 5, 7, ?",
+                  "correctAnswer": "9",
+                  "options": [
+                    "9",
+                    "8",
+                    "10",
+                    "11"
+                  ],
+                  "hints": [
+                    "These are odd numbers.",
+                    "Add 2 to the last number.",
+                    "The answer is 9."
+                  ]
+                },
+                {
+                  "question": "What comes next: 10, 20, 30, 40, ?",
+                  "correctAnswer": "50",
+                  "options": [
+                    "50",
+                    "45",
+                    "60",
+                    "35"
+                  ],
+                  "hints": [
+                    "Each number increases by 10.",
+                    "Add 10 to the last number.",
+                    "The answer is 50."
+                  ]
+                },
+                {
+                  "question": "What comes next: 5, 10, 15, 20, ?",
+                  "correctAnswer": "25",
+                  "options": [
+                    "25",
+                    "30",
+                    "22",
+                    "28"
+                  ],
+                  "hints": [
+                    "Count by fives.",
+                    "Add 5 to the last number.",
+                    "The answer is 25."
+                  ]
+                },
+                {
+                  "question": "What comes next: 100, 90, 80, 70, ?",
+                  "correctAnswer": "60",
+                  "options": [
+                    "60",
+                    "50",
+                    "65",
+                    "75"
+                  ],
+                  "hints": [
+                    "The numbers are decreasing.",
+                    "Subtract 10 from the last number.",
+                    "The answer is 60."
+                  ]
+                },
+                {
+                  "question": "What comes next: 3, 6, 9, 12, ?",
+                  "correctAnswer": "15",
+                  "options": [
+                    "15",
+                    "18",
+                    "14",
+                    "16"
+                  ],
+                  "hints": [
+                    "These are multiples of 3.",
+                    "Add 3 to the last number.",
+                    "The answer is 15."
+                  ]
+                },
+                {
+                  "question": "What comes next: 11, 13, 15, 17, ?",
+                  "correctAnswer": "19",
+                  "options": [
+                    "19",
+                    "20",
+                    "18",
+                    "21"
+                  ],
+                  "hints": [
+                    "These are odd numbers.",
+                    "Add 2 to the last number.",
+                    "The answer is 19."
+                  ]
+                },
+                {
+                  "question": "What comes next: 50, 45, 40, 35, ?",
+                  "correctAnswer": "30",
+                  "options": [
+                    "30",
+                    "25",
+                    "32",
+                    "28"
+                  ],
+                  "hints": [
+                    "The numbers are decreasing by 5.",
+                    "Subtract 5 from the last number.",
+                    "The answer is 30."
+                  ]
+                },
+                {
+                  "question": "What comes next: 4, 8, 12, 16, ?",
+                  "correctAnswer": "20",
+                  "options": [
+                    "20",
+                    "24",
+                    "18",
+                    "22"
+                  ],
+                  "hints": [
+                    "These are multiples of 4.",
+                    "Add 4 to the last number.",
+                    "The answer is 20."
+                  ]
+                },
+                {
+                  "question": "What comes next: 15, 20, 25, 30, ?",
+                  "correctAnswer": "35",
+                  "options": [
+                    "35",
+                    "40",
+                    "32",
+                    "38"
+                  ],
+                  "hints": [
+                    "Count by fives.",
+                    "Add 5 to the last number.",
+                    "The answer is 35."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "lr_ch02",
+      "chapterName": "Analogies",
+      "chapterNumber": 2,
+      "icon": "🔗",
+      "subtitle": "Relationships and comparisons",
+      "colorHex": "0xFF3B82F6",
+      "backgroundColorHex": "0xFFDBEAFE",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "Cat is to Kitten as Dog is to ?",
+                  "correctAnswer": "Puppy",
+                  "options": [
+                    "Puppy",
+                    "Calf",
+                    "Cub",
+                    "Chick"
+                  ],
+                  "hints": [
+                    "Think about baby animals.",
+                    "A kitten is a baby cat, so what is a baby dog?",
+                    "The answer is Puppy."
+                  ]
+                },
+                {
+                  "question": "Day is to Night as Hot is to ?",
+                  "correctAnswer": "Cold",
+                  "options": [
+                    "Cold",
+                    "Warm",
+                    "Cool",
+                    "Heat"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "Day and Night are opposites, Hot and ? are opposites.",
+                    "The answer is Cold."
+                  ]
+                },
+                {
+                  "question": "Cow is to Calf as Horse is to ?",
+                  "correctAnswer": "Foal",
+                  "options": [
+                    "Foal",
+                    "Puppy",
+                    "Kitten",
+                    "Cub"
+                  ],
+                  "hints": [
+                    "Think about baby animals.",
+                    "A calf is a baby cow, what is a baby horse?",
+                    "The answer is Foal."
+                  ]
+                },
+                {
+                  "question": "Up is to Down as Left is to ?",
+                  "correctAnswer": "Right",
+                  "options": [
+                    "Right",
+                    "Top",
+                    "Bottom",
+                    "Side"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "Up and Down are opposites.",
+                    "The answer is Right."
+                  ]
+                },
+                {
+                  "question": "Teacher is to School as Doctor is to ?",
+                  "correctAnswer": "Hospital",
+                  "options": [
+                    "Hospital",
+                    "School",
+                    "Office",
+                    "Home"
+                  ],
+                  "hints": [
+                    "Where does a teacher work?",
+                    "Where does a doctor work?",
+                    "The answer is Hospital."
+                  ]
+                },
+                {
+                  "question": "Book is to Read as Song is to ?",
+                  "correctAnswer": "Sing",
+                  "options": [
+                    "Sing",
+                    "Write",
+                    "Draw",
+                    "Dance"
+                  ],
+                  "hints": [
+                    "What do we do with a book?",
+                    "What do we do with a song?",
+                    "The answer is Sing."
+                  ]
+                },
+                {
+                  "question": "Pen is to Write as Knife is to ?",
+                  "correctAnswer": "Cut",
+                  "options": [
+                    "Cut",
+                    "Write",
+                    "Draw",
+                    "Paint"
+                  ],
+                  "hints": [
+                    "What is a pen used for?",
+                    "What is a knife used for?",
+                    "The answer is Cut."
+                  ]
+                },
+                {
+                  "question": "Bird is to Nest as Bee is to ?",
+                  "correctAnswer": "Hive",
+                  "options": [
+                    "Hive",
+                    "Nest",
+                    "Tree",
+                    "Flower"
+                  ],
+                  "hints": [
+                    "Where does a bird live?",
+                    "Where does a bee live?",
+                    "The answer is Hive."
+                  ]
+                },
+                {
+                  "question": "Finger is to Hand as Toe is to ?",
+                  "correctAnswer": "Foot",
+                  "options": [
+                    "Foot",
+                    "Hand",
+                    "Leg",
+                    "Arm"
+                  ],
+                  "hints": [
+                    "Fingers are part of the hand.",
+                    "Toes are part of the?",
+                    "The answer is Foot."
+                  ]
+                },
+                {
+                  "question": "Happy is to Sad as Big is to ?",
+                  "correctAnswer": "Small",
+                  "options": [
+                    "Small",
+                    "Large",
+                    "Huge",
+                    "Tall"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "Happy and Sad are opposites.",
+                    "The answer is Small."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "Cat is to Kitten as Dog is to ?",
+                  "correctAnswer": "Puppy",
+                  "options": [
+                    "Puppy",
+                    "Calf",
+                    "Cub",
+                    "Chick"
+                  ],
+                  "hints": [
+                    "Think about baby animals.",
+                    "A kitten is a baby cat, so what is a baby dog?",
+                    "The answer is Puppy."
+                  ]
+                },
+                {
+                  "question": "Day is to Night as Hot is to ?",
+                  "correctAnswer": "Cold",
+                  "options": [
+                    "Cold",
+                    "Warm",
+                    "Cool",
+                    "Heat"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "Day and Night are opposites, Hot and ? are opposites.",
+                    "The answer is Cold."
+                  ]
+                },
+                {
+                  "question": "Cow is to Calf as Horse is to ?",
+                  "correctAnswer": "Foal",
+                  "options": [
+                    "Foal",
+                    "Puppy",
+                    "Kitten",
+                    "Cub"
+                  ],
+                  "hints": [
+                    "Think about baby animals.",
+                    "A calf is a baby cow, what is a baby horse?",
+                    "The answer is Foal."
+                  ]
+                },
+                {
+                  "question": "Up is to Down as Left is to ?",
+                  "correctAnswer": "Right",
+                  "options": [
+                    "Right",
+                    "Top",
+                    "Bottom",
+                    "Side"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "Up and Down are opposites.",
+                    "The answer is Right."
+                  ]
+                },
+                {
+                  "question": "Teacher is to School as Doctor is to ?",
+                  "correctAnswer": "Hospital",
+                  "options": [
+                    "Hospital",
+                    "School",
+                    "Office",
+                    "Home"
+                  ],
+                  "hints": [
+                    "Where does a teacher work?",
+                    "Where does a doctor work?",
+                    "The answer is Hospital."
+                  ]
+                },
+                {
+                  "question": "Book is to Read as Song is to ?",
+                  "correctAnswer": "Sing",
+                  "options": [
+                    "Sing",
+                    "Write",
+                    "Draw",
+                    "Dance"
+                  ],
+                  "hints": [
+                    "What do we do with a book?",
+                    "What do we do with a song?",
+                    "The answer is Sing."
+                  ]
+                },
+                {
+                  "question": "Pen is to Write as Knife is to ?",
+                  "correctAnswer": "Cut",
+                  "options": [
+                    "Cut",
+                    "Write",
+                    "Draw",
+                    "Paint"
+                  ],
+                  "hints": [
+                    "What is a pen used for?",
+                    "What is a knife used for?",
+                    "The answer is Cut."
+                  ]
+                },
+                {
+                  "question": "Bird is to Nest as Bee is to ?",
+                  "correctAnswer": "Hive",
+                  "options": [
+                    "Hive",
+                    "Nest",
+                    "Tree",
+                    "Flower"
+                  ],
+                  "hints": [
+                    "Where does a bird live?",
+                    "Where does a bee live?",
+                    "The answer is Hive."
+                  ]
+                },
+                {
+                  "question": "Finger is to Hand as Toe is to ?",
+                  "correctAnswer": "Foot",
+                  "options": [
+                    "Foot",
+                    "Hand",
+                    "Leg",
+                    "Arm"
+                  ],
+                  "hints": [
+                    "Fingers are part of the hand.",
+                    "Toes are part of the?",
+                    "The answer is Foot."
+                  ]
+                },
+                {
+                  "question": "Happy is to Sad as Big is to ?",
+                  "correctAnswer": "Small",
+                  "options": [
+                    "Small",
+                    "Large",
+                    "Huge",
+                    "Tall"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "Happy and Sad are opposites.",
+                    "The answer is Small."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 3,
+              "questions": [
+                {
+                  "question": "Cat is to Kitten as Dog is to ?",
+                  "correctAnswer": "Puppy",
+                  "options": [
+                    "Puppy",
+                    "Calf",
+                    "Cub",
+                    "Chick"
+                  ],
+                  "hints": [
+                    "Think about baby animals.",
+                    "A kitten is a baby cat, so what is a baby dog?",
+                    "The answer is Puppy."
+                  ]
+                },
+                {
+                  "question": "Day is to Night as Hot is to ?",
+                  "correctAnswer": "Cold",
+                  "options": [
+                    "Cold",
+                    "Warm",
+                    "Cool",
+                    "Heat"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "Day and Night are opposites, Hot and ? are opposites.",
+                    "The answer is Cold."
+                  ]
+                },
+                {
+                  "question": "Cow is to Calf as Horse is to ?",
+                  "correctAnswer": "Foal",
+                  "options": [
+                    "Foal",
+                    "Puppy",
+                    "Kitten",
+                    "Cub"
+                  ],
+                  "hints": [
+                    "Think about baby animals.",
+                    "A calf is a baby cow, what is a baby horse?",
+                    "The answer is Foal."
+                  ]
+                },
+                {
+                  "question": "Up is to Down as Left is to ?",
+                  "correctAnswer": "Right",
+                  "options": [
+                    "Right",
+                    "Top",
+                    "Bottom",
+                    "Side"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "Up and Down are opposites.",
+                    "The answer is Right."
+                  ]
+                },
+                {
+                  "question": "Teacher is to School as Doctor is to ?",
+                  "correctAnswer": "Hospital",
+                  "options": [
+                    "Hospital",
+                    "School",
+                    "Office",
+                    "Home"
+                  ],
+                  "hints": [
+                    "Where does a teacher work?",
+                    "Where does a doctor work?",
+                    "The answer is Hospital."
+                  ]
+                },
+                {
+                  "question": "Book is to Read as Song is to ?",
+                  "correctAnswer": "Sing",
+                  "options": [
+                    "Sing",
+                    "Write",
+                    "Draw",
+                    "Dance"
+                  ],
+                  "hints": [
+                    "What do we do with a book?",
+                    "What do we do with a song?",
+                    "The answer is Sing."
+                  ]
+                },
+                {
+                  "question": "Pen is to Write as Knife is to ?",
+                  "correctAnswer": "Cut",
+                  "options": [
+                    "Cut",
+                    "Write",
+                    "Draw",
+                    "Paint"
+                  ],
+                  "hints": [
+                    "What is a pen used for?",
+                    "What is a knife used for?",
+                    "The answer is Cut."
+                  ]
+                },
+                {
+                  "question": "Bird is to Nest as Bee is to ?",
+                  "correctAnswer": "Hive",
+                  "options": [
+                    "Hive",
+                    "Nest",
+                    "Tree",
+                    "Flower"
+                  ],
+                  "hints": [
+                    "Where does a bird live?",
+                    "Where does a bee live?",
+                    "The answer is Hive."
+                  ]
+                },
+                {
+                  "question": "Finger is to Hand as Toe is to ?",
+                  "correctAnswer": "Foot",
+                  "options": [
+                    "Foot",
+                    "Hand",
+                    "Leg",
+                    "Arm"
+                  ],
+                  "hints": [
+                    "Fingers are part of the hand.",
+                    "Toes are part of the?",
+                    "The answer is Foot."
+                  ]
+                },
+                {
+                  "question": "Happy is to Sad as Big is to ?",
+                  "correctAnswer": "Small",
+                  "options": [
+                    "Small",
+                    "Large",
+                    "Huge",
+                    "Tall"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "Happy and Sad are opposites.",
+                    "The answer is Small."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 4,
+              "questions": [
+                {
+                  "question": "Cat is to Kitten as Dog is to ?",
+                  "correctAnswer": "Puppy",
+                  "options": [
+                    "Puppy",
+                    "Calf",
+                    "Cub",
+                    "Chick"
+                  ],
+                  "hints": [
+                    "Think about baby animals.",
+                    "A kitten is a baby cat, so what is a baby dog?",
+                    "The answer is Puppy."
+                  ]
+                },
+                {
+                  "question": "Day is to Night as Hot is to ?",
+                  "correctAnswer": "Cold",
+                  "options": [
+                    "Cold",
+                    "Warm",
+                    "Cool",
+                    "Heat"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "Day and Night are opposites, Hot and ? are opposites.",
+                    "The answer is Cold."
+                  ]
+                },
+                {
+                  "question": "Cow is to Calf as Horse is to ?",
+                  "correctAnswer": "Foal",
+                  "options": [
+                    "Foal",
+                    "Puppy",
+                    "Kitten",
+                    "Cub"
+                  ],
+                  "hints": [
+                    "Think about baby animals.",
+                    "A calf is a baby cow, what is a baby horse?",
+                    "The answer is Foal."
+                  ]
+                },
+                {
+                  "question": "Up is to Down as Left is to ?",
+                  "correctAnswer": "Right",
+                  "options": [
+                    "Right",
+                    "Top",
+                    "Bottom",
+                    "Side"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "Up and Down are opposites.",
+                    "The answer is Right."
+                  ]
+                },
+                {
+                  "question": "Teacher is to School as Doctor is to ?",
+                  "correctAnswer": "Hospital",
+                  "options": [
+                    "Hospital",
+                    "School",
+                    "Office",
+                    "Home"
+                  ],
+                  "hints": [
+                    "Where does a teacher work?",
+                    "Where does a doctor work?",
+                    "The answer is Hospital."
+                  ]
+                },
+                {
+                  "question": "Book is to Read as Song is to ?",
+                  "correctAnswer": "Sing",
+                  "options": [
+                    "Sing",
+                    "Write",
+                    "Draw",
+                    "Dance"
+                  ],
+                  "hints": [
+                    "What do we do with a book?",
+                    "What do we do with a song?",
+                    "The answer is Sing."
+                  ]
+                },
+                {
+                  "question": "Pen is to Write as Knife is to ?",
+                  "correctAnswer": "Cut",
+                  "options": [
+                    "Cut",
+                    "Write",
+                    "Draw",
+                    "Paint"
+                  ],
+                  "hints": [
+                    "What is a pen used for?",
+                    "What is a knife used for?",
+                    "The answer is Cut."
+                  ]
+                },
+                {
+                  "question": "Bird is to Nest as Bee is to ?",
+                  "correctAnswer": "Hive",
+                  "options": [
+                    "Hive",
+                    "Nest",
+                    "Tree",
+                    "Flower"
+                  ],
+                  "hints": [
+                    "Where does a bird live?",
+                    "Where does a bee live?",
+                    "The answer is Hive."
+                  ]
+                },
+                {
+                  "question": "Finger is to Hand as Toe is to ?",
+                  "correctAnswer": "Foot",
+                  "options": [
+                    "Foot",
+                    "Hand",
+                    "Leg",
+                    "Arm"
+                  ],
+                  "hints": [
+                    "Fingers are part of the hand.",
+                    "Toes are part of the?",
+                    "The answer is Foot."
+                  ]
+                },
+                {
+                  "question": "Happy is to Sad as Big is to ?",
+                  "correctAnswer": "Small",
+                  "options": [
+                    "Small",
+                    "Large",
+                    "Huge",
+                    "Tall"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "Happy and Sad are opposites.",
+                    "The answer is Small."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "lr_ch03",
+      "chapterName": "Classification",
+      "chapterNumber": 3,
+      "icon": "📊",
+      "subtitle": "Odd one out",
+      "colorHex": "0xFF10B981",
+      "backgroundColorHex": "0xFFD1FAE5",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "Which one is different: Apple, Banana, Mango, Carrot?",
+                  "correctAnswer": "Carrot",
+                  "options": [
+                    "Carrot",
+                    "Apple",
+                    "Banana",
+                    "Mango"
+                  ],
+                  "hints": [
+                    "Three are fruits, one is a vegetable.",
+                    "Which one is not a fruit?",
+                    "The answer is Carrot."
+                  ]
+                },
+                {
+                  "question": "Which one is different: 2, 4, 6, 9?",
+                  "correctAnswer": "9",
+                  "options": [
+                    "9",
+                    "2",
+                    "4",
+                    "6"
+                  ],
+                  "hints": [
+                    "Three are even numbers, one is odd.",
+                    "Which number is not even?",
+                    "The answer is 9."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Dog, Cat, Cow, Table?",
+                  "correctAnswer": "Table",
+                  "options": [
+                    "Table",
+                    "Dog",
+                    "Cat",
+                    "Cow"
+                  ],
+                  "hints": [
+                    "Three are animals, one is not.",
+                    "Which one is not an animal?",
+                    "The answer is Table."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Red, Blue, Green, Round?",
+                  "correctAnswer": "Round",
+                  "options": [
+                    "Round",
+                    "Red",
+                    "Blue",
+                    "Green"
+                  ],
+                  "hints": [
+                    "Three are colors, one is a shape.",
+                    "Which one is not a color?",
+                    "The answer is Round."
+                  ]
+                },
+                {
+                  "question": "Which one is different: 1, 3, 5, 8?",
+                  "correctAnswer": "8",
+                  "options": [
+                    "8",
+                    "1",
+                    "3",
+                    "5"
+                  ],
+                  "hints": [
+                    "Three are odd numbers, one is even.",
+                    "Which number is even?",
+                    "The answer is 8."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Chair, Table, Bed, Rose?",
+                  "correctAnswer": "Rose",
+                  "options": [
+                    "Rose",
+                    "Chair",
+                    "Table",
+                    "Bed"
+                  ],
+                  "hints": [
+                    "Three are furniture, one is a flower.",
+                    "Which one is not furniture?",
+                    "The answer is Rose."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Sun, Moon, Star, Car?",
+                  "correctAnswer": "Car",
+                  "options": [
+                    "Car",
+                    "Sun",
+                    "Moon",
+                    "Star"
+                  ],
+                  "hints": [
+                    "Three are in the sky, one is on the ground.",
+                    "Which one is not in the sky?",
+                    "The answer is Car."
+                  ]
+                },
+                {
+                  "question": "Which one is different: 10, 20, 30, 35?",
+                  "correctAnswer": "35",
+                  "options": [
+                    "35",
+                    "10",
+                    "20",
+                    "30"
+                  ],
+                  "hints": [
+                    "Three are multiples of 10, one is not.",
+                    "Which is not a multiple of 10?",
+                    "The answer is 35."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Milk, Water, Juice, Bread?",
+                  "correctAnswer": "Bread",
+                  "options": [
+                    "Bread",
+                    "Milk",
+                    "Water",
+                    "Juice"
+                  ],
+                  "hints": [
+                    "Three are liquids, one is solid.",
+                    "Which one is not a liquid?",
+                    "The answer is Bread."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Triangle, Square, Circle, Book?",
+                  "correctAnswer": "Book",
+                  "options": [
+                    "Book",
+                    "Triangle",
+                    "Square",
+                    "Circle"
+                  ],
+                  "hints": [
+                    "Three are shapes, one is not.",
+                    "Which one is not a shape?",
+                    "The answer is Book."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "Which one is different: Apple, Banana, Mango, Carrot?",
+                  "correctAnswer": "Carrot",
+                  "options": [
+                    "Carrot",
+                    "Apple",
+                    "Banana",
+                    "Mango"
+                  ],
+                  "hints": [
+                    "Three are fruits, one is a vegetable.",
+                    "Which one is not a fruit?",
+                    "The answer is Carrot."
+                  ]
+                },
+                {
+                  "question": "Which one is different: 2, 4, 6, 9?",
+                  "correctAnswer": "9",
+                  "options": [
+                    "9",
+                    "2",
+                    "4",
+                    "6"
+                  ],
+                  "hints": [
+                    "Three are even numbers, one is odd.",
+                    "Which number is not even?",
+                    "The answer is 9."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Dog, Cat, Cow, Table?",
+                  "correctAnswer": "Table",
+                  "options": [
+                    "Table",
+                    "Dog",
+                    "Cat",
+                    "Cow"
+                  ],
+                  "hints": [
+                    "Three are animals, one is not.",
+                    "Which one is not an animal?",
+                    "The answer is Table."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Red, Blue, Green, Round?",
+                  "correctAnswer": "Round",
+                  "options": [
+                    "Round",
+                    "Red",
+                    "Blue",
+                    "Green"
+                  ],
+                  "hints": [
+                    "Three are colors, one is a shape.",
+                    "Which one is not a color?",
+                    "The answer is Round."
+                  ]
+                },
+                {
+                  "question": "Which one is different: 1, 3, 5, 8?",
+                  "correctAnswer": "8",
+                  "options": [
+                    "8",
+                    "1",
+                    "3",
+                    "5"
+                  ],
+                  "hints": [
+                    "Three are odd numbers, one is even.",
+                    "Which number is even?",
+                    "The answer is 8."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Chair, Table, Bed, Rose?",
+                  "correctAnswer": "Rose",
+                  "options": [
+                    "Rose",
+                    "Chair",
+                    "Table",
+                    "Bed"
+                  ],
+                  "hints": [
+                    "Three are furniture, one is a flower.",
+                    "Which one is not furniture?",
+                    "The answer is Rose."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Sun, Moon, Star, Car?",
+                  "correctAnswer": "Car",
+                  "options": [
+                    "Car",
+                    "Sun",
+                    "Moon",
+                    "Star"
+                  ],
+                  "hints": [
+                    "Three are in the sky, one is on the ground.",
+                    "Which one is not in the sky?",
+                    "The answer is Car."
+                  ]
+                },
+                {
+                  "question": "Which one is different: 10, 20, 30, 35?",
+                  "correctAnswer": "35",
+                  "options": [
+                    "35",
+                    "10",
+                    "20",
+                    "30"
+                  ],
+                  "hints": [
+                    "Three are multiples of 10, one is not.",
+                    "Which is not a multiple of 10?",
+                    "The answer is 35."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Milk, Water, Juice, Bread?",
+                  "correctAnswer": "Bread",
+                  "options": [
+                    "Bread",
+                    "Milk",
+                    "Water",
+                    "Juice"
+                  ],
+                  "hints": [
+                    "Three are liquids, one is solid.",
+                    "Which one is not a liquid?",
+                    "The answer is Bread."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Triangle, Square, Circle, Book?",
+                  "correctAnswer": "Book",
+                  "options": [
+                    "Book",
+                    "Triangle",
+                    "Square",
+                    "Circle"
+                  ],
+                  "hints": [
+                    "Three are shapes, one is not.",
+                    "Which one is not a shape?",
+                    "The answer is Book."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 3,
+              "questions": [
+                {
+                  "question": "Which one is different: Apple, Banana, Mango, Carrot?",
+                  "correctAnswer": "Carrot",
+                  "options": [
+                    "Carrot",
+                    "Apple",
+                    "Banana",
+                    "Mango"
+                  ],
+                  "hints": [
+                    "Three are fruits, one is a vegetable.",
+                    "Which one is not a fruit?",
+                    "The answer is Carrot."
+                  ]
+                },
+                {
+                  "question": "Which one is different: 2, 4, 6, 9?",
+                  "correctAnswer": "9",
+                  "options": [
+                    "9",
+                    "2",
+                    "4",
+                    "6"
+                  ],
+                  "hints": [
+                    "Three are even numbers, one is odd.",
+                    "Which number is not even?",
+                    "The answer is 9."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Dog, Cat, Cow, Table?",
+                  "correctAnswer": "Table",
+                  "options": [
+                    "Table",
+                    "Dog",
+                    "Cat",
+                    "Cow"
+                  ],
+                  "hints": [
+                    "Three are animals, one is not.",
+                    "Which one is not an animal?",
+                    "The answer is Table."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Red, Blue, Green, Round?",
+                  "correctAnswer": "Round",
+                  "options": [
+                    "Round",
+                    "Red",
+                    "Blue",
+                    "Green"
+                  ],
+                  "hints": [
+                    "Three are colors, one is a shape.",
+                    "Which one is not a color?",
+                    "The answer is Round."
+                  ]
+                },
+                {
+                  "question": "Which one is different: 1, 3, 5, 8?",
+                  "correctAnswer": "8",
+                  "options": [
+                    "8",
+                    "1",
+                    "3",
+                    "5"
+                  ],
+                  "hints": [
+                    "Three are odd numbers, one is even.",
+                    "Which number is even?",
+                    "The answer is 8."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Chair, Table, Bed, Rose?",
+                  "correctAnswer": "Rose",
+                  "options": [
+                    "Rose",
+                    "Chair",
+                    "Table",
+                    "Bed"
+                  ],
+                  "hints": [
+                    "Three are furniture, one is a flower.",
+                    "Which one is not furniture?",
+                    "The answer is Rose."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Sun, Moon, Star, Car?",
+                  "correctAnswer": "Car",
+                  "options": [
+                    "Car",
+                    "Sun",
+                    "Moon",
+                    "Star"
+                  ],
+                  "hints": [
+                    "Three are in the sky, one is on the ground.",
+                    "Which one is not in the sky?",
+                    "The answer is Car."
+                  ]
+                },
+                {
+                  "question": "Which one is different: 10, 20, 30, 35?",
+                  "correctAnswer": "35",
+                  "options": [
+                    "35",
+                    "10",
+                    "20",
+                    "30"
+                  ],
+                  "hints": [
+                    "Three are multiples of 10, one is not.",
+                    "Which is not a multiple of 10?",
+                    "The answer is 35."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Milk, Water, Juice, Bread?",
+                  "correctAnswer": "Bread",
+                  "options": [
+                    "Bread",
+                    "Milk",
+                    "Water",
+                    "Juice"
+                  ],
+                  "hints": [
+                    "Three are liquids, one is solid.",
+                    "Which one is not a liquid?",
+                    "The answer is Bread."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Triangle, Square, Circle, Book?",
+                  "correctAnswer": "Book",
+                  "options": [
+                    "Book",
+                    "Triangle",
+                    "Square",
+                    "Circle"
+                  ],
+                  "hints": [
+                    "Three are shapes, one is not.",
+                    "Which one is not a shape?",
+                    "The answer is Book."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 4,
+              "questions": [
+                {
+                  "question": "Which one is different: Apple, Banana, Mango, Carrot?",
+                  "correctAnswer": "Carrot",
+                  "options": [
+                    "Carrot",
+                    "Apple",
+                    "Banana",
+                    "Mango"
+                  ],
+                  "hints": [
+                    "Three are fruits, one is a vegetable.",
+                    "Which one is not a fruit?",
+                    "The answer is Carrot."
+                  ]
+                },
+                {
+                  "question": "Which one is different: 2, 4, 6, 9?",
+                  "correctAnswer": "9",
+                  "options": [
+                    "9",
+                    "2",
+                    "4",
+                    "6"
+                  ],
+                  "hints": [
+                    "Three are even numbers, one is odd.",
+                    "Which number is not even?",
+                    "The answer is 9."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Dog, Cat, Cow, Table?",
+                  "correctAnswer": "Table",
+                  "options": [
+                    "Table",
+                    "Dog",
+                    "Cat",
+                    "Cow"
+                  ],
+                  "hints": [
+                    "Three are animals, one is not.",
+                    "Which one is not an animal?",
+                    "The answer is Table."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Red, Blue, Green, Round?",
+                  "correctAnswer": "Round",
+                  "options": [
+                    "Round",
+                    "Red",
+                    "Blue",
+                    "Green"
+                  ],
+                  "hints": [
+                    "Three are colors, one is a shape.",
+                    "Which one is not a color?",
+                    "The answer is Round."
+                  ]
+                },
+                {
+                  "question": "Which one is different: 1, 3, 5, 8?",
+                  "correctAnswer": "8",
+                  "options": [
+                    "8",
+                    "1",
+                    "3",
+                    "5"
+                  ],
+                  "hints": [
+                    "Three are odd numbers, one is even.",
+                    "Which number is even?",
+                    "The answer is 8."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Chair, Table, Bed, Rose?",
+                  "correctAnswer": "Rose",
+                  "options": [
+                    "Rose",
+                    "Chair",
+                    "Table",
+                    "Bed"
+                  ],
+                  "hints": [
+                    "Three are furniture, one is a flower.",
+                    "Which one is not furniture?",
+                    "The answer is Rose."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Sun, Moon, Star, Car?",
+                  "correctAnswer": "Car",
+                  "options": [
+                    "Car",
+                    "Sun",
+                    "Moon",
+                    "Star"
+                  ],
+                  "hints": [
+                    "Three are in the sky, one is on the ground.",
+                    "Which one is not in the sky?",
+                    "The answer is Car."
+                  ]
+                },
+                {
+                  "question": "Which one is different: 10, 20, 30, 35?",
+                  "correctAnswer": "35",
+                  "options": [
+                    "35",
+                    "10",
+                    "20",
+                    "30"
+                  ],
+                  "hints": [
+                    "Three are multiples of 10, one is not.",
+                    "Which is not a multiple of 10?",
+                    "The answer is 35."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Milk, Water, Juice, Bread?",
+                  "correctAnswer": "Bread",
+                  "options": [
+                    "Bread",
+                    "Milk",
+                    "Water",
+                    "Juice"
+                  ],
+                  "hints": [
+                    "Three are liquids, one is solid.",
+                    "Which one is not a liquid?",
+                    "The answer is Bread."
+                  ]
+                },
+                {
+                  "question": "Which one is different: Triangle, Square, Circle, Book?",
+                  "correctAnswer": "Book",
+                  "options": [
+                    "Book",
+                    "Triangle",
+                    "Square",
+                    "Circle"
+                  ],
+                  "hints": [
+                    "Three are shapes, one is not.",
+                    "Which one is not a shape?",
+                    "The answer is Book."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "lr_ch04",
+      "chapterName": "Coding-Decoding",
+      "chapterNumber": 4,
+      "icon": "🔐",
+      "subtitle": "Secret codes",
+      "colorHex": "0xFFF59E0B",
+      "backgroundColorHex": "0xFFFEF3C7",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "If CAT = 3120, what is DOG?",
+                  "correctAnswer": "4157",
+                  "options": [
+                    "4157",
+                    "3146",
+                    "5268",
+                    "2135"
+                  ],
+                  "hints": [
+                    "Each letter has a position: A=1, B=2, C=3, etc.",
+                    "C=3, A=1, T=20. D=4, O=15, G=7.",
+                    "The answer is 4157."
+                  ]
+                },
+                {
+                  "question": "If BAT = 2120, what is RAT?",
+                  "correctAnswer": "1820",
+                  "options": [
+                    "1820",
+                    "1920",
+                    "2018",
+                    "1821"
+                  ],
+                  "hints": [
+                    "Each letter has a position: A=1, B=2, etc.",
+                    "R=18, A=1, T=20.",
+                    "The answer is 1820."
+                  ]
+                },
+                {
+                  "question": "If 1=A, 2=B, 3=C, what is 4?",
+                  "correctAnswer": "D",
+                  "options": [
+                    "D",
+                    "E",
+                    "C",
+                    "F"
+                  ],
+                  "hints": [
+                    "Follow the pattern.",
+                    "1=A, 2=B, 3=C, so 4=?",
+                    "The answer is D."
+                  ]
+                },
+                {
+                  "question": "If SUN = 19215, what is FUN?",
+                  "correctAnswer": "6215",
+                  "options": [
+                    "6215",
+                    "6214",
+                    "7215",
+                    "5215"
+                  ],
+                  "hints": [
+                    "S=19, U=21, N=5.",
+                    "F=6, U=21, N=5.",
+                    "The answer is 6215."
+                  ]
+                },
+                {
+                  "question": "If A=1, B=2, C=3, what is CAB?",
+                  "correctAnswer": "312",
+                  "options": [
+                    "312",
+                    "321",
+                    "123",
+                    "213"
+                  ],
+                  "hints": [
+                    "C=3, A=1, B=2.",
+                    "Write them in order.",
+                    "The answer is 312."
+                  ]
+                },
+                {
+                  "question": "If PEN = 16514, what is TEN?",
+                  "correctAnswer": "20514",
+                  "options": [
+                    "20514",
+                    "20515",
+                    "19514",
+                    "21514"
+                  ],
+                  "hints": [
+                    "P=16, E=5, N=14.",
+                    "T=20, E=5, N=14.",
+                    "The answer is 20514."
+                  ]
+                },
+                {
+                  "question": "If 1=ONE, 2=TWO, what is 3?",
+                  "correctAnswer": "THREE",
+                  "options": [
+                    "THREE",
+                    "FOUR",
+                    "FIVE",
+                    "SIX"
+                  ],
+                  "hints": [
+                    "Follow the number pattern.",
+                    "1=ONE, 2=TWO, 3=?",
+                    "The answer is THREE."
+                  ]
+                },
+                {
+                  "question": "If BOY = 2152, what is TOY?",
+                  "correctAnswer": "2015",
+                  "options": [
+                    "2015",
+                    "2025",
+                    "1952",
+                    "2152"
+                  ],
+                  "hints": [
+                    "B=2, O=15, Y=25.",
+                    "T=20, O=15, Y=25.",
+                    "The answer is 2015."
+                  ]
+                },
+                {
+                  "question": "If RED = 18514, what is BED?",
+                  "correctAnswer": "2514",
+                  "options": [
+                    "2514",
+                    "2515",
+                    "3514",
+                    "2614"
+                  ],
+                  "hints": [
+                    "R=18, E=5, D=4.",
+                    "B=2, E=5, D=4.",
+                    "The answer is 2514."
+                  ]
+                },
+                {
+                  "question": "If A=Z, B=Y, C=X, what is D?",
+                  "correctAnswer": "W",
+                  "options": [
+                    "W",
+                    "V",
+                    "X",
+                    "U"
+                  ],
+                  "hints": [
+                    "The alphabet is reversed.",
+                    "A=Z, B=Y, C=X, D=?",
+                    "The answer is W."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "If CAT = 3120, what is DOG?",
+                  "correctAnswer": "4157",
+                  "options": [
+                    "4157",
+                    "3146",
+                    "5268",
+                    "2135"
+                  ],
+                  "hints": [
+                    "Each letter has a position: A=1, B=2, C=3, etc.",
+                    "C=3, A=1, T=20. D=4, O=15, G=7.",
+                    "The answer is 4157."
+                  ]
+                },
+                {
+                  "question": "If BAT = 2120, what is RAT?",
+                  "correctAnswer": "1820",
+                  "options": [
+                    "1820",
+                    "1920",
+                    "2018",
+                    "1821"
+                  ],
+                  "hints": [
+                    "Each letter has a position: A=1, B=2, etc.",
+                    "R=18, A=1, T=20.",
+                    "The answer is 1820."
+                  ]
+                },
+                {
+                  "question": "If 1=A, 2=B, 3=C, what is 4?",
+                  "correctAnswer": "D",
+                  "options": [
+                    "D",
+                    "E",
+                    "C",
+                    "F"
+                  ],
+                  "hints": [
+                    "Follow the pattern.",
+                    "1=A, 2=B, 3=C, so 4=?",
+                    "The answer is D."
+                  ]
+                },
+                {
+                  "question": "If SUN = 19215, what is FUN?",
+                  "correctAnswer": "6215",
+                  "options": [
+                    "6215",
+                    "6214",
+                    "7215",
+                    "5215"
+                  ],
+                  "hints": [
+                    "S=19, U=21, N=5.",
+                    "F=6, U=21, N=5.",
+                    "The answer is 6215."
+                  ]
+                },
+                {
+                  "question": "If A=1, B=2, C=3, what is CAB?",
+                  "correctAnswer": "312",
+                  "options": [
+                    "312",
+                    "321",
+                    "123",
+                    "213"
+                  ],
+                  "hints": [
+                    "C=3, A=1, B=2.",
+                    "Write them in order.",
+                    "The answer is 312."
+                  ]
+                },
+                {
+                  "question": "If PEN = 16514, what is TEN?",
+                  "correctAnswer": "20514",
+                  "options": [
+                    "20514",
+                    "20515",
+                    "19514",
+                    "21514"
+                  ],
+                  "hints": [
+                    "P=16, E=5, N=14.",
+                    "T=20, E=5, N=14.",
+                    "The answer is 20514."
+                  ]
+                },
+                {
+                  "question": "If 1=ONE, 2=TWO, what is 3?",
+                  "correctAnswer": "THREE",
+                  "options": [
+                    "THREE",
+                    "FOUR",
+                    "FIVE",
+                    "SIX"
+                  ],
+                  "hints": [
+                    "Follow the number pattern.",
+                    "1=ONE, 2=TWO, 3=?",
+                    "The answer is THREE."
+                  ]
+                },
+                {
+                  "question": "If BOY = 2152, what is TOY?",
+                  "correctAnswer": "2015",
+                  "options": [
+                    "2015",
+                    "2025",
+                    "1952",
+                    "2152"
+                  ],
+                  "hints": [
+                    "B=2, O=15, Y=25.",
+                    "T=20, O=15, Y=25.",
+                    "The answer is 2015."
+                  ]
+                },
+                {
+                  "question": "If RED = 18514, what is BED?",
+                  "correctAnswer": "2514",
+                  "options": [
+                    "2514",
+                    "2515",
+                    "3514",
+                    "2614"
+                  ],
+                  "hints": [
+                    "R=18, E=5, D=4.",
+                    "B=2, E=5, D=4.",
+                    "The answer is 2514."
+                  ]
+                },
+                {
+                  "question": "If A=Z, B=Y, C=X, what is D?",
+                  "correctAnswer": "W",
+                  "options": [
+                    "W",
+                    "V",
+                    "X",
+                    "U"
+                  ],
+                  "hints": [
+                    "The alphabet is reversed.",
+                    "A=Z, B=Y, C=X, D=?",
+                    "The answer is W."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 3,
+              "questions": [
+                {
+                  "question": "If CAT = 3120, what is DOG?",
+                  "correctAnswer": "4157",
+                  "options": [
+                    "4157",
+                    "3146",
+                    "5268",
+                    "2135"
+                  ],
+                  "hints": [
+                    "Each letter has a position: A=1, B=2, C=3, etc.",
+                    "C=3, A=1, T=20. D=4, O=15, G=7.",
+                    "The answer is 4157."
+                  ]
+                },
+                {
+                  "question": "If BAT = 2120, what is RAT?",
+                  "correctAnswer": "1820",
+                  "options": [
+                    "1820",
+                    "1920",
+                    "2018",
+                    "1821"
+                  ],
+                  "hints": [
+                    "Each letter has a position: A=1, B=2, etc.",
+                    "R=18, A=1, T=20.",
+                    "The answer is 1820."
+                  ]
+                },
+                {
+                  "question": "If 1=A, 2=B, 3=C, what is 4?",
+                  "correctAnswer": "D",
+                  "options": [
+                    "D",
+                    "E",
+                    "C",
+                    "F"
+                  ],
+                  "hints": [
+                    "Follow the pattern.",
+                    "1=A, 2=B, 3=C, so 4=?",
+                    "The answer is D."
+                  ]
+                },
+                {
+                  "question": "If SUN = 19215, what is FUN?",
+                  "correctAnswer": "6215",
+                  "options": [
+                    "6215",
+                    "6214",
+                    "7215",
+                    "5215"
+                  ],
+                  "hints": [
+                    "S=19, U=21, N=5.",
+                    "F=6, U=21, N=5.",
+                    "The answer is 6215."
+                  ]
+                },
+                {
+                  "question": "If A=1, B=2, C=3, what is CAB?",
+                  "correctAnswer": "312",
+                  "options": [
+                    "312",
+                    "321",
+                    "123",
+                    "213"
+                  ],
+                  "hints": [
+                    "C=3, A=1, B=2.",
+                    "Write them in order.",
+                    "The answer is 312."
+                  ]
+                },
+                {
+                  "question": "If PEN = 16514, what is TEN?",
+                  "correctAnswer": "20514",
+                  "options": [
+                    "20514",
+                    "20515",
+                    "19514",
+                    "21514"
+                  ],
+                  "hints": [
+                    "P=16, E=5, N=14.",
+                    "T=20, E=5, N=14.",
+                    "The answer is 20514."
+                  ]
+                },
+                {
+                  "question": "If 1=ONE, 2=TWO, what is 3?",
+                  "correctAnswer": "THREE",
+                  "options": [
+                    "THREE",
+                    "FOUR",
+                    "FIVE",
+                    "SIX"
+                  ],
+                  "hints": [
+                    "Follow the number pattern.",
+                    "1=ONE, 2=TWO, 3=?",
+                    "The answer is THREE."
+                  ]
+                },
+                {
+                  "question": "If BOY = 2152, what is TOY?",
+                  "correctAnswer": "2015",
+                  "options": [
+                    "2015",
+                    "2025",
+                    "1952",
+                    "2152"
+                  ],
+                  "hints": [
+                    "B=2, O=15, Y=25.",
+                    "T=20, O=15, Y=25.",
+                    "The answer is 2015."
+                  ]
+                },
+                {
+                  "question": "If RED = 18514, what is BED?",
+                  "correctAnswer": "2514",
+                  "options": [
+                    "2514",
+                    "2515",
+                    "3514",
+                    "2614"
+                  ],
+                  "hints": [
+                    "R=18, E=5, D=4.",
+                    "B=2, E=5, D=4.",
+                    "The answer is 2514."
+                  ]
+                },
+                {
+                  "question": "If A=Z, B=Y, C=X, what is D?",
+                  "correctAnswer": "W",
+                  "options": [
+                    "W",
+                    "V",
+                    "X",
+                    "U"
+                  ],
+                  "hints": [
+                    "The alphabet is reversed.",
+                    "A=Z, B=Y, C=X, D=?",
+                    "The answer is W."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 4,
+              "questions": [
+                {
+                  "question": "If CAT = 3120, what is DOG?",
+                  "correctAnswer": "4157",
+                  "options": [
+                    "4157",
+                    "3146",
+                    "5268",
+                    "2135"
+                  ],
+                  "hints": [
+                    "Each letter has a position: A=1, B=2, C=3, etc.",
+                    "C=3, A=1, T=20. D=4, O=15, G=7.",
+                    "The answer is 4157."
+                  ]
+                },
+                {
+                  "question": "If BAT = 2120, what is RAT?",
+                  "correctAnswer": "1820",
+                  "options": [
+                    "1820",
+                    "1920",
+                    "2018",
+                    "1821"
+                  ],
+                  "hints": [
+                    "Each letter has a position: A=1, B=2, etc.",
+                    "R=18, A=1, T=20.",
+                    "The answer is 1820."
+                  ]
+                },
+                {
+                  "question": "If 1=A, 2=B, 3=C, what is 4?",
+                  "correctAnswer": "D",
+                  "options": [
+                    "D",
+                    "E",
+                    "C",
+                    "F"
+                  ],
+                  "hints": [
+                    "Follow the pattern.",
+                    "1=A, 2=B, 3=C, so 4=?",
+                    "The answer is D."
+                  ]
+                },
+                {
+                  "question": "If SUN = 19215, what is FUN?",
+                  "correctAnswer": "6215",
+                  "options": [
+                    "6215",
+                    "6214",
+                    "7215",
+                    "5215"
+                  ],
+                  "hints": [
+                    "S=19, U=21, N=5.",
+                    "F=6, U=21, N=5.",
+                    "The answer is 6215."
+                  ]
+                },
+                {
+                  "question": "If A=1, B=2, C=3, what is CAB?",
+                  "correctAnswer": "312",
+                  "options": [
+                    "312",
+                    "321",
+                    "123",
+                    "213"
+                  ],
+                  "hints": [
+                    "C=3, A=1, B=2.",
+                    "Write them in order.",
+                    "The answer is 312."
+                  ]
+                },
+                {
+                  "question": "If PEN = 16514, what is TEN?",
+                  "correctAnswer": "20514",
+                  "options": [
+                    "20514",
+                    "20515",
+                    "19514",
+                    "21514"
+                  ],
+                  "hints": [
+                    "P=16, E=5, N=14.",
+                    "T=20, E=5, N=14.",
+                    "The answer is 20514."
+                  ]
+                },
+                {
+                  "question": "If 1=ONE, 2=TWO, what is 3?",
+                  "correctAnswer": "THREE",
+                  "options": [
+                    "THREE",
+                    "FOUR",
+                    "FIVE",
+                    "SIX"
+                  ],
+                  "hints": [
+                    "Follow the number pattern.",
+                    "1=ONE, 2=TWO, 3=?",
+                    "The answer is THREE."
+                  ]
+                },
+                {
+                  "question": "If BOY = 2152, what is TOY?",
+                  "correctAnswer": "2015",
+                  "options": [
+                    "2015",
+                    "2025",
+                    "1952",
+                    "2152"
+                  ],
+                  "hints": [
+                    "B=2, O=15, Y=25.",
+                    "T=20, O=15, Y=25.",
+                    "The answer is 2015."
+                  ]
+                },
+                {
+                  "question": "If RED = 18514, what is BED?",
+                  "correctAnswer": "2514",
+                  "options": [
+                    "2514",
+                    "2515",
+                    "3514",
+                    "2614"
+                  ],
+                  "hints": [
+                    "R=18, E=5, D=4.",
+                    "B=2, E=5, D=4.",
+                    "The answer is 2514."
+                  ]
+                },
+                {
+                  "question": "If A=Z, B=Y, C=X, what is D?",
+                  "correctAnswer": "W",
+                  "options": [
+                    "W",
+                    "V",
+                    "X",
+                    "U"
+                  ],
+                  "hints": [
+                    "The alphabet is reversed.",
+                    "A=Z, B=Y, C=X, D=?",
+                    "The answer is W."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "lr_ch05",
+      "chapterName": "Direction Sense",
+      "chapterNumber": 5,
+      "icon": "🧭",
+      "subtitle": "Finding directions",
+      "colorHex": "0xFFEC4899",
+      "backgroundColorHex": "0xFFFCE7F3",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "If you face North and turn right, which direction are you facing?",
+                  "correctAnswer": "East",
+                  "options": [
+                    "East",
+                    "West",
+                    "South",
+                    "North"
+                  ],
+                  "hints": [
+                    "Remember: North, East, South, West (clockwise).",
+                    "Right turn from North goes to East.",
+                    "The answer is East."
+                  ]
+                },
+                {
+                  "question": "If you face South and turn left, which direction are you facing?",
+                  "correctAnswer": "East",
+                  "options": [
+                    "East",
+                    "West",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "Left turn from South goes to East.",
+                    "Remember: North, East, South, West (clockwise).",
+                    "The answer is East."
+                  ]
+                },
+                {
+                  "question": "If you face West and turn right, which direction are you facing?",
+                  "correctAnswer": "North",
+                  "options": [
+                    "North",
+                    "South",
+                    "East",
+                    "West"
+                  ],
+                  "hints": [
+                    "Right turn from West goes to North.",
+                    "Think clockwise.",
+                    "The answer is North."
+                  ]
+                },
+                {
+                  "question": "If you face East and turn around, which direction are you facing?",
+                  "correctAnswer": "West",
+                  "options": [
+                    "West",
+                    "East",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "Turn around means 180 degrees.",
+                    "Opposite of East is West.",
+                    "The answer is West."
+                  ]
+                },
+                {
+                  "question": "The sun rises in the?",
+                  "correctAnswer": "East",
+                  "options": [
+                    "East",
+                    "West",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "Think about morning.",
+                    "The sun comes up in the East.",
+                    "The answer is East."
+                  ]
+                },
+                {
+                  "question": "The sun sets in the?",
+                  "correctAnswer": "West",
+                  "options": [
+                    "West",
+                    "East",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "Think about evening.",
+                    "The sun goes down in the West.",
+                    "The answer is West."
+                  ]
+                },
+                {
+                  "question": "If you face North and turn left, which direction are you facing?",
+                  "correctAnswer": "West",
+                  "options": [
+                    "West",
+                    "East",
+                    "South",
+                    "North"
+                  ],
+                  "hints": [
+                    "Left turn from North goes to West.",
+                    "Think counter-clockwise.",
+                    "The answer is West."
+                  ]
+                },
+                {
+                  "question": "What is opposite to North?",
+                  "correctAnswer": "South",
+                  "options": [
+                    "South",
+                    "East",
+                    "West",
+                    "North"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "North and South are opposite.",
+                    "The answer is South."
+                  ]
+                },
+                {
+                  "question": "What is opposite to East?",
+                  "correctAnswer": "West",
+                  "options": [
+                    "West",
+                    "North",
+                    "South",
+                    "East"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "East and West are opposite.",
+                    "The answer is West."
+                  ]
+                },
+                {
+                  "question": "If you walk towards the rising sun, you are going?",
+                  "correctAnswer": "East",
+                  "options": [
+                    "East",
+                    "West",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "The sun rises in the East.",
+                    "Walking towards it means going East.",
+                    "The answer is East."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "If you face North and turn right, which direction are you facing?",
+                  "correctAnswer": "East",
+                  "options": [
+                    "East",
+                    "West",
+                    "South",
+                    "North"
+                  ],
+                  "hints": [
+                    "Remember: North, East, South, West (clockwise).",
+                    "Right turn from North goes to East.",
+                    "The answer is East."
+                  ]
+                },
+                {
+                  "question": "If you face South and turn left, which direction are you facing?",
+                  "correctAnswer": "East",
+                  "options": [
+                    "East",
+                    "West",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "Left turn from South goes to East.",
+                    "Remember: North, East, South, West (clockwise).",
+                    "The answer is East."
+                  ]
+                },
+                {
+                  "question": "If you face West and turn right, which direction are you facing?",
+                  "correctAnswer": "North",
+                  "options": [
+                    "North",
+                    "South",
+                    "East",
+                    "West"
+                  ],
+                  "hints": [
+                    "Right turn from West goes to North.",
+                    "Think clockwise.",
+                    "The answer is North."
+                  ]
+                },
+                {
+                  "question": "If you face East and turn around, which direction are you facing?",
+                  "correctAnswer": "West",
+                  "options": [
+                    "West",
+                    "East",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "Turn around means 180 degrees.",
+                    "Opposite of East is West.",
+                    "The answer is West."
+                  ]
+                },
+                {
+                  "question": "The sun rises in the?",
+                  "correctAnswer": "East",
+                  "options": [
+                    "East",
+                    "West",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "Think about morning.",
+                    "The sun comes up in the East.",
+                    "The answer is East."
+                  ]
+                },
+                {
+                  "question": "The sun sets in the?",
+                  "correctAnswer": "West",
+                  "options": [
+                    "West",
+                    "East",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "Think about evening.",
+                    "The sun goes down in the West.",
+                    "The answer is West."
+                  ]
+                },
+                {
+                  "question": "If you face North and turn left, which direction are you facing?",
+                  "correctAnswer": "West",
+                  "options": [
+                    "West",
+                    "East",
+                    "South",
+                    "North"
+                  ],
+                  "hints": [
+                    "Left turn from North goes to West.",
+                    "Think counter-clockwise.",
+                    "The answer is West."
+                  ]
+                },
+                {
+                  "question": "What is opposite to North?",
+                  "correctAnswer": "South",
+                  "options": [
+                    "South",
+                    "East",
+                    "West",
+                    "North"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "North and South are opposite.",
+                    "The answer is South."
+                  ]
+                },
+                {
+                  "question": "What is opposite to East?",
+                  "correctAnswer": "West",
+                  "options": [
+                    "West",
+                    "North",
+                    "South",
+                    "East"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "East and West are opposite.",
+                    "The answer is West."
+                  ]
+                },
+                {
+                  "question": "If you walk towards the rising sun, you are going?",
+                  "correctAnswer": "East",
+                  "options": [
+                    "East",
+                    "West",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "The sun rises in the East.",
+                    "Walking towards it means going East.",
+                    "The answer is East."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 3,
+              "questions": [
+                {
+                  "question": "If you face North and turn right, which direction are you facing?",
+                  "correctAnswer": "East",
+                  "options": [
+                    "East",
+                    "West",
+                    "South",
+                    "North"
+                  ],
+                  "hints": [
+                    "Remember: North, East, South, West (clockwise).",
+                    "Right turn from North goes to East.",
+                    "The answer is East."
+                  ]
+                },
+                {
+                  "question": "If you face South and turn left, which direction are you facing?",
+                  "correctAnswer": "East",
+                  "options": [
+                    "East",
+                    "West",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "Left turn from South goes to East.",
+                    "Remember: North, East, South, West (clockwise).",
+                    "The answer is East."
+                  ]
+                },
+                {
+                  "question": "If you face West and turn right, which direction are you facing?",
+                  "correctAnswer": "North",
+                  "options": [
+                    "North",
+                    "South",
+                    "East",
+                    "West"
+                  ],
+                  "hints": [
+                    "Right turn from West goes to North.",
+                    "Think clockwise.",
+                    "The answer is North."
+                  ]
+                },
+                {
+                  "question": "If you face East and turn around, which direction are you facing?",
+                  "correctAnswer": "West",
+                  "options": [
+                    "West",
+                    "East",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "Turn around means 180 degrees.",
+                    "Opposite of East is West.",
+                    "The answer is West."
+                  ]
+                },
+                {
+                  "question": "The sun rises in the?",
+                  "correctAnswer": "East",
+                  "options": [
+                    "East",
+                    "West",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "Think about morning.",
+                    "The sun comes up in the East.",
+                    "The answer is East."
+                  ]
+                },
+                {
+                  "question": "The sun sets in the?",
+                  "correctAnswer": "West",
+                  "options": [
+                    "West",
+                    "East",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "Think about evening.",
+                    "The sun goes down in the West.",
+                    "The answer is West."
+                  ]
+                },
+                {
+                  "question": "If you face North and turn left, which direction are you facing?",
+                  "correctAnswer": "West",
+                  "options": [
+                    "West",
+                    "East",
+                    "South",
+                    "North"
+                  ],
+                  "hints": [
+                    "Left turn from North goes to West.",
+                    "Think counter-clockwise.",
+                    "The answer is West."
+                  ]
+                },
+                {
+                  "question": "What is opposite to North?",
+                  "correctAnswer": "South",
+                  "options": [
+                    "South",
+                    "East",
+                    "West",
+                    "North"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "North and South are opposite.",
+                    "The answer is South."
+                  ]
+                },
+                {
+                  "question": "What is opposite to East?",
+                  "correctAnswer": "West",
+                  "options": [
+                    "West",
+                    "North",
+                    "South",
+                    "East"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "East and West are opposite.",
+                    "The answer is West."
+                  ]
+                },
+                {
+                  "question": "If you walk towards the rising sun, you are going?",
+                  "correctAnswer": "East",
+                  "options": [
+                    "East",
+                    "West",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "The sun rises in the East.",
+                    "Walking towards it means going East.",
+                    "The answer is East."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 4,
+              "questions": [
+                {
+                  "question": "If you face North and turn right, which direction are you facing?",
+                  "correctAnswer": "East",
+                  "options": [
+                    "East",
+                    "West",
+                    "South",
+                    "North"
+                  ],
+                  "hints": [
+                    "Remember: North, East, South, West (clockwise).",
+                    "Right turn from North goes to East.",
+                    "The answer is East."
+                  ]
+                },
+                {
+                  "question": "If you face South and turn left, which direction are you facing?",
+                  "correctAnswer": "East",
+                  "options": [
+                    "East",
+                    "West",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "Left turn from South goes to East.",
+                    "Remember: North, East, South, West (clockwise).",
+                    "The answer is East."
+                  ]
+                },
+                {
+                  "question": "If you face West and turn right, which direction are you facing?",
+                  "correctAnswer": "North",
+                  "options": [
+                    "North",
+                    "South",
+                    "East",
+                    "West"
+                  ],
+                  "hints": [
+                    "Right turn from West goes to North.",
+                    "Think clockwise.",
+                    "The answer is North."
+                  ]
+                },
+                {
+                  "question": "If you face East and turn around, which direction are you facing?",
+                  "correctAnswer": "West",
+                  "options": [
+                    "West",
+                    "East",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "Turn around means 180 degrees.",
+                    "Opposite of East is West.",
+                    "The answer is West."
+                  ]
+                },
+                {
+                  "question": "The sun rises in the?",
+                  "correctAnswer": "East",
+                  "options": [
+                    "East",
+                    "West",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "Think about morning.",
+                    "The sun comes up in the East.",
+                    "The answer is East."
+                  ]
+                },
+                {
+                  "question": "The sun sets in the?",
+                  "correctAnswer": "West",
+                  "options": [
+                    "West",
+                    "East",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "Think about evening.",
+                    "The sun goes down in the West.",
+                    "The answer is West."
+                  ]
+                },
+                {
+                  "question": "If you face North and turn left, which direction are you facing?",
+                  "correctAnswer": "West",
+                  "options": [
+                    "West",
+                    "East",
+                    "South",
+                    "North"
+                  ],
+                  "hints": [
+                    "Left turn from North goes to West.",
+                    "Think counter-clockwise.",
+                    "The answer is West."
+                  ]
+                },
+                {
+                  "question": "What is opposite to North?",
+                  "correctAnswer": "South",
+                  "options": [
+                    "South",
+                    "East",
+                    "West",
+                    "North"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "North and South are opposite.",
+                    "The answer is South."
+                  ]
+                },
+                {
+                  "question": "What is opposite to East?",
+                  "correctAnswer": "West",
+                  "options": [
+                    "West",
+                    "North",
+                    "South",
+                    "East"
+                  ],
+                  "hints": [
+                    "Think about opposites.",
+                    "East and West are opposite.",
+                    "The answer is West."
+                  ]
+                },
+                {
+                  "question": "If you walk towards the rising sun, you are going?",
+                  "correctAnswer": "East",
+                  "options": [
+                    "East",
+                    "West",
+                    "North",
+                    "South"
+                  ],
+                  "hints": [
+                    "The sun rises in the East.",
+                    "Walking towards it means going East.",
+                    "The answer is East."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "lr_ch06",
+      "chapterName": "Blood Relations",
+      "chapterNumber": 6,
+      "icon": "👨‍👩‍👧‍👦",
+      "subtitle": "Family relationships",
+      "colorHex": "0xFFEF4444",
+      "backgroundColorHex": "0xFFFEE2E2",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "Your father's father is your?",
+                  "correctAnswer": "Grandfather",
+                  "options": [
+                    "Grandfather",
+                    "Uncle",
+                    "Brother",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your father's parents are your grandparents.",
+                    "Father's father is grandfather.",
+                    "The answer is Grandfather."
+                  ]
+                },
+                {
+                  "question": "Your mother's mother is your?",
+                  "correctAnswer": "Grandmother",
+                  "options": [
+                    "Grandmother",
+                    "Aunt",
+                    "Sister",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your mother's parents are your grandparents.",
+                    "Mother's mother is grandmother.",
+                    "The answer is Grandmother."
+                  ]
+                },
+                {
+                  "question": "Your father's brother is your?",
+                  "correctAnswer": "Uncle",
+                  "options": [
+                    "Uncle",
+                    "Grandfather",
+                    "Brother",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your father's siblings are your aunts and uncles.",
+                    "Father's brother is uncle.",
+                    "The answer is Uncle."
+                  ]
+                },
+                {
+                  "question": "Your mother's sister is your?",
+                  "correctAnswer": "Aunt",
+                  "options": [
+                    "Aunt",
+                    "Grandmother",
+                    "Sister",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your mother's siblings are your aunts and uncles.",
+                    "Mother's sister is aunt.",
+                    "The answer is Aunt."
+                  ]
+                },
+                {
+                  "question": "Your uncle's son is your?",
+                  "correctAnswer": "Cousin",
+                  "options": [
+                    "Cousin",
+                    "Brother",
+                    "Uncle",
+                    "Nephew"
+                  ],
+                  "hints": [
+                    "Your uncle's children are your cousins.",
+                    "Uncle's son is cousin.",
+                    "The answer is Cousin."
+                  ]
+                },
+                {
+                  "question": "Your parents' son is your?",
+                  "correctAnswer": "Brother",
+                  "options": [
+                    "Brother",
+                    "Cousin",
+                    "Uncle",
+                    "Father"
+                  ],
+                  "hints": [
+                    "Your parents' children are your siblings.",
+                    "If it's a boy, he's your brother.",
+                    "The answer is Brother."
+                  ]
+                },
+                {
+                  "question": "Your parents' daughter is your?",
+                  "correctAnswer": "Sister",
+                  "options": [
+                    "Sister",
+                    "Cousin",
+                    "Aunt",
+                    "Mother"
+                  ],
+                  "hints": [
+                    "Your parents' children are your siblings.",
+                    "If it's a girl, she's your sister.",
+                    "The answer is Sister."
+                  ]
+                },
+                {
+                  "question": "Your father's wife is your?",
+                  "correctAnswer": "Mother",
+                  "options": [
+                    "Mother",
+                    "Aunt",
+                    "Sister",
+                    "Grandmother"
+                  ],
+                  "hints": [
+                    "Your father is married to your mother.",
+                    "Father's wife is mother.",
+                    "The answer is Mother."
+                  ]
+                },
+                {
+                  "question": "Your brother's son is your?",
+                  "correctAnswer": "Nephew",
+                  "options": [
+                    "Nephew",
+                    "Son",
+                    "Brother",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your sibling's children are your nieces and nephews.",
+                    "Brother's son is nephew.",
+                    "The answer is Nephew."
+                  ]
+                },
+                {
+                  "question": "Your sister's daughter is your?",
+                  "correctAnswer": "Niece",
+                  "options": [
+                    "Niece",
+                    "Daughter",
+                    "Sister",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your sibling's children are your nieces and nephews.",
+                    "Sister's daughter is niece.",
+                    "The answer is Niece."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "Your father's father is your?",
+                  "correctAnswer": "Grandfather",
+                  "options": [
+                    "Grandfather",
+                    "Uncle",
+                    "Brother",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your father's parents are your grandparents.",
+                    "Father's father is grandfather.",
+                    "The answer is Grandfather."
+                  ]
+                },
+                {
+                  "question": "Your mother's mother is your?",
+                  "correctAnswer": "Grandmother",
+                  "options": [
+                    "Grandmother",
+                    "Aunt",
+                    "Sister",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your mother's parents are your grandparents.",
+                    "Mother's mother is grandmother.",
+                    "The answer is Grandmother."
+                  ]
+                },
+                {
+                  "question": "Your father's brother is your?",
+                  "correctAnswer": "Uncle",
+                  "options": [
+                    "Uncle",
+                    "Grandfather",
+                    "Brother",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your father's siblings are your aunts and uncles.",
+                    "Father's brother is uncle.",
+                    "The answer is Uncle."
+                  ]
+                },
+                {
+                  "question": "Your mother's sister is your?",
+                  "correctAnswer": "Aunt",
+                  "options": [
+                    "Aunt",
+                    "Grandmother",
+                    "Sister",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your mother's siblings are your aunts and uncles.",
+                    "Mother's sister is aunt.",
+                    "The answer is Aunt."
+                  ]
+                },
+                {
+                  "question": "Your uncle's son is your?",
+                  "correctAnswer": "Cousin",
+                  "options": [
+                    "Cousin",
+                    "Brother",
+                    "Uncle",
+                    "Nephew"
+                  ],
+                  "hints": [
+                    "Your uncle's children are your cousins.",
+                    "Uncle's son is cousin.",
+                    "The answer is Cousin."
+                  ]
+                },
+                {
+                  "question": "Your parents' son is your?",
+                  "correctAnswer": "Brother",
+                  "options": [
+                    "Brother",
+                    "Cousin",
+                    "Uncle",
+                    "Father"
+                  ],
+                  "hints": [
+                    "Your parents' children are your siblings.",
+                    "If it's a boy, he's your brother.",
+                    "The answer is Brother."
+                  ]
+                },
+                {
+                  "question": "Your parents' daughter is your?",
+                  "correctAnswer": "Sister",
+                  "options": [
+                    "Sister",
+                    "Cousin",
+                    "Aunt",
+                    "Mother"
+                  ],
+                  "hints": [
+                    "Your parents' children are your siblings.",
+                    "If it's a girl, she's your sister.",
+                    "The answer is Sister."
+                  ]
+                },
+                {
+                  "question": "Your father's wife is your?",
+                  "correctAnswer": "Mother",
+                  "options": [
+                    "Mother",
+                    "Aunt",
+                    "Sister",
+                    "Grandmother"
+                  ],
+                  "hints": [
+                    "Your father is married to your mother.",
+                    "Father's wife is mother.",
+                    "The answer is Mother."
+                  ]
+                },
+                {
+                  "question": "Your brother's son is your?",
+                  "correctAnswer": "Nephew",
+                  "options": [
+                    "Nephew",
+                    "Son",
+                    "Brother",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your sibling's children are your nieces and nephews.",
+                    "Brother's son is nephew.",
+                    "The answer is Nephew."
+                  ]
+                },
+                {
+                  "question": "Your sister's daughter is your?",
+                  "correctAnswer": "Niece",
+                  "options": [
+                    "Niece",
+                    "Daughter",
+                    "Sister",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your sibling's children are your nieces and nephews.",
+                    "Sister's daughter is niece.",
+                    "The answer is Niece."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 3,
+              "questions": [
+                {
+                  "question": "Your father's father is your?",
+                  "correctAnswer": "Grandfather",
+                  "options": [
+                    "Grandfather",
+                    "Uncle",
+                    "Brother",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your father's parents are your grandparents.",
+                    "Father's father is grandfather.",
+                    "The answer is Grandfather."
+                  ]
+                },
+                {
+                  "question": "Your mother's mother is your?",
+                  "correctAnswer": "Grandmother",
+                  "options": [
+                    "Grandmother",
+                    "Aunt",
+                    "Sister",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your mother's parents are your grandparents.",
+                    "Mother's mother is grandmother.",
+                    "The answer is Grandmother."
+                  ]
+                },
+                {
+                  "question": "Your father's brother is your?",
+                  "correctAnswer": "Uncle",
+                  "options": [
+                    "Uncle",
+                    "Grandfather",
+                    "Brother",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your father's siblings are your aunts and uncles.",
+                    "Father's brother is uncle.",
+                    "The answer is Uncle."
+                  ]
+                },
+                {
+                  "question": "Your mother's sister is your?",
+                  "correctAnswer": "Aunt",
+                  "options": [
+                    "Aunt",
+                    "Grandmother",
+                    "Sister",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your mother's siblings are your aunts and uncles.",
+                    "Mother's sister is aunt.",
+                    "The answer is Aunt."
+                  ]
+                },
+                {
+                  "question": "Your uncle's son is your?",
+                  "correctAnswer": "Cousin",
+                  "options": [
+                    "Cousin",
+                    "Brother",
+                    "Uncle",
+                    "Nephew"
+                  ],
+                  "hints": [
+                    "Your uncle's children are your cousins.",
+                    "Uncle's son is cousin.",
+                    "The answer is Cousin."
+                  ]
+                },
+                {
+                  "question": "Your parents' son is your?",
+                  "correctAnswer": "Brother",
+                  "options": [
+                    "Brother",
+                    "Cousin",
+                    "Uncle",
+                    "Father"
+                  ],
+                  "hints": [
+                    "Your parents' children are your siblings.",
+                    "If it's a boy, he's your brother.",
+                    "The answer is Brother."
+                  ]
+                },
+                {
+                  "question": "Your parents' daughter is your?",
+                  "correctAnswer": "Sister",
+                  "options": [
+                    "Sister",
+                    "Cousin",
+                    "Aunt",
+                    "Mother"
+                  ],
+                  "hints": [
+                    "Your parents' children are your siblings.",
+                    "If it's a girl, she's your sister.",
+                    "The answer is Sister."
+                  ]
+                },
+                {
+                  "question": "Your father's wife is your?",
+                  "correctAnswer": "Mother",
+                  "options": [
+                    "Mother",
+                    "Aunt",
+                    "Sister",
+                    "Grandmother"
+                  ],
+                  "hints": [
+                    "Your father is married to your mother.",
+                    "Father's wife is mother.",
+                    "The answer is Mother."
+                  ]
+                },
+                {
+                  "question": "Your brother's son is your?",
+                  "correctAnswer": "Nephew",
+                  "options": [
+                    "Nephew",
+                    "Son",
+                    "Brother",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your sibling's children are your nieces and nephews.",
+                    "Brother's son is nephew.",
+                    "The answer is Nephew."
+                  ]
+                },
+                {
+                  "question": "Your sister's daughter is your?",
+                  "correctAnswer": "Niece",
+                  "options": [
+                    "Niece",
+                    "Daughter",
+                    "Sister",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your sibling's children are your nieces and nephews.",
+                    "Sister's daughter is niece.",
+                    "The answer is Niece."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 4,
+              "questions": [
+                {
+                  "question": "Your father's father is your?",
+                  "correctAnswer": "Grandfather",
+                  "options": [
+                    "Grandfather",
+                    "Uncle",
+                    "Brother",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your father's parents are your grandparents.",
+                    "Father's father is grandfather.",
+                    "The answer is Grandfather."
+                  ]
+                },
+                {
+                  "question": "Your mother's mother is your?",
+                  "correctAnswer": "Grandmother",
+                  "options": [
+                    "Grandmother",
+                    "Aunt",
+                    "Sister",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your mother's parents are your grandparents.",
+                    "Mother's mother is grandmother.",
+                    "The answer is Grandmother."
+                  ]
+                },
+                {
+                  "question": "Your father's brother is your?",
+                  "correctAnswer": "Uncle",
+                  "options": [
+                    "Uncle",
+                    "Grandfather",
+                    "Brother",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your father's siblings are your aunts and uncles.",
+                    "Father's brother is uncle.",
+                    "The answer is Uncle."
+                  ]
+                },
+                {
+                  "question": "Your mother's sister is your?",
+                  "correctAnswer": "Aunt",
+                  "options": [
+                    "Aunt",
+                    "Grandmother",
+                    "Sister",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your mother's siblings are your aunts and uncles.",
+                    "Mother's sister is aunt.",
+                    "The answer is Aunt."
+                  ]
+                },
+                {
+                  "question": "Your uncle's son is your?",
+                  "correctAnswer": "Cousin",
+                  "options": [
+                    "Cousin",
+                    "Brother",
+                    "Uncle",
+                    "Nephew"
+                  ],
+                  "hints": [
+                    "Your uncle's children are your cousins.",
+                    "Uncle's son is cousin.",
+                    "The answer is Cousin."
+                  ]
+                },
+                {
+                  "question": "Your parents' son is your?",
+                  "correctAnswer": "Brother",
+                  "options": [
+                    "Brother",
+                    "Cousin",
+                    "Uncle",
+                    "Father"
+                  ],
+                  "hints": [
+                    "Your parents' children are your siblings.",
+                    "If it's a boy, he's your brother.",
+                    "The answer is Brother."
+                  ]
+                },
+                {
+                  "question": "Your parents' daughter is your?",
+                  "correctAnswer": "Sister",
+                  "options": [
+                    "Sister",
+                    "Cousin",
+                    "Aunt",
+                    "Mother"
+                  ],
+                  "hints": [
+                    "Your parents' children are your siblings.",
+                    "If it's a girl, she's your sister.",
+                    "The answer is Sister."
+                  ]
+                },
+                {
+                  "question": "Your father's wife is your?",
+                  "correctAnswer": "Mother",
+                  "options": [
+                    "Mother",
+                    "Aunt",
+                    "Sister",
+                    "Grandmother"
+                  ],
+                  "hints": [
+                    "Your father is married to your mother.",
+                    "Father's wife is mother.",
+                    "The answer is Mother."
+                  ]
+                },
+                {
+                  "question": "Your brother's son is your?",
+                  "correctAnswer": "Nephew",
+                  "options": [
+                    "Nephew",
+                    "Son",
+                    "Brother",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your sibling's children are your nieces and nephews.",
+                    "Brother's son is nephew.",
+                    "The answer is Nephew."
+                  ]
+                },
+                {
+                  "question": "Your sister's daughter is your?",
+                  "correctAnswer": "Niece",
+                  "options": [
+                    "Niece",
+                    "Daughter",
+                    "Sister",
+                    "Cousin"
+                  ],
+                  "hints": [
+                    "Your sibling's children are your nieces and nephews.",
+                    "Sister's daughter is niece.",
+                    "The answer is Niece."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapterId": "lr_ch07",
+      "chapterName": "Puzzles",
+      "chapterNumber": 7,
+      "icon": "🧩",
+      "subtitle": "Brain teasers",
+      "colorHex": "0xFF06B6D4",
+      "backgroundColorHex": "0xFFCFFAFE",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {
+                  "question": "I have hands but cannot clap. What am I?",
+                  "correctAnswer": "Clock",
+                  "options": [
+                    "Clock",
+                    "Watch",
+                    "Person",
+                    "Robot"
+                  ],
+                  "hints": [
+                    "Think about objects with 'hands'.",
+                    "This object shows time.",
+                    "The answer is Clock."
+                  ]
+                },
+                {
+                  "question": "What has a face and two hands but no arms or legs?",
+                  "correctAnswer": "Clock",
+                  "options": [
+                    "Clock",
+                    "Watch",
+                    "Person",
+                    "Doll"
+                  ],
+                  "hints": [
+                    "It tells time.",
+                    "It has a face with numbers.",
+                    "The answer is Clock."
+                  ]
+                },
+                {
+                  "question": "What gets wet while drying?",
+                  "correctAnswer": "Towel",
+                  "options": [
+                    "Towel",
+                    "Cloth",
+                    "Paper",
+                    "Sponge"
+                  ],
+                  "hints": [
+                    "We use it after a bath.",
+                    "It dries us but gets wet.",
+                    "The answer is Towel."
+                  ]
+                },
+                {
+                  "question": "What has keys but no locks?",
+                  "correctAnswer": "Piano",
+                  "options": [
+                    "Piano",
+                    "Door",
+                    "Car",
+                    "House"
+                  ],
+                  "hints": [
+                    "It's a musical instrument.",
+                    "You press its keys to make music.",
+                    "The answer is Piano."
+                  ]
+                },
+                {
+                  "question": "What can you catch but not throw?",
+                  "correctAnswer": "Cold",
+                  "options": [
+                    "Cold",
+                    "Ball",
+                    "Fish",
+                    "Bird"
+                  ],
+                  "hints": [
+                    "It's an illness.",
+                    "You catch it when you're sick.",
+                    "The answer is Cold."
+                  ]
+                },
+                {
+                  "question": "What goes up but never comes down?",
+                  "correctAnswer": "Age",
+                  "options": [
+                    "Age",
+                    "Balloon",
+                    "Kite",
+                    "Bird"
+                  ],
+                  "hints": [
+                    "Everyone has it.",
+                    "It increases every year.",
+                    "The answer is Age."
+                  ]
+                },
+                {
+                  "question": "What has teeth but cannot bite?",
+                  "correctAnswer": "Comb",
+                  "options": [
+                    "Comb",
+                    "Saw",
+                    "Fork",
+                    "Zipper"
+                  ],
+                  "hints": [
+                    "We use it for hair.",
+                    "It has many teeth.",
+                    "The answer is Comb."
+                  ]
+                },
+                {
+                  "question": "What has a neck but no head?",
+                  "correctAnswer": "Bottle",
+                  "options": [
+                    "Bottle",
+                    "Shirt",
+                    "Giraffe",
+                    "Person"
+                  ],
+                  "hints": [
+                    "It holds liquids.",
+                    "It has a narrow neck.",
+                    "The answer is Bottle."
+                  ]
+                },
+                {
+                  "question": "What runs but never walks?",
+                  "correctAnswer": "River",
+                  "options": [
+                    "River",
+                    "Person",
+                    "Car",
+                    "Dog"
+                  ],
+                  "hints": [
+                    "It has water.",
+                    "It flows continuously.",
+                    "The answer is River."
+                  ]
+                },
+                {
+                  "question": "What has an eye but cannot see?",
+                  "correctAnswer": "Needle",
+                  "options": [
+                    "Needle",
+                    "Potato",
+                    "Storm",
+                    "All of these"
+                  ],
+                  "hints": [
+                    "We use it for sewing.",
+                    "Thread goes through its eye.",
+                    "The answer is Needle."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {
+                  "question": "I have hands but cannot clap. What am I?",
+                  "correctAnswer": "Clock",
+                  "options": [
+                    "Clock",
+                    "Watch",
+                    "Person",
+                    "Robot"
+                  ],
+                  "hints": [
+                    "Think about objects with 'hands'.",
+                    "This object shows time.",
+                    "The answer is Clock."
+                  ]
+                },
+                {
+                  "question": "What has a face and two hands but no arms or legs?",
+                  "correctAnswer": "Clock",
+                  "options": [
+                    "Clock",
+                    "Watch",
+                    "Person",
+                    "Doll"
+                  ],
+                  "hints": [
+                    "It tells time.",
+                    "It has a face with numbers.",
+                    "The answer is Clock."
+                  ]
+                },
+                {
+                  "question": "What gets wet while drying?",
+                  "correctAnswer": "Towel",
+                  "options": [
+                    "Towel",
+                    "Cloth",
+                    "Paper",
+                    "Sponge"
+                  ],
+                  "hints": [
+                    "We use it after a bath.",
+                    "It dries us but gets wet.",
+                    "The answer is Towel."
+                  ]
+                },
+                {
+                  "question": "What has keys but no locks?",
+                  "correctAnswer": "Piano",
+                  "options": [
+                    "Piano",
+                    "Door",
+                    "Car",
+                    "House"
+                  ],
+                  "hints": [
+                    "It's a musical instrument.",
+                    "You press its keys to make music.",
+                    "The answer is Piano."
+                  ]
+                },
+                {
+                  "question": "What can you catch but not throw?",
+                  "correctAnswer": "Cold",
+                  "options": [
+                    "Cold",
+                    "Ball",
+                    "Fish",
+                    "Bird"
+                  ],
+                  "hints": [
+                    "It's an illness.",
+                    "You catch it when you're sick.",
+                    "The answer is Cold."
+                  ]
+                },
+                {
+                  "question": "What goes up but never comes down?",
+                  "correctAnswer": "Age",
+                  "options": [
+                    "Age",
+                    "Balloon",
+                    "Kite",
+                    "Bird"
+                  ],
+                  "hints": [
+                    "Everyone has it.",
+                    "It increases every year.",
+                    "The answer is Age."
+                  ]
+                },
+                {
+                  "question": "What has teeth but cannot bite?",
+                  "correctAnswer": "Comb",
+                  "options": [
+                    "Comb",
+                    "Saw",
+                    "Fork",
+                    "Zipper"
+                  ],
+                  "hints": [
+                    "We use it for hair.",
+                    "It has many teeth.",
+                    "The answer is Comb."
+                  ]
+                },
+                {
+                  "question": "What has a neck but no head?",
+                  "correctAnswer": "Bottle",
+                  "options": [
+                    "Bottle",
+                    "Shirt",
+                    "Giraffe",
+                    "Person"
+                  ],
+                  "hints": [
+                    "It holds liquids.",
+                    "It has a narrow neck.",
+                    "The answer is Bottle."
+                  ]
+                },
+                {
+                  "question": "What runs but never walks?",
+                  "correctAnswer": "River",
+                  "options": [
+                    "River",
+                    "Person",
+                    "Car",
+                    "Dog"
+                  ],
+                  "hints": [
+                    "It has water.",
+                    "It flows continuously.",
+                    "The answer is River."
+                  ]
+                },
+                {
+                  "question": "What has an eye but cannot see?",
+                  "correctAnswer": "Needle",
+                  "options": [
+                    "Needle",
+                    "Potato",
+                    "Storm",
+                    "All of these"
+                  ],
+                  "hints": [
+                    "We use it for sewing.",
+                    "Thread goes through its eye.",
+                    "The answer is Needle."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 3,
+              "questions": [
+                {
+                  "question": "I have hands but cannot clap. What am I?",
+                  "correctAnswer": "Clock",
+                  "options": [
+                    "Clock",
+                    "Watch",
+                    "Person",
+                    "Robot"
+                  ],
+                  "hints": [
+                    "Think about objects with 'hands'.",
+                    "This object shows time.",
+                    "The answer is Clock."
+                  ]
+                },
+                {
+                  "question": "What has a face and two hands but no arms or legs?",
+                  "correctAnswer": "Clock",
+                  "options": [
+                    "Clock",
+                    "Watch",
+                    "Person",
+                    "Doll"
+                  ],
+                  "hints": [
+                    "It tells time.",
+                    "It has a face with numbers.",
+                    "The answer is Clock."
+                  ]
+                },
+                {
+                  "question": "What gets wet while drying?",
+                  "correctAnswer": "Towel",
+                  "options": [
+                    "Towel",
+                    "Cloth",
+                    "Paper",
+                    "Sponge"
+                  ],
+                  "hints": [
+                    "We use it after a bath.",
+                    "It dries us but gets wet.",
+                    "The answer is Towel."
+                  ]
+                },
+                {
+                  "question": "What has keys but no locks?",
+                  "correctAnswer": "Piano",
+                  "options": [
+                    "Piano",
+                    "Door",
+                    "Car",
+                    "House"
+                  ],
+                  "hints": [
+                    "It's a musical instrument.",
+                    "You press its keys to make music.",
+                    "The answer is Piano."
+                  ]
+                },
+                {
+                  "question": "What can you catch but not throw?",
+                  "correctAnswer": "Cold",
+                  "options": [
+                    "Cold",
+                    "Ball",
+                    "Fish",
+                    "Bird"
+                  ],
+                  "hints": [
+                    "It's an illness.",
+                    "You catch it when you're sick.",
+                    "The answer is Cold."
+                  ]
+                },
+                {
+                  "question": "What goes up but never comes down?",
+                  "correctAnswer": "Age",
+                  "options": [
+                    "Age",
+                    "Balloon",
+                    "Kite",
+                    "Bird"
+                  ],
+                  "hints": [
+                    "Everyone has it.",
+                    "It increases every year.",
+                    "The answer is Age."
+                  ]
+                },
+                {
+                  "question": "What has teeth but cannot bite?",
+                  "correctAnswer": "Comb",
+                  "options": [
+                    "Comb",
+                    "Saw",
+                    "Fork",
+                    "Zipper"
+                  ],
+                  "hints": [
+                    "We use it for hair.",
+                    "It has many teeth.",
+                    "The answer is Comb."
+                  ]
+                },
+                {
+                  "question": "What has a neck but no head?",
+                  "correctAnswer": "Bottle",
+                  "options": [
+                    "Bottle",
+                    "Shirt",
+                    "Giraffe",
+                    "Person"
+                  ],
+                  "hints": [
+                    "It holds liquids.",
+                    "It has a narrow neck.",
+                    "The answer is Bottle."
+                  ]
+                },
+                {
+                  "question": "What runs but never walks?",
+                  "correctAnswer": "River",
+                  "options": [
+                    "River",
+                    "Person",
+                    "Car",
+                    "Dog"
+                  ],
+                  "hints": [
+                    "It has water.",
+                    "It flows continuously.",
+                    "The answer is River."
+                  ]
+                },
+                {
+                  "question": "What has an eye but cannot see?",
+                  "correctAnswer": "Needle",
+                  "options": [
+                    "Needle",
+                    "Potato",
+                    "Storm",
+                    "All of these"
+                  ],
+                  "hints": [
+                    "We use it for sewing.",
+                    "Thread goes through its eye.",
+                    "The answer is Needle."
+                  ]
+                }
+              ]
+            },
+            {
+              "setNumber": 4,
+              "questions": [
+                {
+                  "question": "I have hands but cannot clap. What am I?",
+                  "correctAnswer": "Clock",
+                  "options": [
+                    "Clock",
+                    "Watch",
+                    "Person",
+                    "Robot"
+                  ],
+                  "hints": [
+                    "Think about objects with 'hands'.",
+                    "This object shows time.",
+                    "The answer is Clock."
+                  ]
+                },
+                {
+                  "question": "What has a face and two hands but no arms or legs?",
+                  "correctAnswer": "Clock",
+                  "options": [
+                    "Clock",
+                    "Watch",
+                    "Person",
+                    "Doll"
+                  ],
+                  "hints": [
+                    "It tells time.",
+                    "It has a face with numbers.",
+                    "The answer is Clock."
+                  ]
+                },
+                {
+                  "question": "What gets wet while drying?",
+                  "correctAnswer": "Towel",
+                  "options": [
+                    "Towel",
+                    "Cloth",
+                    "Paper",
+                    "Sponge"
+                  ],
+                  "hints": [
+                    "We use it after a bath.",
+                    "It dries us but gets wet.",
+                    "The answer is Towel."
+                  ]
+                },
+                {
+                  "question": "What has keys but no locks?",
+                  "correctAnswer": "Piano",
+                  "options": [
+                    "Piano",
+                    "Door",
+                    "Car",
+                    "House"
+                  ],
+                  "hints": [
+                    "It's a musical instrument.",
+                    "You press its keys to make music.",
+                    "The answer is Piano."
+                  ]
+                },
+                {
+                  "question": "What can you catch but not throw?",
+                  "correctAnswer": "Cold",
+                  "options": [
+                    "Cold",
+                    "Ball",
+                    "Fish",
+                    "Bird"
+                  ],
+                  "hints": [
+                    "It's an illness.",
+                    "You catch it when you're sick.",
+                    "The answer is Cold."
+                  ]
+                },
+                {
+                  "question": "What goes up but never comes down?",
+                  "correctAnswer": "Age",
+                  "options": [
+                    "Age",
+                    "Balloon",
+                    "Kite",
+                    "Bird"
+                  ],
+                  "hints": [
+                    "Everyone has it.",
+                    "It increases every year.",
+                    "The answer is Age."
+                  ]
+                },
+                {
+                  "question": "What has teeth but cannot bite?",
+                  "correctAnswer": "Comb",
+                  "options": [
+                    "Comb",
+                    "Saw",
+                    "Fork",
+                    "Zipper"
+                  ],
+                  "hints": [
+                    "We use it for hair.",
+                    "It has many teeth.",
+                    "The answer is Comb."
+                  ]
+                },
+                {
+                  "question": "What has a neck but no head?",
+                  "correctAnswer": "Bottle",
+                  "options": [
+                    "Bottle",
+                    "Shirt",
+                    "Giraffe",
+                    "Person"
+                  ],
+                  "hints": [
+                    "It holds liquids.",
+                    "It has a narrow neck.",
+                    "The answer is Bottle."
+                  ]
+                },
+                {
+                  "question": "What runs but never walks?",
+                  "correctAnswer": "River",
+                  "options": [
+                    "River",
+                    "Person",
+                    "Car",
+                    "Dog"
+                  ],
+                  "hints": [
+                    "It has water.",
+                    "It flows continuously.",
+                    "The answer is River."
+                  ]
+                },
+                {
+                  "question": "What has an eye but cannot see?",
+                  "correctAnswer": "Needle",
+                  "options": [
+                    "Needle",
+                    "Potato",
+                    "Storm",
+                    "All of these"
+                  ],
+                  "hints": [
+                    "We use it for sewing.",
+                    "Thread goes through its eye.",
+                    "The answer is Needle."
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

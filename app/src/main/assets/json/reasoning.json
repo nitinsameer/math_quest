@@ -1,0 +1,761 @@
+{
+  "subject": "Logical Reasoning",
+  "chapters": [
+
+    {
+      "chapterId": "lr_ch01",
+      "chapterName": "Patterns and Sequences",
+      "chapterNumber": 1,
+      "icon": "🔢",
+      "subtitle": "Number patterns",
+	        "colorHex": "0xFF8B5CF6",
+      "backgroundColorHex": "0xFFEDE9FE",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {"question":"2,4,6,8,?","correctAnswer":"10","options":["10","9","12","7"],"hints":["Numbers are increasing","Same gap each time","Add same number again"]},
+                {"question":"1,3,5,7,?","correctAnswer":"9","options":["9","8","10","11"],"hints":["Odd numbers","Jump is same","Continue pattern"]},
+                {"question":"5,10,15,20,?","correctAnswer":"25","options":["25","30","22","28"],"hints":["Counting by 5","Equal steps","Next jump"]},
+                {"question":"10,20,30,40,?","correctAnswer":"50","options":["50","45","60","35"],"hints":["Counting by 10","Add same","Continue"]},
+                {"question":"100,90,80,70,?","correctAnswer":"60","options":["60","50","65","75"],"hints":["Numbers decreasing","Same difference","Subtract"]},
+                {"question":"3,6,9,12,?","correctAnswer":"15","options":["15","18","14","16"],"hints":["Multiples of 3","Equal jump","Next"]},
+                {"question":"4,8,12,16,?","correctAnswer":"20","options":["20","24","18","22"],"hints":["Multiples of 4","Add same","Continue"]},
+                {"question":"50,45,40,35,?","correctAnswer":"30","options":["30","25","32","28"],"hints":["Decrease pattern","Same gap","Subtract again"]},
+                {"question":"15,20,25,30,?","correctAnswer":"35","options":["35","40","32","38"],"hints":["+5 pattern","Repeat jump","Next"]},
+                {"question":"11,13,15,17,?","correctAnswer":"19","options":["19","20","18","21"],"hints":["Odd numbers","+2 pattern","Continue"]}
+              ]
+            },
+
+            {
+              "setNumber": 2,
+              "questions": [
+                {"question":"7,8,9,?","correctAnswer":"10","options":["10","11","9","8"],"hints":["+1 pattern","Next number","Continue"]},
+                {"question":"6,12,18,?","correctAnswer":"24","options":["24","20","22","26"],"hints":["+6 pattern","Add same","Next"]},
+                {"question":"9,8,7,?","correctAnswer":"6","options":["6","5","7","8"],"hints":["-1 pattern","Decrease","Continue"]},
+                {"question":"3,5,7,?","correctAnswer":"9","options":["9","8","10","7"],"hints":["+2","Odd pattern","Next"]},
+                {"question":"11,12,13,?","correctAnswer":"14","options":["14","15","13","12"],"hints":["+1","Sequence","Continue"]},
+                {"question":"2,6,10,?","correctAnswer":"14","options":["14","12","16","10"],"hints":["+4 pattern","Add same","Next"]},
+                {"question":"15,20,25,?","correctAnswer":"30","options":["30","35","28","32"],"hints":["+5","Continue","Next"]},
+                {"question":"50,40,30,?","correctAnswer":"20","options":["20","10","25","15"],"hints":["-10","Decrease","Next"]},
+                {"question":"1,4,7,?","correctAnswer":"10","options":["10","11","9","12"],"hints":["+3","Continue","Next"]},
+                {"question":"8,16,24,?","correctAnswer":"32","options":["32","30","28","36"],"hints":["+8","Pattern","Next"]}
+              ]
+            }
+          ]
+        },
+
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 3,
+              "questions": [
+                {"question":"2,4,8,16,?","correctAnswer":"32","options":["32","24","30","18"],"hints":["Numbers grow fast","Same operation","Try multiply"]},
+                {"question":"1,2,4,7,?","correctAnswer":"11","options":["11","10","12","13"],"hints":["Look at gaps","They increase","Next jump bigger"]},
+                {"question":"5,4,5,4,?","correctAnswer":"5","options":["5","4","6","3"],"hints":["Pattern repeats","Look carefully","Repeat again"]},
+                {"question":"10,20,15,25,?","correctAnswer":"20","options":["20","30","15","10"],"hints":["Up and down","Check pattern","Repeat"]},
+                {"question":"2,3,5,8,?","correctAnswer":"13","options":["13","12","14","11"],"hints":["Add previous","Look closely","Continue"]},
+                {"question":"9,7,5,3,?","correctAnswer":"1","options":["1","2","0","3"],"hints":["Decrease by same","Pattern","Continue"]},
+                {"question":"1,3,6,10,?","correctAnswer":"15","options":["15","12","14","16"],"hints":["Gaps increase","Add next","Continue"]},
+                {"question":"4,6,9,13,?","correctAnswer":"18","options":["18","17","19","20"],"hints":["+2,+3,+4","Next +5","Continue"]},
+                {"question":"3,9,27,?","correctAnswer":"81","options":["81","54","72","90"],"hints":["Multiply pattern","Same each time","Continue"]},
+                {"question":"5,10,20,?","correctAnswer":"40","options":["40","30","50","60"],"hints":["Multiply by 2","Repeat","Next"]}
+              ]
+            },
+
+            {
+              "setNumber": 4,
+              "questions": [
+                {"question":"1,1,2,2,3,3,?","correctAnswer":"4","options":["4","3","5","2"],"hints":["Numbers repeat","Pairs","Next pair"]},
+                {"question":"12,10,8,?","correctAnswer":"6","options":["6","7","5","4"],"hints":["Decrease by 2","Pattern","Continue"]},
+                {"question":"7,14,21,?","correctAnswer":"28","options":["28","30","35","24"],"hints":["+7","Add same","Continue"]},
+                {"question":"2,3,4,6,8,?","correctAnswer":"12","options":["12","10","14","16"],"hints":["Look pattern","Multiply","Continue"]},
+                {"question":"1,5,9,?","correctAnswer":"13","options":["13","12","14","11"],"hints":["+4","Continue","Next"]},
+                {"question":"10,11,13,16,?","correctAnswer":"20","options":["20","19","18","21"],"hints":["+1,+2,+3","Next +4","Continue"]},
+                {"question":"6,5,7,6,8,?","correctAnswer":"7","options":["7","8","6","9"],"hints":["Up-down pattern","Repeat","Next"]},
+                {"question":"2,4,6,12,?","correctAnswer":"24","options":["24","18","20","30"],"hints":["Multiply pattern","Continue","Next"]},
+                {"question":"4,5,9,14,?","correctAnswer":"23","options":["23","20","21","22"],"hints":["Add previous","Pattern","Continue"]},
+                {"question":"3,6,18,?","correctAnswer":"54","options":["54","36","48","60"],"hints":["Multiply","Same step","Continue"]}
+              ]
+            }
+          ]
+        }
+      ]
+    },
+	{
+  "chapterId": "lr_ch02",
+  "chapterName": "Analogies",
+  "chapterNumber": 2,
+  "icon": "🔗",
+  "subtitle": "Relationships and comparisons",
+        "colorHex": "0xFF3B82F6",
+      "backgroundColorHex": "0xFFDBEAFE",
+  "levels": [
+    {
+      "level": "BEGINNER",
+      "sets": [
+        {
+          "setNumber": 1,
+          "questions": [
+            {"question":"Cat is to Kitten as Dog is to ?","correctAnswer":"Puppy","options":["Puppy","Cub","Calf","Kid"],"hints":["Think baby animals","Kitten is baby cat","Dog baby name?"]},
+            {"question":"Day is to Night as Hot is to ?","correctAnswer":"Cold","options":["Cold","Warm","Cool","Heat"],"hints":["Opposites","Day vs Night","Hot vs ?"]},
+            {"question":"Cow is to Milk as Hen is to ?","correctAnswer":"Egg","options":["Egg","Milk","Meat","Nest"],"hints":["What hen gives","Think food","Daily use"]},
+            {"question":"Pen is to Write as Knife is to ?","correctAnswer":"Cut","options":["Cut","Draw","Paint","Write"],"hints":["Knife action","Used in kitchen","Think action"]},
+            {"question":"Book is to Read as Song is to ?","correctAnswer":"Sing","options":["Sing","Write","Dance","Draw"],"hints":["What we do with song","Use mouth","Think music"]},
+            {"question":"Bird is to Fly as Fish is to ?","correctAnswer":"Swim","options":["Swim","Run","Jump","Walk"],"hints":["Fish movement","In water","Think action"]},
+            {"question":"Teacher is to School as Doctor is to ?","correctAnswer":"Hospital","options":["Hospital","Office","Home","School"],"hints":["Doctor works where","Think patients","Place"]},
+            {"question":"Sun is to Day as Moon is to ?","correctAnswer":"Night","options":["Night","Sky","Star","Dark"],"hints":["Moon time","Opposite of day","Sky at night"]},
+            {"question":"Finger is to Hand as Toe is to ?","correctAnswer":"Foot","options":["Foot","Hand","Leg","Arm"],"hints":["Body parts","Toe belongs to","Lower body"]},
+            {"question":"Happy is to Sad as Big is to ?","correctAnswer":"Small","options":["Small","Large","Tall","Wide"],"hints":["Opposites","Big vs ?","Size"]}
+          ]
+        },
+
+        {
+          "setNumber": 2,
+          "questions": [
+            {"question":"Lion is to Cub as Dog is to ?","correctAnswer":"Puppy","options":["Puppy","Kitten","Calf","Foal"],"hints":["Baby animal","Dog baby","Common name"]},
+            {"question":"Cold is to Hot as Day is to ?","correctAnswer":"Night","options":["Night","Evening","Morning","Sun"],"hints":["Opposites","Day vs ?","Time"]},
+            {"question":"Cow is to Milk as Bee is to ?","correctAnswer":"Honey","options":["Honey","Milk","Water","Juice"],"hints":["Bee makes","Sweet","Food"]},
+            {"question":"Pen is to Write as Brush is to ?","correctAnswer":"Paint","options":["Paint","Write","Draw","Cut"],"hints":["Brush use","Art","Color"]},
+            {"question":"Bird is to Fly as Horse is to ?","correctAnswer":"Run","options":["Run","Swim","Jump","Fly"],"hints":["Horse action","Land animal","Speed"]},
+            {"question":"Teacher is to Teach as Student is to ?","correctAnswer":"Learn","options":["Learn","Teach","Read","Write"],"hints":["Student does","School","Study"]},
+            {"question":"Knife is to Cut as Scissors is to ?","correctAnswer":"Cut","options":["Cut","Paste","Draw","Hold"],"hints":["Same action","Sharp tool","Use"]},
+            {"question":"Sun is to Day as Stars are to ?","correctAnswer":"Night","options":["Night","Sky","Moon","Dark"],"hints":["Stars seen when","Dark sky","Time"]},
+            {"question":"Finger is to Hand as Eye is to ?","correctAnswer":"Face","options":["Face","Head","Body","Arm"],"hints":["Body part","Eye location","Upper part"]},
+            {"question":"Big is to Small as Tall is to ?","correctAnswer":"Short","options":["Short","Long","Wide","Thin"],"hints":["Opposites","Height","Compare"]}
+          ]
+        }
+      ]
+    },
+
+    {
+      "level": "PRO",
+      "sets": [
+        {
+          "setNumber": 3,
+          "questions": [
+            {"question":"Book is to Read as Food is to ?","correctAnswer":"Eat","options":["Eat","Cook","Drink","Serve"],"hints":["What we do","Food purpose","Daily action"]},
+            {"question":"Shoes are to Feet as Hat is to ?","correctAnswer":"Head","options":["Head","Hand","Leg","Face"],"hints":["Wear item","Body part","Top"]},
+            {"question":"Car is to Road as Train is to ?","correctAnswer":"Track","options":["Track","Road","Rail","Bridge"],"hints":["Train moves","Special path","Not road"]},
+            {"question":"Water is to Drink as Bread is to ?","correctAnswer":"Eat","options":["Eat","Drink","Cook","Cut"],"hints":["Food action","Use mouth","Daily"]},
+            {"question":"Clock is to Time as Scale is to ?","correctAnswer":"Weight","options":["Weight","Height","Size","Length"],"hints":["Measures","Heavy or light","Object"]},
+            {"question":"Fan is to Air as Heater is to ?","correctAnswer":"Heat","options":["Heat","Cold","Air","Wind"],"hints":["Opposite effect","Warm","Machine"]},
+            {"question":"Tree is to Leaves as Flower is to ?","correctAnswer":"Petals","options":["Petals","Leaves","Roots","Stem"],"hints":["Flower parts","Colorful","Top"]},
+            {"question":"Doctor is to Hospital as Teacher is to ?","correctAnswer":"School","options":["School","Office","Home","Room"],"hints":["Workplace","Students","Class"]},
+            {"question":"Eye is to See as Nose is to ?","correctAnswer":"Smell","options":["Smell","Hear","Touch","Taste"],"hints":["Sense","Nose work","Smell"]},
+            {"question":"Pen is to Ink as Pencil is to ?","correctAnswer":"Lead","options":["Lead","Wood","Paper","Color"],"hints":["Inside pencil","Writes","Material"]}
+          ]
+        },
+
+        {
+          "setNumber": 4,
+          "questions": [
+            {"question":"Bird is to Nest as Bee is to ?","correctAnswer":"Hive","options":["Hive","Nest","Tree","Flower"],"hints":["Bee home","Group house","Honey"]},
+            {"question":"Milk is to Cow as Egg is to ?","correctAnswer":"Hen","options":["Hen","Duck","Bird","Cow"],"hints":["Egg source","Farm animal","Common"]},
+            {"question":"Rain is to Wet as Fire is to ?","correctAnswer":"Hot","options":["Hot","Cold","Dry","Wind"],"hints":["Effect","Fire gives","Heat"]},
+            {"question":"Chair is to Sit as Bed is to ?","correctAnswer":"Sleep","options":["Sleep","Sit","Lie","Rest"],"hints":["Bed use","Night","Rest"]},
+            {"question":"Fish is to Water as Bird is to ?","correctAnswer":"Air","options":["Air","Sky","Tree","Cloud"],"hints":["Bird lives","Moves freely","Around us"]},
+            {"question":"Door is to Open as Light is to ?","correctAnswer":"Switch","options":["Switch","Close","Turn","Press"],"hints":["How we use light","Button or switch","Control"]},
+            {"question":"Bag is to Carry as Bottle is to ?","correctAnswer":"Hold","options":["Hold","Drink","Carry","Store"],"hints":["Bottle use","Keeps liquid","Inside"]},
+            {"question":"Sun is to Light as Ice is to ?","correctAnswer":"Cold","options":["Cold","Hot","Water","Freeze"],"hints":["Ice feeling","Temperature","Cool"]},
+            {"question":"Table is to Keep as Chair is to ?","correctAnswer":"Sit","options":["Sit","Keep","Stand","Move"],"hints":["Chair use","Body action","Rest"]},
+            {"question":"School is to Study as Park is to ?","correctAnswer":"Play","options":["Play","Study","Run","Jump"],"hints":["Park activity","Fun place","Kids go there"]}
+          ]
+        }
+      ]
+    }
+  ]
+},
+{
+  "chapterId": "lr_ch03",
+  "chapterName": "Classification",
+  "chapterNumber": 3,
+  "icon": "📊",
+  "subtitle": "Find the odd one out",
+        "colorHex": "0xFF10B981",
+      "backgroundColorHex": "0xFFD1FAE5",
+  "levels": [
+    {
+      "level": "BEGINNER",
+      "sets": [
+        {
+          "setNumber": 1,
+          "questions": [
+            {"question":"Apple, Banana, Mango, Carrot","correctAnswer":"Carrot","options":["Carrot","Apple","Banana","Mango"],"hints":["Look at food types","Three are fruits","One is different"]},
+            {"question":"Dog, Cat, Cow, Table","correctAnswer":"Table","options":["Table","Dog","Cat","Cow"],"hints":["Living vs non-living","Three are animals","One is object"]},
+            {"question":"Red, Blue, Green, Chair","correctAnswer":"Chair","options":["Chair","Red","Blue","Green"],"hints":["Colors vs object","Three are colors","One is not"]},
+            {"question":"Sun, Moon, Star, Car","correctAnswer":"Car","options":["Car","Sun","Moon","Star"],"hints":["Sky objects","Three are in sky","One is not"]},
+            {"question":"Milk, Water, Juice, Bread","correctAnswer":"Bread","options":["Bread","Milk","Water","Juice"],"hints":["Liquids","Three can drink","One is solid"]},
+            {"question":"Pen, Pencil, Eraser, Apple","correctAnswer":"Apple","options":["Apple","Pen","Pencil","Eraser"],"hints":["School items","Three used in study","One is food"]},
+            {"question":"Bus, Car, Train, Tree","correctAnswer":"Tree","options":["Tree","Bus","Car","Train"],"hints":["Vehicles","Three move","One does not"]},
+            {"question":"Triangle, Square, Circle, Book","correctAnswer":"Book","options":["Book","Triangle","Square","Circle"],"hints":["Shapes","Three are shapes","One is object"]},
+            {"question":"1, 3, 5, 8","correctAnswer":"8","options":["8","1","3","5"],"hints":["Odd numbers","Three are odd","One is not"]},
+            {"question":"Sun, Fan, AC, Cooler","correctAnswer":"Sun","options":["Sun","Fan","AC","Cooler"],"hints":["Cooling items","Three give cool air","One is natural heat"]}
+          ]
+        },
+
+        {
+          "setNumber": 2,
+          "questions": [
+            {"question":"Rose, Lily, Lotus, Mango","correctAnswer":"Mango","options":["Mango","Rose","Lily","Lotus"],"hints":["Flowers vs fruit","Three are flowers","One is fruit"]},
+            {"question":"Chair, Table, Bed, Banana","correctAnswer":"Banana","options":["Banana","Chair","Table","Bed"],"hints":["Furniture","Three used at home","One is food"]},
+            {"question":"Dog, Cat, Lion, Tiger","correctAnswer":"Dog","options":["Dog","Cat","Lion","Tiger"],"hints":["Wild vs pet","Three are wild","One is pet"]},
+            {"question":"Pen, Book, Pencil, Tree","correctAnswer":"Tree","options":["Tree","Pen","Book","Pencil"],"hints":["Study items","Three used in school","One grows"]},
+            {"question":"Red, Blue, Yellow, Apple","correctAnswer":"Apple","options":["Apple","Red","Blue","Yellow"],"hints":["Colors","Three are colors","One is fruit"]},
+            {"question":"Bus, Train, Car, Chair","correctAnswer":"Chair","options":["Chair","Bus","Train","Car"],"hints":["Transport","Three move","One does not"]},
+            {"question":"Milk, Juice, Water, Stone","correctAnswer":"Stone","options":["Stone","Milk","Juice","Water"],"hints":["Liquids","Three can flow","One cannot"]},
+            {"question":"Triangle, Square, Circle, Dog","correctAnswer":"Dog","options":["Dog","Triangle","Square","Circle"],"hints":["Shapes","Three are shapes","One is animal"]},
+            {"question":"2, 4, 6, 7","correctAnswer":"7","options":["7","2","4","6"],"hints":["Even numbers","Three are even","One is odd"]},
+            {"question":"Sun, Star, Moon, Book","correctAnswer":"Book","options":["Book","Sun","Star","Moon"],"hints":["Sky objects","Three in sky","One is not"]}
+          ]
+        }
+      ]
+    },
+
+    {
+      "level": "PRO",
+      "sets": [
+        {
+          "setNumber": 3,
+          "questions": [
+            {"question":"Dog, Cat, Goat, Tiger","correctAnswer":"Tiger","options":["Tiger","Dog","Cat","Goat"],"hints":["Domestic animals","Three are pet/farm","One is wild"]},
+            {"question":"Apple, Mango, Banana, Potato","correctAnswer":"Potato","options":["Potato","Apple","Mango","Banana"],"hints":["Fruits","Three are fruits","One is vegetable"]},
+            {"question":"Pen, Pencil, Eraser, Bag","correctAnswer":"Bag","options":["Bag","Pen","Pencil","Eraser"],"hints":["Small items","Three are writing tools","One is storage"]},
+            {"question":"Sun, Moon, Star, Tree","correctAnswer":"Tree","options":["Tree","Sun","Moon","Star"],"hints":["Sky objects","Three are in sky","One is on ground"]},
+            {"question":"Milk, Bread, Juice, Water","correctAnswer":"Bread","options":["Bread","Milk","Juice","Water"],"hints":["Liquids","Three are liquids","One is solid"]},
+            {"question":"Circle, Square, Triangle, Mango","correctAnswer":"Mango","options":["Mango","Circle","Square","Triangle"],"hints":["Shapes","Three are shapes","One is food"]},
+            {"question":"1, 3, 5, 6","correctAnswer":"6","options":["6","1","3","5"],"hints":["Odd numbers","Three are odd","One is even"]},
+            {"question":"Fan, AC, Cooler, Book","correctAnswer":"Book","options":["Book","Fan","AC","Cooler"],"hints":["Cooling items","Three cool air","One does not"]},
+            {"question":"Bus, Car, Bike, Tree","correctAnswer":"Tree","options":["Tree","Bus","Car","Bike"],"hints":["Vehicles","Three move","One is plant"]},
+            {"question":"Pen, Pencil, Chalk, Apple","correctAnswer":"Apple","options":["Apple","Pen","Pencil","Chalk"],"hints":["Writing tools","Three used to write","One is fruit"]}
+          ]
+        },
+
+        {
+          "setNumber": 4,
+          "questions": [
+            {"question":"Air, Water, Fire, Chair","correctAnswer":"Chair","options":["Chair","Air","Water","Fire"],"hints":["Natural elements","Three are nature","One is man-made"]},
+            {"question":"Dog, Cat, Fish, Table","correctAnswer":"Table","options":["Table","Dog","Cat","Fish"],"hints":["Animals","Three are living","One is object"]},
+            {"question":"Blue, Green, Yellow, Apple","correctAnswer":"Apple","options":["Apple","Blue","Green","Yellow"],"hints":["Colors","Three are colors","One is food"]},
+            {"question":"Pen, Pencil, Book, Banana","correctAnswer":"Banana","options":["Banana","Pen","Pencil","Book"],"hints":["Study items","Three used for study","One is fruit"]},
+            {"question":"Bus, Train, Car, Tree","correctAnswer":"Tree","options":["Tree","Bus","Train","Car"],"hints":["Transport","Three move","One grows"]},
+            {"question":"Milk, Juice, Water, Stone","correctAnswer":"Stone","options":["Stone","Milk","Juice","Water"],"hints":["Liquids","Three can drink","One is hard"]},
+            {"question":"Triangle, Circle, Square, Dog","correctAnswer":"Dog","options":["Dog","Triangle","Circle","Square"],"hints":["Shapes","Three shapes","One is animal"]},
+            {"question":"2, 4, 6, 9","correctAnswer":"9","options":["9","2","4","6"],"hints":["Even numbers","Three even","One odd"]},
+            {"question":"Sun, Star, Moon, Car","correctAnswer":"Car","options":["Car","Sun","Star","Moon"],"hints":["Sky objects","Three in sky","One on road"]},
+            {"question":"Chair, Table, Bed, Mango","correctAnswer":"Mango","options":["Mango","Chair","Table","Bed"],"hints":["Furniture","Three used at home","One is fruit"]}
+          ]
+        }
+      ]
+    }
+  ]
+},
+{
+  "chapterId": "lr_ch04",
+  "chapterName": "Coding-Decoding",
+  "chapterNumber": 4,
+  "icon": "🔐",
+  "subtitle": "Secret codes and patterns",
+        "colorHex": "0xFFF59E0B",
+      "backgroundColorHex": "0xFFFEF3C7",
+  "levels": [
+    {
+      "level": "BEGINNER",
+      "sets": [
+        {
+          "setNumber": 1,
+          "questions": [
+            {"question":"A is 1, B is 2, C is 3. What is D?","correctAnswer":"4","options":["4","5","3","6"],"hints":["Think alphabet order","D comes after C","Count position"]},
+            {"question":"1 is A, 2 is B, 3 is C. What is 5?","correctAnswer":"E","options":["E","D","F","G"],"hints":["Match numbers to letters","Count forward","5th letter"]},
+            {"question":"If CAT means 3 1 20, what does BAT mean?","correctAnswer":"2 1 20","options":["2 1 20","3 1 20","2 2 20","1 1 20"],"hints":["Check each letter","B is before C","Keep others same"]},
+            {"question":"If DOG means 4 15 7, what does LOG mean?","correctAnswer":"12 15 7","options":["12 15 7","11 15 7","13 15 7","10 15 7"],"hints":["Replace letters with numbers","Find L position","Keep pattern"]},
+            {"question":"A is Z, B is Y. What is C?","correctAnswer":"X","options":["X","W","V","Y"],"hints":["Reverse alphabet","A pairs with last","Move backward"]},
+            {"question":"PEN means 16 5 14. What does MEN mean?","correctAnswer":"13 5 14","options":["13 5 14","14 5 14","12 5 14","15 5 14"],"hints":["Check first letter","M comes before N","Others same"]},
+            {"question":"RED means 18 5 4. What does BED mean?","correctAnswer":"2 5 4","options":["2 5 4","3 5 4","2 6 4","2 5 5"],"hints":["Replace first letter","B is earlier","Rest same"]},
+            {"question":"1 is ONE, 2 is TWO. What is 3?","correctAnswer":"THREE","options":["THREE","FOUR","FIVE","SIX"],"hints":["Number names","Think counting","3 spelling"]},
+            {"question":"BOY means 2 15 25. What does TOY mean?","correctAnswer":"20 15 25","options":["20 15 25","21 15 25","19 15 25","20 16 25"],"hints":["T position","Check alphabet","Others same"]},
+            {"question":"A is 1. What is Z?","correctAnswer":"26","options":["26","25","24","27"],"hints":["Count alphabet","Z is last","Total letters"]}
+          ]
+        },
+
+        {
+          "setNumber": 2,
+          "questions": [
+            {"question":"B is 2, C is 3. What is E?","correctAnswer":"5","options":["5","4","6","7"],"hints":["Alphabet order","Count forward","Position"]},
+            {"question":"1 is A. What is 4?","correctAnswer":"D","options":["D","E","F","C"],"hints":["Match number","4th letter","Think alphabet"]},
+            {"question":"SUN means 19 21 14. What does FUN mean?","correctAnswer":"6 21 14","options":["6 21 14","5 21 14","7 21 14","6 20 14"],"hints":["Check first letter","F position","Keep rest"]},
+            {"question":"A is Z. What is D?","correctAnswer":"W","options":["W","V","X","U"],"hints":["Reverse pattern","Count backward","D maps"]},
+            {"question":"TEN means 20 5 14. What does PEN mean?","correctAnswer":"16 5 14","options":["16 5 14","15 5 14","17 5 14","14 5 14"],"hints":["P position","Alphabet count","Rest same"]},
+            {"question":"2 is B. What is 6?","correctAnswer":"F","options":["F","E","G","D"],"hints":["Count letters","6th position","Alphabet"]},
+            {"question":"DOG means 4 15 7. What does CAT mean?","correctAnswer":"3 1 20","options":["3 1 20","2 1 20","3 2 20","3 1 21"],"hints":["C is before D","A is first","T is last"]},
+            {"question":"1 is A. What is 26?","correctAnswer":"Z","options":["Z","Y","X","W"],"hints":["Alphabet ends","26 letters","Last letter"]},
+            {"question":"RED means 18 5 4. What does FED mean?","correctAnswer":"6 5 4","options":["6 5 4","7 5 4","5 5 4","6 6 4"],"hints":["F position","Check alphabet","Keep rest"]},
+            {"question":"1 is ONE. What is 4?","correctAnswer":"FOUR","options":["FOUR","FIVE","SIX","THREE"],"hints":["Number name","After 3","Spell it"]}
+          ]
+        }
+      ]
+    },
+
+    {
+      "level": "PRO",
+      "sets": [
+        {
+          "setNumber": 3,
+          "questions": [
+            {"question":"A is 1, B is 2. What is AB?","correctAnswer":"12","options":["12","21","11","22"],"hints":["Join numbers","A then B","Combine"]},
+            {"question":"CAT means 3 1 20. What does RAT mean?","correctAnswer":"18 1 20","options":["18 1 20","17 1 20","19 1 20","18 2 20"],"hints":["R position","Alphabet order","Keep pattern"]},
+            {"question":"DOG means 4 15 7. What does FOG mean?","correctAnswer":"6 15 7","options":["6 15 7","5 15 7","7 15 7","6 14 7"],"hints":["F position","Alphabet","Others same"]},
+            {"question":"A is Z. What is B?","correctAnswer":"Y","options":["Y","X","W","Z"],"hints":["Reverse alphabet","Second letter","Match backward"]},
+            {"question":"PEN means 16 5 14. What does TEN mean?","correctAnswer":"20 5 14","options":["20 5 14","19 5 14","21 5 14","20 6 14"],"hints":["T position","Alphabet","Rest same"]},
+            {"question":"1 is A. What is 5?","correctAnswer":"E","options":["E","F","D","G"],"hints":["5th letter","Alphabet","Count"]},
+            {"question":"BAT means 2 1 20. What does MAT mean?","correctAnswer":"13 1 20","options":["13 1 20","12 1 20","14 1 20","13 2 20"],"hints":["M position","Alphabet","Keep rest"]},
+            {"question":"2 is B. What is 8?","correctAnswer":"H","options":["H","G","I","J"],"hints":["8th letter","Alphabet","Count"]},
+            {"question":"A is Z. What is E?","correctAnswer":"V","options":["V","U","W","X"],"hints":["Reverse mapping","Count back","Position"]},
+            {"question":"SUN means 19 21 14. What does RUN mean?","correctAnswer":"18 21 14","options":["18 21 14","17 21 14","19 21 14","18 20 14"],"hints":["R position","Alphabet","Others same"]}
+          ]
+        },
+
+        {
+          "setNumber": 4,
+          "questions": [
+            {"question":"ABC means 123. What does DEF mean?","correctAnswer":"456","options":["456","345","567","234"],"hints":["Alphabet positions","D follows C","Continue sequence"]},
+            {"question":"DOG means 4157. What does LOG mean?","correctAnswer":"12157","options":["12157","11157","13157","14157"],"hints":["L position","Alphabet","Join numbers"]},
+            {"question":"A is 1. What is AA?","correctAnswer":"11","options":["11","2","22","12"],"hints":["Repeat pattern","Same letter","Combine"]},
+            {"question":"1 is A. What is 7?","correctAnswer":"G","options":["G","F","H","I"],"hints":["7th letter","Alphabet","Count"]},
+            {"question":"CAT means 3120. What does RAT mean?","correctAnswer":"18120","options":["18120","1820","17120","18121"],"hints":["R position","Join numbers","Follow pattern"]},
+            {"question":"A is Z. What is F?","correctAnswer":"U","options":["U","V","T","S"],"hints":["Reverse mapping","Count backward","Position"]},
+            {"question":"B is 2. What is BB?","correctAnswer":"22","options":["22","4","11","33"],"hints":["Repeat letter","Same value","Combine"]},
+            {"question":"PEN means 16514. What does MEN mean?","correctAnswer":"13514","options":["13514","14514","12514","15514"],"hints":["M position","Join values","Keep rest"]},
+            {"question":"1 is A. What is 9?","correctAnswer":"I","options":["I","H","J","K"],"hints":["9th letter","Alphabet","Count"]},
+            {"question":"DOG means 4157. What does DOGDOG mean?","correctAnswer":"41574157","options":["41574157","4157","1574157","441557"],"hints":["Repeat pattern","Same code twice","Join"]}
+          ]
+        }
+      ]
+    }
+  ]
+},
+{
+  "chapterId": "lr_ch05",
+  "chapterName": "Direction Sense",
+  "chapterNumber": 5,
+  "icon": "🧭",
+  "subtitle": "Understanding directions",
+        "colorHex": "0xFFEC4899",
+      "backgroundColorHex": "0xFFFCE7F3",
+  "levels": [
+    {
+      "level": "BEGINNER",
+      "sets": [
+        {
+          "setNumber": 1,
+          "questions": [
+            {"question":"You are facing North. You turn right. Which direction are you facing now?","correctAnswer":"East","options":["East","West","South","North"],"hints":["Face North first","Right side turn","Think clockwise"]},
+            {"question":"You are facing South. You turn left. Which direction now?","correctAnswer":"East","options":["East","West","North","South"],"hints":["Face South","Left turn","Imagine compass"]},
+            {"question":"The sun rises in which direction?","correctAnswer":"East","options":["East","West","North","South"],"hints":["Morning time","Where light starts","Common fact"]},
+            {"question":"The sun sets in which direction?","correctAnswer":"West","options":["West","East","North","South"],"hints":["Evening time","Opposite of sunrise","Daily observation"]},
+            {"question":"What is opposite of North?","correctAnswer":"South","options":["South","East","West","North"],"hints":["Think opposite side","Straight line","North vs ?"]},
+            {"question":"What is opposite of East?","correctAnswer":"West","options":["West","East","North","South"],"hints":["Opposite direction","Left vs right","Think map"]},
+            {"question":"You are facing East. You turn back. Which direction now?","correctAnswer":"West","options":["West","East","North","South"],"hints":["Turn back means reverse","Opposite of East","Simple change"]},
+            {"question":"You are facing West. You turn right. Which direction now?","correctAnswer":"North","options":["North","South","East","West"],"hints":["Face West","Right side","Follow direction order"]},
+            {"question":"You are facing North. You turn left. Which direction now?","correctAnswer":"West","options":["West","East","South","North"],"hints":["Face North","Left turn","Think anti-clockwise"]},
+            {"question":"If you move clockwise from North, what comes next?","correctAnswer":"East","options":["East","West","South","North"],"hints":["Clockwise means right","Follow compass order","Next after North"]}
+          ]
+        },
+
+        {
+          "setNumber": 2,
+          "questions": [
+            {"question":"You are facing South. You turn right. Which direction now?","correctAnswer":"West","options":["West","East","North","South"],"hints":["Face South","Right turn","Check compass"]},
+            {"question":"You are facing East. You turn left. Which direction now?","correctAnswer":"North","options":["North","South","West","East"],"hints":["Face East","Left turn","Think direction"]},
+            {"question":"You are facing West. You turn back. Which direction now?","correctAnswer":"East","options":["East","West","North","South"],"hints":["Turn back","Opposite side","Reverse"]},
+            {"question":"You are facing North. Turn right twice. Where now?","correctAnswer":"South","options":["South","East","West","North"],"hints":["First right","Then right again","Track steps"]},
+            {"question":"You are facing East. Turn left twice. Where now?","correctAnswer":"West","options":["West","East","North","South"],"hints":["Left turn","Repeat again","Follow path"]},
+            {"question":"North → East → South → what comes next?","correctAnswer":"West","options":["West","North","East","South"],"hints":["Clockwise order","Follow sequence","Next direction"]},
+            {"question":"East → South → West → what comes next?","correctAnswer":"North","options":["North","South","East","West"],"hints":["Continue pattern","Think compass","Next in loop"]},
+            {"question":"If you turn 180 degrees from South, where are you?","correctAnswer":"North","options":["North","South","East","West"],"hints":["180 means opposite","Straight reverse","Think direction"]},
+            {"question":"If you turn 180 degrees from East, where are you?","correctAnswer":"West","options":["West","East","North","South"],"hints":["Full turn","Opposite side","Reverse direction"]},
+            {"question":"If you turn clockwise from West, what comes next?","correctAnswer":"North","options":["North","South","East","West"],"hints":["Clockwise","Move right","Next direction"]}
+          ]
+        }
+      ]
+    },
+
+    {
+      "level": "PRO",
+      "sets": [
+        {
+          "setNumber": 3,
+          "questions": [
+            {"question":"You face North, turn right, then right again. Where are you facing?","correctAnswer":"South","options":["South","East","West","North"],"hints":["First turn","Second turn","Track both moves"]},
+            {"question":"You face East, turn left, then left again. Where now?","correctAnswer":"West","options":["West","East","North","South"],"hints":["First left","Second left","Follow turns"]},
+            {"question":"You face South, turn right, then left. Where now?","correctAnswer":"South","options":["South","East","West","North"],"hints":["First turn","Then reverse","Check final"]},
+            {"question":"You face West, turn left, then right. Where now?","correctAnswer":"West","options":["West","East","North","South"],"hints":["Left then right","Cancel moves","Back to start"]},
+            {"question":"You face North, turn right, then left. Where now?","correctAnswer":"North","options":["North","South","East","West"],"hints":["Right then left","Cancel moves","Original direction"]},
+            {"question":"You face South, turn left, then right. Where now?","correctAnswer":"South","options":["South","East","West","North"],"hints":["Left then right","Back to start","Check direction"]},
+            {"question":"You face East, turn back, then right. Where now?","correctAnswer":"North","options":["North","South","East","West"],"hints":["Turn back first","Then right","Follow sequence"]},
+            {"question":"You face West, turn back, then left. Where now?","correctAnswer":"North","options":["North","South","East","West"],"hints":["Reverse first","Then left","Track carefully"]},
+            {"question":"North → East → South → West → what next?","correctAnswer":"North","options":["North","South","East","West"],"hints":["Full circle","Repeat cycle","Start again"]},
+            {"question":"You face North, turn right three times. Where now?","correctAnswer":"West","options":["West","South","East","North"],"hints":["Count turns","Each right moves","Track all steps"]}
+          ]
+        },
+
+        {
+          "setNumber": 4,
+          "questions": [
+            {"question":"You face South, turn left twice. Where now?","correctAnswer":"North","options":["North","South","East","West"],"hints":["Two left turns","Step by step","Track final"]},
+            {"question":"You face East, turn right twice. Where now?","correctAnswer":"West","options":["West","East","North","South"],"hints":["Two right turns","Follow sequence","Opposite direction"]},
+            {"question":"You face West, turn right, then right, then left. Where now?","correctAnswer":"North","options":["North","South","East","West"],"hints":["Track each turn","Step by step","Final position"]},
+            {"question":"You face North, turn left, left, right. Where now?","correctAnswer":"West","options":["West","East","North","South"],"hints":["Follow sequence","Count turns","Final direction"]},
+            {"question":"You face East, turn right, right, left. Where now?","correctAnswer":"South","options":["South","East","North","West"],"hints":["Step tracking","Right turns","Then left"]},
+            {"question":"You face South, turn right, right, left. Where now?","correctAnswer":"West","options":["West","East","North","South"],"hints":["Follow steps","Check carefully","Final direction"]},
+            {"question":"You face West, turn left, left, right. Where now?","correctAnswer":"South","options":["South","North","East","West"],"hints":["Track sequence","Left turns","Then right"]},
+            {"question":"You face North, turn 180°, then right. Where now?","correctAnswer":"West","options":["West","East","North","South"],"hints":["First reverse","Then right","Follow steps"]},
+            {"question":"You face East, turn 180°, then left. Where now?","correctAnswer":"South","options":["South","North","East","West"],"hints":["Reverse first","Then left","Final direction"]},
+            {"question":"You face North, turn right four times. Where now?","correctAnswer":"North","options":["North","South","East","West"],"hints":["Full circle","Each turn 90°","Return to start"]}
+          ]
+        }
+      ]
+    }
+  ]
+},
+ {
+    "chapterId": "lr_ch06",
+    "chapterName": "Series Completion",
+    "chapterNumber": 6,
+    "icon": "🔁",
+    "subtitle": "Find the missing number",
+	"colorHex": "0xFFEF4444",
+    "backgroundColorHex": "0xFFFEE2E2",
+    "levels": [
+      {
+        "level": "BEGINNER",
+        "sets": [
+          {
+            "setNumber": 1,
+            "questions": [
+              {"question":"1, 2, ?, 4","correctAnswer":"3","options":["3","5","2","6"],"hints":["Numbers in order","Between 2 and 4","Fill the gap"]},
+              {"question":"5, ?, 15","correctAnswer":"10","options":["10","12","8","9"],"hints":["Equal jump","Middle number","Between values"]},
+              {"question":"2, 4, ?, 8","correctAnswer":"6","options":["6","5","7","9"],"hints":["Even numbers","+2 pattern","Continue"]},
+              {"question":"10, ?, 30","correctAnswer":"20","options":["20","25","15","18"],"hints":["Equal gap","Middle value","Between numbers"]},
+              {"question":"3, 6, ?, 12","correctAnswer":"9","options":["9","8","10","11"],"hints":["+3 pattern","Add same","Continue"]},
+              {"question":"4, ?, 12","correctAnswer":"8","options":["8","6","10","7"],"hints":["Double pattern","Middle step","Check relation"]},
+              {"question":"7, 8, ?, 10","correctAnswer":"9","options":["9","11","8","7"],"hints":["+1 pattern","Next number","Continue"]},
+              {"question":"15, ?, 25","correctAnswer":"20","options":["20","18","22","19"],"hints":["+5 pattern","Between numbers","Continue"]},
+              {"question":"1, 3, ?, 7","correctAnswer":"5","options":["5","4","6","3"],"hints":["Odd numbers","+2 pattern","Continue"]},
+              {"question":"6, ?, 18","correctAnswer":"12","options":["12","10","14","16"],"hints":["+6 pattern","Middle value","Continue"]}
+            ]
+          },
+
+          {
+            "setNumber": 2,
+            "questions": [
+              {"question":"2, 3, ?, 5","correctAnswer":"4","options":["4","6","3","2"],"hints":["+1 pattern","Between numbers","Continue"]},
+              {"question":"10, 15, ?, 25","correctAnswer":"20","options":["20","18","22","19"],"hints":["+5 pattern","Equal jumps","Next"]},
+              {"question":"4, 8, ?, 16","correctAnswer":"12","options":["12","10","14","18"],"hints":["+4 pattern","Continue","Next"]},
+              {"question":"9, ?, 27","correctAnswer":"18","options":["18","20","15","21"],"hints":["+9 pattern","Middle number","Continue"]},
+              {"question":"1, ?, 3, 4","correctAnswer":"2","options":["2","3","1","5"],"hints":["Counting order","Fill gap","Between"]},
+              {"question":"6, 12, ?, 24","correctAnswer":"18","options":["18","20","16","22"],"hints":["+6 pattern","Continue","Next"]},
+              {"question":"5, ?, 15, 20","correctAnswer":"10","options":["10","12","8","9"],"hints":["+5 pattern","Continue","Fill gap"]},
+              {"question":"3, 6, 9, ?","correctAnswer":"12","options":["12","10","11","13"],"hints":["+3 pattern","Continue","Next"]},
+              {"question":"8, ?, 24","correctAnswer":"16","options":["16","12","20","14"],"hints":["+8 pattern","Middle value","Continue"]},
+              {"question":"11, 13, ?, 17","correctAnswer":"15","options":["15","14","16","18"],"hints":["+2 pattern","Odd sequence","Continue"]}
+            ]
+          }
+        ]
+      },
+
+      {
+        "level": "PRO",
+        "sets": [
+          {
+            "setNumber": 3,
+            "questions": [
+              {"question":"1, 3, 6, ?, 15","correctAnswer":"10","options":["10","9","11","12"],"hints":["Gaps increase","+2,+3,+4","Next +5"]},
+              {"question":"2, 6, ?, 24","correctAnswer":"12","options":["12","10","14","16"],"hints":["Multiply pattern","×3 then ×2","Check middle"]},
+              {"question":"5, 10, 20, ?, 80","correctAnswer":"40","options":["40","30","50","60"],"hints":["Double each time","×2 pattern","Continue"]},
+              {"question":"3, 4, 6, 9, ?","correctAnswer":"13","options":["13","12","14","15"],"hints":["+1,+2,+3","+4 next","Continue"]},
+              {"question":"2, 5, 9, ?, 20","correctAnswer":"14","options":["14","13","15","16"],"hints":["+3,+4","+5 next","Continue"]},
+              {"question":"4, 6, 12, ?, 48","correctAnswer":"24","options":["24","20","30","36"],"hints":["×? pattern","Check steps","Continue"]},
+              {"question":"1, 4, 9, ?, 25","correctAnswer":"16","options":["16","15","18","14"],"hints":["Square numbers","1²,2²,3²","Next"]},
+              {"question":"10, 9, 7, 4, ?","correctAnswer":"0","options":["0","1","2","3"],"hints":["-1,-2,-3","Next -4","Continue"]},
+              {"question":"2, 4, 7, 11, ?","correctAnswer":"16","options":["16","15","17","18"],"hints":["+2,+3,+4","+5 next","Continue"]},
+              {"question":"3, 6, 12, 24, ?","correctAnswer":"48","options":["48","36","60","72"],"hints":["×2 pattern","Double","Continue"]}
+            ]
+          },
+
+          {
+            "setNumber": 4,
+            "questions": [
+              {"question":"1, 2, 4, 7, ?, 16","correctAnswer":"11","options":["11","10","12","13"],"hints":["+1,+2,+3","+4 next","Continue"]},
+              {"question":"2, 3, 6, 18, ?","correctAnswer":"54","options":["54","36","48","60"],"hints":["×1,×2,×3","Next ×3","Continue"]},
+              {"question":"5, 7, 11, 19, ?","correctAnswer":"35","options":["35","33","31","37"],"hints":["+2,+4,+8","+16 next","Continue"]},
+              {"question":"4, 8, 16, 32, ?","correctAnswer":"64","options":["64","48","72","80"],"hints":["×2 pattern","Double","Continue"]},
+              {"question":"3, 5, 9, 17, ?","correctAnswer":"33","options":["33","31","35","29"],"hints":["+2,+4,+8","+16 next","Continue"]},
+              {"question":"1, 1, 2, 3, 5, ?","correctAnswer":"8","options":["8","7","9","10"],"hints":["Add previous numbers","Pattern","Continue"]},
+              {"question":"6, 11, 21, 41, ?","correctAnswer":"81","options":["81","71","91","101"],"hints":["×2 -1 pattern","Check steps","Continue"]},
+              {"question":"2, 3, 5, 9, 17, ?","correctAnswer":"33","options":["33","31","35","37"],"hints":["×2 -1 pattern","Continue","Next"]},
+              {"question":"10, 20, 30, 60, ?","correctAnswer":"90","options":["90","80","100","120"],"hints":["Mix pattern","+10,+10,×2","Continue"]},
+              {"question":"1, 3, 7, 15, ?","correctAnswer":"31","options":["31","29","33","35"],"hints":["×2 +1","Continue","Next"]}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    "chapterId": "lr_ch07",
+    "chapterName": "Simple Reasoning",
+    "chapterNumber": 7,
+    "icon": "🧠",
+    "subtitle": "Everyday thinking",
+    "levels": [
+      {
+        "level": "BEGINNER",
+        "sets": [
+          {
+            "setNumber": 1,
+            "questions": [
+              {"question":"Which is bigger: Elephant or Dog?","correctAnswer":"Elephant","options":["Elephant","Dog","Same","None"],"hints":["Compare size","One is very large","Think animal"]},
+              {"question":"Which is used to write?","correctAnswer":"Pen","options":["Pen","Ball","Car","Chair"],"hints":["School item","Used on paper","Writing tool"]},
+              {"question":"Which is cold?","correctAnswer":"Ice","options":["Ice","Fire","Sun","Steam"],"hints":["Temperature","Very cool","Used in drinks"]},
+              {"question":"Which can fly?","correctAnswer":"Bird","options":["Bird","Dog","Cow","Cat"],"hints":["Has wings","Lives in sky","Think animal"]},
+              {"question":"Which grows?","correctAnswer":"Plant","options":["Plant","Rock","Chair","Table"],"hints":["Living thing","Needs water","Green"]},
+              {"question":"Which gives light?","correctAnswer":"Sun","options":["Sun","Table","Chair","Bag"],"hints":["Natural light","Day time","Bright"]},
+              {"question":"Which is used to eat?","correctAnswer":"Spoon","options":["Spoon","Pen","Ball","Book"],"hints":["Used with food","Kitchen item","Daily use"]},
+              {"question":"Which is used to sit?","correctAnswer":"Chair","options":["Chair","Pen","Car","Apple"],"hints":["Furniture","Sit on it","Home item"]},
+              {"question":"Which is a fruit?","correctAnswer":"Apple","options":["Apple","Car","Chair","Pen"],"hints":["Food","Sweet","Healthy"]},
+              {"question":"Which is used to see?","correctAnswer":"Eyes","options":["Eyes","Hands","Feet","Legs"],"hints":["Body part","Used for vision","Face"]} 
+            ]
+          },
+
+          {
+            "setNumber": 2,
+            "questions": [
+              {"question":"Which is fast?","correctAnswer":"Car","options":["Car","Tree","Chair","Rock"],"hints":["Moves quickly","Transport","Road"]},
+              {"question":"Which is hot?","correctAnswer":"Fire","options":["Fire","Ice","Water","Snow"],"hints":["Gives heat","Burns","Warm"]},
+              {"question":"Which is used to drink?","correctAnswer":"Cup","options":["Cup","Plate","Chair","Book"],"hints":["Holds liquid","Used daily","Kitchen"]},
+              {"question":"Which is animal?","correctAnswer":"Dog","options":["Dog","Table","Chair","Pen"],"hints":["Living","Moves","Breathes"]},
+              {"question":"Which is vegetable?","correctAnswer":"Carrot","options":["Carrot","Apple","Mango","Banana"],"hints":["Grows underground","Healthy","Orange"]},
+              {"question":"Which is used to sleep?","correctAnswer":"Bed","options":["Bed","Chair","Table","Pen"],"hints":["Night use","Rest","Furniture"]},
+              {"question":"Which is liquid?","correctAnswer":"Water","options":["Water","Stone","Chair","Book"],"hints":["Flows","Drink","No shape"]},
+              {"question":"Which is round?","correctAnswer":"Ball","options":["Ball","Book","Pen","Table"],"hints":["Shape","Rolls","Play"]},
+              {"question":"Which is tall?","correctAnswer":"Tree","options":["Tree","Pen","Book","Apple"],"hints":["Grows high","Nature","Big"]},
+              {"question":"Which is soft?","correctAnswer":"Cotton","options":["Cotton","Stone","Iron","Wood"],"hints":["Soft touch","Light","Used in clothes"]}
+            ]
+          }
+        ]
+      },
+
+      {
+        "level": "PRO",
+        "sets": [
+          {
+            "setNumber": 3,
+            "questions": [
+              {"question":"Which is used to cut paper?","correctAnswer":"Scissors","options":["Scissors","Pen","Book","Cup"],"hints":["Sharp tool","Used in school","Cutting"]},
+              {"question":"Which animal gives milk?","correctAnswer":"Cow","options":["Cow","Dog","Cat","Tiger"],"hints":["Farm animal","Gives milk","Common"]},
+              {"question":"Which moves in water?","correctAnswer":"Fish","options":["Fish","Bird","Dog","Cat"],"hints":["Lives in water","Swims","Animal"]},
+              {"question":"Which is used to see in dark?","correctAnswer":"Torch","options":["Torch","Book","Chair","Table"],"hints":["Light tool","Used at night","Bright"]},
+              {"question":"Which is used to write on board?","correctAnswer":"Chalk","options":["Chalk","Pen","Pencil","Brush"],"hints":["School","Blackboard","White stick"]},
+              {"question":"Which is used to open door?","correctAnswer":"Key","options":["Key","Pen","Book","Ball"],"hints":["Lock","Opens door","Metal"]},
+              {"question":"Which animal is largest?","correctAnswer":"Elephant","options":["Elephant","Dog","Cat","Goat"],"hints":["Very big","Heavy","Animal"]},
+              {"question":"Which is used to carry books?","correctAnswer":"Bag","options":["Bag","Chair","Table","Cup"],"hints":["School item","Carries things","Back"]},
+              {"question":"Which gives eggs?","correctAnswer":"Hen","options":["Hen","Cow","Dog","Cat"],"hints":["Farm bird","Eggs","Common"]},
+              {"question":"Which is used to brush teeth?","correctAnswer":"Toothbrush","options":["Toothbrush","Pen","Knife","Spoon"],"hints":["Morning routine","Teeth cleaning","Bathroom"]}
+            ]
+          },
+
+          {
+            "setNumber": 4,
+            "questions": [
+              {"question":"Which is used to cook food?","correctAnswer":"Gas Stove","options":["Gas Stove","Chair","Book","Pen"],"hints":["Kitchen","Cooking","Heat"]},
+              {"question":"Which is used to clean floor?","correctAnswer":"Broom","options":["Broom","Pen","Cup","Book"],"hints":["Cleaning tool","Sweeping","Home"]},
+              {"question":"Which is used to tell time?","correctAnswer":"Clock","options":["Clock","Table","Chair","Bag"],"hints":["Shows time","Wall item","Numbers"]},
+              {"question":"Which is used to play?","correctAnswer":"Ball","options":["Ball","Book","Chair","Pen"],"hints":["Game item","Round","Fun"]},
+              {"question":"Which is used to see far?","correctAnswer":"Binoculars","options":["Binoculars","Book","Chair","Pen"],"hints":["Used for distance","Eyes tool","Zoom"]},
+              {"question":"Which is used to write on paper?","correctAnswer":"Pencil","options":["Pencil","Cup","Chair","Table"],"hints":["School item","Writes","Graphite"]},
+              {"question":"Which is used to wash clothes?","correctAnswer":"Soap","options":["Soap","Stone","Book","Pen"],"hints":["Cleaning","Foam","Water"]},
+              {"question":"Which is used to listen?","correctAnswer":"Ears","options":["Ears","Eyes","Hands","Legs"],"hints":["Body part","Hearing","Sound"]},
+              {"question":"Which is used to eat food?","correctAnswer":"Plate","options":["Plate","Pen","Chair","Book"],"hints":["Food item","Flat","Kitchen"]},
+              {"question":"Which is used to write on computer?","correctAnswer":"Keyboard","options":["Keyboard","Mouse","Screen","Chair"],"hints":["Typing","Buttons","Computer"]}
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+  "chapterId": "lr_ch08",
+  "chapterName": "Blood Relations",
+  "chapterNumber": 8,
+  "icon": "👨‍👩‍👧",
+  "subtitle": "Family relationships",
+  "colorHex": "0xFF06B6D4",
+  "backgroundColorHex": "0xFFCFFAFE",
+  "levels": [
+    {
+      "level": "BEGINNER",
+      "sets": [
+        {
+          "setNumber": 1,
+          "questions": [
+            {"question":"Riya is the daughter of Meena. Who is Meena to Riya?","correctAnswer":"Mother","options":["Mother","Sister","Friend","Aunt"],"hints":["Riya is daughter","Think parent","Female parent"]},
+            {"question":"Aman is the son of Raj. Who is Raj to Aman?","correctAnswer":"Father","options":["Father","Brother","Uncle","Friend"],"hints":["Aman is son","Think parent","Male parent"]},
+            {"question":"Neha and Rahul are children of the same parents. What is Rahul to Neha?","correctAnswer":"Brother","options":["Brother","Father","Uncle","Son"],"hints":["Same parents","Boy child","Sibling"]},
+            {"question":"Priya is the mother of Rohan. Who is Rohan to Priya?","correctAnswer":"Son","options":["Son","Brother","Father","Uncle"],"hints":["Priya is mother","Think child","Boy child"]},
+            {"question":"Amit is the brother of Sita. Who is Sita to Amit?","correctAnswer":"Sister","options":["Sister","Mother","Daughter","Aunt"],"hints":["Amit is brother","Girl sibling","Same parents"]},
+            {"question":"Ravi is the father of Kiran. Who is Kiran to Ravi?","correctAnswer":"Child","options":["Child","Father","Uncle","Friend"],"hints":["Ravi is father","Think relation","Son or daughter"]},
+            {"question":"Meena is the sister of Riya. Who is Riya to Meena?","correctAnswer":"Sister","options":["Sister","Mother","Aunt","Friend"],"hints":["Same parents","Girl sibling","Mutual relation"]},
+            {"question":"Rohit is the son of Suman. Suman is female. Who is Suman?","correctAnswer":"Mother","options":["Mother","Sister","Aunt","Friend"],"hints":["Rohit is son","Female parent","Relation"]},
+            {"question":"Kavya is the daughter of Raj. Who is Raj to Kavya?","correctAnswer":"Father","options":["Father","Uncle","Brother","Friend"],"hints":["Kavya is daughter","Male parent","Relation"]},
+            {"question":"Arjun and Riya share same parents. What is Arjun to Riya?","correctAnswer":"Brother","options":["Brother","Father","Son","Uncle"],"hints":["Same parents","Boy child","Sibling"]}
+          ]
+        },
+
+        {
+          "setNumber": 2,
+          "questions": [
+            {"question":"Riya is the sister of Mohan. Mohan is male. What is Mohan to Riya?","correctAnswer":"Brother","options":["Brother","Father","Son","Uncle"],"hints":["Riya is sister","Mohan is boy","Sibling relation"]},
+            {"question":"Anu is the mother of Ravi. Ravi is male. What is Ravi to Anu?","correctAnswer":"Son","options":["Son","Father","Brother","Uncle"],"hints":["Anu is mother","Ravi is boy","Child"]},
+            {"question":"Raj is the father of Meena. Meena is female. What is Meena to Raj?","correctAnswer":"Daughter","options":["Daughter","Mother","Sister","Aunt"],"hints":["Raj is father","Girl child","Relation"]},
+            {"question":"Sita is the sister of Gita. What is Gita to Sita?","correctAnswer":"Sister","options":["Sister","Mother","Aunt","Friend"],"hints":["Both girls","Same parents","Sibling"]},
+            {"question":"Rohan is the brother of Mohan. What is Mohan to Rohan?","correctAnswer":"Brother","options":["Brother","Father","Uncle","Son"],"hints":["Both boys","Same parents","Sibling"]},
+            {"question":"Neha is the daughter of Kavita. Kavita is female. Who is Kavita?","correctAnswer":"Mother","options":["Mother","Sister","Aunt","Friend"],"hints":["Neha is daughter","Female parent","Relation"]},
+            {"question":"Amit is the son of Sunil. Who is Sunil to Amit?","correctAnswer":"Father","options":["Father","Brother","Uncle","Friend"],"hints":["Amit is son","Male parent","Relation"]},
+            {"question":"Pooja and Riya are sisters. What is Pooja to Riya?","correctAnswer":"Sister","options":["Sister","Mother","Aunt","Friend"],"hints":["Same parents","Girl sibling","Relation"]},
+            {"question":"Kiran is the father of Sita. What is Sita to Kiran?","correctAnswer":"Daughter","options":["Daughter","Mother","Aunt","Sister"],"hints":["Father relation","Girl child","Relation"]},
+            {"question":"Ravi is the brother of Meena. What is Meena to Ravi?","correctAnswer":"Sister","options":["Sister","Mother","Daughter","Aunt"],"hints":["Sibling","Girl","Same parents"]}
+          ]
+        }
+      ]
+    },
+
+    {
+      "level": "PRO",
+      "sets": [
+        {
+          "setNumber": 3,
+          "questions": [
+            {"question":"Riya is the daughter of Meena. Meena is the sister of Sita. What is Sita to Riya?","correctAnswer":"Aunt","options":["Aunt","Mother","Sister","Grandmother"],"hints":["Meena is mother","Sita is her sister","Relation to child"]},
+            {"question":"Aman is the son of Raj. Raj is the brother of Mohan. What is Mohan to Aman?","correctAnswer":"Uncle","options":["Uncle","Father","Brother","Grandfather"],"hints":["Raj is father","Mohan is his brother","Relation to child"]},
+            {"question":"Neha is the daughter of Kavita. Kavita is the mother of Riya. What is Riya to Neha?","correctAnswer":"Sister","options":["Sister","Mother","Aunt","Friend"],"hints":["Same mother","Girls","Sibling"]},
+            {"question":"Ravi is the son of Mohan. Mohan is the father of Kiran. What is Kiran to Ravi?","correctAnswer":"Sibling","options":["Sibling","Father","Uncle","Grandfather"],"hints":["Same father","Children","Relation"]},
+            {"question":"Sita is the mother of Gita. Gita is the sister of Rita. What is Rita to Sita?","correctAnswer":"Daughter","options":["Daughter","Mother","Aunt","Sister"],"hints":["Gita sister","Same parent","Relation"]},
+            {"question":"Raj is the father of Aman. Aman is the brother of Riya. What is Riya to Raj?","correctAnswer":"Daughter","options":["Daughter","Mother","Sister","Aunt"],"hints":["Same parent","Girl child","Relation"]},
+            {"question":"Kiran is the son of Ravi. Ravi is the son of Mohan. What is Mohan to Kiran?","correctAnswer":"Grandfather","options":["Grandfather","Father","Uncle","Brother"],"hints":["Two generations","Father of father","Relation"]},
+            {"question":"Meena is the sister of Ritu. Ritu is the mother of Riya. What is Meena to Riya?","correctAnswer":"Aunt","options":["Aunt","Mother","Sister","Grandmother"],"hints":["Ritu is mother","Meena is her sister","Relation"]},
+            {"question":"Rohan is the son of Sita. Sita is the daughter of Meena. What is Meena to Rohan?","correctAnswer":"Grandmother","options":["Grandmother","Mother","Aunt","Sister"],"hints":["Two generations","Mother of mother","Relation"]},
+            {"question":"Amit is the brother of Ravi. Ravi is the father of Kiran. What is Amit to Kiran?","correctAnswer":"Uncle","options":["Uncle","Father","Brother","Grandfather"],"hints":["Ravi is father","Amit is brother","Relation"]}
+          ]
+        },
+
+        {
+          "setNumber": 4,
+          "questions": [
+            {"question":"Riya is the daughter of Sita. Sita is the sister of Meena. What is Meena to Riya?","correctAnswer":"Aunt","options":["Aunt","Mother","Sister","Grandmother"],"hints":["Sita is mother","Meena is her sister","Relation"]},
+            {"question":"Aman is the son of Mohan. Mohan is the brother of Raj. What is Raj to Aman?","correctAnswer":"Uncle","options":["Uncle","Father","Brother","Grandfather"],"hints":["Mohan is father","Raj is his brother","Relation"]},
+            {"question":"Neha is the daughter of Ritu. Ritu is the sister of Kavita. What is Kavita to Neha?","correctAnswer":"Aunt","options":["Aunt","Mother","Sister","Grandmother"],"hints":["Ritu is mother","Kavita sister","Relation"]},
+            {"question":"Ravi is the son of Mohan. Mohan is the son of Kiran. What is Kiran to Ravi?","correctAnswer":"Grandparent","options":["Grandparent","Parent","Uncle","Sibling"],"hints":["Two generations","Above father","Relation"]},
+            {"question":"Sita is the sister of Gita. Gita is the mother of Riya. What is Sita to Riya?","correctAnswer":"Aunt","options":["Aunt","Mother","Sister","Grandmother"],"hints":["Gita mother","Sita sister","Relation"]},
+            {"question":"Raj is the father of Aman. Aman is the son of Raj. What is Raj to Aman?","correctAnswer":"Father","options":["Father","Brother","Uncle","Grandfather"],"hints":["Direct relation","Parent","Male"]},
+            {"question":"Kiran is the father of Ravi. Ravi is the father of Aman. What is Kiran to Aman?","correctAnswer":"Grandfather","options":["Grandfather","Father","Uncle","Brother"],"hints":["Two generations","Father of father","Relation"]},
+            {"question":"Meena is the mother of Sita. Sita is the sister of Riya. What is Meena to Riya?","correctAnswer":"Mother","options":["Mother","Aunt","Sister","Grandmother"],"hints":["Sita sister","Same parent","Relation"]},
+            {"question":"Rohan is the son of Kavita. Kavita is the daughter of Meena. What is Meena to Rohan?","correctAnswer":"Grandmother","options":["Grandmother","Mother","Aunt","Sister"],"hints":["Two generations","Mother of mother","Relation"]},
+            {"question":"Amit is the brother of Ravi. Ravi is the father of Kiran. What is Amit to Kiran?","correctAnswer":"Uncle","options":["Uncle","Father","Brother","Grandfather"],"hints":["Ravi father","Amit brother","Relation"]}
+          ]
+        }
+      ]
+    }
+  ]
+  },
+  {
+  "chapterId": "lr_ch09",
+  "chapterName": "Puzzles",
+  "chapterNumber": 9,
+  "icon": "🧩",
+  "subtitle": "Fun thinking puzzles",
+  "colorHex": "0xFF8B5CF6",
+  "backgroundColorHex": "0xFFEDE9FE",
+  "levels": [
+    {
+      "level": "BEGINNER",
+      "sets": [
+        {
+          "setNumber": 1,
+          "questions": [
+            {"question":"I have 2 legs in morning, 4 legs in afternoon, and 3 legs at night. What am I?","correctAnswer":"Human","options":["Human","Dog","Bird","Table"],"hints":["Think life stages","Morning = young","Night = old"]},
+            {"question":"What has hands but cannot clap?","correctAnswer":"Clock","options":["Clock","Monkey","Child","Robot"],"hints":["Shows time","Has hands","No sound"]},
+            {"question":"What has a face but no eyes?","correctAnswer":"Clock","options":["Clock","Mask","Ball","Doll"],"hints":["Shows time","Has numbers","Round shape"]},
+            {"question":"What has a tail but no body?","correctAnswer":"Coin","options":["Coin","Dog","Cat","Kite"],"hints":["Used for money","Head and tail","Flat"]},
+            {"question":"What goes up but never comes down?","correctAnswer":"Age","options":["Age","Ball","Bird","Rocket"],"hints":["Life grows","Never decreases","Time"]},
+            {"question":"What has teeth but cannot bite?","correctAnswer":"Comb","options":["Comb","Dog","Tiger","Shark"],"hints":["Used for hair","Has teeth shape","No bite"]},
+            {"question":"What has one eye but cannot see?","correctAnswer":"Needle","options":["Needle","Man","Cat","Camera"],"hints":["Used for sewing","Small hole","Called eye"]},
+            {"question":"What can run but cannot walk?","correctAnswer":"Water","options":["Water","Dog","Child","Car"],"hints":["Flows","Liquid","Moves fast"]},
+            {"question":"What is full of holes but still holds water?","correctAnswer":"Sponge","options":["Sponge","Net","Cloth","Basket"],"hints":["Used in kitchen","Soft","Absorbs water"]},
+            {"question":"What has a neck but no head?","correctAnswer":"Bottle","options":["Bottle","Giraffe","Person","Duck"],"hints":["Used to drink","Long top","No head"]}
+          ]
+        },
+
+        {
+          "setNumber": 2,
+          "questions": [
+            {"question":"What gets wetter as it dries?","correctAnswer":"Towel","options":["Towel","Cloth","Sponge","Rain"],"hints":["Used after bath","Dries things","Absorbs water"]},
+            {"question":"What has keys but can't open locks?","correctAnswer":"Keyboard","options":["Keyboard","Door","Lock","Keychain"],"hints":["Computer item","Typing","Buttons"]},
+            {"question":"What has a ring but no finger?","correctAnswer":"Phone","options":["Phone","Hand","Bell","Clock"],"hints":["Makes sound","Used to call","Rings"]},
+            {"question":"What has legs but cannot walk?","correctAnswer":"Table","options":["Table","Dog","Man","Chair"],"hints":["Furniture","Stands still","Has legs"]},
+            {"question":"What is always in front of you but you can’t see it?","correctAnswer":"Future","options":["Future","Air","Shadow","Light"],"hints":["Time","Not yet","Always ahead"]},
+            {"question":"What has a mouth but cannot eat?","correctAnswer":"River","options":["River","Dog","Man","Fish"],"hints":["Water body","Flows","Mouth is end"]},
+            {"question":"What can fly without wings?","correctAnswer":"Time","options":["Time","Bird","Plane","Kite"],"hints":["Not real object","Moves fast","Cannot stop"]},
+            {"question":"What has a thumb and fingers but is not alive?","correctAnswer":"Glove","options":["Glove","Hand","Robot","Toy"],"hints":["Worn on hand","Clothing","Has shapes"]},
+            {"question":"What goes around the world but stays in one place?","correctAnswer":"Stamp","options":["Stamp","Ball","Earth","Clock"],"hints":["On letters","Travels","Stays fixed"]},
+            {"question":"What has a bed but never sleeps?","correctAnswer":"River","options":["River","Child","Dog","Bed"],"hints":["Water flows","Bed means bottom","Nature"]}
+          ]
+        }
+      ]
+    },
+
+    {
+      "level": "PRO",
+      "sets": [
+        {
+          "setNumber": 3,
+          "questions": [
+            {"question":"If you have 3 apples and take away 2, how many do you have?","correctAnswer":"2","options":["2","1","3","0"],"hints":["You take apples","Count what you hold","Not left behind"]},
+            {"question":"Which is heavier: 1 kg cotton or 1 kg iron?","correctAnswer":"Same","options":["Same","Cotton","Iron","None"],"hints":["Same weight","kg is equal","Think carefully"]},
+            {"question":"How many months have 28 days?","correctAnswer":"12","options":["12","1","6","2"],"hints":["All months","At least 28 days","Think all"]},
+            {"question":"If a rooster lays an egg on roof, where will it fall?","correctAnswer":"Rooster does not lay eggs","options":["Rooster does not lay eggs","Left","Right","Down"],"hints":["Think animal","Who lays eggs","Important detail"]},
+            {"question":"What comes once in a minute, twice in a moment, but never in a thousand years?","correctAnswer":"Letter M","options":["Letter M","Time","Clock","Second"],"hints":["Look at words","Count letters","Focus on spelling"]},
+            {"question":"If you pass the person in 2nd place, what place are you in?","correctAnswer":"2nd","options":["2nd","1st","3rd","4th"],"hints":["You take their place","Swap position","Think ranking"]},
+            {"question":"Which number comes next: 2, 4, 8, 16, ?","correctAnswer":"32","options":["32","24","30","18"],"hints":["Multiply pattern","Same step","Continue"]},
+            {"question":"If you have 5 candies and eat 2, how many left?","correctAnswer":"3","options":["3","2","5","1"],"hints":["Subtract","Remove eaten","Count left"]},
+            {"question":"Which day comes after Friday?","correctAnswer":"Saturday","options":["Saturday","Sunday","Monday","Thursday"],"hints":["Days order","After Friday","Weekend starts"]},
+            {"question":"If you add 0 to any number, what happens?","correctAnswer":"Same number","options":["Same number","Increase","Decrease","Zero"],"hints":["Zero effect","No change","Same value"]}
+          ]
+        },
+
+        {
+          "setNumber": 4,
+          "questions": [
+            {"question":"If you have 10 fingers and lose 2, how many left?","correctAnswer":"8","options":["8","10","6","5"],"hints":["Subtract","10 minus 2","Count remaining"]},
+            {"question":"What comes next: A, B, C, D, ?","correctAnswer":"E","options":["E","F","G","H"],"hints":["Alphabet order","Next letter","Continue"]},
+            {"question":"If 1 cat catches 1 mouse in 1 minute, how long for 5 cats to catch 5 mice?","correctAnswer":"1 minute","options":["1 minute","5 minutes","10 minutes","2 minutes"],"hints":["Each cat works","Same time","Think carefully"]},
+            {"question":"How many sides does a triangle have?","correctAnswer":"3","options":["3","4","5","6"],"hints":["Basic shape","Count sides","Simple"]},
+            {"question":"If you stand facing the sun in morning, which direction are you facing?","correctAnswer":"East","options":["East","West","North","South"],"hints":["Sunrise","Morning","Direction"]},
+            {"question":"What comes after number 9?","correctAnswer":"10","options":["10","11","8","12"],"hints":["Counting","Next number","Continue"]},
+            {"question":"If you double 5, what do you get?","correctAnswer":"10","options":["10","15","5","20"],"hints":["Multiply by 2","Double means twice","Calculate"]},
+            {"question":"What shape has 4 equal sides?","correctAnswer":"Square","options":["Square","Circle","Triangle","Rectangle"],"hints":["All sides same","Basic shape","Think geometry"]},
+            {"question":"If you have 7 days in a week, how many days in 2 weeks?","correctAnswer":"14","options":["14","12","10","16"],"hints":["Multiply","2 weeks","7 each"]},
+            {"question":"What is half of 10?","correctAnswer":"5","options":["5","4","6","3"],"hints":["Divide by 2","Half means equal split","Calculate"]}
+          ]
+        }
+      ]
+    }
+  ]
+  }
+  ]
+}
