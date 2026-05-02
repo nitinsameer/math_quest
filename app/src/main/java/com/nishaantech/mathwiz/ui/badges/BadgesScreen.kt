@@ -33,6 +33,7 @@ import com.nishaantech.mathwiz.data.model.Badge
 import com.nishaantech.mathwiz.data.model.BadgeType
 import com.nishaantech.mathwiz.data.model.Subject
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
+import com.nishaantech.mathwiz.ui.theme.KidsTextStyles
 import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
 import kotlinx.coroutines.delay
@@ -73,17 +74,15 @@ fun BadgesScreen() {
                         Column {
                             Text(
                                 "My Badges",
-                                fontFamily = FredokaOneFontFamily,
-                                fontSize = 32.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = theme.colors.textPrimary
+                                style = KidsTextStyles.screenTitle.copy(
+                                    color = theme.colors.textPrimary,
+                                ),
                             )
                             Text(
                                 "$unlockedCount / $totalCount unlocked",
-                                fontFamily = NunitoFontFamily,
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = theme.colors.accentPrimary
+                                style = KidsTextStyles.bodySecondary.copy(
+                                    color = theme.colors.accentPrimary,
+                                ),
                             )
                         }
                     }
@@ -186,10 +185,9 @@ fun SubjectBadgeSection(
     ) {
         Text(
             title,
-            fontFamily = FredokaOneFontFamily,
-            fontSize = 24.sp,
-            fontWeight = FontWeight.Bold,
-            color = theme.colors.textPrimary,
+            style = KidsTextStyles.sectionTitle.copy(
+                color = theme.colors.textPrimary,
+            ),
             modifier = Modifier.padding(bottom = 4.dp)
         )
         
@@ -325,19 +323,17 @@ fun BadgeCard(
                     // Badge Name
                     Text(
                         badge.name,
-                        fontFamily = FredokaOneFontFamily,
-                        fontSize = 20.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = if (badge.isUnlocked) badge.color else theme.colors.textPrimary
+                        style = KidsTextStyles.buttonPrimary.copy(
+                            color = if (badge.isUnlocked) badge.color else theme.colors.textPrimary,
+                        ),
                     )
                     
                     // Badge Description
                     Text(
                         badge.description,
-                        fontFamily = NunitoFontFamily,
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = theme.colors.textSecond
+                        style = KidsTextStyles.badgeDescription.copy(
+                            color = theme.colors.textSecond,
+                        ),
                     )
                     
                     // Unlock Status
@@ -355,11 +351,10 @@ fun BadgeCard(
                     ) {
                         Text(
                             if (badge.isUnlocked) "✓ UNLOCKED" else "🔓 ${badge.unlockCondition}",
-                            fontFamily = NunitoFontFamily,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = if (badge.isUnlocked) Color(0xFF2E7D32) else Color(0xFFE65100),
-                            textAlign = TextAlign.Start
+                            style = KidsTextStyles.microLabel.copy(
+                                color = if (badge.isUnlocked) Color(0xFF2E7D32) else Color(0xFFE65100),
+                                textAlign = TextAlign.Start,
+                            ),
                         )
                     }
                 }
@@ -488,31 +483,28 @@ fun BadgeDetailPopup(
                     ) {
                         Text(
                             if (badge.isUnlocked) "✓ UNLOCKED" else "🔒 LOCKED",
-                            fontFamily = FredokaOneFontFamily,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White
+                            style = KidsTextStyles.bodySecondary.copy(
+                                color = Color.White,
+                            ),
                         )
                     }
                     
                     // Badge Name
                     Text(
                         badge.name,
-                        fontFamily = FredokaOneFontFamily,
-                        fontSize = 28.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = badge.color,
-                        textAlign = TextAlign.Center
+                        style = KidsTextStyles.screenTitle.copy(
+                            color = badge.color,
+                            textAlign = TextAlign.Center,
+                        ),
                     )
                     
                     // Badge Description
                     Text(
                         badge.description,
-                        fontFamily = NunitoFontFamily,
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.SemiBold,
-                        color = theme.colors.textSecond,
-                        textAlign = TextAlign.Center
+                        style = KidsTextStyles.bodySecondary.copy(
+                            color = theme.colors.textSecond,
+                            textAlign = TextAlign.Center,
+                        ),
                     )
                     
                     // Unlock Condition
@@ -529,17 +521,16 @@ fun BadgeDetailPopup(
                         ) {
                             Text(
                                 if (badge.isUnlocked) "How You Earned It:" else "How to Unlock:",
-                                fontFamily = FredokaOneFontFamily,
-                                fontSize = 14.sp,
-                                color = theme.colors.textSecond
+                                style = KidsTextStyles.caption.copy(
+                                    color = theme.colors.textSecond,
+                                ),
                             )
                             Text(
                                 badge.unlockCondition,
-                                fontFamily = NunitoFontFamily,
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = theme.colors.textPrimary,
-                                textAlign = TextAlign.Center
+                                style = KidsTextStyles.bodyPrimary.copy(
+                                    color = theme.colors.textPrimary,
+                                    textAlign = TextAlign.Center,
+                                ),
                             )
                         }
                     }
@@ -556,10 +547,9 @@ fun BadgeDetailPopup(
                     ) {
                         Text(
                             "Close",
-                            fontFamily = FredokaOneFontFamily,
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White
+                            style = KidsTextStyles.badgeName.copy(
+                                color = Color.White,
+                            ),
                         )
                     }
                 }

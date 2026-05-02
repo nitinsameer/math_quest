@@ -49,19 +49,11 @@ import com.nishaantech.mathwiz.data.model.PlayerState
 import com.nishaantech.mathwiz.ui.LocalPlayerViewModel
 import com.nishaantech.mathwiz.ui.home.HomeViewModel
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
+import com.nishaantech.mathwiz.ui.theme.KidsTextStyles
 import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
-import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
+import com.nishaantech.mathwiz.ui.theme.SemanticColors
+import com.nishaantech.mathwiz.ui.theme.SubjectColors
 import kotlinx.coroutines.delay
-
-// Subject metadata: icon + accent color per subject name
-private val subjectMeta = mapOf(
-    "Mathematics"           to Pair("🔢", Color(0xFF6C35DE)),
-    "English Grammar"       to Pair("📝", Color(0xFF10B981)),
-    "General Knowledge"     to Pair("🌍", Color(0xFF0EA5E9)),
-    "Environmental Studies" to Pair("🌱", Color(0xFF059669)),
-    "Hindi Grammar"         to Pair("🇮🇳", Color(0xFFFF6B35)),
-    "Computer"              to Pair("💻", Color(0xFF8B5CF6)),
-)
 
 @Composable
 fun SubjectScreen(
@@ -81,7 +73,9 @@ fun SubjectScreen(
 
     val decodedSubject = subjectName.replace("|", "/")
     val chapters = viewModel.chapters.filter { it.subject == decodedSubject }
-    val (subjectIcon, accentColor) = subjectMeta[decodedSubject] ?: Pair("📚", theme.colors.accentPrimary)
+    val subjectMeta = SubjectColors.byName[decodedSubject]
+    val subjectIcon = subjectMeta?.icon ?: "📚"
+    val accentColor = subjectMeta?.color ?: theme.colors.accentPrimary
 
     Column(
         modifier = Modifier
@@ -113,10 +107,8 @@ fun SubjectScreen(
                     ) {
                         Text(
                             text = "‹ Back",
-                            style = TextStyle(
-                                fontFamily = NunitoFontFamily,
-                                fontWeight = FontWeight.ExtraBold,
-                                fontSize = 14.sp,
+                            style = KidsTextStyles.caption.copy(
+                                fontWeight = FontWeight.Bold,
                                 color = theme.colors.btnText,
                             ),
                         )
@@ -131,18 +123,13 @@ fun SubjectScreen(
                     Column {
                         Text(
                             text = decodedSubject,
-                            style = TextStyle(
-                                fontFamily = FredokaOneFontFamily,
-                                fontSize = 26.sp,
+                            style = KidsTextStyles.statValue.copy(
                                 color = theme.colors.btnText,
                             ),
                         )
                         Text(
                             text = "${chapters.size} chapters",
-                            style = TextStyle(
-                                fontFamily = NunitoFontFamily,
-                                fontWeight = FontWeight.Bold,
-                                fontSize = 13.sp,
+                            style = KidsTextStyles.microLabel.copy(
                                 color = theme.colors.btnText.copy(alpha = 0.8f),
                             ),
                         )
@@ -213,17 +200,17 @@ private fun AIPracticeCard(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = "AI Practice Mode",
-                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 18.sp, color = theme.colors.btnText),
+                    style = KidsTextStyles.badgeName.copy(color = theme.colors.btnText),
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
                     text = "Unlimited Grade 2 questions • 3 difficulty levels",
-                    style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = theme.colors.btnText.copy(alpha = 0.85f)),
+                    style = KidsTextStyles.microLabel.copy(color = theme.colors.btnText.copy(alpha = 0.85f)),
                 )
             }
             Text(
                 text = "›",
-                style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 26.sp, color = theme.colors.btnText),
+                style = KidsTextStyles.statValue.copy(color = theme.colors.btnText),
             )
         }
     }
@@ -300,9 +287,7 @@ private fun ChapterCard(
                 ) {
                     Text(
                         text = chapter.name,
-                        style = TextStyle(
-                            fontFamily = FredokaOneFontFamily,
-                            fontSize = 16.sp,
+                        style = KidsTextStyles.bodySecondary.copy(
                             color = theme.colors.textPrimary,
                         ),
                     )
@@ -310,12 +295,12 @@ private fun ChapterCard(
                         Box(
                             modifier = Modifier
                                 .clip(RoundedCornerShape(20.dp))
-                                .background(Color(0xFFEF4444).copy(alpha = 0.12f))
+                                .background(SemanticColors.ERROR.copy(alpha = 0.12f))
                                 .padding(horizontal = 6.dp, vertical = 2.dp),
                         ) {
                             Text(
                                 text = "⚠️ ${accuracy}%",
-                                style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 9.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFFEF4444)),
+                                style = KidsTextStyles.microLabel.copy(color = SemanticColors.ERROR),
                             )
                         }
                     }
@@ -323,10 +308,7 @@ private fun ChapterCard(
                 Spacer(Modifier.height(2.dp))
                 Text(
                     text = chapter.subtitle,
-                    style = TextStyle(
-                        fontFamily = NunitoFontFamily,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
+                    style = KidsTextStyles.microLabel.copy(
                         color = theme.colors.textSecond,
                     ),
                 )
@@ -334,7 +316,7 @@ private fun ChapterCard(
                 // Stars
                 Text(
                     text = "★".repeat(setsCompleted) + "☆".repeat((totalSets - setsCompleted).coerceAtLeast(0)),
-                    style = TextStyle(fontSize = 13.sp, letterSpacing = 2.sp, color = Color(0xFFF59E0B)),
+                    style = TextStyle(fontSize = 13.sp, letterSpacing = 2.sp, color = SemanticColors.WARNING),
                 )
                 if (setsCompleted > 0) {
                     Spacer(Modifier.height(6.dp))
@@ -350,7 +332,7 @@ private fun ChapterCard(
                                 .fillMaxWidth(setsCompleted.toFloat() / totalSets)
                                 .height(4.dp)
                                 .clip(RoundedCornerShape(4.dp))
-                                .background(if (isWeak) Color(0xFFEF4444) else theme.colors.accentPrimary),
+                                .background(if (isWeak) SemanticColors.ERROR else theme.colors.accentPrimary),
                         )
                     }
                 }
@@ -359,9 +341,7 @@ private fun ChapterCard(
             // Arrow
             Text(
                 text = "›",
-                style = TextStyle(
-                    fontFamily = FredokaOneFontFamily,
-                    fontSize = 24.sp,
+                style = KidsTextStyles.sectionTitle.copy(
                     color = theme.colors.textSecond,
                 ),
             )

@@ -29,8 +29,11 @@ import com.nishaantech.mathwiz.ui.LocalPlayerViewModel
 import com.nishaantech.mathwiz.ui.PlayerViewModel
 import com.nishaantech.mathwiz.ui.badges.BadgesScreen
 import com.nishaantech.mathwiz.ui.chapterdetail.ChapterDetailScreen
+import com.nishaantech.mathwiz.ui.dailychallenge.DailyChallengeQuizScreen
+import com.nishaantech.mathwiz.ui.dailychallenge.DailyChallengeScreen
 import com.nishaantech.mathwiz.ui.home.HomeScreen
 import com.nishaantech.mathwiz.ui.onboarding.OnboardingScreen
+import com.nishaantech.mathwiz.ui.onboarding.ParentalConsentScreen
 import com.nishaantech.mathwiz.ui.practice.PracticeModeScreen
 import com.nishaantech.mathwiz.ui.profile.ProfileScreen
 import com.nishaantech.mathwiz.ui.progress.ProgressScreen
@@ -54,7 +57,12 @@ fun MathWizNavGraph(
     val currentRoute = currentEntry?.destination?.route
 
     val bottomNavRoutes = remember {
-        setOf(Screen.Home.route, Screen.Progress.route, Screen.Profile.route)
+        setOf(
+            Screen.Home.route,
+            Screen.DailyChallenge.route,
+            Screen.Progress.route,
+            Screen.Profile.route,
+        )
     }
 
     CompositionLocalProvider(LocalPlayerViewModel provides playerViewModel) {
@@ -104,7 +112,22 @@ fun MathWizNavGraph(
             },
         ) {
 
-            // ── Onboarding ────────────────────────────────────────────────────
+            // ── Parental Consent ──────────────────────────────────────────────
+            composable(
+                route           = Screen.ParentalConsent.route,
+                enterTransition = { fadeIn(tween(400)) },
+                exitTransition  = { fadeOut(tween(300)) },
+            ) {
+                ParentalConsentScreen(
+                    onConsentGiven = {
+                        navController.navigate(Screen.Onboarding.route) {
+                            popUpTo(Screen.ParentalConsent.route) { inclusive = true }
+                        }
+                    },
+                )
+            }
+
+            // ── Onboarding (Feature Slides + Name Entry) ─────────────────────
             composable(
                 route          = Screen.Onboarding.route,
                 enterTransition = { fadeIn(tween(400)) },
@@ -132,6 +155,45 @@ fun MathWizNavGraph(
                         navController.navigate(Screen.Subject.createRoute(subjectName))
                     },
                     onBadgesClick = { navController.navigate(Screen.Badges.route) },
+                )
+            }
+
+            // ── Daily Challenge ───────────────────────────────────────────────
+            composable(
+                route            = Screen.DailyChallenge.route,
+                enterTransition  = { fadeIn(tween(220)) },
+                exitTransition   = { fadeOut(tween(150)) },
+                popEnterTransition  = { fadeIn(tween(220)) },
+                popExitTransition   = { fadeOut(tween(150)) },
+            ) {
+                DailyChallengeScreen(
+                    onChallengeStart = { challengeId ->
+                        navController.navigate(
+                            Screen.DailyChallengeQuiz.createRoute(challengeId)
+                        )
+                    },
+                )
+            }
+
+            // ── Daily Challenge Quiz ──────────────────────────────────────────
+            composable(
+                route     = Screen.DailyChallengeQuiz.route,
+                arguments = listOf(
+                    navArgument(Screen.DailyChallengeQuiz.ARG_CHALLENGE_ID) {
+                        type = NavType.StringType
+                    },
+                ),
+                enterTransition  = { slideInVertically(tween(380)) { it / 4 } + fadeIn(tween(380)) },
+                popExitTransition = { slideOutVertically(tween(280)) { it / 4 } + fadeOut(tween(200)) },
+            ) {
+                DailyChallengeQuizScreen(
+                    onFinish = { _, _, _ ->
+                        // Return to Daily Challenge tab, clearing the quiz from back stack
+                        navController.navigate(Screen.DailyChallenge.route) {
+                            popUpTo(Screen.DailyChallengeQuiz.route) { inclusive = true }
+                        }
+                    },
+                    onBack = { navController.popBackStack() },
                 )
             }
 

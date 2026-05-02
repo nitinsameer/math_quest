@@ -167,3 +167,26 @@ object GradientColors {
     val STREAK_GRADIENT_START = Color(0xFFFF6B35)
     val STREAK_GRADIENT_END = Color(0xFFF59E0B)
 }
+
+// SUBJECT COLORS & ICONS
+// Used in HomeScreen, SubjectScreen, PracticeModeScreen
+object SubjectColors {
+    data class SubjectMeta(val icon: String, val color: Color)
+    
+    val MATHEMATICS = SubjectMeta("🔢", Color(0xFF6C35DE))
+    val ENGLISH_GRAMMAR = SubjectMeta("📝", Color(0xFF10B981))
+    val GENERAL_KNOWLEDGE = SubjectMeta("🌍", Color(0xFF0EA5E9))
+    val ENVIRONMENTAL_STUDIES = SubjectMeta("🌱", Color(0xFF059669))
+    val HINDI_GRAMMAR = SubjectMeta("🇮🇳", Color(0xFFFF6B35))
+    val COMPUTER = SubjectMeta("💻", Color(0xFF8B5CF6))
+    
+    // Map for easy lookup by subject name
+    val byName = mapOf(
+        "Mathematics" to MATHEMATICS,
+        "English Grammar" to ENGLISH_GRAMMAR,
+        "General Knowledge" to GENERAL_KNOWLEDGE,
+        "Environmental Studies" to ENVIRONMENTAL_STUDIES,
+        "Hindi Grammar" to HINDI_GRAMMAR,
+        "Computer" to COMPUTER,
+    )
+}

@@ -15,8 +15,8 @@ android {
         applicationId = "com.nishaantech.mathwiz"
         minSdk = 26
         targetSdk = 35
-        versionCode = 4
-        versionName = "1.0.0"
+        versionCode = 6
+        versionName = "1.0.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -33,7 +33,7 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            resValue("string", "app_name", "MathWDebug")
+            resValue("string", "app_name", "BrightMinds")
         }
     }
 

@@ -1,114 +1,212 @@
 package com.nishaantech.mathwiz.ui.theme
 
 // ═══════════════════════════════════════════════════════════════════════════════
-// CENTRALIZED STRING CONSTANTS
+// CENTRALIZED STRING CONSTANTS — single source of truth for all user-facing text
 // ═══════════════════════════════════════════════════════════════════════════════
 
 object AppStrings {
-    // HOME SCREEN
-    const val HOME_WELCOME = "Welcome back, genious!"
-    const val HOME_SCOREBOARD = "My Scoreboard"
-    const val HOME_RESET = "Reset"
-    const val HOME_RESET_CONFIRM = "Reset ALL progress? This cannot be undone."
-    const val HOME_RESET_YES = "Yes, Reset"
-    const val HOME_RESET_CANCEL = "Cancel"
-    const val HOME_RESET_TITLE = "Reset Progress"
-    const val HOME_NEEDS_PRACTICE = "NEEDS PRACTICE"
-    const val HOME_SUBJECTS = "SUBJECTS"
-    const val HOME_MY_BADGES = "My Badges"
-    const val HOME_UNLOCKED = "unlocked"
-    
-    // SCOREBOARD LABELS
-    const val SCOREBOARD_QUESTS_COMPLETED = "Sets"
-    const val SCOREBOARD_BRAIN_WINS = "Wins"
-    const val SCOREBOARD_BRAIN_CHALLENGES = "Total"
-    const val SCOREBOARD_BRAIN_POWER = "Power"
-    
-    // STREAK
-    const val STREAK_DAY = "day streak"
-    const val STREAK_PLAY_TODAY = "Play today to start your streak!"
-    const val STREAK_GREAT_START = "Great start! Come back tomorrow!"
-    const val STREAK_ON_FIRE = "On fire! %d days running!"
-    const val STREAK_AMAZING = "Amazing! %d days in a row! ⭐"
-    const val STREAK_NOT_STARTED = "Not started"
-    const val STREAK_SETS_DONE = "%d / %d sets done  •  %d chapters started"
-    
-    // DAILY CHALLENGE
-    const val DAILY_CHALLENGE = "Daily Challenge"
-    const val DAILY_CHALLENGE_DESC = "Complete today's challenge to earn bonus XP"
+
+    // ── HOME SCREEN ───────────────────────────────────────────────────────────
+    const val HOME_WELCOME_BACK    = "Welcome back, sweetie!"   // greeting subtitle
+    const val HOME_HI_NAME         = "Hi %s! 👋"               // use String.format()
+    const val HOME_SUBJECTS        = "SUBJECTS"
+    const val HOME_NOT_STARTED     = "Not started"
+    const val HOME_PROGRESS_LABEL  = "%d / %d sets done  •  %d chapters started"
+    const val HOME_CHAPTERS_SETS   = "%d chapters  •  %d sets"
+    const val HOME_WEAK_LABEL      = "⚠️ %d weak"              // e.g. "⚠️ 2 weak"
+    const val HOME_SCOREBOARD      = "My Scoreboard"
+    const val HOME_RESET           = "Reset"
+    const val HOME_RESET_TITLE     = "Reset Progress"
+    const val HOME_RESET_CONFIRM   = "Reset ALL progress? This cannot be undone."
+    const val HOME_RESET_YES       = "Yes, Reset"
+    const val HOME_RESET_CANCEL    = "Cancel"
+    const val HOME_NEEDS_PRACTICE  = "NEEDS PRACTICE"
+    const val HOME_MY_BADGES       = "My Badges"
+    const val HOME_UNLOCKED        = "unlocked"
+    // Stat chip labels
+    const val HOME_CHIP_XP         = "%d XP"                   // use String.format()
+    const val HOME_CHIP_LEVEL      = "Lv %d"                   // use String.format()
+    const val HOME_CHIP_BEST       = "%dd best"                 // use String.format()
+
+    // ── SCOREBOARD TILE LABELS ────────────────────────────────────────────────
+    const val SCOREBOARD_SETS_DONE  = "sets done"
+    const val SCOREBOARD_CORRECT    = "correct"
+    const val SCOREBOARD_QUESTIONS  = "questions"
+    const val SCOREBOARD_OVERALL    = "overall %"
+    const val SCOREBOARD_TITLE      = "MY SCOREBOARD"
+
+    // ── STREAK ────────────────────────────────────────────────────────────────
+    const val STREAK_DAY            = "day streak"
+    const val STREAK_PLAY_TODAY     = "Play today to start your streak!"
+    const val STREAK_GREAT_START    = "Great start! Come back tomorrow!"
+    const val STREAK_ON_FIRE        = "On fire! %d days running!"
+    const val STREAK_AMAZING        = "Amazing! %d days in a row! ⭐"
+    const val STREAK_KEEP_GOING     = "%d days in a row! Keep going!"
+    const val STREAK_NOT_STARTED    = "Not started"
+    const val STREAK_SETS_DONE      = "%d / %d sets done  •  %d chapters started"
+
+    // ── DAILY CHALLENGE ───────────────────────────────────────────────────────
+    const val DAILY_CHALLENGE            = "Daily Challenge"
+    const val DAILY_CHALLENGE_TITLE      = "🎯 Daily Challenge"
+    const val DAILY_CHALLENGE_DESC       = "Complete today's challenge to earn bonus XP"
     const val DAILY_CHALLENGE_BEST_STREAK = "Best Streak"
-    
-    // ONBOARDING
-    const val ONBOARDING_BRIGHTMINDS = "BrightMinds"
-    const val ONBOARDING_ONE_LAST_STEP = "One last step!"
-    const val ONBOARDING_WHATS_YOUR_NAME = "What's your name?"
-    const val ONBOARDING_YOUR_NAME_PLACEHOLDER = "Your name..."
-    const val ONBOARDING_CHOOSE_EMOJI = "Choose your profile emoji"
-    const val ONBOARDING_START_LEARNING = "Start Learning! 🚀"
-    const val ONBOARDING_PARENT_GUARDIAN = "Parent / Guardian"
-    const val ONBOARDING_CONSENT_REQUIRED = "Consent Required"
-    const val ONBOARDING_ALLOW_ANALYTICS = "Allow anonymous usage analytics"
-    const val ONBOARDING_ANALYTICS_DESC = "Helps us improve the app. No personal data collected. Optional."
-    const val ONBOARDING_I_AGREE = "I Agree — Continue"
-    const val ONBOARDING_I_AGREE_DESC = "By tapping \"I Agree\" you confirm you are the parent or guardian of the child who will use this app. I have read and agree to the Privacy Policy."
-    
-    // QUIZ
-    const val QUIZ_EXIT = "Exit Quiz?"
-    const val QUIZ_EXIT_CONFIRM = "Exit"
-    const val QUIZ_SET = "Set %d"
-    const val QUIZ_QUESTION = "Question %d of %d"
-    const val QUIZ_TIMES_UP = "Time's up! The answer was: %s"
-    const val QUIZ_HINT = "Hint %d/3"
-    
-    // RESULT SCREEN
-    const val RESULT_OUTSTANDING = "Outstanding!"
-    const val RESULT_GREAT_JOB = "Great job!"
-    const val RESULT_GOOD_EFFORT = "Good effort!"
+    const val DAILY_CHALLENGE_MIXED      = "MIXED SUBJECTS"
+    const val DAILY_CHALLENGE_QUESTIONS  = "Questions"
+    const val DAILY_CHALLENGE_REWARD     = "Reward"
+    const val DAILY_CHALLENGE_STATISTICS = "📊 Statistics"
+    const val DAILY_CHALLENGE_START      = "Start Challenge 🚀"
+    const val DAILY_CHALLENGE_COMPLETED  = "✅ Challenge Completed!"
+    const val DAILY_CHALLENGE_COME_BACK  = "Come back tomorrow for a new challenge! 🌟"
+    const val DAILY_CHALLENGE_LOADING    = "Loading today's challenge..."
+    const val DAILY_CHALLENGE_SCORE      = "Score: %d%%"        // use String.format()
+    const val DAILY_CHALLENGE_CORRECT    = "Correct: %d/%d"     // use String.format()
+    const val DAILY_CHALLENGE_EXIT_TITLE = "Exit Challenge?"
+    const val DAILY_CHALLENGE_EXIT_BODY  = "Your progress will be lost. Are you sure?"
+    const val DAILY_CHALLENGE_LOADING_QUIZ = "Loading challenge..."
+    const val DAILY_CHALLENGE_SCORE_PILL = "⭐ %d/%d"           // use String.format()
+
+    // ── QUIZ ──────────────────────────────────────────────────────────────────
+    const val QUIZ_EXIT              = "Exit Quiz?"
+    const val QUIZ_EXIT_BODY         = "Your progress will be lost."
+    const val QUIZ_EXIT_CONFIRM      = "Exit"
+    const val QUIZ_CONTINUE          = "Continue"
+    const val QUIZ_SET               = "Set %d"                 // use String.format()
+    const val QUIZ_QUESTION          = "Question %d of %d"      // use String.format()
+    const val QUIZ_TIMES_UP          = "Time's up! The answer was: %s"
+    const val QUIZ_HINT              = "Hint %d/3"              // use String.format()
+    const val QUIZ_SEE_RESULTS       = "See Results 🎉"
+    const val QUIZ_NEXT_QUESTION     = "Next Question →"
+    const val QUIZ_SCORE_PILL        = "⭐ %d/%d"               // use String.format()
+    const val QUIZ_QUIT_TITLE        = "Quit Quiz?"
+
+    // ── RESULT SCREEN ─────────────────────────────────────────────────────────
+    const val RESULT_OUTSTANDING     = "Outstanding!"
+    const val RESULT_GREAT_JOB       = "Great job!"
+    const val RESULT_GOOD_EFFORT     = "Good effort!"
     const val RESULT_KEEP_PRACTISING = "Keep practising!"
-    const val RESULT_PLAY_AGAIN = "\uD83D\uDD04  Play Again"
-    const val RESULT_BACK_TO_CHAPTER = "\uD83D\uDCDA  Back to Chapter"
-    const val RESULT_BADGE_UNLOCKED = "BADGE UNLOCKED"
-    const val RESULT_MY_SCOREBOARD = "My scoreboard"
-    
-    // PROFILE
-    const val PROFILE_GRADE_2 = "Grade 2 · Math Wizard 🧙"
+    const val RESULT_PLAY_AGAIN      = "🔄  Play Again"
+    const val RESULT_BACK_TO_CHAPTER = "📚  Back to Chapter"
+    const val RESULT_BADGE_UNLOCKED  = "BADGE UNLOCKED"
+    const val RESULT_MY_SCOREBOARD   = "My scoreboard"
+
+    // ── PROFILE ───────────────────────────────────────────────────────────────
+    const val PROFILE_MY_PROFILE     = "My Profile"
+    const val PROFILE_GRADE_TAGLINE  = "Grade 2 · Bright Minds 🧙"
+    const val PROFILE_GRADE_2        = "Grade 2 · Math Wizard 🧙"  // legacy alias
+    const val PROFILE_SCOREBOARD     = "MY SCOREBOARD"
+    const val PROFILE_MY_BADGES      = "My Badges"
+    const val PROFILE_BADGE_COUNT    = "%d / %d"                // use String.format()
+    const val PROFILE_RESET_ALL      = "Reset All Progress"
+    const val PROFILE_RESET_TITLE    = "Reset Progress?"
+    const val PROFILE_RESET_BODY     = "This will erase all your quiz scores, XP, and badges. This cannot be undone."
+    const val PROFILE_RESET_CONFIRM  = "Reset"
+    const val PROFILE_RESET_CANCEL   = "Cancel"
     const val PROFILE_PRIVACY_POLICY = "Privacy Policy"
-    
-    // SUBJECT SCREEN
-    const val SUBJECT_AI_PRACTICE = "AI Practice Mode"
+    const val PROFILE_CHOOSE_THEME   = "CHOOSE YOUR THEME"
+
+    // ── SUBJECT SCREEN ────────────────────────────────────────────────────────
+    const val SUBJECT_AI_PRACTICE      = "AI Practice Mode"
     const val SUBJECT_AI_PRACTICE_DESC = "Unlimited Grade 2 questions • 3 difficulty levels"
-    
-    // PROGRESS SCREEN
-    const val PROGRESS_TRACK_CHAPTERS = "Track all %d chapters"
-    
-    // PRACTICE MODE
+    const val SUBJECT_CHAPTERS_COUNT   = "%d chapters"          // use String.format()
+
+    // ── PROGRESS SCREEN ───────────────────────────────────────────────────────
+    const val PROGRESS_TITLE           = "📊 My Progress"
+    const val PROGRESS_TRACK_CHAPTERS  = "Track all %d chapters" // use String.format()
+    const val PROGRESS_NOT_STARTED     = "Not started"
+    const val PROGRESS_SETS_AVG        = "%d/4 sets · avg %d%%"  // use String.format()
+
+    // ── PRACTICE MODE ─────────────────────────────────────────────────────────
     const val PRACTICE_AI_PRACTICE = "AI Practice"
-    const val PRACTICE_QUESTION = "Question %d of %d"
-    
-    // CHAPTER DETAIL
+    const val PRACTICE_QUESTION    = "Question %d of %d"        // use String.format()
+
+    // ── CHAPTER DETAIL ────────────────────────────────────────────────────────
     const val CHAPTER_ADAPTIVE_DIFFICULTY = "Adaptive Difficulty"
-    const val CHAPTER_TIMED_MODE = "Timed Mode"
-    const val CHAPTER_SETS = "Sets"
-    const val CHAPTER_YOUR_PERFORMANCE = "Your Performance"
-    
-    // WEAK TOPICS
-    const val WEAK_TOPICS_LESS_THAN_60 = "< 60% accuracy"
-    const val WEAK_TOPICS_MORE = "+%d more weak topics"
-    const val WEAK_TOPICS_PRACTICE_TO_IMPROVE = "Practice these to improve (< 60% accuracy)"
-    const val WEAK_TOPICS_AREAS_DETECTED = "Weak Areas Detected"
-    
-    // BONUS XP
+    const val CHAPTER_TIMED_MODE          = "Timed Mode"
+    const val CHAPTER_SETS                = "Sets"
+    const val CHAPTER_YOUR_PERFORMANCE    = "Your Performance"
+
+    // ── WEAK TOPICS ───────────────────────────────────────────────────────────
+    const val WEAK_TOPICS_LESS_THAN_60      = "< 60% accuracy"
+    const val WEAK_TOPICS_MORE              = "+%d more weak topics"
+    const val WEAK_TOPICS_PRACTICE_IMPROVE  = "Practice these to improve (< 60% accuracy)"
+    const val WEAK_TOPICS_AREAS_DETECTED    = "Weak Areas Detected"
+
+    // ── BONUS XP ──────────────────────────────────────────────────────────────
     const val BONUS_SPEED_BONUS = "Speed Bonus"
+    const val BONUS_XP_FORMAT   = "+%d XP"                      // use String.format()
+
+    // ── ONBOARDING ────────────────────────────────────────────────────────────
+    const val ONBOARDING_BRIGHTMINDS         = "BrightMinds"
+    const val ONBOARDING_ONE_LAST_STEP       = "One last step!"
+    const val ONBOARDING_WHATS_YOUR_NAME     = "What's your name?"
+    const val ONBOARDING_NAME_SUBTITLE       = "Enter your name to start your math adventure!"
+    const val ONBOARDING_YOUR_NAME_PLACEHOLDER = "Your name here..."
+    const val ONBOARDING_CHOOSE_EMOJI        = "Choose your profile emoji"
+    const val ONBOARDING_START_LEARNING      = "Start Learning! 🚀"
+    const val ONBOARDING_SKIP                = "Skip"
+    const val ONBOARDING_NEXT                = "Next →"
+    const val ONBOARDING_LETS_GO             = "Let's go! 🚀"
+    const val ONBOARDING_BACK                = "← Back"
     
-    // ONBOARDING SKIP
-    const val ONBOARDING_SKIP = "Skip"
+    // Feature Slides
+    const val ONBOARDING_SLIDE1_TITLE        = "Smart Quizzes"
+    const val ONBOARDING_SLIDE1_SUBTITLE     = "Learn maths the fun way"
+    const val ONBOARDING_SLIDE1_BULLET1      = "11 chapters covering Grade 2 maths"
+    const val ONBOARDING_SLIDE1_BULLET2      = "10 questions per set, 4 sets per chapter"
+    const val ONBOARDING_SLIDE1_BULLET3      = "Timed mode for bonus XP"
+    const val ONBOARDING_SLIDE1_BULLET4      = "Earn XP and level up as you go"
     
-    // THEME SWITCHER
-    const val THEME_CHOOSE = "Choose your theme"
+    const val ONBOARDING_SLIDE2_TITLE        = "AI-Powered Help"
+    const val ONBOARDING_SLIDE2_SUBTITLE     = "Never get stuck again"
+    const val ONBOARDING_SLIDE2_BULLET1      = "3-level progressive hints per question"
+    const val ONBOARDING_SLIDE2_BULLET2      = "AI generates unlimited practice questions"
+    const val ONBOARDING_SLIDE2_BULLET3      = "Adapts to Easy, Medium and Hard difficulty"
+    const val ONBOARDING_SLIDE2_BULLET4      = "All AI features work offline — no internet needed"
+    
+    const val ONBOARDING_SLIDE3_TITLE        = "Streaks & Badges"
+    const val ONBOARDING_SLIDE3_SUBTITLE     = "Stay motivated every day"
+    const val ONBOARDING_SLIDE3_BULLET1      = "Daily streak keeps you coming back"
+    const val ONBOARDING_SLIDE3_BULLET2      = "21 badges to unlock across all chapters"
+    const val ONBOARDING_SLIDE3_BULLET3      = "Scoreboard tracks your overall progress"
+    const val ONBOARDING_SLIDE3_BULLET4      = "Confetti celebration when you ace a set"
+    
+    const val ONBOARDING_SLIDE4_TITLE        = "5 Themes"
+    const val ONBOARDING_SLIDE4_SUBTITLE     = "Make it yours"
+    const val ONBOARDING_SLIDE4_BULLET1      = "Classic — warm purple, the original look"
+    const val ONBOARDING_SLIDE4_BULLET2      = "Space Galaxy — dark stars and twinkling effects"
+    const val ONBOARDING_SLIDE4_BULLET3      = "Jungle Explorer — dark green with floating leaves"
+    const val ONBOARDING_SLIDE4_BULLET4      = "Candy Shop — soft pink and sweet vibes"
+
+    // ── PARENTAL CONSENT ──────────────────────────────────────────────────────
+    const val CONSENT_PARENT_GUARDIAN        = "Parent / Guardian"
+    const val CONSENT_REQUIRED_TITLE         = "Consent Required"
+    const val CONSENT_I_AGREE                = "I Agree — Continue 🚀"
+    const val CONSENT_AGREE_DISCLAIMER       = "By tapping \"I Agree\" you confirm you are the parent or guardian of the child who will use this app."
+    const val CONSENT_PARENT_CHECK           = "I confirm I am the parent or guardian of the child who will use this app."
+    const val CONSENT_PRIVACY_CHECK          = "I have read and agree to the Privacy Policy and Terms of Use."
+    const val CONSENT_ANALYTICS_CHECK        = "Allow anonymous usage analytics to help improve the app. No personal data collected. (Optional)"
+    const val CONSENT_REQUIRED_NOTE          = "* Required to continue"
+    const val CONSENT_INFO_AGE               = "BrightMinds is designed for children aged 6–10 years."
+    const val CONSENT_INFO_DATA              = "We do not collect personal data. All progress is stored only on this device."
+    const val CONSENT_INFO_ADS               = "No ads, no in-app purchases, no social features."
+    const val CONSENT_INFO_OFFLINE           = "AI hint features work fully offline — no internet required."
+
+    // ── THEME SWITCHER ────────────────────────────────────────────────────────
+    const val THEME_CHOOSE = "CHOOSE YOUR THEME"
+
+    // ── NAVIGATION LABELS ─────────────────────────────────────────────────────
+    const val NAV_HOME      = "HOME"
+    const val NAV_DAILY     = "DAILY"
+    const val NAV_PROGRESS  = "PROGRESS"
+    const val NAV_PROFILE   = "PROFILE"
 }
 
+// ── ERROR MESSAGES ────────────────────────────────────────────────────────────
 object ErrorMessages {
     const val FAILED_TO_COMPLETE_DAILY_CHALLENGE = "Failed to complete daily challenge"
-    const val FAILED_TO_LOAD_CHAPTERS = "Failed to load quiz chapters"
-    const val SOMETHING_WENT_WRONG = "Something went wrong"
+    const val FAILED_TO_LOAD_CHAPTERS            = "Failed to load quiz chapters"
+    const val SOMETHING_WENT_WRONG               = "Something went wrong"
+    const val FAILED_TO_LOAD_CHALLENGE           = "Failed to load daily challenge. Please try again."
+    const val FAILED_TO_SAVE_CHALLENGE           = "Failed to save challenge completion. Please try again."
+    const val RETRY                              = "Try Again"
 }

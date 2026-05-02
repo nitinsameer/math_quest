@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -55,9 +56,18 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nishaantech.mathwiz.MathWizApp
 import com.nishaantech.mathwiz.data.model.Chapter
 import com.nishaantech.mathwiz.data.model.PlayerState
+import com.nishaantech.mathwiz.ui.theme.AppStrings
+import com.nishaantech.mathwiz.ui.theme.BottomNavClearance
+import com.nishaantech.mathwiz.ui.theme.CornerRadius
+import com.nishaantech.mathwiz.ui.theme.FontSizes
+import com.nishaantech.mathwiz.ui.theme.KidsTextStyles
+import com.nishaantech.mathwiz.ui.theme.LetterSpacing
 import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
+import com.nishaantech.mathwiz.ui.theme.ProgressBarHeight
+import com.nishaantech.mathwiz.ui.theme.SemanticColors
+import com.nishaantech.mathwiz.ui.theme.Spacing
 import kotlinx.coroutines.delay
 
 @Composable
@@ -81,7 +91,11 @@ fun ProgressScreen(
     val chapters = viewModel.chapters
     val grouped = chapters.groupBy { it.subject }
 
-    LazyColumn(modifier = Modifier.fillMaxSize()) {
+    LazyColumn(
+        modifier = Modifier
+            .fillMaxSize()
+            .statusBarsPadding(),
+    ) {
         item { ProgressHeader(chapters.size) }
 
         grouped.forEach { (subject, subjectChapters) ->
@@ -89,13 +103,7 @@ fun ProgressScreen(
                 Text(
                     text = subject.uppercase(),
                     modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 6.dp),
-                    style = TextStyle(
-                        fontFamily = NunitoFontFamily,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Black,
-                        color = LocalAppTheme.current.colors.textSecond,
-                        letterSpacing = 1.5.sp,
-                    ),
+                    style = KidsTextStyles.sectionLabel.copy(color = LocalAppTheme.current.colors.textSecond),
                 )
             }
             itemsIndexed(subjectChapters, key = { _, ch -> ch.id }) { index, chapter ->
@@ -110,7 +118,7 @@ fun ProgressScreen(
             }
         }
 
-        item { Spacer(Modifier.height(8.dp)) }
+        item { Spacer(Modifier.height(BottomNavClearance.SAFE.dp)) }
     }
 }
 
@@ -125,22 +133,13 @@ private fun ProgressHeader(chapterCount: Int) {
             .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 12.dp),
     ) {
         Text(
-            text = "\uD83D\uDCCA My Progress",
-            style = TextStyle(
-                fontFamily = FredokaOneFontFamily,
-                fontSize = 26.sp,
-                color = theme.colors.textPrimary,
-            ),
+            text = AppStrings.PROGRESS_TITLE,
+            style = KidsTextStyles.screenTitle.copy(color = theme.colors.textPrimary),
         )
-        Spacer(Modifier.height(2.dp))
+        Spacer(Modifier.height(Spacing.EXTRA_SMALL.dp))
         Text(
-            text = "Track all $chapterCount chapters",
-            style = TextStyle(
-                fontFamily = NunitoFontFamily,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Bold,
-                color = theme.colors.textSecond,
-            ),
+            text = String.format(AppStrings.PROGRESS_TRACK_CHAPTERS, chapterCount),
+            style = KidsTextStyles.cardSubtitle.copy(color = theme.colors.textSecond),
         )
     }
 }
@@ -216,21 +215,22 @@ private fun ProgressRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = chapter.name,
-                style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 14.sp, color = theme.colors.textPrimary),
+                style = KidsTextStyles.cardTitle.copy(color = theme.colors.textPrimary),
             )
             Spacer(Modifier.height(2.dp))
             Text(
-                text = if (setsCompleted == 0) "Not started" else "$setsCompleted/4 sets \u00B7 avg $avgScore%",
-                style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = theme.colors.textSecond),
+                text = if (setsCompleted == 0) AppStrings.PROGRESS_NOT_STARTED
+                       else String.format(AppStrings.PROGRESS_SETS_AVG, setsCompleted, avgScore),
+                style = KidsTextStyles.progressSubtitle.copy(color = theme.colors.textSecond),
             )
             Spacer(Modifier.height(6.dp))
             Box(
-                modifier = Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(5.dp)).background(theme.colors.bgSecondary),
+                modifier = Modifier.fillMaxWidth().height(ProgressBarHeight.THIN.dp).clip(RoundedCornerShape(CornerRadius.SMALL.dp)).background(theme.colors.bgSecondary),
             ) {
                 if (animatedFraction > 0f) {
                     val barBrush = if (pct == 100) {
                         Brush.horizontalGradient(listOf(
-                            Color(0xFFFFD700).copy(alpha = shimmerAlpha),
+                            SemanticColors.ACCENT_GOLD.copy(alpha = shimmerAlpha),
                             chapterColor.copy(alpha = shimmerAlpha),
                         ))
                     } else {
@@ -240,7 +240,7 @@ private fun ProgressRow(
                         modifier = Modifier
                             .fillMaxWidth(animatedFraction)
                             .fillMaxHeight()
-                            .clip(RoundedCornerShape(5.dp))
+                            .clip(RoundedCornerShape(CornerRadius.SMALL.dp))
                             .background(barBrush),
                     )
                 }
@@ -252,10 +252,8 @@ private fun ProgressRow(
         Text(
             text = "$animatedPct%",
             modifier = Modifier.widthIn(min = 42.dp),
-            style = TextStyle(
-                fontFamily = FredokaOneFontFamily,
-                fontSize = 16.sp,
-                color = if (pct == 100) Color(0xFFFFD700) else chapterColor,
+            style = KidsTextStyles.bodySecondary.copy(
+                color = if (pct == 100) SemanticColors.ACCENT_GOLD else chapterColor,
                 textAlign = TextAlign.End,
             ),
         )

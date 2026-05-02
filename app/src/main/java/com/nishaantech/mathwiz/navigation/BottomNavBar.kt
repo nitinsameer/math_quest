@@ -32,9 +32,10 @@ import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
 private data class NavItem(val route: String, val emojiKey: String, val label: String)
 
 private val NAV_ITEMS = listOf(
-    NavItem(Screen.Home.route,     "home",     "HOME"),
-    NavItem(Screen.Progress.route, "progress", "PROGRESS"),
-    NavItem(Screen.Profile.route,  "profile",  "PROFILE"),
+    NavItem(Screen.Home.route,           "home",      "HOME"),
+    NavItem(Screen.DailyChallenge.route, "challenge", "DAILY"),
+    NavItem(Screen.Progress.route,       "progress",  "PROGRESS"),
+    NavItem(Screen.Profile.route,        "profile",   "PROFILE"),
 )
 
 @Composable
@@ -89,10 +90,11 @@ private fun NavBarItem(
     
     // Get emoji from theme's navEmojis
     val emoji = when (item.emojiKey) {
-        "home" -> theme.navEmojis.home
-        "progress" -> theme.navEmojis.progress
-        "profile" -> theme.navEmojis.profile
-        else -> item.emojiKey
+        "home"      -> theme.navEmojis.home
+        "challenge" -> theme.navEmojis.challenge
+        "progress"  -> theme.navEmojis.progress
+        "profile"   -> theme.navEmojis.profile
+        else        -> item.emojiKey
     }
 
     val alpha by animateFloatAsState(

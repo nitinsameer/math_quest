@@ -56,19 +56,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nishaantech.mathwiz.ai.QuestionGenerator
 import com.nishaantech.mathwiz.data.model.QuizQuestion
-import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
+import com.nishaantech.mathwiz.ui.theme.KidsTextStyles
 import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
-import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
+import com.nishaantech.mathwiz.ui.theme.SemanticColors
+import com.nishaantech.mathwiz.ui.theme.SubjectColors
 import kotlinx.coroutines.delay
-
-private val subjectMeta = mapOf(
-    "Mathematics"           to Pair("🔢", Color(0xFF6C35DE)),
-    "English Grammar"       to Pair("📝", Color(0xFF10B981)),
-    "General Knowledge"     to Pair("🌍", Color(0xFF0EA5E9)),
-    "Environmental Studies" to Pair("🌱", Color(0xFF059669)),
-    "Hindi Grammar"         to Pair("🇮🇳", Color(0xFFFF6B35)),
-    "Computer"              to Pair("💻", Color(0xFF8B5CF6)),
-)
 
 @Composable
 fun PracticeModeScreen(
@@ -77,7 +69,8 @@ fun PracticeModeScreen(
 ) {
     val theme = LocalAppTheme.current
     val decoded = subjectName.replace("|", "/")
-    val (subjectIcon, _) = subjectMeta[decoded] ?: Pair("🤖", theme.colors.accentPrimary)
+    val subjectMeta = SubjectColors.byName[decoded]
+    val subjectIcon = subjectMeta?.icon ?: "🤖"
     val accentColor = theme.colors.accentPrimary
 
     var difficulty by remember { mutableStateOf(QuestionGenerator.Difficulty.EASY) }
@@ -135,7 +128,7 @@ fun PracticeModeScreen(
                     ) {
                         Text(
                             "‹ Back",
-                            style = TextStyle(fontFamily = NunitoFontFamily, fontWeight = FontWeight.ExtraBold, fontSize = 14.sp, color = theme.colors.btnText),
+                            style = KidsTextStyles.caption.copy(fontWeight = FontWeight.Bold, color = theme.colors.btnText),
                         )
                     }
                     Spacer(Modifier.weight(1f))
@@ -149,7 +142,7 @@ fun PracticeModeScreen(
                     ) {
                         Text(
                             text = "⭐ $correctCount / ${currentIndex + if (isAnswered) 1 else 0}",
-                            style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 14.sp, color = theme.colors.btnText),
+                            style = KidsTextStyles.caption.copy(color = theme.colors.btnText),
                         )
                     }
                 }
@@ -162,11 +155,11 @@ fun PracticeModeScreen(
                     Column {
                         Text(
                             text = "AI Practice",
-                            style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 22.sp, color = theme.colors.btnText),
+                            style = KidsTextStyles.cardTitle.copy(color = theme.colors.btnText),
                         )
                         Text(
                             text = "$decoded • Grade 2",
-                            style = TextStyle(fontFamily = NunitoFontFamily, fontWeight = FontWeight.Bold, fontSize = 12.sp, color = theme.colors.btnText.copy(alpha = 0.85f)),
+                            style = KidsTextStyles.microLabel.copy(color = theme.colors.btnText.copy(alpha = 0.85f)),
                         )
                     }
                 }
@@ -229,7 +222,7 @@ fun PracticeModeScreen(
 
             Text(
                 text = "Question ${currentIndex + 1} of ${questions.size}",
-                style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 12.sp, fontWeight = FontWeight.Bold, color = theme.colors.textSecond),
+                style = KidsTextStyles.quizSubtitle.copy(color = theme.colors.textSecond),
             )
 
             Spacer(Modifier.height(16.dp))
@@ -258,7 +251,7 @@ fun PracticeModeScreen(
                     ) {
                         Text(
                             text = currentQuestion.question,
-                            style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 20.sp, color = theme.colors.textPrimary, textAlign = TextAlign.Center, lineHeight = 28.sp),
+                            style = KidsTextStyles.optionText.copy(color = theme.colors.textPrimary, textAlign = TextAlign.Center),
                         )
                     }
                 }
@@ -318,7 +311,7 @@ fun PracticeModeScreen(
                     ) {
                         Text(
                             text = if (!isLast) "Next Question →" else "New Set 🤖",
-                            style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 18.sp, color = Color.White),
+                            style = KidsTextStyles.buttonSecondary.copy(color = Color.White),
                         )
                     }
                 }
@@ -337,7 +330,7 @@ fun PracticeModeScreen(
             ) {
                 Text(
                     text = "🤖 AI-Generated • Grade 2 • Unlimited Practice • No Internet Required",
-                    style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 11.sp, fontWeight = FontWeight.Bold, color = theme.colors.accentPrimary, textAlign = TextAlign.Center),
+                    style = KidsTextStyles.microLabel.copy(color = theme.colors.accentPrimary, textAlign = TextAlign.Center),
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -373,7 +366,7 @@ private fun DifficultyChip(
     ) {
         Text(
             text = label,
-            style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 13.sp, fontWeight = FontWeight.Bold,
+            style = KidsTextStyles.microLabel.copy(
                 color = if (isSelected) theme.colors.btnText else theme.colors.textSecond),
         )
     }
@@ -399,13 +392,13 @@ private fun OptionButton(
     }
 
     val bg = when {
-        isCorrect -> Color(0xFF22C55E).copy(alpha = 0.15f)
-        isWrong   -> Color(0xFFEF4444).copy(alpha = 0.15f)
+        isCorrect -> SemanticColors.SUCCESS.copy(alpha = 0.15f)
+        isWrong   -> SemanticColors.ERROR.copy(alpha = 0.15f)
         else      -> theme.colors.bgCard
     }
     val border = when {
-        isCorrect -> Color(0xFF22C55E)
-        isWrong   -> Color(0xFFEF4444)
+        isCorrect -> SemanticColors.SUCCESS
+        isWrong   -> SemanticColors.ERROR
         else      -> theme.colors.bgSecondary
     }
 
@@ -426,12 +419,12 @@ private fun OptionButton(
         ) {
             Text(
                 text = text,
-                style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = theme.colors.textPrimary),
+                style = KidsTextStyles.cardSubtitle.copy(color = theme.colors.textPrimary),
                 modifier = Modifier.weight(1f),
             )
             when {
-                isCorrect -> Text("✓", fontSize = 18.sp, color = Color(0xFF22C55E))
-                isWrong   -> Text("✗", fontSize = 18.sp, color = Color(0xFFEF4444))
+                isCorrect -> Text("✓", fontSize = 18.sp, color = SemanticColors.SUCCESS)
+                isWrong   -> Text("✗", fontSize = 18.sp, color = SemanticColors.ERROR)
             }
         }
     }

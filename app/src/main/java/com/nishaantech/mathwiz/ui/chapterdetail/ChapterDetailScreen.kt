@@ -52,13 +52,15 @@ import com.nishaantech.mathwiz.data.model.Chapter
 import com.nishaantech.mathwiz.data.model.PlayerState
 import androidx.compose.material3.MaterialTheme
 import com.nishaantech.mathwiz.navigation.Screen
-import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
+import com.nishaantech.mathwiz.ui.theme.KidsTextStyles
 import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
 import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
-private val DoneGreen = Color(0xFF22C55E)
-private val DoneGreenBg = Color(0xFFDCFCE7)
+import com.nishaantech.mathwiz.ui.theme.SemanticColors
+
+private val DoneGreen = SemanticColors.SUCCESS
+private val DoneGreenBg = SemanticColors.SUCCESS.copy(alpha = 0.12f)
 private val ProOrange = Color(0xFFFF6B35)
 private val ProOrangeBg = Color(0xFFFFF0EB)
 
@@ -182,18 +184,13 @@ private fun TopBar(chapter: Chapter, onBack: () -> Unit) {
             Spacer(Modifier.height(2.dp))
             Text(
                 text = chapter.name,
-                style = TextStyle(
-                    fontFamily = FredokaOneFontFamily,
-                    fontSize = 22.sp,
+                style = KidsTextStyles.cardTitle.copy(
                     color = theme.colors.textPrimary,
                 ),
             )
             Text(
                 text = "Grade 2 \u00B7 4 Sets \u00B7 ${chapter.subtitle}",
-                style = TextStyle(
-                    fontFamily = NunitoFontFamily,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
+                style = KidsTextStyles.microLabel.copy(
                     color = theme.colors.textSecond,
                 ),
             )
@@ -220,10 +217,8 @@ private fun BackButton(onBack: () -> Unit) {
     ) {
         Text(
             text = "\u2039",
-            style = TextStyle(
-                fontSize = 22.sp,
+            style = KidsTextStyles.cardTitle.copy(
                 color = theme.colors.textPrimary,
-                fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
             ),
         )
@@ -253,9 +248,7 @@ private fun DifficultySection(
         ) {
             Text(
                 text = "$emoji $label",
-                style = TextStyle(
-                    fontFamily = FredokaOneFontFamily,
-                    fontSize = 16.sp,
+                style = KidsTextStyles.bodySecondary.copy(
                     color = theme.colors.textPrimary,
                 ),
             )
@@ -267,10 +260,7 @@ private fun DifficultySection(
             ) {
                 Text(
                     text = chipLabel,
-                    style = TextStyle(
-                        fontFamily = NunitoFontFamily,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                    style = KidsTextStyles.microLabel.copy(
                         color = chipColor,
                     ),
                 )
@@ -281,10 +271,7 @@ private fun DifficultySection(
 
         Text(
             text = subtitle,
-            style = TextStyle(
-                fontFamily = NunitoFontFamily,
-                fontSize = 12.sp,
-                fontWeight = FontWeight.SemiBold,
+            style = KidsTextStyles.microLabel.copy(
                 color = theme.colors.textSecond,
             ),
         )
@@ -366,19 +353,14 @@ private fun SetTileCard(
             Spacer(Modifier.height(8.dp))
             Text(
                 text = "Set $setNumber",
-                style = TextStyle(
-                    fontFamily = FredokaOneFontFamily,
-                    fontSize = 15.sp,
+                style = KidsTextStyles.bodyPrimary.copy(
                     color = theme.colors.textPrimary,
                 ),
             )
             Spacer(Modifier.height(2.dp))
             Text(
                 text = "10 questions",
-                style = TextStyle(
-                    fontFamily = NunitoFontFamily,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.Bold,
+                style = KidsTextStyles.microLabel.copy(
                     color = theme.colors.textSecond,
                 ),
             )
@@ -386,10 +368,7 @@ private fun SetTileCard(
                 Spacer(Modifier.height(6.dp))
                 Text(
                     text = "Best: $bestScore%",
-                    style = TextStyle(
-                        fontFamily = NunitoFontFamily,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.ExtraBold,
+                    style = KidsTextStyles.microLabel.copy(
                         color = DoneGreen,
                     ),
                 )

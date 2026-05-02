@@ -2,11 +2,18 @@ package com.nishaantech.mathwiz.navigation
 
 sealed class Screen(val route: String) {
 
-    object Onboarding : Screen("onboarding")
-    object Home       : Screen("home")
-    object Progress   : Screen("progress")
-    object Profile    : Screen("profile")
-    object Badges     : Screen("badges")
+    object Onboarding      : Screen("onboarding")
+    object ParentalConsent : Screen("parental_consent")
+    object Home            : Screen("home")
+    object DailyChallenge  : Screen("daily_challenge")
+    object Progress        : Screen("progress")
+    object Profile         : Screen("profile")
+    object Badges          : Screen("badges")
+
+    object DailyChallengeQuiz : Screen("daily_challenge_quiz/{challengeId}") {
+        const val ARG_CHALLENGE_ID = "challengeId"
+        fun createRoute(challengeId: String) = "daily_challenge_quiz/$challengeId"
+    }
 
     object ChapterDetail : Screen("chapter/{chapterId}") {
         const val ARG_CHAPTER_ID = "chapterId"

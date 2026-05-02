@@ -3,6 +3,7 @@ package com.nishaantech.mathwiz.ui.home
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateIntAsState
@@ -45,9 +46,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -64,6 +63,7 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
@@ -75,17 +75,28 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nishaantech.mathwiz.MathWizApp
-import com.nishaantech.mathwiz.data.BadgeDefinitions
-import com.nishaantech.mathwiz.data.model.Badge
 import com.nishaantech.mathwiz.data.model.Chapter
 import com.nishaantech.mathwiz.data.model.PlayerState
 import com.nishaantech.mathwiz.data.model.streakDateKey
 import com.nishaantech.mathwiz.ui.LocalPlayerViewModel
 import androidx.compose.material3.MaterialTheme
+import com.nishaantech.mathwiz.ui.theme.AnimationColors
+import com.nishaantech.mathwiz.ui.theme.AppStrings
+import com.nishaantech.mathwiz.ui.theme.BottomNavClearance
+import com.nishaantech.mathwiz.ui.theme.ContentPadding
+import com.nishaantech.mathwiz.ui.theme.CornerRadius
+import com.nishaantech.mathwiz.ui.theme.EmojiSizes
+import com.nishaantech.mathwiz.ui.theme.FontSizes
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
+import com.nishaantech.mathwiz.ui.theme.KidsTextStyles
+import com.nishaantech.mathwiz.ui.theme.LetterSpacing
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
+import com.nishaantech.mathwiz.ui.theme.Opacity
+import com.nishaantech.mathwiz.ui.theme.ProgressBarHeight
+import com.nishaantech.mathwiz.ui.theme.SemanticColors
+import com.nishaantech.mathwiz.ui.theme.Spacing
+import com.nishaantech.mathwiz.ui.theme.SubjectColors
 import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
-import com.nishaantech.mathwiz.data.AdaptiveDifficultyManager
 
 @Composable
 fun HomeScreen(
@@ -108,8 +119,6 @@ fun HomeScreen(
 
     val playerState by viewModel.playerState.collectAsState()
     val chapters = viewModel.chapters
-    var showResetDialog by remember { mutableStateOf(false) }
-
     val playerVm = LocalPlayerViewModel.current
     var toastMessage by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) {
@@ -127,60 +136,12 @@ fun HomeScreen(
         }
     }
 
-    if (showResetDialog) {
-        AlertDialog(
-            onDismissRequest = { showResetDialog = false },
-            title = {
-                Text(
-                    text = "Reset Progress",
-                    fontFamily = FredokaOneFontFamily,
-                    fontSize = 20.sp,
-                    color = theme.colors.textPrimary,
-                )
-            },
-            text = {
-                Text(
-                    text = "Reset ALL progress? This cannot be undone.",
-                    fontFamily = NunitoFontFamily,
-                    fontWeight = FontWeight.SemiBold,
-                    color = theme.colors.textSecond,
-                )
-            },
-            confirmButton = {
-                TextButton(onClick = {
-                    viewModel.resetProgress()
-                    showResetDialog = false
-                }) {
-                    Text(
-                        text = "Yes, Reset",
-                        color = Color(0xFFEF4444),
-                        fontFamily = NunitoFontFamily,
-                        fontWeight = FontWeight.ExtraBold,
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showResetDialog = false }) {
-                    Text(
-                        text = "Cancel",
-                        color = theme.colors.textSecond,
-                        fontFamily = NunitoFontFamily,
-                        fontWeight = FontWeight.Bold,
-                    )
-                }
-            },
-        )
-    }
-
     Box(Modifier.fillMaxSize()) {
         LazyColumn(modifier = Modifier.fillMaxSize()) {
             item { HomeHeader(playerState) }
             item { StreakCard(playerState) }
-            item { ScoreboardCard(playerState, onResetClick = { showResetDialog = true }) }
-            item { BadgePreviewStrip(playerState, onBadgesClick) }
-            item { WeakTopicsSection(chapters, playerState, onChapterClick) }
             item { ChapterShelf(chapters, playerState, onChapterClick) }
-            item { Spacer(Modifier.height(100.dp)) }
+            item { Spacer(Modifier.height(BottomNavClearance.SAFE.dp)) }
         }
 
         AnimatedVisibility(
@@ -191,18 +152,14 @@ fun HomeScreen(
         ) {
             Box(
                 modifier = Modifier
-                    .shadow(8.dp, RoundedCornerShape(24.dp), spotColor = Color(0xFFFF6B35).copy(alpha = 0.4f))
+                    .shadow(8.dp, RoundedCornerShape(24.dp), spotColor = AnimationColors.STREAK_ORANGE.copy(alpha = 0.4f))
                     .clip(RoundedCornerShape(24.dp))
-                    .background(Brush.horizontalGradient(listOf(Color(0xFFFF6B35), Color(0xFFF59E0B))))
+                    .background(Brush.horizontalGradient(listOf(AnimationColors.STREAK_ORANGE, AnimationColors.STREAK_AMBER)))
                     .padding(horizontal = 22.dp, vertical = 14.dp),
             ) {
                 Text(
                     text = toastMessage ?: "",
-                    style = TextStyle(
-                        fontFamily = FredokaOneFontFamily,
-                        fontSize = 18.sp,
-                        color = Color.White,
-                    ),
+                    style = KidsTextStyles.buttonSecondary.copy(color = Color.White),
                 )
             }
         }
@@ -215,88 +172,98 @@ fun HomeScreen(
 private fun HomeHeader(playerState: PlayerState) {
     val theme = LocalAppTheme.current
 
-    // Entrance: slide down + fade in
-    val headerAlpha = remember { Animatable(0f) }
+    // ── Entrance animation ────────────────────────────────────────────────────
+    val headerAlpha  = remember { Animatable(0f) }
     val headerOffset = remember { Animatable(-24f) }
     LaunchedEffect(Unit) {
         headerAlpha.animateTo(1f, tween(400, easing = FastOutSlowInEasing))
-    }
-    LaunchedEffect(Unit) {
         headerOffset.animateTo(0f, tween(400, easing = FastOutSlowInEasing))
     }
+
+    // ── Animated gradient shift ───────────────────────────────────────────────
+    val gradientTransition = rememberInfiniteTransition(label = "homeGradient")
+    val gradientOffset by gradientTransition.animateFloat(
+        initialValue  = 0f,
+        targetValue   = 1f,
+        animationSpec = infiniteRepeatable(tween(4000, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label         = "homeGradientShift",
+    )
+
+    // ── Sparkles ──────────────────────────────────────────────────────────────
+    val sparkleData = remember {
+        List(10) { i ->
+            Triple(
+                (i * 0.1f + 0.05f) % 1f,
+                (i * 0.19f + 0.05f) % 0.9f,
+                i * 0.31f,
+            )
+        }
+    }
+    val sparkleTime by gradientTransition.animateFloat(
+        initialValue  = 0f,
+        targetValue   = (2 * Math.PI).toFloat(),
+        animationSpec = infiniteRepeatable(tween(2800, easing = androidx.compose.animation.core.LinearEasing)),
+        label         = "homeSparkleTime",
+    )
+
+    val accent1  = theme.colors.accentPrimary
+    val accent2  = theme.colors.accentSecond
+    val heroBase = theme.colors.bgHero
 
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .background(theme.colors.bgHero)
+            .background(
+                Brush.linearGradient(
+                    colors = listOf(
+                        lerp(accent1, heroBase, gradientOffset * 0.35f),
+                        lerp(accent2, accent1, 0.3f + gradientOffset * 0.4f),
+                        lerp(heroBase, accent2, gradientOffset * 0.5f),
+                    ),
+                    start = androidx.compose.ui.geometry.Offset(0f, 0f),
+                    end   = androidx.compose.ui.geometry.Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY),
+                )
+            )
             .graphicsLayer { alpha = headerAlpha.value; translationY = headerOffset.value }
             .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 20.dp),
     ) {
+        // Sparkle canvas
+        androidx.compose.foundation.Canvas(
+            modifier = Modifier
+                .matchParentSize()
+                .graphicsLayer { alpha = 0.45f },
+        ) {
+            sparkleData.forEach { (rx, ry, phase) ->
+                val a = ((kotlin.math.sin((sparkleTime + phase).toDouble()) * 0.5 + 0.5)).toFloat()
+                val s = 0.5f + a * 0.5f
+                val cx = rx * size.width
+                val cy = ry * size.height
+                drawCircle(color = Color.White.copy(alpha = a * 0.65f), radius = 2.2f * s, center = androidx.compose.ui.geometry.Offset(cx, cy))
+                drawLine(color = Color.White.copy(alpha = a * 0.4f), start = androidx.compose.ui.geometry.Offset(cx - 5f * s, cy), end = androidx.compose.ui.geometry.Offset(cx + 5f * s, cy), strokeWidth = 1f)
+                drawLine(color = Color.White.copy(alpha = a * 0.4f), start = androidx.compose.ui.geometry.Offset(cx, cy - 5f * s), end = androidx.compose.ui.geometry.Offset(cx, cy + 5f * s), strokeWidth = 1f)
+            }
+        }
+
         Column {
             // Welcome text
             Text(
-                text = "Welcome back, sweetie!",
-                style = TextStyle(
-                    fontFamily = NunitoFontFamily,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color.White.copy(alpha = 0.85f),
+                text = AppStrings.HOME_WELCOME_BACK,
+                style = KidsTextStyles.greeting.copy(
+                    color = Color.White.copy(alpha = Opacity.TEXT_ON_HERO),
                 ),
             )
             Spacer(Modifier.height(2.dp))
-            // Name + wave emoji
+            // Name
             Text(
-                text = "Hi ${playerState.playerName}! \uD83D\uDC4B",
-                style = TextStyle(
-                    fontFamily = FredokaOneFontFamily,
-                    fontSize = 34.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = Color.White,
-                ),
+                text = String.format(AppStrings.HOME_HI_NAME, playerState.playerName),
+                style = KidsTextStyles.heroName.copy(color = Color.White),
             )
-            Spacer(Modifier.height(14.dp))
-            // XP + Level pills in a row
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                // XP pill
-                Row(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(30.dp))
-                        .background(Color.White.copy(alpha = 0.22f))
-                        .padding(horizontal = 14.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Text(text = "\u2B50", fontSize = 18.sp)
-                    Text(
-                        text = "${playerState.totalXp} XP",
-                        style = TextStyle(
-                            fontFamily = NunitoFontFamily,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Black,
-                            color = Color.White,
-                        ),
-                    )
-                }
-                // Level pill
-                Row(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(30.dp))
-                        .background(Color.White.copy(alpha = 0.22f))
-                        .padding(horizontal = 14.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Text(text = "\uD83D\uDE80", fontSize = 18.sp)
-                    Text(
-                        text = "Level ${playerState.level}",
-                        style = TextStyle(
-                            fontFamily = NunitoFontFamily,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Black,
-                            color = Color.White,
-                        ),
-                    )
-                }
+            Spacer(Modifier.height(10.dp))
+            // XP · Level · Best streak — compact single row
+            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.LARGE.dp)) {
+                StatChip(icon = "⭐", label = String.format(AppStrings.HOME_CHIP_XP, playerState.totalXp))
+                StatChip(icon = "🚀", label = String.format(AppStrings.HOME_CHIP_LEVEL, playerState.level))
+                StatChip(icon = "🔥", label = String.format(AppStrings.HOME_CHIP_BEST, playerState.longestStreak))
             }
         }
     }
@@ -304,313 +271,27 @@ private fun HomeHeader(playerState: PlayerState) {
 
 // ── Scoreboard Card ───────────────────────────────────────────────────────────
 
-@Composable
-private fun ScoreboardCard(playerState: PlayerState, onResetClick: () -> Unit) {
-    val theme = LocalAppTheme.current
+// ── Stat chip — shared by HomeHeader ─────────────────────────────────────────
 
-    Box(
+@Composable
+private fun StatChip(icon: String, label: String) {
+    Row(
         modifier = Modifier
-            .padding(horizontal = 16.dp)
-            .padding(bottom = 16.dp)
-            .fillMaxWidth()
-            .shadow(4.dp, RoundedCornerShape(22.dp), spotColor = theme.colors.accentPrimary.copy(alpha = 0.08f))
-            .clip(RoundedCornerShape(22.dp))
-            .background(theme.colors.bgCard)
-            .border(2.dp, theme.colors.border, RoundedCornerShape(22.dp))
-            .padding(16.dp),
+            .clip(RoundedCornerShape(CornerRadius.CIRCLE.dp))
+            .background(Color.White.copy(alpha = 0.20f))
+            .padding(horizontal = ContentPadding.CHIP_HORIZONTAL.dp, vertical = ContentPadding.CHIP_VERTICAL.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(Spacing.SMALL.dp),
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            // Header row
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(text = "\uD83C\uDFC6", fontSize = 20.sp)
-                Spacer(Modifier.size(8.dp))
-                Text(
-                    text = "My Scoreboard",
-                    modifier = Modifier.weight(1f),
-                    style = TextStyle(
-                        fontFamily = FredokaOneFontFamily,
-                        fontSize = 18.sp,
-                        color = theme.colors.textPrimary,
-                    ),
-                )
-                Box(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(30.dp))
-                        .border(1.5.dp, theme.colors.border, RoundedCornerShape(30.dp))
-                        .clickable(
-                            interactionSource = remember { MutableInteractionSource() },
-                            indication = null,
-                            onClick = onResetClick,
-                        )
-                        .padding(horizontal = 14.dp, vertical = 6.dp),
-                ) {
-                    Text(
-                        text = "Reset",
-                        style = TextStyle(
-                            fontFamily = NunitoFontFamily,
-                            fontSize = 12.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = theme.colors.textSecond,
-                        ),
-                    )
-                }
-            }
-
-            // Row 1
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                ScoreTile(
-                    label = "sets done",
-                    value = "${playerState.totalSets}",
-                    valueColor = theme.statTileColors?.setsDone ?: theme.colors.streakActive,
-                    bgColor = theme.statTileColors?.setsDoneBg ?: theme.colors.bgSecondary,
-                    modifier = Modifier.weight(1f),
-                    animDelay = 0,
-                )
-                ScoreTile(
-                    label = "correct",
-                    value = "${playerState.totalCorrect}",
-                    valueColor = theme.statTileColors?.correct ?: Color(0xFF22C55E),
-                    bgColor = theme.statTileColors?.correctBg ?: theme.colors.bgSecondary,
-                    modifier = Modifier.weight(1f),
-                    animDelay = 80,
-                )
-            }
-
-            // Row 2
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                ScoreTile(
-                    label = "questions",
-                    value = "${playerState.totalQuestions}",
-                    valueColor = theme.statTileColors?.questions ?: theme.colors.accentPrimary,
-                    bgColor = theme.statTileColors?.questionsBg ?: theme.colors.bgSecondary,
-                    modifier = Modifier.weight(1f),
-                    animDelay = 160,
-                )
-                ScoreTile(
-                    label = "overall",
-                    value = "${playerState.overallPct}%",
-                    valueColor = theme.statTileColors?.overall ?: theme.colors.accentPrimary,
-                    bgColor = theme.statTileColors?.overallBg ?: theme.colors.bgSecondary,
-                    modifier = Modifier.weight(1f),
-                    animDelay = 240,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ScoreTile(
-    label: String,
-    value: String,
-    valueColor: Color,
-    bgColor: Color,
-    modifier: Modifier = Modifier,
-    animDelay: Int = 0,
-) {
-    val theme = LocalAppTheme.current
-
-    // Staggered slide-up entrance
-    val tileAlpha = remember { Animatable(0f) }
-    val tileOffset = remember { Animatable(30f) }
-    LaunchedEffect(Unit) {
-        delay(animDelay.toLong())
-        tileAlpha.animateTo(1f, tween(320))
-        tileOffset.animateTo(0f, tween(320, easing = FastOutSlowInEasing))
-    }
-    LaunchedEffect(Unit) {
-        delay(animDelay.toLong())
-        tileOffset.animateTo(0f, tween(320, easing = FastOutSlowInEasing))
-    }
-
-    // Number count-up: parse int from value string (strip %)
-    val rawInt = value.trimEnd('%').toIntOrNull() ?: 0
-    val animatedInt by animateIntAsState(
-        targetValue = rawInt,
-        animationSpec = tween(700, delayMillis = animDelay, easing = FastOutSlowInEasing),
-        label = "countUp_$label",
-    )
-    val displayValue = if (value.endsWith('%')) "$animatedInt%" else "$animatedInt"
-
-    Box(
-        modifier = modifier
-            .graphicsLayer { alpha = tileAlpha.value; translationY = tileOffset.value }
-            .clip(RoundedCornerShape(14.dp))
-            .background(bgColor)
-            .border(1.5.dp, theme.colors.border, RoundedCornerShape(14.dp))
-            .padding(vertical = 18.dp, horizontal = 12.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Text(
-                text = displayValue,
-                style = TextStyle(
-                    fontFamily = FredokaOneFontFamily,
-                    fontSize = 36.sp,
-                    color = valueColor,
-                ),
-            )
-            Text(
-                text = label,
-                style = TextStyle(
-                    fontFamily = NunitoFontFamily,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = theme.colors.textSecond,
-                    textAlign = TextAlign.Center,
-                ),
-            )
-        }
-    }
-}
-
-// ── Weak Topics Section ───────────────────────────────────────────────────────
-
-@Composable
-private fun WeakTopicsSection(
-    chapters: List<Chapter>,
-    playerState: PlayerState,
-    onChapterClick: (String) -> Unit,
-) {
-    val theme = LocalAppTheme.current
-    val weakTopics = AdaptiveDifficultyManager.getWeakTopics(playerState)
-    if (weakTopics.isEmpty()) return
-
-    val cardAlpha = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { cardAlpha.animateTo(1f, tween(350)) }
-
-    Column(
-        modifier = Modifier
-            .padding(horizontal = 16.dp)
-            .padding(bottom = 16.dp)
-            .graphicsLayer { alpha = cardAlpha.value },
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.padding(bottom = 10.dp),
-        ) {
-            Text("⚠️", fontSize = 16.sp)
-            Spacer(Modifier.size(6.dp))
-            Text(
-                text = "NEEDS PRACTICE",
-                style = TextStyle(
-                    fontFamily = NunitoFontFamily,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Black,
-                    color = Color(0xFFEF4444),
-                    letterSpacing = 1.5.sp,
-                ),
-            )
-            Spacer(Modifier.weight(1f))
-            Text(
-                text = "< 60% accuracy",
-                style = TextStyle(
-                    fontFamily = NunitoFontFamily,
-                    fontSize = 10.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = theme.colors.textSecond,
-                ),
-            )
-        }
-
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            weakTopics.take(3).forEach { (chapterId, accuracy) ->
-                val chapter = chapters.find { it.id == chapterId } ?: return@forEach
-                WeakChapterRow(
-                    chapter = chapter,
-                    accuracy = accuracy,
-                    onClick = { onChapterClick(chapter.subject) },
-                )
-            }
-            if (weakTopics.size > 3) {
-                Text(
-                    text = "+${weakTopics.size - 3} more weak topics",
-                    style = TextStyle(
-                        fontFamily = NunitoFontFamily,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = theme.colors.textSecond,
-                    ),
-                    modifier = Modifier.padding(start = 4.dp, top = 2.dp),
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun WeakChapterRow(
-    chapter: Chapter,
-    accuracy: Int,
-    onClick: () -> Unit,
-) {
-    val theme = LocalAppTheme.current
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(Color(0xFFEF4444).copy(alpha = 0.07f))
-            .border(1.5.dp, Color(0xFFEF4444).copy(alpha = 0.3f), RoundedCornerShape(14.dp))
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = LocalIndication.current,
-                onClick = onClick,
-            )
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text(chapter.icon, fontSize = 22.sp)
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = chapter.name,
-                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 17.sp, fontWeight = FontWeight.Bold, color = theme.colors.textPrimary),
-                )
-                Text(
-                    text = chapter.subject,
-                    style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = theme.colors.textSecond),
-                )
-            }
-            // Accuracy pill
-            Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(Color(0xFFEF4444).copy(alpha = 0.15f))
-                    .padding(horizontal = 10.dp, vertical = 4.dp),
-            ) {
-                Text(
-                    text = "$accuracy%",
-                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 13.sp, color = Color(0xFFEF4444)),
-                )
-            }
-        }
+        Text(text = icon, fontSize = EmojiSizes.TINY.sp)
+        Text(
+            text = label,
+            style = KidsTextStyles.chipText.copy(color = Color.White),
+        )
     }
 }
 
 // ── Chapter Shelf ─────────────────────────────────────────────────────────────
-
-private val subjectMeta = mapOf(
-    "Mathematics"           to Pair("🔢", Color(0xFF6C35DE)),
-    "English Grammar"       to Pair("📝", Color(0xFF10B981)),
-    "General Knowledge"     to Pair("🌍", Color(0xFF0EA5E9)),
-    "Environmental Studies" to Pair("🌱", Color(0xFF059669)),
-    "Hindi Grammar"         to Pair("🇮🇳", Color(0xFFFF6B35)),
-    "Computer"              to Pair("💻", Color(0xFF8B5CF6)),
-)
 
 @Composable
 private fun ChapterShelf(
@@ -627,17 +308,11 @@ private fun ChapterShelf(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(bottom = 12.dp),
         ) {
-            Text(text = "🪐", fontSize = 16.sp)
-            Spacer(Modifier.size(6.dp))
+            Text(text = "🪐", fontSize = EmojiSizes.SMALL.sp)
+            Spacer(Modifier.size(Spacing.MEDIUM.dp))
             Text(
-                text = "SUBJECTS",
-                style = TextStyle(
-                    fontFamily = NunitoFontFamily,
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Black,
-                    color = theme.colors.textSecond,
-                    letterSpacing = 1.5.sp,
-                ),
+                text = AppStrings.HOME_SUBJECTS,
+                style = KidsTextStyles.sectionLabel.copy(color = theme.colors.textSecond),
             )
         }
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -663,7 +338,9 @@ private fun SubjectCard(
     index: Int = 0,
 ) {
     val theme = LocalAppTheme.current
-    val (icon, accentColor) = subjectMeta[subject] ?: Pair("📚", theme.colors.accentPrimary)
+    val subjectMeta = SubjectColors.byName[subject]
+    val icon = subjectMeta?.icon ?: "📚"
+    val accentColor = subjectMeta?.color ?: theme.colors.accentPrimary
 
     val totalSets = chapters.sumOf { it.sets.size }
     val completedSets = chapters.sumOf { ch ->
@@ -725,62 +402,45 @@ private fun SubjectCard(
                         .background(accentColor.copy(alpha = 0.15f)),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(text = icon, fontSize = 30.sp)
+                    Text(text = icon, fontSize = EmojiSizes.SUBJECT_ICON.sp)
                 }
 
                 Column(modifier = Modifier.weight(1f)) {
+                    // Subject name — no badge here, no wrapping risk
+                    Text(
+                        text = subject,
+                        style = KidsTextStyles.cardTitle.copy(color = theme.colors.textPrimary),
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    // Subtitle line: chapters · sets  [· ⚠️ X weak if any]
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        horizontalArrangement = Arrangement.spacedBy(Spacing.MEDIUM.dp),
                     ) {
                         Text(
-                            text = subject,
-                            style = TextStyle(
-                                fontFamily = FredokaOneFontFamily,
-                                fontSize = 22.sp,
-                                fontWeight = FontWeight.Bold,
-                                color = theme.colors.textPrimary,
-                            ),
+                            text = String.format(AppStrings.HOME_CHAPTERS_SETS, chapters.size, totalSets),
+                            style = KidsTextStyles.cardSubtitle.copy(color = theme.colors.textSecond),
                         )
                         if (weakCount > 0) {
-                            Box(
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(20.dp))
-                                    .background(Color(0xFFEF4444).copy(alpha = 0.12f))
-                                    .padding(horizontal = 7.dp, vertical = 2.dp),
-                            ) {
-                                Text(
-                                    text = "⚠️ $weakCount weak",
-                                    style = TextStyle(
-                                        fontFamily = NunitoFontFamily,
-                                        fontSize = 10.sp,
-                                        fontWeight = FontWeight.ExtraBold,
-                                        color = Color(0xFFEF4444),
-                                    ),
-                                )
-                            }
+                            Text(
+                                text = "•",
+                                style = KidsTextStyles.cardSubtitle.copy(color = theme.colors.textSecond),
+                            )
+                            Text(
+                                text = String.format(AppStrings.HOME_WEAK_LABEL, weakCount),
+                                style = KidsTextStyles.cardSubtitle.copy(
+                                    color      = SemanticColors.ERROR,
+                                    fontWeight = FontWeight.Bold,
+                                ),
+                            )
                         }
                     }
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        text = "${chapters.size} chapters  •  $totalSets sets",
-                        style = TextStyle(
-                            fontFamily = NunitoFontFamily,
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = theme.colors.textSecond,
-                        ),
-                    )
                 }
 
                 // Arrow
                 Text(
                     text = "›",
-                    style = TextStyle(
-                        fontFamily = FredokaOneFontFamily,
-                        fontSize = 26.sp,
-                        color = accentColor,
-                    ),
+                    style = KidsTextStyles.sectionTitle.copy(color = accentColor),
                 )
             }
 
@@ -791,27 +451,22 @@ private fun SubjectCard(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(6.dp)
-                            .clip(RoundedCornerShape(6.dp))
+                            .height(ProgressBarHeight.THIN.dp)
+                            .clip(RoundedCornerShape(CornerRadius.SMALL.dp))
                             .background(theme.colors.bgSecondary),
                     ) {
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth(progress)
-                                .height(6.dp)
-                                .clip(RoundedCornerShape(6.dp))
+                                .height(ProgressBarHeight.THIN.dp)
+                                .clip(RoundedCornerShape(CornerRadius.SMALL.dp))
                                 .background(accentColor),
                         )
                     }
                     Text(
-                        text = if (completedSets == 0) "Not started"
-                               else "$completedSets / $totalSets sets done  •  $completedChapters chapters started",
-                        style = TextStyle(
-                            fontFamily = NunitoFontFamily,
-                            fontSize = 10.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = theme.colors.textSecond,
-                        ),
+                        text = if (completedSets == 0) AppStrings.HOME_NOT_STARTED
+                               else String.format(AppStrings.HOME_PROGRESS_LABEL, completedSets, totalSets, completedChapters),
+                        style = KidsTextStyles.caption.copy(color = theme.colors.textSecond),
                     )
                 }
             }
@@ -819,86 +474,7 @@ private fun SubjectCard(
     }
 }
 
-// ── Badge Preview Strip ───────────────────────────────────────────────────────
-
-@Composable
-private fun BadgePreviewStrip(playerState: PlayerState, onBadgesClick: () -> Unit) {
-    val theme = LocalAppTheme.current
-    val unlocked = playerState.unlockedBadges.toSet()
-    val previewBadges = BadgeDefinitions.ALL.filter { it.id in unlocked }.takeLast(3)
-    val total = BadgeDefinitions.ALL.size
-
-    // Slide in from right
-    val stripAlpha = remember { Animatable(0f) }
-    val stripOffset = remember { Animatable(60f) }
-    LaunchedEffect(Unit) {
-        delay(200)
-        stripAlpha.animateTo(1f, tween(350))
-    }
-    LaunchedEffect(Unit) {
-        delay(200)
-        stripOffset.animateTo(0f, tween(350, easing = FastOutSlowInEasing))
-    }
-
-    Box(
-        modifier = Modifier
-            .padding(horizontal = 16.dp)
-            .padding(bottom = 16.dp)
-            .fillMaxWidth()
-            .graphicsLayer { alpha = stripAlpha.value; translationX = stripOffset.value }
-            .shadow(3.dp, RoundedCornerShape(20.dp), spotColor = theme.colors.accentPrimary.copy(alpha = 0.08f))
-            .clip(RoundedCornerShape(20.dp))
-            .background(theme.colors.bgCard)
-            .border(2.dp, theme.colors.bgSecondary, RoundedCornerShape(20.dp))
-            .clickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                onClick = onBadgesClick,
-            )
-            .padding(horizontal = 16.dp, vertical = 14.dp),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Text(
-                text = "\uD83C\uDFC5",
-                fontSize = 22.sp,
-            )
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = "My Badges",
-                    style = TextStyle(
-                        fontFamily = FredokaOneFontFamily, fontSize = 16.sp, color = theme.colors.textPrimary,
-                    ),
-                )
-                Text(
-                    text = "${unlocked.size} / $total unlocked",
-                    style = TextStyle(
-                        fontFamily = NunitoFontFamily, fontSize = 11.sp,
-                        fontWeight = FontWeight.ExtraBold, color = theme.colors.textSecond,
-                    ),
-                )
-            }
-            if (previewBadges.isNotEmpty()) {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    previewBadges.forEach { badge ->
-                        Text(badge.icon, fontSize = 20.sp)
-                    }
-                }
-            }
-            Text(
-                text = "\u203A",
-                style = TextStyle(fontSize = 22.sp, color = theme.colors.textSecond, fontFamily = FredokaOneFontFamily),
-            )
-        }
-    }
-}
-
 // ── Streak Card ───────────────────────────────────────────────────────────────
-
-private val StreakOrange = Color(0xFFFF6B35)
-private val StreakAmber  = Color(0xFFF59E0B)
 
 @Composable
 private fun StreakCard(playerState: PlayerState) {
@@ -962,7 +538,7 @@ private fun StreakCard(playerState: PlayerState) {
             ) {
                 Text(
                     text = streakIcon,
-                    fontSize = 34.sp,
+                    fontSize = EmojiSizes.CARD_ICON.sp,
                     modifier = Modifier.graphicsLayer {
                         transformOrigin = androidx.compose.ui.graphics.TransformOrigin.Center
                         if (alive) {
@@ -980,35 +556,21 @@ private fun StreakCard(playerState: PlayerState) {
                 // Streak count + label
                 Row(
                     verticalAlignment = Alignment.Bottom,
-                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(Spacing.SMALL.dp),
                 ) {
                     Text(
                         text = "$streak",
-                        style = TextStyle(
-                            fontFamily = FredokaOneFontFamily,
-                            fontSize = 22.sp,
-                            color = StreakOrange,
-                        ),
+                        style = KidsTextStyles.streakCount.copy(color = AnimationColors.STREAK_ORANGE),
                     )
                     Text(
-                        text = "day streak",
-                        style = TextStyle(
-                            fontFamily = NunitoFontFamily,
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = theme.colors.textSecond,
-                        ),
+                        text = AppStrings.STREAK_DAY,
+                        style = KidsTextStyles.streakLabel.copy(color = theme.colors.textSecond),
                         modifier = Modifier.padding(bottom = 2.dp),
                     )
                 }
                 Text(
                     text = label,
-                    style = TextStyle(
-                        fontFamily = NunitoFontFamily,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = theme.colors.textSecond,
-                    ),
+                    style = KidsTextStyles.streakLabel.copy(color = theme.colors.textSecond),
                 )
                 Spacer(Modifier.height(12.dp))
                 // Day dots
@@ -1052,10 +614,10 @@ private fun StreakDot(isDone: Boolean, isToday: Boolean, label: String, index: I
                 .size(30.dp)
                 .clip(CircleShape)
                 .then(when {
-                    isDone  -> Modifier.background(Brush.linearGradient(listOf(StreakOrange, StreakAmber)))
+                    isDone  -> Modifier.background(Brush.linearGradient(listOf(AnimationColors.STREAK_ORANGE, AnimationColors.STREAK_AMBER)))
                     isToday -> Modifier
-                        .background(StreakOrange.copy(alpha = 0.12f))
-                        .border(2.dp, StreakOrange, CircleShape)
+                        .background(AnimationColors.STREAK_ORANGE.copy(alpha = 0.12f))
+                        .border(2.dp, AnimationColors.STREAK_ORANGE, CircleShape)
                     else    -> Modifier
                         .background(theme.colors.bgSecondary)
                         .border(1.5.dp, theme.colors.border, CircleShape)
@@ -1063,12 +625,8 @@ private fun StreakDot(isDone: Boolean, isToday: Boolean, label: String, index: I
         )
         Text(
             text = label,
-            style = TextStyle(
-                fontFamily = NunitoFontFamily,
-                fontSize = 10.sp,
-                fontWeight = FontWeight.Black,
-                color = theme.colors.textSecond.copy(alpha = 0.7f),
-                letterSpacing = 0.3.sp,
+            style = KidsTextStyles.dayDotLabel.copy(
+                color = theme.colors.textSecond.copy(alpha = Opacity.SECONDARY),
             ),
         )
     }

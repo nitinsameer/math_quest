@@ -47,9 +47,12 @@ import com.nishaantech.mathwiz.MathWizApp
 import com.nishaantech.mathwiz.ui.components.ErrorState
 import com.nishaantech.mathwiz.ui.components.LoadingState
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
+import com.nishaantech.mathwiz.ui.theme.KidsTextStyles
 import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.layout.statusBarsPadding
+import com.nishaantech.mathwiz.ui.theme.BottomNavClearance
 import com.nishaantech.mathwiz.ui.theme.*
 
 @Composable
@@ -76,18 +79,17 @@ fun DailyChallengeScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(theme.colors.bgPrimary)
+            .statusBarsPadding()
             .verticalScroll(rememberScrollState())
             .padding(Spacing.GIANT.dp)
-            .padding(bottom = 80.dp), // Add extra padding for bottom nav
+            .padding(bottom = BottomNavClearance.STANDARD.dp),
         verticalArrangement = Arrangement.spacedBy(Spacing.GIANT.dp),
     ) {
         // Header
         Text(
             text = "🎯 ${AppStrings.DAILY_CHALLENGE}",
-            style = TextStyle(
-                fontFamily = FredokaOneFontFamily,
-                fontSize = FontSizes.FONT_SIZE_SECTION_HEADER.sp,
-                fontWeight = FontWeight.ExtraBold,
+            style = KidsTextStyles.screenTitle.copy(
+                fontWeight = FontWeight.Bold,
                 color = theme.colors.textPrimary,
             ),
         )
@@ -101,7 +103,7 @@ fun DailyChallengeScreen(
         // Loading State
         if (uiState.isLoading) {
             LoadingState(
-                message = "Loading today's challenge...",
+                message = AppStrings.DAILY_CHALLENGE_LOADING,
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -152,11 +154,12 @@ private fun StreakCard(
                 )
             )
             .padding(Spacing.COLOSSAL.dp),
-        horizontalArrangement = Arrangement.spacedBy(Spacing.EXTREME.dp),
+        horizontalArrangement = Arrangement.SpaceEvenly,
         verticalAlignment = Alignment.CenterVertically,
     ) {
         // Current Streak
         Column(
+            modifier = Modifier.weight(1f),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Spacing.SMALL.dp),
         ) {
@@ -166,19 +169,14 @@ private fun StreakCard(
             )
             Text(
                 text = "$currentStreak",
-                style = TextStyle(
-                    fontFamily = FredokaOneFontFamily,
-                    fontSize = FontSizes.FONT_SIZE_SECTION_HEADER.sp,
-                    fontWeight = FontWeight.ExtraBold,
+                style = KidsTextStyles.cardTitle.copy(
+                    fontWeight = FontWeight.Bold,
                     color = Color.White,
                 ),
             )
             Text(
                 text = AppStrings.STREAK_DAY,
-                style = TextStyle(
-                    fontFamily = NunitoFontFamily,
-                    fontSize = FontSizes.FONT_SIZE_SMALL.sp,
-                    fontWeight = FontWeight.Bold,
+                style = KidsTextStyles.microLabel.copy(
                     color = Color.White.copy(alpha = 0.8f),
                 ),
             )
@@ -186,6 +184,7 @@ private fun StreakCard(
 
         // Longest Streak
         Column(
+            modifier = Modifier.weight(1f),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(Spacing.SMALL.dp),
         ) {
@@ -195,19 +194,14 @@ private fun StreakCard(
             )
             Text(
                 text = "$longestStreak",
-                style = TextStyle(
-                    fontFamily = FredokaOneFontFamily,
-                    fontSize = FontSizes.FONT_SIZE_SECTION_HEADER.sp,
-                    fontWeight = FontWeight.ExtraBold,
+                style = KidsTextStyles.cardTitle.copy(
+                    fontWeight = FontWeight.Bold,
                     color = Color.White,
                 ),
             )
             Text(
                 text = AppStrings.DAILY_CHALLENGE_BEST_STREAK,
-                style = TextStyle(
-                    fontFamily = NunitoFontFamily,
-                    fontSize = FontSizes.FONT_SIZE_SMALL.sp,
-                    fontWeight = FontWeight.Bold,
+                style = KidsTextStyles.microLabel.copy(
                     color = Color.White.copy(alpha = 0.8f),
                 ),
             )
@@ -247,19 +241,14 @@ private fun ChallengeCard(
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
                             text = AppStrings.DAILY_CHALLENGE,
-                            style = TextStyle(
-                                fontFamily = FredokaOneFontFamily,
-                                fontSize = FontSizes.FONT_SIZE_DIFFICULTY_LABEL.sp,
-                                fontWeight = FontWeight.Bold,
+                            style = KidsTextStyles.caption.copy(
                                 color = theme.colors.textSecond,
                             ),
                         )
                         Text(
-                            text = "MIXED SUBJECTS",
-                            style = TextStyle(
-                                fontFamily = FredokaOneFontFamily,
-                                fontSize = FontSizes.FONT_SIZE_QUESTION.sp,
-                                fontWeight = FontWeight.ExtraBold,
+                            text = AppStrings.DAILY_CHALLENGE_MIXED,
+                            style = KidsTextStyles.cardTitle.copy(
+                                fontWeight = FontWeight.Bold,
                                 color = theme.colors.textPrimary,
                             ),
                         )
@@ -282,8 +271,8 @@ private fun ChallengeCard(
                         .padding(Spacing.HUGE.dp),
                     horizontalArrangement = Arrangement.spacedBy(Spacing.GIANT.dp),
                 ) {
-                    DetailItem(icon = "📚", label = "Questions", value = "${challenge.questionCount}")
-                    DetailItem(icon = "⭐", label = "Reward", value = "${challenge.xpReward} XP")
+                    DetailItem(icon = "📚", label = AppStrings.DAILY_CHALLENGE_QUESTIONS, value = "${challenge.questionCount}", modifier = Modifier.weight(1f))
+                    DetailItem(icon = "⭐", label = AppStrings.DAILY_CHALLENGE_REWARD, value = "${challenge.xpReward} XP", modifier = Modifier.weight(1f))
                 }
                 
                 // Show score if completed
@@ -304,19 +293,13 @@ private fun ChallengeCard(
                         Column {
                             Text(
                                 text = "Score: ${challenge.score}%",
-                                style = TextStyle(
-                                    fontFamily = FredokaOneFontFamily,
-                                    fontSize = FontSizes.FONT_SIZE_DIFFICULTY_LABEL.sp,
-                                    fontWeight = FontWeight.Bold,
+                                style = KidsTextStyles.caption.copy(
                                     color = theme.colors.textPrimary,
                                 ),
                             )
                             Text(
                                 text = "Correct: ${challenge.correctAnswers}/${challenge.questionCount}",
-                                style = TextStyle(
-                                    fontFamily = NunitoFontFamily,
-                                    fontSize = FontSizes.FONT_SIZE_LABEL.sp,
-                                    fontWeight = FontWeight.SemiBold,
+                                style = KidsTextStyles.microLabel.copy(
                                     color = theme.colors.textSecond,
                                 ),
                             )
@@ -345,11 +328,8 @@ private fun ChallengeCard(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            text = "Start Challenge 🚀",
-                            style = TextStyle(
-                                fontFamily = FredokaOneFontFamily,
-                                fontSize = 16.sp,
-                                fontWeight = FontWeight.Bold,
+                            text = "Start Challenge",
+                            style = KidsTextStyles.buttonSecondary.copy(
                                 color = Color.White,
                             ),
                         )
@@ -365,21 +345,15 @@ private fun ChallengeCard(
                             contentAlignment = Alignment.Center,
                         ) {
                             Text(
-                                text = "✅ Challenge Completed!",
-                                style = TextStyle(
-                                    fontFamily = FredokaOneFontFamily,
-                                    fontSize = 16.sp,
-                                    fontWeight = FontWeight.Bold,
+                                text = AppStrings.DAILY_CHALLENGE_COMPLETED,
+                                style = KidsTextStyles.buttonSecondary.copy(
                                     color = theme.colors.accentPrimary,
                                 ),
                             )
                         }
                         Text(
-                            text = "Come back tomorrow for a new challenge! 🌟",
-                            style = TextStyle(
-                                fontFamily = NunitoFontFamily,
-                                fontSize = FontSizes.FONT_SIZE_CARD_TAGLINE.sp,
-                                fontWeight = FontWeight.SemiBold,
+                            text = AppStrings.DAILY_CHALLENGE_COME_BACK,
+                            style = KidsTextStyles.microLabel.copy(
                                 color = theme.colors.textSecond,
                                 textAlign = TextAlign.Center,
                             ),
@@ -397,30 +371,25 @@ private fun DetailItem(
     icon: String,
     label: String,
     value: String,
+    modifier: Modifier = Modifier,
 ) {
     val theme = LocalAppTheme.current
 
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(Spacing.SMALL.dp),
-        modifier = Modifier.fillMaxWidth(0.5f),
+        modifier = modifier,
     ) {
         Text(text = icon, fontSize = FontSizes.FONT_SIZE_SET_NAME.sp)
         Text(
             text = label,
-            style = TextStyle(
-                fontFamily = NunitoFontFamily,
-                fontSize = FontSizes.FONT_SIZE_SMALL.sp,
-                fontWeight = FontWeight.Bold,
+            style = KidsTextStyles.microLabel.copy(
                 color = theme.colors.textSecond,
             ),
         )
         Text(
             text = value,
-            style = TextStyle(
-                fontFamily = FredokaOneFontFamily,
-                fontSize = FontSizes.FONT_SIZE_LABEL.sp,
-                fontWeight = FontWeight.Bold,
+            style = KidsTextStyles.caption.copy(
                 color = theme.colors.textPrimary,
             ),
         )
@@ -437,11 +406,8 @@ private fun StatisticsSection(
         verticalArrangement = Arrangement.spacedBy(Spacing.HUGE.dp),
     ) {
         Text(
-            text = "📊 Statistics",
-            style = TextStyle(
-                fontFamily = FredokaOneFontFamily,
-                fontSize = FontSizes.FONT_SIZE_DIFFICULTY_LABEL.sp,
-                fontWeight = FontWeight.Bold,
+            text = AppStrings.DAILY_CHALLENGE_STATISTICS,
+            style = KidsTextStyles.caption.copy(
                 color = theme.colors.textPrimary,
             ),
         )
@@ -463,19 +429,13 @@ private fun StatisticsSection(
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.SMALL.dp)) {
                         Text(
                             text = subject.uppercase(),
-                            style = TextStyle(
-                                fontFamily = FredokaOneFontFamily,
-                                fontSize = FontSizes.FONT_SIZE_LABEL.sp,
-                                fontWeight = FontWeight.Bold,
+                            style = KidsTextStyles.caption.copy(
                                 color = theme.colors.textPrimary,
                             ),
                         )
                         Text(
                             text = "${stat.completedCount} completed • Avg: ${String.format("%.1f", stat.averageScore)}%",
-                            style = TextStyle(
-                                fontFamily = NunitoFontFamily,
-                                fontSize = FontSizes.FONT_SIZE_SMALL.sp,
-                                fontWeight = FontWeight.SemiBold,
+                            style = KidsTextStyles.microLabel.copy(
                                 color = theme.colors.textSecond,
                             ),
                         )
@@ -489,10 +449,7 @@ private fun StatisticsSection(
                     ) {
                         Text(
                             text = "${stat.averageScore.toInt()}%",
-                            style = TextStyle(
-                                fontFamily = FredokaOneFontFamily,
-                                fontSize = FontSizes.FONT_SIZE_SMALL.sp,
-                                fontWeight = FontWeight.Bold,
+                            style = KidsTextStyles.microLabel.copy(
                                 color = theme.colors.accentPrimary,
                             ),
                         )

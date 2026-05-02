@@ -26,11 +26,13 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         val repo = (application as MathWizApp).playerRepository
-        val initialState = runBlocking { repo.playerStateFlow.first() }
-        val startDestination = if (initialState.playerName.isNotBlank()) {
-            Screen.Home.route
-        } else {
-            Screen.Onboarding.route
+        val initialState   = runBlocking { repo.playerStateFlow.first() }
+        val consentGiven   = runBlocking { repo.consentGivenFlow.first() }
+
+        val startDestination = when {
+            initialState.playerName.isNotBlank() -> Screen.Home.route
+            consentGiven                         -> Screen.Onboarding.route
+            else                                 -> Screen.ParentalConsent.route
         }
 
         setContent {

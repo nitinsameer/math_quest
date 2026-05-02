@@ -71,9 +71,18 @@ import com.nishaantech.mathwiz.MathWizApp
 import androidx.compose.material3.MaterialTheme
 import com.nishaantech.mathwiz.data.SoundManager
 import com.nishaantech.mathwiz.ui.LocalPlayerViewModel
+import com.nishaantech.mathwiz.ui.theme.AppStrings
+import com.nishaantech.mathwiz.ui.theme.ContentPadding
+import com.nishaantech.mathwiz.ui.theme.CornerRadius
+import com.nishaantech.mathwiz.ui.theme.EmojiSizes
+import com.nishaantech.mathwiz.ui.theme.FontSizes
+import com.nishaantech.mathwiz.ui.theme.KidsTextStyles
 import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
+import com.nishaantech.mathwiz.ui.theme.SemanticColors
+import com.nishaantech.mathwiz.ui.theme.Spacing
+import com.nishaantech.mathwiz.ui.theme.TouchTargets
 import kotlinx.coroutines.delay
 
 @Composable
@@ -116,12 +125,10 @@ fun QuizScreen(
                 if (state.timedModeActive && !state.isAnswered) viewModel.startTimer()
             },
             title = {
-                Text("Quit Quiz?", fontFamily = FredokaOneFontFamily, fontSize = 20.sp,
-                    color = theme.colors.textPrimary)
+                Text(AppStrings.QUIZ_QUIT_TITLE, style = KidsTextStyles.buttonPrimary.copy(color = theme.colors.textPrimary))
             },
             text = {
-                Text("Your progress will be lost.", fontFamily = NunitoFontFamily,
-                    fontWeight = FontWeight.SemiBold, color = theme.colors.textSecond)
+                Text(AppStrings.QUIZ_EXIT_BODY, style = KidsTextStyles.bodySecondary.copy(color = theme.colors.textSecond))
             },
             confirmButton = {
                 TextButton(onClick = {
@@ -129,7 +136,7 @@ fun QuizScreen(
                     showQuitDialog = false
                     onBack()
                 }) {
-                    Text("Quit", color = Color(0xFFDC2626), fontFamily = NunitoFontFamily, fontWeight = FontWeight.ExtraBold)
+                    Text(AppStrings.QUIZ_EXIT_CONFIRM, style = KidsTextStyles.bodyPrimary.copy(color = SemanticColors.ERROR))
                 }
             },
             dismissButton = {
@@ -137,7 +144,7 @@ fun QuizScreen(
                     showQuitDialog = false
                     if (state.timedModeActive && !state.isAnswered) viewModel.startTimer()
                 }) {
-                    Text("Continue", color = theme.colors.accentPrimary, fontFamily = NunitoFontFamily, fontWeight = FontWeight.ExtraBold)
+                    Text(AppStrings.QUIZ_CONTINUE, style = KidsTextStyles.bodyPrimary.copy(color = theme.colors.accentPrimary))
                 }
             },
         )
@@ -164,7 +171,7 @@ fun QuizScreen(
         ) {
             Box(
                 modifier = Modifier
-                    .size(40.dp)
+                    .size(TouchTargets.MIN.dp)
                     .shadow(2.dp, RoundedCornerShape(12.dp), spotColor = theme.colors.accentPrimary.copy(alpha = 0.1f))
                     .clip(RoundedCornerShape(12.dp))
                     .background(theme.colors.bgCard)
@@ -176,7 +183,7 @@ fun QuizScreen(
                     ),
                 contentAlignment = Alignment.Center,
             ) {
-                Text("\u2039", style = TextStyle(fontSize = 22.sp, color = theme.colors.textPrimary, fontWeight = FontWeight.Bold))
+                Text("‹", style = KidsTextStyles.cardTitle.copy(color = theme.colors.textPrimary))
             }
 
             Spacer(Modifier.width(12.dp))
@@ -184,12 +191,11 @@ fun QuizScreen(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text  = "Set ${setIndex + 1}",
-                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 18.sp, color = theme.colors.textPrimary),
+                    style = KidsTextStyles.quizTopBar.copy(color = theme.colors.textPrimary),
                 )
                 Text(
-                    text  = "Question ${state.currentIndex + 1} of ${state.totalQuestions}",
-                    style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 12.sp,
-                        fontWeight = FontWeight.Bold, color = theme.colors.textSecond),
+                    text  = String.format(AppStrings.QUIZ_QUESTION, state.currentIndex + 1, state.totalQuestions),
+                    style = KidsTextStyles.quizSubtitle.copy(color = theme.colors.textSecond),
                 )
             }
 
@@ -210,8 +216,8 @@ fun QuizScreen(
                     .padding(horizontal = 12.dp, vertical = 5.dp),
             ) {
                 Text(
-                    text  = "${theme.navEmojis.home} ${state.correctCount}/${state.totalQuestions}",
-                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 14.sp, color = theme.colors.accentPrimary),
+                    text  = String.format(AppStrings.QUIZ_SCORE_PILL, state.correctCount, state.totalQuestions),
+                    style = KidsTextStyles.quizTopBar.copy(color = theme.colors.accentPrimary),
                 )
             }
         }
@@ -270,13 +276,7 @@ fun QuizScreen(
                 ) {
                     Text(
                         text  = state.questionText,
-                        style = TextStyle(
-                            fontFamily  = FredokaOneFontFamily,
-                            fontSize    = 26.sp,
-                            color       = theme.colors.textPrimary,
-                            textAlign   = TextAlign.Center,
-                            lineHeight  = 34.sp,
-                        ),
+                        style = KidsTextStyles.questionText.copy(color = theme.colors.textPrimary),
                     )
                 }
             }
@@ -346,7 +346,7 @@ fun QuizScreen(
             ) {
                 val isLast = state.currentIndex == state.totalQuestions - 1
                 GradientButton(
-                    text    = if (isLast) "See Results \uD83C\uDF89" else "Next Question \u2192",
+                    text    = if (isLast) AppStrings.QUIZ_SEE_RESULTS else AppStrings.QUIZ_NEXT_QUESTION,
                     onClick = {
                         viewModel.advance { score, correct, total, timedBonusXp ->
                             playerVm.recordQuizResult(chapterId, setIndex, score, correct, total, timedBonusXp)
@@ -369,21 +369,16 @@ private fun TimeUpFeedback(correctAnswer: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(Color(0xFFFEE2E2))
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .clip(RoundedCornerShape(CornerRadius.LARGE.dp))
+            .background(theme.colors.wrongAnswer)
+            .padding(horizontal = ContentPadding.CARD_INTERNAL.dp, vertical = Spacing.HUGE.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.EXTRA_LARGE.dp),
     ) {
-        Text("\u23F0", fontSize = 20.sp)
+        Text("\u23F0", fontSize = EmojiSizes.SMALL.sp)
         Text(
-            text  = "Time's up! The answer was: $correctAnswer",
-            style = TextStyle(
-                fontFamily = NunitoFontFamily,
-                fontSize   = 13.sp,
-                fontWeight = FontWeight.ExtraBold,
-                color      = Color(0xFF991B1B),
-            ),
+            text  = String.format(AppStrings.QUIZ_TIMES_UP, correctAnswer),
+            style = KidsTextStyles.bodySecondary.copy(color = theme.colors.textPrimary),
         )
     }
 }
@@ -491,12 +486,7 @@ private fun OptionButton(text: String, state: OptionState, onClick: () -> Unit, 
     ) {
         Text(
             text  = "$prefix$text",
-            style = TextStyle(
-                fontFamily = FredokaOneFontFamily,
-                fontSize   = 20.sp,
-                fontWeight = FontWeight.SemiBold,
-                color      = textColor,
-            ),
+            style = KidsTextStyles.optionText.copy(color = textColor),
         )
     }
 }
@@ -522,11 +512,7 @@ private fun GradientButton(text: String, onClick: () -> Unit) {
     ) {
         Text(
             text  = text,
-            style = TextStyle(
-                fontFamily = FredokaOneFontFamily,
-                fontSize   = 18.sp,
-                color      = Color.White,
-            ),
+            style = KidsTextStyles.buttonSecondary.copy(color = Color.White),
         )
     }
 }

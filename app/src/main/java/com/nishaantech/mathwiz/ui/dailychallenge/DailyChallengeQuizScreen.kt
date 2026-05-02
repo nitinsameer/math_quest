@@ -73,10 +73,12 @@ import com.nishaantech.mathwiz.ui.theme.AnimationDurations
 import com.nishaantech.mathwiz.ui.theme.AppStrings
 import com.nishaantech.mathwiz.ui.theme.FontSizes
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
+import com.nishaantech.mathwiz.ui.theme.KidsTextStyles
 import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
 import com.nishaantech.mathwiz.ui.theme.SemanticColors
 import com.nishaantech.mathwiz.ui.theme.Spacing
+import com.nishaantech.mathwiz.ui.theme.TouchTargets
 import kotlinx.coroutines.delay
 
 @Composable
@@ -115,18 +117,14 @@ fun DailyChallengeQuizScreen(
             onDismissRequest = { showExitDialog = false },
             title = {
                 Text(
-                    "Exit Challenge?",
-                    fontFamily = FredokaOneFontFamily,
-                    fontSize = 20.sp,
-                    color = theme.colors.textPrimary
+                    AppStrings.DAILY_CHALLENGE_EXIT_TITLE,
+                    style = KidsTextStyles.buttonPrimary.copy(color = theme.colors.textPrimary)
                 )
             },
             text = {
                 Text(
-                    "Your progress will be lost. Are you sure?",
-                    fontFamily = NunitoFontFamily,
-                    fontWeight = FontWeight.SemiBold,
-                    color = theme.colors.textSecond
+                    AppStrings.DAILY_CHALLENGE_EXIT_BODY,
+                    style = KidsTextStyles.bodySecondary.copy(color = theme.colors.textSecond)
                 )
             },
             confirmButton = {
@@ -134,12 +132,12 @@ fun DailyChallengeQuizScreen(
                     showExitDialog = false
                     onBack()
                 }) {
-                    Text("Exit", color = SemanticColors.ERROR, fontFamily = NunitoFontFamily, fontWeight = FontWeight.ExtraBold)
+                    Text("Exit", style = KidsTextStyles.bodyPrimary.copy(color = SemanticColors.ERROR))
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showExitDialog = false }) {
-                    Text("Continue", color = theme.colors.accentPrimary, fontFamily = NunitoFontFamily, fontWeight = FontWeight.ExtraBold)
+                    Text("Continue", style = KidsTextStyles.bodyPrimary.copy(color = theme.colors.accentPrimary))
                 }
             },
         )
@@ -152,7 +150,7 @@ fun DailyChallengeQuizScreen(
             modifier = Modifier.fillMaxSize().background(theme.colors.bgPrimary),
             contentAlignment = Alignment.Center
         ) {
-            Text("Loading challenge...", style = TextStyle(fontFamily = NunitoFontFamily, fontSize = 16.sp, color = theme.colors.textSecond))
+            Text(AppStrings.DAILY_CHALLENGE_LOADING_QUIZ, style = KidsTextStyles.bodySecondary.copy(color = theme.colors.textSecond))
         }
         return
     }
@@ -191,21 +189,11 @@ fun DailyChallengeQuizScreen(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = "🎯 Daily Challenge",
-                    style = TextStyle(
-                        fontFamily = FredokaOneFontFamily,
-                        fontSize = FontSizes.FONT_SIZE_DIFFICULTY_LABEL.sp,
-                        color = theme.colors.textPrimary,
-                        fontWeight = FontWeight.Bold
-                    ),
+                    style = KidsTextStyles.quizTopBar.copy(color = theme.colors.textPrimary),
                 )
                 Text(
                     text = "Question ${uiState.currentQuestionIndex + 1}/${challenge.questions.size}",
-                    style = TextStyle(
-                        fontFamily = NunitoFontFamily,
-                        fontSize = FontSizes.FONT_SIZE_LABEL.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = theme.colors.textSecond
-                    ),
+                    style = KidsTextStyles.quizSubtitle.copy(color = theme.colors.textSecond),
                 )
             }
 
@@ -221,12 +209,8 @@ fun DailyChallengeQuizScreen(
                     answer == challenge.questions.getOrNull(index)?.correctAnswer
                 }.size
                 Text(
-                    text = "${theme.navEmojis.home} $correctCount/${challenge.questions.size}",
-                    style = TextStyle(
-                        fontFamily = FredokaOneFontFamily,
-                        fontSize = FontSizes.FONT_SIZE_LABEL.sp,
-                        color = theme.colors.accentPrimary
-                    ),
+                    text = String.format(AppStrings.QUIZ_SCORE_PILL, correctCount, challenge.questions.size),
+                    style = KidsTextStyles.quizTopBar.copy(color = theme.colors.accentPrimary),
                 )
             }
 
@@ -235,7 +219,7 @@ fun DailyChallengeQuizScreen(
             // Exit button
             Box(
                 modifier = Modifier
-                    .size(40.dp)
+                    .size(TouchTargets.MIN.dp)
                     .clip(RoundedCornerShape(10.dp))
                     .background(theme.colors.bgCard)
                     .border(1.5.dp, theme.colors.border, RoundedCornerShape(10.dp))
@@ -254,12 +238,7 @@ fun DailyChallengeQuizScreen(
             ) {
                 Text(
                     text = "✕",
-                    style = TextStyle(
-                        fontFamily = FredokaOneFontFamily,
-                        fontSize = 20.sp,
-                        color = theme.colors.textPrimary,
-                        fontWeight = FontWeight.Bold,
-                    ),
+                    style = KidsTextStyles.buttonPrimary.copy(color = theme.colors.textPrimary),
                 )
             }
         }
@@ -321,12 +300,7 @@ fun DailyChallengeQuizScreen(
                         ) {
                             Text(
                                 text = "📚 ${currentQuestion.subject}",
-                                style = TextStyle(
-                                    fontFamily = NunitoFontFamily,
-                                    fontSize = 12.sp,
-                                    fontWeight = FontWeight.ExtraBold,
-                                    color = theme.colors.accentPrimary,
-                                ),
+                                style = KidsTextStyles.cardSubtitle.copy(color = theme.colors.accentPrimary),
                             )
                         }
 
@@ -347,14 +321,7 @@ fun DailyChallengeQuizScreen(
                         ) {
                             Text(
                                 text = currentQuestion.question,
-                                style = TextStyle(
-                                    fontFamily = FredokaOneFontFamily,
-                                    fontSize = 28.sp,
-                                    fontWeight = FontWeight.Bold,
-                                    color = theme.colors.textPrimary,
-                                    textAlign = TextAlign.Center,
-                                    lineHeight = 36.sp,
-                                ),
+                                style = KidsTextStyles.questionText.copy(color = theme.colors.textPrimary),
                             )
                         }
                     }
@@ -387,7 +354,7 @@ fun DailyChallengeQuizScreen(
                 ) {
                     val isLast = uiState.currentQuestionIndex == challenge.questions.size - 1
                     GradientButton(
-                        text = if (isLast) "See Results 🎉" else "Next Question →",
+                        text = if (isLast) AppStrings.QUIZ_SEE_RESULTS else AppStrings.QUIZ_NEXT_QUESTION,
                         onClick = {
                             if (isLast) {
                                 // Complete challenge
@@ -513,11 +480,9 @@ private fun OptionButton(
     ) {
         Text(
             text = "$prefix$text",
-            style = TextStyle(
-                fontFamily = FredokaOneFontFamily,
-                fontSize = 24.sp,
-                fontWeight = FontWeight.Bold,
-                color = textColor,
+            style = KidsTextStyles.optionText.copy(
+                fontSize = FontSizes.CARD_TITLE.sp,
+                color = textColor
             ),
         )
     }
@@ -550,12 +515,7 @@ private fun GradientButton(text: String, onClick: () -> Unit) {
     ) {
         Text(
             text = text,
-            style = TextStyle(
-                fontFamily = FredokaOneFontFamily,
-                fontSize = 24.sp,
-                color = Color.White,
-                fontWeight = FontWeight.Bold,
-            ),
+            style = KidsTextStyles.buttonPrimary.copy(color = Color.White),
         )
     }
 }

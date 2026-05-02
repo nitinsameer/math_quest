@@ -56,10 +56,21 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import com.nishaantech.mathwiz.data.SoundManager
-
+import com.nishaantech.mathwiz.ui.theme.AnimationColors
+import com.nishaantech.mathwiz.ui.theme.AppStrings
+import com.nishaantech.mathwiz.ui.theme.ContentPadding
+import com.nishaantech.mathwiz.ui.theme.CornerRadius
+import com.nishaantech.mathwiz.ui.theme.EmojiSizes
+import com.nishaantech.mathwiz.ui.theme.FontSizes
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
+import com.nishaantech.mathwiz.ui.theme.KidsTextStyles
+import com.nishaantech.mathwiz.ui.theme.LetterSpacing
 import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
 import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
+import com.nishaantech.mathwiz.ui.theme.Opacity
+import com.nishaantech.mathwiz.ui.theme.ScoreThresholds
+import com.nishaantech.mathwiz.ui.theme.SemanticColors
+import com.nishaantech.mathwiz.ui.theme.ThemeColorPalettes
 import com.nishaantech.mathwiz.ui.theme.ThemeKey
 
 
@@ -83,16 +94,16 @@ fun ResultScreen(
     }
 
     val stars = when {
-        score >= 90 -> 3
-        score >= 60 -> 2
-        score >= 30 -> 1
-        else        -> 0
+        score >= ScoreThresholds.EXCELLENT  -> 3
+        score >= ScoreThresholds.ACCEPTABLE -> 2
+        score >= ScoreThresholds.POOR       -> 1
+        else                                -> 0
     }
 
     val playerVm = LocalPlayerViewModel.current
     var currentBadge by remember { mutableStateOf<Badge?>(null) }
     LaunchedEffect(Unit) {
-        if (score >= 50) SoundManager.playComplete()
+        if (score >= ScoreThresholds.FAIR) SoundManager.playComplete()
         playerVm.badgeEvent.collect { badges ->
             badges.forEach { badge ->
                 currentBadge = badge
@@ -109,10 +120,10 @@ fun ResultScreen(
         else        -> "\uD83D\uDCAA"
     }
     val message = when {
-        score >= 90 -> "Outstanding!"
-        score >= 70 -> "Great job!"
-        score >= 50 -> "Good effort!"
-        else        -> "Keep practising!"
+        score >= ScoreThresholds.EXCELLENT -> AppStrings.RESULT_OUTSTANDING
+        score >= ScoreThresholds.GOOD      -> AppStrings.RESULT_GREAT_JOB
+        score >= ScoreThresholds.FAIR      -> AppStrings.RESULT_GOOD_EFFORT
+        else                               -> AppStrings.RESULT_KEEP_PRACTISING
     }
 
     Box(Modifier.fillMaxSize()) {
@@ -134,12 +145,7 @@ fun ResultScreen(
         // Message
         Text(
             text = message,
-            style = TextStyle(
-                fontFamily = FredokaOneFontFamily,
-                fontSize = 30.sp,
-                color = theme.colors.textPrimary,
-                textAlign = TextAlign.Center,
-            ),
+            style = KidsTextStyles.resultMessage.copy(color = theme.colors.textPrimary),
         )
 
         Spacer(Modifier.height(24.dp))
@@ -184,7 +190,7 @@ fun ResultScreen(
             ) {
                 Text(
                     text = "\uD83D\uDD04  Play Again",
-                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 18.sp, color = theme.colors.accentPrimary),
+                    style = KidsTextStyles.buttonSecondary.copy(color = theme.colors.accentPrimary),
                 )
             }
 
@@ -205,7 +211,7 @@ fun ResultScreen(
             ) {
                 Text(
                     text = "\uD83D\uDCDA  Back to Chapter",
-                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 18.sp, color = Color.White),
+                    style = KidsTextStyles.buttonSecondary.copy(color = Color.White),
                 )
             }
         }
@@ -246,22 +252,15 @@ private fun BadgeToastCard(badge: Badge) {
             Column {
                 Text(
                     text = "BADGE UNLOCKED",
-                    style = TextStyle(
-                        fontFamily = NunitoFontFamily, fontSize = 9.sp,
-                        fontWeight = FontWeight.Black, color = badge.color,
-                        letterSpacing = 1.sp,
-                    ),
+                    style = KidsTextStyles.badgeCategory.copy(color = badge.color),
                 )
                 Text(
                     text = badge.name,
-                    style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 18.sp, color = theme.colors.textPrimary),
+                    style = KidsTextStyles.badgeName.copy(color = theme.colors.textPrimary),
                 )
                 Text(
                     text = badge.description,
-                    style = TextStyle(
-                        fontFamily = NunitoFontFamily, fontSize = 11.sp,
-                        fontWeight = FontWeight.Bold, color = theme.colors.textSecond,
-                    ),
+                    style = KidsTextStyles.badgeDescription.copy(color = theme.colors.textSecond),
                 )
             }
         }
@@ -291,48 +290,48 @@ private fun DuolingoStyleScoreboard(
     
     when (themeConfig.key) {
         ThemeKey.JUNGLE -> {
-            scoreboardBg = Color(0xFF1B3A2F)
-            scoreboardBorder = Color(0xFF4ADE80)
-            cardBg = Color(0xFF0F2419).copy(alpha = 0.6f)
-            cardBorder = Color(0xFF4ADE80).copy(alpha = 0.3f)
-            titleColor = Color(0xFF86EFAC)
-            setsColor = Color(0xFFFBBF24)
-            correctColor = Color(0xFF4ADE80)
-            questionsColor = Color(0xFF60A5FA)
-            overallColor = Color(0xFFFBBF24)
+            scoreboardBg = ThemeColorPalettes.Jungle.SCOREBOARD_BG
+            scoreboardBorder = ThemeColorPalettes.Jungle.SCOREBOARD_BORDER
+            cardBg = ThemeColorPalettes.Jungle.CARD_BG
+            cardBorder = ThemeColorPalettes.Jungle.CARD_BORDER
+            titleColor = ThemeColorPalettes.Jungle.TITLE_COLOR
+            setsColor = ThemeColorPalettes.Jungle.SETS_COLOR
+            correctColor = ThemeColorPalettes.Jungle.CORRECT_COLOR
+            questionsColor = ThemeColorPalettes.Jungle.QUESTIONS_COLOR
+            overallColor = ThemeColorPalettes.Jungle.OVERALL_COLOR
         }
         ThemeKey.CANDY -> {
-            scoreboardBg = Color(0xFFFCE7F3)
-            scoreboardBorder = Color(0xFFEC4899)
-            cardBg = Color(0xFFFFF0F9)
-            cardBorder = Color(0xFFF9A8D4).copy(alpha = 0.4f)
-            titleColor = Color(0xFFEC4899)
-            setsColor = Color(0xFFF59E0B)
-            correctColor = Color(0xFF10B981)
-            questionsColor = Color(0xFFEC4899)
-            overallColor = Color(0xFFEC4899)
+            scoreboardBg = ThemeColorPalettes.Candy.SCOREBOARD_BG
+            scoreboardBorder = ThemeColorPalettes.Candy.SCOREBOARD_BORDER
+            cardBg = ThemeColorPalettes.Candy.CARD_BG
+            cardBorder = ThemeColorPalettes.Candy.CARD_BORDER
+            titleColor = ThemeColorPalettes.Candy.TITLE_COLOR
+            setsColor = ThemeColorPalettes.Candy.SETS_COLOR
+            correctColor = ThemeColorPalettes.Candy.CORRECT_COLOR
+            questionsColor = ThemeColorPalettes.Candy.QUESTIONS_COLOR
+            overallColor = ThemeColorPalettes.Candy.OVERALL_COLOR
         }
         ThemeKey.CARTOONISH -> {
-            scoreboardBg = Color(0xFFFFFBF4)
-            scoreboardBorder = Color(0xFF58CC02).copy(alpha = 0.3f)
-            cardBg = Color(0xFFFFF9E6)
-            cardBorder = Color(0xFFE9D5FF).copy(alpha = 0.4f)
-            titleColor = Color(0xFF3B82F6)
-            setsColor = Color(0xFFF59E0B)
-            correctColor = Color(0xFF10B981)
-            questionsColor = Color(0xFF3B82F6)
-            overallColor = Color(0xFFEC4899)
+            scoreboardBg = ThemeColorPalettes.Cartoonish.SCOREBOARD_BG
+            scoreboardBorder = ThemeColorPalettes.Cartoonish.SCOREBOARD_BORDER
+            cardBg = ThemeColorPalettes.Cartoonish.CARD_BG
+            cardBorder = ThemeColorPalettes.Cartoonish.CARD_BORDER
+            titleColor = ThemeColorPalettes.Cartoonish.TITLE_COLOR
+            setsColor = ThemeColorPalettes.Cartoonish.SETS_COLOR
+            correctColor = ThemeColorPalettes.Cartoonish.CORRECT_COLOR
+            questionsColor = ThemeColorPalettes.Cartoonish.QUESTIONS_COLOR
+            overallColor = ThemeColorPalettes.Cartoonish.OVERALL_COLOR
         }
         else -> { // SPACE (default)
-            scoreboardBg = Color(0xFF1E1E5A)
-            scoreboardBorder = Color(0xFF7C3AED).copy(alpha = 0.5f)
-            cardBg = Color(0xFF12124A)
-            cardBorder = Color(0xFF3A3A9A).copy(alpha = 0.4f)
-            titleColor = Color(0xFFC4B5FD)
-            setsColor = Color(0xFFF59E0B)
-            correctColor = Color(0xFF10B981)
-            questionsColor = Color(0xFF60A5FA)
-            overallColor = Color(0xFFEC4899)
+            scoreboardBg = ThemeColorPalettes.Space.SCOREBOARD_BG
+            scoreboardBorder = ThemeColorPalettes.Space.SCOREBOARD_BORDER
+            cardBg = ThemeColorPalettes.Space.CARD_BG
+            cardBorder = ThemeColorPalettes.Space.CARD_BORDER
+            titleColor = ThemeColorPalettes.Space.TITLE_COLOR
+            setsColor = ThemeColorPalettes.Space.SETS_COLOR
+            correctColor = ThemeColorPalettes.Space.CORRECT_COLOR
+            questionsColor = ThemeColorPalettes.Space.QUESTIONS_COLOR
+            overallColor = ThemeColorPalettes.Space.OVERALL_COLOR
         }
     }
 
@@ -352,14 +351,10 @@ private fun DuolingoStyleScoreboard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text(text = "🏆", fontSize = 28.sp)
+                Text(text = "🏆", fontSize = EmojiSizes.SMALL.sp)
                 Text(
                     text = "My scoreboard",
-                    style = TextStyle(
-                        fontFamily = FredokaOneFontFamily,
-                        fontSize = 24.sp,
-                        color = titleColor,
-                    ),
+                    style = KidsTextStyles.sectionTitle.copy(color = titleColor),
                 )
             }
 
@@ -427,6 +422,7 @@ private fun ScoreboardCard(
     cardBorder: Color,
     modifier: Modifier = Modifier,
 ) {
+    val theme = LocalAppTheme.current
     Box(
         modifier = modifier
             .height(100.dp)
@@ -442,21 +438,15 @@ private fun ScoreboardCard(
         ) {
             Text(
                 text = value,
-                style = TextStyle(
-                    fontFamily = FredokaOneFontFamily,
-                    fontSize = 36.sp,
+                style = KidsTextStyles.statValue.copy(
+                    fontSize = FontSizes.HERO.sp,
                     color = valueColor,
                 ),
             )
             Spacer(Modifier.height(4.dp))
             Text(
                 text = label,
-                style = TextStyle(
-                    fontFamily = NunitoFontFamily,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color(0xFF94A3B8),
-                ),
+                style = KidsTextStyles.scoreTileLabel.copy(color = theme.colors.textSecond),
             )
         }
     }
@@ -464,23 +454,23 @@ private fun ScoreboardCard(
 
 @Composable
 private fun StatChip(value: String, label: String, bg: Color, color: Color) {
+    val theme = LocalAppTheme.current
     Column(
         modifier = Modifier
-            .clip(RoundedCornerShape(14.dp))
+            .clip(RoundedCornerShape(CornerRadius.MEDIUM.dp))
             .background(bg)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
+            .padding(horizontal = ContentPadding.CHIP_HORIZONTAL.dp, vertical = ContentPadding.CHIP_VERTICAL.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Text(
             text = value,
-            style = TextStyle(fontFamily = FredokaOneFontFamily, fontSize = 24.sp, color = color),
+            style = KidsTextStyles.sectionTitle.copy(color = color),
         )
         Text(
             text = label,
-            style = TextStyle(
-                fontFamily = NunitoFontFamily, fontSize = 9.sp,
-                fontWeight = FontWeight.Black, color = Color(0xFF94A3B8),
-                letterSpacing = 0.8.sp,
+            style = KidsTextStyles.microLabel.copy(
+                color = theme.colors.textSecond,
+                letterSpacing = LetterSpacing.CAPS_BADGE.sp,
             ),
         )
     }
@@ -502,9 +492,14 @@ private data class ConfettiParticle(
 )
 
 private val ConfettiColors = listOf(
-    Color(0xFF7C3AED), Color(0xFFF97316), Color(0xFF22C55E),
-    Color(0xFFF59E0B), Color(0xFFEC4899), Color(0xFF3B82F6),
-    Color(0xFFFF6B6B), Color(0xFF4ECDC4),
+    AnimationColors.CONFETTI_PURPLE,
+    AnimationColors.CONFETTI_ORANGE,
+    AnimationColors.CONFETTI_GREEN,
+    AnimationColors.CONFETTI_YELLOW,
+    AnimationColors.CONFETTI_PINK,
+    AnimationColors.CONFETTI_BLUE,
+    AnimationColors.CONFETTI_RED,
+    AnimationColors.CONFETTI_CYAN,
 )
 
 @Composable

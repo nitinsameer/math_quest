@@ -29,6 +29,7 @@ enum class SpecialFx {
  */
 data class NavEmojis(
     val home: String,
+    val challenge: String,
     val progress: String,
     val profile: String,
 )
@@ -143,9 +144,10 @@ object AppThemes {
             pill = 20.dp,
         ),
         navEmojis = NavEmojis(
-            home     = "\uD83C\uDFE0",
-            progress = "\uD83D\uDCCA",
-            profile  = "\uD83D\uDC64",
+            home      = "\uD83C\uDFE0",
+            challenge = "\uD83C\uDFAF",
+            progress  = "\uD83D\uDCCA",
+            profile   = "\uD83D\uDC64",
         ),
         specialFx = SpecialFx.NONE,
         statTileColors = StatTileColors(
@@ -197,9 +199,10 @@ object AppThemes {
             pill = 20.dp,
         ),
         navEmojis = NavEmojis(
-            home = "🏠",
-            progress = "📊",
-            profile = "👨‍🚀",
+            home      = "🏠",
+            challenge = "🎯",
+            progress  = "📊",
+            profile   = "👨‍🚀",
         ),
         specialFx = SpecialFx.STARS,
     )
@@ -242,9 +245,10 @@ object AppThemes {
             pill = 24.dp,
         ),
         navEmojis = NavEmojis(
-            home = "🏠",
-            progress = "📊",
-            profile = "👤",
+            home      = "🏠",
+            challenge = "🎯",
+            progress  = "📊",
+            profile   = "👤",
         ),
         specialFx = SpecialFx.NONE,
     )
@@ -287,9 +291,10 @@ object AppThemes {
             pill = 20.dp,
         ),
         navEmojis = NavEmojis(
-            home = "🏠",
-            progress = "📊",
-            profile = "🦁",
+            home      = "🏠",
+            challenge = "🎯",
+            progress  = "📊",
+            profile   = "🦁",
         ),
         specialFx = SpecialFx.LEAVES,
     )
@@ -332,9 +337,10 @@ object AppThemes {
             pill = 24.dp,
         ),
         navEmojis = NavEmojis(
-            home = "🏠",
-            progress = "📊",
-            profile = "🍰",
+            home      = "🏠",
+            challenge = "🎯",
+            progress  = "📊",
+            profile   = "🍰",
         ),
         specialFx = SpecialFx.NONE,
     )

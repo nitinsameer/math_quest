@@ -15,8 +15,10 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -56,15 +58,14 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
@@ -74,9 +75,11 @@ import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nishaantech.mathwiz.MathWizApp
-import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
-import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
-import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
+import com.nishaantech.mathwiz.R
+import com.nishaantech.mathwiz.ui.theme.AppStrings
+import com.nishaantech.mathwiz.ui.theme.EmojiSizes
+import com.nishaantech.mathwiz.ui.theme.KidsTextStyles
+import com.nishaantech.mathwiz.ui.theme.OnboardingColors
 
 // ── Feature slide data ────────────────────────────────────────────────────────
 
@@ -89,61 +92,58 @@ private data class FeatureSlide(
     val bgColor: Color,
 )
 
-private val AccentYellow = Color(0xFFFFE066)
-private val FieldHint    = Color(0xFFC4B5FD)
-
 private val featureSlides = listOf(
     FeatureSlide(
         emoji    = "\uD83E\uDDE0",  // 🧠
-        title    = "Smart Quizzes",
-        subtitle = "Learn maths the fun way",
+        title    = AppStrings.ONBOARDING_SLIDE1_TITLE,
+        subtitle = AppStrings.ONBOARDING_SLIDE1_SUBTITLE,
         bullets  = listOf(
-            "\uD83D\uDCDA" to "11 chapters covering Grade 2 maths",
-            "\u2753"       to "10 questions per set, 4 sets per chapter",
-            "\u23F1\uFE0F" to "Timed mode for bonus XP",
-            "\u2B50"       to "Earn XP and level up as you go",
+            "\uD83D\uDCDA" to AppStrings.ONBOARDING_SLIDE1_BULLET1,
+            "\u2753"       to AppStrings.ONBOARDING_SLIDE1_BULLET2,
+            "\u23F1\uFE0F" to AppStrings.ONBOARDING_SLIDE1_BULLET3,
+            "\u2B50"       to AppStrings.ONBOARDING_SLIDE1_BULLET4,
         ),
-        accentColor = Color(0xFF7C3AED),
-        bgColor     = Color(0xFF12124A),
+        accentColor = OnboardingColors.SLIDE_1_ACCENT,
+        bgColor     = OnboardingColors.SLIDE_1_BG,
     ),
     FeatureSlide(
         emoji    = "\uD83E\uDD16",  // 🤖
-        title    = "AI-Powered Help",
-        subtitle = "Never get stuck again",
+        title    = AppStrings.ONBOARDING_SLIDE2_TITLE,
+        subtitle = AppStrings.ONBOARDING_SLIDE2_SUBTITLE,
         bullets  = listOf(
-            "\uD83D\uDCA1" to "3-level progressive hints per question",
-            "\uD83C\uDFAF" to "AI generates unlimited practice questions",
-            "\uD83D\uDCCA" to "Adapts to Easy, Medium and Hard difficulty",
-            "\uD83D\uDD13" to "All AI features work offline — no internet needed",
+            "\uD83D\uDCA1" to AppStrings.ONBOARDING_SLIDE2_BULLET1,
+            "\uD83C\uDFAF" to AppStrings.ONBOARDING_SLIDE2_BULLET2,
+            "\uD83D\uDCCA" to AppStrings.ONBOARDING_SLIDE2_BULLET3,
+            "\uD83D\uDD13" to AppStrings.ONBOARDING_SLIDE2_BULLET4,
         ),
-        accentColor = Color(0xFF06B6D4),
-        bgColor     = Color(0xFF0C2340),
+        accentColor = OnboardingColors.SLIDE_2_ACCENT,
+        bgColor     = OnboardingColors.SLIDE_2_BG,
     ),
     FeatureSlide(
         emoji    = "\uD83D\uDD25",  // 🔥
-        title    = "Streaks & Badges",
-        subtitle = "Stay motivated every day",
+        title    = AppStrings.ONBOARDING_SLIDE3_TITLE,
+        subtitle = AppStrings.ONBOARDING_SLIDE3_SUBTITLE,
         bullets  = listOf(
-            "\uD83D\uDD25" to "Daily streak keeps you coming back",
-            "\uD83C\uDFC5" to "21 badges to unlock across all chapters",
-            "\uD83C\uDFC6" to "Scoreboard tracks your overall progress",
-            "\uD83C\uDF89" to "Confetti celebration when you ace a set",
+            "\uD83D\uDD25" to AppStrings.ONBOARDING_SLIDE3_BULLET1,
+            "\uD83C\uDFC5" to AppStrings.ONBOARDING_SLIDE3_BULLET2,
+            "\uD83C\uDFC6" to AppStrings.ONBOARDING_SLIDE3_BULLET3,
+            "\uD83C\uDF89" to AppStrings.ONBOARDING_SLIDE3_BULLET4,
         ),
-        accentColor = Color(0xFFFF6B35),
-        bgColor     = Color(0xFF2A1000),
+        accentColor = OnboardingColors.SLIDE_3_ACCENT,
+        bgColor     = OnboardingColors.SLIDE_3_BG,
     ),
     FeatureSlide(
         emoji    = "\uD83C\uDFA8",  // 🎨
-        title    = "5 Themes",
-        subtitle = "Make it yours",
+        title    = AppStrings.ONBOARDING_SLIDE4_TITLE,
+        subtitle = AppStrings.ONBOARDING_SLIDE4_SUBTITLE,
         bullets  = listOf(
-            "\uD83E\uDDD9" to "Classic — warm purple, the original look",
-            "\uD83C\uDF0C" to "Space Galaxy — dark stars and twinkling effects",
-            "\uD83C\uDF3F" to "Jungle Explorer — dark green with floating leaves",
-            "\uD83C\uDF6D" to "Candy Shop — soft pink and sweet vibes",
+            "\uD83E\uDDD9" to AppStrings.ONBOARDING_SLIDE4_BULLET1,
+            "\uD83C\uDF0C" to AppStrings.ONBOARDING_SLIDE4_BULLET2,
+            "\uD83C\uDF3F" to AppStrings.ONBOARDING_SLIDE4_BULLET3,
+            "\uD83C\uDF6D" to AppStrings.ONBOARDING_SLIDE4_BULLET4,
         ),
-        accentColor = Color(0xFFFF69B4),
-        bgColor     = Color(0xFF2A0A1A),
+        accentColor = OnboardingColors.SLIDE_4_ACCENT,
+        bgColor     = OnboardingColors.SLIDE_4_BG,
     ),
 )
 
@@ -213,8 +213,6 @@ private fun FeatureSlideScreen(
     onNext: () -> Unit,
     onSkip: () -> Unit,
 ) {
-    val theme = LocalAppTheme.current
-
     // Wobble animation for the big emoji
     val infiniteTransition = rememberInfiniteTransition(label = "emoji")
     val wobble by infiniteTransition.animateFloat(
@@ -247,16 +245,13 @@ private fun FeatureSlideScreen(
     ) {
         // Skip button top-right
         Text(
-            text = "Skip",
+            text = AppStrings.ONBOARDING_SKIP,
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .padding(20.dp)
                 .clickableNoRipple(onSkip),
-            style = TextStyle(
-                fontFamily = NunitoFontFamily,
-                fontSize   = 14.sp,
-                fontWeight = FontWeight.Bold,
-                color      = Color.White.copy(alpha = 0.55f),
+            style = KidsTextStyles.caption.copy(
+                color = Color.White.copy(alpha = 0.55f)
             ),
         )
 
@@ -270,7 +265,7 @@ private fun FeatureSlideScreen(
             // Big emoji
             Text(
                 text     = slide.emoji,
-                fontSize = 80.sp,
+                fontSize = EmojiSizes.RESULT_HERO.sp,
                 modifier = Modifier.graphicsLayer {
                     transformOrigin = androidx.compose.ui.graphics.TransformOrigin.Center
                     rotationZ = wobble
@@ -282,22 +277,17 @@ private fun FeatureSlideScreen(
             // Title
             Text(
                 text  = slide.title,
-                style = TextStyle(
-                    fontFamily = FredokaOneFontFamily,
-                    fontSize   = 34.sp,
-                    color      = Color.White,
-                    textAlign  = TextAlign.Center,
+                style = KidsTextStyles.heroName.copy(
+                    color = Color.White,
+                    textAlign = TextAlign.Center
                 ),
             )
             Spacer(Modifier.height(6.dp))
             Text(
                 text  = slide.subtitle,
-                style = TextStyle(
-                    fontFamily = NunitoFontFamily,
-                    fontSize   = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    color      = slide.accentColor,
-                    textAlign  = TextAlign.Center,
+                style = KidsTextStyles.cardSubtitle.copy(
+                    color = slide.accentColor,
+                    textAlign = TextAlign.Center
                 ),
             )
 
@@ -325,15 +315,12 @@ private fun FeatureSlideScreen(
                                     .background(slide.accentColor.copy(alpha = 0.18f)),
                                 contentAlignment = Alignment.Center,
                             ) {
-                                Text(icon, fontSize = 18.sp)
+                                Text(icon, fontSize = EmojiSizes.SMALL.sp)
                             }
                             Text(
                                 text  = text,
-                                style = TextStyle(
-                                    fontFamily = NunitoFontFamily,
-                                    fontSize   = 14.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color      = Color.White.copy(alpha = 0.90f),
+                                style = KidsTextStyles.caption.copy(
+                                    color = Color.White.copy(alpha = 0.90f)
                                 ),
                                 modifier = Modifier.weight(1f),
                             )
@@ -365,12 +352,10 @@ private fun FeatureSlideScreen(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text  = if (step == featureSlides.size - 1) "Let's go! \uD83D\uDE80" else "Next \u2192",
-                    style = TextStyle(
-                        fontFamily    = FredokaOneFontFamily,
-                        fontSize      = 20.sp,
-                        color         = Color.White,
-                        letterSpacing = 0.3.sp,
+                    text  = if (step == featureSlides.size - 1) AppStrings.ONBOARDING_LETS_GO else AppStrings.ONBOARDING_NEXT,
+                    style = KidsTextStyles.buttonPrimary.copy(
+                        color = Color.White,
+                        letterSpacing = 0.3.sp
                     ),
                 )
             }
@@ -379,10 +364,6 @@ private fun FeatureSlideScreen(
 }
 
 // ── Name entry ────────────────────────────────────────────────────────────────
-
-// Last slide accent color — used to keep visual continuity with the slides
-private val NameSlideAccent = Color(0xFFFF69B4)  // same as themes slide
-private val NameSlideBg     = Color(0xFF1A0A14)  // dark, matching themes slide
 
 @Composable
 private fun NameEntryScreen(
@@ -408,7 +389,7 @@ private fun NameEntryScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(NameSlideBg)
+            .background(OnboardingColors.NAME_SLIDE_BG)
             // Same dot pattern as feature slides
             .drawBehind {
                 val dotColor = Color.White.copy(alpha = 0.03f)
@@ -434,14 +415,17 @@ private fun NameEntryScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
         ) {
-            // Wizard emoji with wobble — same style as feature slide emojis
-            Text(
-                text     = "\uD83E\uDDD9",
-                fontSize = 80.sp,
-                modifier = Modifier.graphicsLayer {
-                    transformOrigin = androidx.compose.ui.graphics.TransformOrigin.Center
-                    rotationZ = rotation
-                },
+            // BrightMinds mascot with wobble
+            Image(
+                painter            = painterResource(R.drawable.brightminds_mascot),
+                contentDescription = AppStrings.ONBOARDING_BRIGHTMINDS,
+                contentScale       = ContentScale.Fit,
+                modifier           = Modifier
+                    .size(120.dp)
+                    .graphicsLayer {
+                        transformOrigin = androidx.compose.ui.graphics.TransformOrigin.Center
+                        rotationZ = rotation
+                    },
             )
 
             Spacer(Modifier.height(24.dp))
@@ -449,24 +433,17 @@ private fun NameEntryScreen(
             // Title — white + accent yellow, same as feature slides
             Text(
                 text = buildAnnotatedString {
-                    withStyle(SpanStyle(color = Color.White)) { append("Math") }
-                    withStyle(SpanStyle(color = AccentYellow)) { append("Wiz") }
+                    withStyle(SpanStyle(color = Color.White)) { append("Bright") }
+                    withStyle(SpanStyle(color = Color(0xFFFFE066))) { append("Minds") }
                 },
-                style = TextStyle(
-                    fontFamily = FredokaOneFontFamily,
-                    fontSize   = 34.sp,
-                    textAlign  = TextAlign.Center,
-                ),
+                style = KidsTextStyles.heroName.copy(textAlign = TextAlign.Center),
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                text  = "One last step!",
-                style = TextStyle(
-                    fontFamily = NunitoFontFamily,
-                    fontSize   = 15.sp,
-                    fontWeight = FontWeight.Bold,
-                    color      = NameSlideAccent,
-                    textAlign  = TextAlign.Center,
+                text  = AppStrings.ONBOARDING_ONE_LAST_STEP,
+                style = KidsTextStyles.cardSubtitle.copy(
+                    color = OnboardingColors.NAME_SLIDE_ACCENT,
+                    textAlign = TextAlign.Center
                 ),
             )
 
@@ -483,23 +460,18 @@ private fun NameEntryScreen(
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        text  = "What's your name?",
-                        style = TextStyle(
-                            fontFamily = FredokaOneFontFamily,
-                            fontSize   = 24.sp,
-                            color      = Color.White,
-                            textAlign  = TextAlign.Center,
+                        text  = AppStrings.ONBOARDING_WHATS_YOUR_NAME,
+                        style = KidsTextStyles.sectionTitle.copy(
+                            color = Color.White,
+                            textAlign = TextAlign.Center
                         ),
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        text  = "Enter your name to start your math adventure!",
-                        style = TextStyle(
-                            fontFamily = NunitoFontFamily,
-                            fontSize   = 14.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            color      = Color.White.copy(alpha = 0.65f),
-                            textAlign  = TextAlign.Center,
+                        text  = AppStrings.ONBOARDING_NAME_SUBTITLE,
+                        style = KidsTextStyles.caption.copy(
+                            color = Color.White.copy(alpha = 0.65f),
+                            textAlign = TextAlign.Center
                         ),
                     )
                     Spacer(Modifier.height(20.dp))
@@ -507,20 +479,16 @@ private fun NameEntryScreen(
                         value         = viewModel.nameInput,
                         onValueChange = viewModel::onNameChange,
                         modifier      = Modifier.fillMaxWidth(),
-                        textStyle     = TextStyle(
-                            fontFamily = FredokaOneFontFamily,
-                            fontSize   = 22.sp,
-                            textAlign  = TextAlign.Center,
-                            color      = Color.White,
+                        textStyle     = KidsTextStyles.cardTitle.copy(
+                            textAlign = TextAlign.Center,
+                            color = Color.White
                         ),
                         placeholder = {
                             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                                 Text(
-                                    text  = "Your name here...",
-                                    style = TextStyle(
-                                        fontFamily = FredokaOneFontFamily,
-                                        fontSize   = 22.sp,
-                                        color      = Color.White.copy(alpha = 0.35f),
+                                    text  = AppStrings.ONBOARDING_YOUR_NAME_PLACEHOLDER,
+                                    style = KidsTextStyles.cardTitle.copy(
+                                        color = Color.White.copy(alpha = 0.35f)
                                     ),
                                 )
                             }
@@ -530,9 +498,9 @@ private fun NameEntryScreen(
                         colors        = OutlinedTextFieldDefaults.colors(
                             focusedContainerColor   = Color.White.copy(alpha = 0.10f),
                             unfocusedContainerColor = Color.White.copy(alpha = 0.06f),
-                            focusedBorderColor      = NameSlideAccent,
+                            focusedBorderColor      = OnboardingColors.NAME_SLIDE_ACCENT,
                             unfocusedBorderColor    = Color.White.copy(alpha = 0.20f),
-                            cursorColor             = NameSlideAccent,
+                            cursorColor             = OnboardingColors.NAME_SLIDE_ACCENT,
                         ),
                         keyboardOptions = KeyboardOptions(
                             capitalization = KeyboardCapitalization.Words,
@@ -555,12 +523,12 @@ private fun NameEntryScreen(
                             .shadow(
                                 elevation = if (isEnabled) 8.dp else 0.dp,
                                 shape     = RoundedCornerShape(16.dp),
-                                spotColor = NameSlideAccent.copy(alpha = 0.4f),
+                                spotColor = OnboardingColors.NAME_SLIDE_ACCENT.copy(alpha = 0.4f),
                             )
                             .clip(RoundedCornerShape(16.dp))
                             .background(
                                 Brush.horizontalGradient(
-                                    listOf(NameSlideAccent, NameSlideAccent.copy(alpha = 0.75f))
+                                    listOf(OnboardingColors.NAME_SLIDE_ACCENT, OnboardingColors.NAME_SLIDE_ACCENT.copy(alpha = 0.75f))
                                 )
                             )
                             .then(
@@ -572,12 +540,10 @@ private fun NameEntryScreen(
                         contentAlignment = Alignment.Center,
                     ) {
                         Text(
-                            text  = "Start Learning! \uD83D\uDE80",
-                            style = TextStyle(
-                                fontFamily    = FredokaOneFontFamily,
-                                fontSize      = 20.sp,
-                                color         = Color.White,
-                                letterSpacing = 0.3.sp,
+                            text  = AppStrings.ONBOARDING_START_LEARNING,
+                            style = KidsTextStyles.buttonPrimary.copy(
+                                color = Color.White,
+                                letterSpacing = 0.3.sp
                             ),
                         )
                     }
@@ -587,19 +553,16 @@ private fun NameEntryScreen(
             Spacer(Modifier.height(28.dp))
 
             // Step dots
-            StepDots(current = step, total = totalSteps, accentColor = NameSlideAccent)
+            StepDots(current = step, total = totalSteps, accentColor = OnboardingColors.NAME_SLIDE_ACCENT)
 
             Spacer(Modifier.height(20.dp))
 
             // Back link
             Text(
-                text = "\u2190 Back",
+                text = AppStrings.ONBOARDING_BACK,
                 modifier = Modifier.clickableNoRipple(onBack),
-                style = TextStyle(
-                    fontFamily = NunitoFontFamily,
-                    fontSize   = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                    color      = Color.White.copy(alpha = 0.55f),
+                style = KidsTextStyles.caption.copy(
+                    color = Color.White.copy(alpha = 0.55f)
                 ),
             )
         }
