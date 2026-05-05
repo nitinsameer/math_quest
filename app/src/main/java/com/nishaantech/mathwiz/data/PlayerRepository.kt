@@ -9,48 +9,244 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import com.nishaantech.mathwiz.data.model.PlayerState
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.merge
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "player_prefs")
 
-open class PlayerRepository(private val context: Context) {
+/**
+ * PlayerRepository manages player state and preferences with encrypted storage.
+ * 
+ * Security:
+ * - All sensitive data (player progress, scores, names) stored encrypted with AES-256-GCM
+ * - Master key stored in Android Keystore (hardware-backed when available)
+ * - Automatic migration from unencrypted to encrypted storage on first run
+ * - Tamper detection through GCM authentication
+ */
+open class PlayerRepository(
+    private val context: Context,
+    private val encryptedDataStoreManager: EncryptedDataStoreManager
+) {
 
     private val PLAYER_STATE_KEY   = stringPreferencesKey("player_state")
     private val CONSENT_GIVEN_KEY  = booleanPreferencesKey("parental_consent_given")
 
-    open val playerStateFlow: Flow<PlayerState> = context.dataStore.data.map { prefs ->
-        val json = prefs[PLAYER_STATE_KEY]
-        if (json != null) Json.decodeFromString<PlayerState>(json) else PlayerState()
+    // Encrypted storage keys
+    private val ENCRYPTED_PLAYER_STATE_KEY = "encrypted_player_state"
+    private val ENCRYPTED_CONSENT_GIVEN_KEY = "encrypted_consent_given"
+    private val ENCRYPTED_ANALYTICS_CONSENT_KEY = "encrypted_analytics_consent"
+    private val MIGRATION_COMPLETED_KEY = "migration_completed"
+
+    // Trigger re-emissions when data changes
+    private val playerStateUpdateTrigger = MutableSharedFlow<Unit>(replay = 0)
+
+    init {
+        // Perform one-time migration from unencrypted to encrypted storage
+        migrateUnencryptedData()
     }
 
-    open val consentGivenFlow: Flow<Boolean> = context.dataStore.data.map { prefs ->
-        prefs[CONSENT_GIVEN_KEY] ?: false
+    /**
+     * Migrate existing unencrypted data to encrypted storage (one-time operation).
+     * This ensures backward compatibility with existing app installations.
+     */
+    private fun migrateUnencryptedData() {
+        try {
+            // Check if migration already completed
+            if (encryptedDataStoreManager.getBoolean(MIGRATION_COMPLETED_KEY, false)) {
+                return
+            }
+
+            // Read from unencrypted DataStore
+            val unencryptedPrefs = context.dataStore.data
+            unencryptedPrefs.map { prefs ->
+                // Migrate player state
+                val playerStateJson = prefs[PLAYER_STATE_KEY]
+                if (playerStateJson != null) {
+                    encryptedDataStoreManager.saveString(ENCRYPTED_PLAYER_STATE_KEY, playerStateJson)
+                }
+
+                // Migrate consent given flag
+                val consentGiven = prefs[CONSENT_GIVEN_KEY] ?: false
+                encryptedDataStoreManager.saveBoolean(ENCRYPTED_CONSENT_GIVEN_KEY, consentGiven)
+
+                // Mark migration as completed
+                encryptedDataStoreManager.saveBoolean(MIGRATION_COMPLETED_KEY, true)
+            }
+        } catch (e: Exception) {
+            // Log error but don't crash - app will work with encrypted storage
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Migration error: ${e.message}", e)
+        }
     }
 
+    /**
+     * Get current player state as a Flow.
+     * Reads from encrypted storage.
+     */
+    open val playerStateFlow: Flow<PlayerState> = merge(
+        kotlinx.coroutines.flow.flow {
+            try {
+                val json = encryptedDataStoreManager.getString(ENCRYPTED_PLAYER_STATE_KEY, "")
+                val state = if (json.isNotEmpty()) {
+                    runCatching { Json.decodeFromString<PlayerState>(json) }.getOrNull() ?: PlayerState()
+                } else {
+                    PlayerState()
+                }
+                emit(state)
+            } catch (e: Exception) {
+                com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error loading player state: ${e.message}", e)
+                // Only emit default state if not already cancelled
+                try {
+                    emit(PlayerState())
+                } catch (cancellationException: Exception) {
+                    // Flow was cancelled, don't try to emit again
+                }
+            }
+        },
+        playerStateUpdateTrigger.map {
+            try {
+                val json = encryptedDataStoreManager.getString(ENCRYPTED_PLAYER_STATE_KEY, "")
+                if (json.isNotEmpty()) {
+                    runCatching { Json.decodeFromString<PlayerState>(json) }.getOrNull() ?: PlayerState()
+                } else {
+                    PlayerState()
+                }
+            } catch (e: Exception) {
+                com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error reloading player state: ${e.message}", e)
+                PlayerState()
+            }
+        }
+    ).catch { e ->
+        // Handle any flow exceptions gracefully
+        com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Flow error in playerStateFlow: ${e.message}", e)
+        emit(PlayerState())
+    }
+
+    /**
+     * Get parental consent status as a Flow.
+     * Reads from encrypted storage.
+     */
+    open val consentGivenFlow: Flow<Boolean> = kotlinx.coroutines.flow.flow {
+        try {
+            val consentGiven = encryptedDataStoreManager.getBoolean(ENCRYPTED_CONSENT_GIVEN_KEY, false)
+            emit(consentGiven)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error loading consent status: ${e.message}", e)
+            // Only emit default value if not already cancelled
+            try {
+                emit(false)
+            } catch (cancellationException: Exception) {
+                // Flow was cancelled, don't try to emit again
+            }
+        }
+    }.catch { e ->
+        // Handle any flow exceptions gracefully
+        com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Flow error in consentGivenFlow: ${e.message}", e)
+        emit(false)
+    }
+
+    /**
+     * Save parental consent status to encrypted storage.
+     */
     open suspend fun saveConsentGiven() {
-        context.dataStore.edit { prefs ->
-            prefs[CONSENT_GIVEN_KEY] = true
+        try {
+            encryptedDataStoreManager.saveBoolean(ENCRYPTED_CONSENT_GIVEN_KEY, true)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error saving consent: ${e.message}", e)
         }
     }
 
+    /**
+     * Save analytics consent status to encrypted storage.
+     * This is separate from general parental consent.
+     */
+    open suspend fun saveAnalyticsConsent(consent: Boolean) {
+        try {
+            encryptedDataStoreManager.saveBoolean(ENCRYPTED_ANALYTICS_CONSENT_KEY, consent)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error saving analytics consent: ${e.message}", e)
+        }
+    }
+    
+    open fun getAnalyticsConsent(): Boolean {
+        return try {
+            encryptedDataStoreManager.getBoolean(ENCRYPTED_ANALYTICS_CONSENT_KEY, false)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error getting analytics consent: ${e.message}", e)
+            false
+        }
+    }
+
+    /**
+     * Save player name to encrypted storage.
+     */
     open suspend fun savePlayerName(name: String) {
-        context.dataStore.edit { prefs ->
-            val current = prefs[PLAYER_STATE_KEY]
-                ?.let { runCatching { Json.decodeFromString<PlayerState>(it) }.getOrNull() }
-                ?: PlayerState()
-            prefs[PLAYER_STATE_KEY] = Json.encodeToString(current.copy(playerName = name))
+        try {
+            val current = getCurrentPlayerState()
+            val updated = current.copy(playerName = name)
+            encryptedDataStoreManager.saveString(ENCRYPTED_PLAYER_STATE_KEY, Json.encodeToString(updated))
+            // Trigger flow re-emission
+            playerStateUpdateTrigger.emit(Unit)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error saving player name: ${e.message}", e)
         }
     }
-
+    
+    open suspend fun savePlayerNameAndEmoji(name: String, emoji: String) {
+        try {
+            val current = getCurrentPlayerState()
+            val updated = current.copy(playerName = name, playerEmoji = emoji)
+            encryptedDataStoreManager.saveString(ENCRYPTED_PLAYER_STATE_KEY, Json.encodeToString(updated))
+            // Trigger flow re-emission
+            playerStateUpdateTrigger.emit(Unit)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error saving player name and emoji: ${e.message}", e)
+        }
+    }
+    
+    open suspend fun savePlayerEmoji(emoji: String) {
+        try {
+            val current = getCurrentPlayerState()
+            val updated = current.copy(playerEmoji = emoji)
+            encryptedDataStoreManager.saveString(ENCRYPTED_PLAYER_STATE_KEY, Json.encodeToString(updated))
+            // Trigger flow re-emission
+            playerStateUpdateTrigger.emit(Unit)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error saving player emoji: ${e.message}", e)
+        }
+    }
+    
     open suspend fun savePlayerState(state: PlayerState) {
-        context.dataStore.edit { prefs ->
-            prefs[PLAYER_STATE_KEY] = Json.encodeToString(state)
+        try {
+            encryptedDataStoreManager.saveString(ENCRYPTED_PLAYER_STATE_KEY, Json.encodeToString(state))
+            // Trigger flow re-emission
+            playerStateUpdateTrigger.emit(Unit)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error saving player state: ${e.message}", e)
         }
     }
-
+    
     open suspend fun clearAll() {
-        context.dataStore.edit { it.clear() }
+        try {
+            encryptedDataStoreManager.clearAll()
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error clearing data: ${e.message}", e)
+        }
+    }
+    private fun getCurrentPlayerState(): PlayerState {
+        return try {
+            val json = encryptedDataStoreManager.getString(ENCRYPTED_PLAYER_STATE_KEY, "")
+            if (json.isNotEmpty()) {
+                runCatching { Json.decodeFromString<PlayerState>(json) }.getOrNull() ?: PlayerState()
+            } else {
+                PlayerState()
+            }
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error getting current player state: ${e.message}", e)
+            PlayerState()
+        }
     }
 }

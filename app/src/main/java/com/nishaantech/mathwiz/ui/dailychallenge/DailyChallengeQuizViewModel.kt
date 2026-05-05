@@ -1,20 +1,18 @@
 package com.nishaantech.mathwiz.ui.dailychallenge
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.nishaantech.mathwiz.MathWizApp
 import com.nishaantech.mathwiz.data.DailyChallengeManager
 import com.nishaantech.mathwiz.data.PlayerRepository
 import com.nishaantech.mathwiz.data.model.DailyChallenge
 import com.nishaantech.mathwiz.data.model.DailyChallengeQuestion
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 data class DailyChallengeQuizUiState(
     val challenge: DailyChallenge? = null,
@@ -25,9 +23,15 @@ data class DailyChallengeQuizUiState(
     val isCompleted: Boolean = false,
 )
 
-class DailyChallengeQuizViewModel(
+/**
+ * ViewModel for the Daily Challenge Quiz screen.
+ * 
+ * ✅ Uses Hilt for dependency injection.
+ */
+@HiltViewModel
+class DailyChallengeQuizViewModel @Inject constructor(
     private val dailyChallengeManager: DailyChallengeManager,
-    private val playerRepository: PlayerRepository,
+    private val playerRepository: PlayerRepository
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(DailyChallengeQuizUiState())
@@ -143,8 +147,13 @@ class DailyChallengeQuizViewModel(
                 val total = challenge.questions.size
                 val score = (correctCount * 100) / total
                 
-                // Save completion to manager
-                dailyChallengeManager.completeDailyChallenge(score, correctCount, total)
+                // Save completion to manager with user answers
+                dailyChallengeManager.completeDailyChallenge(
+                    score = score,
+                    correctAnswers = correctCount,
+                    totalQuestions = total,
+                    userAnswers = currentState.userAnswers
+                )
                 
                 // Award XP to player by updating player state
                 val playerState = playerRepository.playerStateFlow.first()
@@ -189,16 +198,5 @@ class DailyChallengeQuizViewModel(
     fun areAllQuestionsAnswered(): Boolean {
         val currentState = _uiState.value
         return currentState.userAnswers.all { it.isNotEmpty() }
-    }
-
-    companion object {
-        fun factory(app: MathWizApp): ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                DailyChallengeQuizViewModel(
-                    dailyChallengeManager = app.dailyChallengeManager,
-                    playerRepository = app.playerRepository,
-                )
-            }
-        }
     }
 }

@@ -6,6 +6,7 @@ import java.util.Calendar
 @Serializable
 data class PlayerState(
     val playerName: String = "",
+    val playerEmoji: String = "🦁", // Default emoji - friendly lion
     val totalXp: Int = 0,
     val totalSets: Int = 0,
     val totalCorrect: Int = 0,
@@ -18,7 +19,20 @@ data class PlayerState(
     val timedModeEnabled: Boolean = false,
     val chapterAccuracy: Map<String, ChapterAccuracy> = emptyMap(), // NEW: Track accuracy per chapter
 ) {
-    val level: Int get() = (totalXp / 100) + 1
+    // ✅ NEW: Progressive XP system with milestone levels
+    val level: Int get() = com.nishaantech.mathwiz.data.XpLevelConfig.getLevel(totalXp)
+    
+    val xpToNextLevel: Int get() = com.nishaantech.mathwiz.data.XpLevelConfig.getXpToNextLevel(totalXp)
+    
+    val progressToNextLevel: Float get() = com.nishaantech.mathwiz.data.XpLevelConfig.getProgressToNextLevel(totalXp)
+    
+    val xpInCurrentLevel: Int get() = com.nishaantech.mathwiz.data.XpLevelConfig.getXpInCurrentLevel(totalXp)
+    
+    val isMilestoneLevel: Boolean get() = com.nishaantech.mathwiz.data.XpLevelConfig.isMilestoneLevel(level)
+    
+    val milestoneName: String? get() = com.nishaantech.mathwiz.data.XpLevelConfig.getMilestoneName(level)
+    
+    val milestoneEmoji: String? get() = com.nishaantech.mathwiz.data.XpLevelConfig.getMilestoneEmoji(level)
 
     val overallPct: Int get() =
         if (totalQuestions > 0) (totalCorrect * 100) / totalQuestions else 0

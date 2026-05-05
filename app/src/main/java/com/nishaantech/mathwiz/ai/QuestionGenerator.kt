@@ -668,7 +668,7 @@ object QuestionGenerator {
     // ── generateQuestionSet ───────────────────────────────────────────────
 
     /**
-     * Generate a mixed set of questions for a subject (Grade 2 level).
+     * Generate a mixed set of questions for a subject.
      * Supports all 6 subjects: Mathematics, English Grammar, General Knowledge,
      * Environmental Studies, Hindi Grammar, Computer
      */

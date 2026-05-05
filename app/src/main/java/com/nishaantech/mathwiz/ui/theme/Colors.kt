@@ -179,6 +179,7 @@ object SubjectColors {
     val ENVIRONMENTAL_STUDIES = SubjectMeta("🌱", Color(0xFF059669))
     val HINDI_GRAMMAR = SubjectMeta("🇮🇳", Color(0xFFFF6B35))
     val COMPUTER = SubjectMeta("💻", Color(0xFF8B5CF6))
+    val LOGICAL_REASONING = SubjectMeta("🧠", Color(0xFFF59E0B))
     
     // Map for easy lookup by subject name
     val byName = mapOf(
@@ -188,5 +189,6 @@ object SubjectColors {
         "Environmental Studies" to ENVIRONMENTAL_STUDIES,
         "Hindi Grammar" to HINDI_GRAMMAR,
         "Computer" to COMPUTER,
+        "Logical Reasoning" to LOGICAL_REASONING,
     )
 }

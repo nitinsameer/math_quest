@@ -1,169 +1,290 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- App Name -->
     <string name="app_name">BrightMinds</string>
 
-    <!-- Common -->
-    <string name="back">Back</string>
-    <string name="home">Home</string>
-    <string name="loading">Loading…</string>
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- HOME SCREEN -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="home_welcome_back">Welcome back, sweetie!</string>
+    <string name="home_hi_name">Hi %1$s! 👋</string>
+    <string name="home_subjects">SUBJECTS</string>
+    <string name="home_not_started">Not started</string>
+    <string name="home_progress_label">%1$d / %2$d sets done  •  %3$d chapters started</string>
+    <string name="home_chapters_sets">%1$d chapters  •  %2$d sets</string>
+    <string name="home_weak_label">⚠️ %1$d weak</string>
+    <string name="home_scoreboard">My Scoreboard</string>
+    <string name="home_reset">Reset</string>
+    <string name="home_reset_title">Reset Progress</string>
+    <string name="home_reset_confirm">Reset ALL progress? This cannot be undone.</string>
+    <string name="home_reset_yes">Yes, Reset</string>
+    <string name="home_reset_cancel">Cancel</string>
+    <string name="home_needs_practice">NEEDS PRACTICE</string>
+    <string name="home_my_badges">My Badges</string>
+    <string name="home_unlocked">unlocked</string>
+    <string name="home_chip_xp">%1$d XP</string>
+    <string name="home_chip_level">Lv %1$d</string>
+    <string name="home_chip_best">%1$dd best</string>
 
-    <!-- Content descriptions -->
-    <string name="cd_back">Back</string>
-    <string name="cd_play">Play</string>
-    <string name="cd_music_toggle">Toggle music</string>
-    <string name="cd_rewards">Rewards</string>
-    <string name="cd_world_card">%1$s. %2$s. %3$s</string>
-    <string name="cd_world_locked">Locked</string>
-    <string name="cd_world_unlocked">Unlocked</string>
-    <string name="cd_level_node">%1$s. %2$s. %3$s</string>
-    <string name="cd_level_locked">Locked</string>
-    <string name="cd_level_unlocked">Unlocked</string>
-    <string name="cd_stars_earned">%1$d of 3 stars</string>
-    <string name="cd_tap_choose_tile">%1$s. %2$s</string>
-    <string name="cd_selected">Selected</string>
-    <string name="cd_not_selected">Not selected</string>
-    <string name="cd_match_card">%1$s</string>
-    <string name="cd_match_card_hidden">Hidden card</string>
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- SCOREBOARD TILE LABELS -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="scoreboard_sets_done">sets done</string>
+    <string name="scoreboard_correct">correct</string>
+    <string name="scoreboard_questions">questions</string>
+    <string name="scoreboard_overall">overall %</string>
+    <string name="scoreboard_title">MY SCOREBOARD</string>
 
-    <!-- Home -->
-    <string name="home_tagline">Learn • Play • Level Up! 🚀</string>
-    <string name="home_greeting">👋  Hi, %1$s! Ready to play?</string>
-    <string name="label_stars">Stars</string>
-    <string name="label_coins">Coins</string>
-    <string name="label_worlds">Worlds</string>
-    <string name="music_on">Music On</string>
-    <string name="music_off">Music Off</string>
-    <string name="streak_none">No streak</string>
-    <string name="streak_days">%1$d day%2$s</string>
-    <string name="suffix_plural_s">s</string>
-    <string name="level_badge">Lv %1$d</string>
-    <string name="play_button">PLAY</string>
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- STREAK -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="streak_day">day streak</string>
+    <string name="streak_play_today">Play today to start your streak!</string>
+    <string name="streak_great_start">Great start! Come back tomorrow!</string>
+    <string name="streak_on_fire">On fire! %1$d days running!</string>
+    <string name="streak_amazing">Amazing! %1$d days in a row! ⭐</string>
+    <string name="streak_keep_going">%1$d days in a row! Keep going!</string>
+    <string name="streak_not_started">Not started</string>
+    <string name="streak_sets_done">%1$d / %2$d sets done  •  %3$d chapters started</string>
 
-    <!-- World map -->
-    <string name="world_map_title">World Map</string>
-    <string name="choose_world_title">🗺️  Choose Your World</string>
-    <string name="choose_world_subtitle">Where will you adventure today?</string>
-    <string name="levels_done">📚  %1$d / %2$d levels done</string>
-    <string name="percent_complete">%1$d%% complete</string>
-    <string name="unlocked">✓  UNLOCKED</string>
-    <string name="locked">🔒 LOCKED</string>
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- DAILY CHALLENGE -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="daily_challenge">Daily Challenge</string>
+    <string name="daily_challenge_title">🎯 Daily Challenge</string>
+    <string name="daily_challenge_desc">Complete today\'s challenge to earn bonus XP</string>
+    <string name="daily_challenge_best_streak">Best Streak</string>
+    <string name="daily_challenge_mixed">MIXED SUBJECTS</string>
+    <string name="daily_challenge_questions">Questions</string>
+    <string name="daily_challenge_reward">Reward</string>
+    <string name="daily_challenge_statistics">📊 Statistics</string>
+    <string name="daily_challenge_start">Start Challenge 🚀</string>
+    <string name="daily_challenge_completed">✅ Challenge Completed!</string>
+    <string name="daily_challenge_come_back">Come back tomorrow for a new challenge! 🌟</string>
+    <string name="daily_challenge_review">Review Your Answers</string>
+    <string name="daily_challenge_loading">Loading today\'s challenge...</string>
+    <string name="daily_challenge_score">Score: %1$d%%</string>
+    <string name="daily_challenge_correct">Correct: %1$d/%2$d</string>
+    <string name="daily_challenge_exit_title">Exit Challenge?</string>
+    <string name="daily_challenge_exit_body">Your progress will be lost. Are you sure?</string>
+    <string name="daily_challenge_loading_quiz">Loading challenge...</string>
+    <string name="daily_challenge_score_pill">⭐ %1$d/%2$d</string>
 
-    <!-- Levels -->
-    <string name="level_title">Level %1$d</string>
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- QUIZ -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="quiz_exit">Exit Quiz?</string>
+    <string name="quiz_exit_body">Your progress will be lost.</string>
+    <string name="quiz_exit_confirm">Exit</string>
+    <string name="quiz_continue">Continue</string>
+    <string name="quiz_set">Set %1$d</string>
+    <string name="quiz_question">Question %1$d of %2$d</string>
+    <string name="quiz_question_number">Question %1$d</string>
+    <string name="quiz_times_up">Time\'s up! The answer was: %1$s</string>
+    <string name="quiz_hint">Hint %1$d/3</string>
+    <string name="quiz_see_results">See Results 🎉</string>
+    <string name="quiz_next_question">Next Question →</string>
+    <string name="quiz_score_pill">⭐ %1$d/%2$d</string>
+    <string name="quiz_quit_title">Quit Quiz?</string>
 
-    <!-- Result -->
-    <string name="next_level">NEXT LEVEL  →</string>
-    <string name="back_to_map">🗺️  Back to Map</string>
-    <string name="try_again">TRY AGAIN</string>
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- RESULT SCREEN -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="result_outstanding">Outstanding!</string>
+    <string name="result_great_job">Great job!</string>
+    <string name="result_good_effort">Good effort!</string>
+    <string name="result_keep_practising">Keep practising!</string>
+    <string name="result_play_again">🔄  Play Again</string>
+    <string name="result_back_to_chapter">📚  Back to Chapter</string>
+    <string name="result_badge_unlocked">BADGE UNLOCKED</string>
+    <string name="result_my_scoreboard">My scoreboard</string>
 
-    <!-- Common game actions -->
-    <string name="action_check">✓  CHECK</string>
-    <string name="action_continue">CONTINUE  →</string>
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- BADGE UNLOCK ANIMATION -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="badge_unlocked">🎉 BADGE UNLOCKED 🎉</string>
+    <string name="celebration_you_did_it">You did it! 🌟</string>
+    <string name="celebration_amazing_work">Amazing work! 🎊</string>
+    <string name="celebration_fantastic">Fantastic! 🎉</string>
+    <string name="celebration_youre_a_star">You\'re a star! ⭐</string>
+    <string name="celebration_incredible">Incredible! 🚀</string>
+    <string name="celebration_well_done">Well done! 🏆</string>
+    <string name="badge_unlocked_announcement">Badge unlocked: %1$s. %2$s</string>
 
-    <!-- Tap Choose -->
-    <string name="tap_choose_hint">Tap the right words!</string>
-    <string name="tap_choose_feedback_3_title">Correct! 🎉</string>
-    <string name="tap_choose_feedback_3_sub">All correct words found!</string>
-    <string name="tap_choose_feedback_2_title">Correct! 👍</string>
-    <string name="tap_choose_feedback_2_sub">Watch out for wrong picks</string>
-    <string name="tap_choose_feedback_1_title">Almost! 💪</string>
-    <string name="tap_choose_feedback_1_sub">You missed some correct words</string>
-    <string name="tap_choose_feedback_0_title">Try again! 😅</string>
-    <string name="tap_choose_feedback_0_sub">No correct words selected</string>
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- PROFILE -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="profile_my_profile">My Profile</string>
+    <string name="profile_grade_tagline">Kids 5-8 Years · Bright Minds 🧙</string>
+    <string name="profile_grade_2">Kids 5-8 Years · Math Wizard 🧙</string>
+    <string name="profile_scoreboard">MY SCOREBOARD</string>
+    <string name="profile_my_badges">My Badges</string>
+    <string name="profile_badge_count">%1$d / %2$d</string>
+    <string name="profile_reset_all">Reset All Progress</string>
+    <string name="profile_reset_title">Reset Progress?</string>
+    <string name="profile_reset_body">This will erase all your quiz scores, XP, and badges. This cannot be undone.</string>
+    <string name="profile_reset_confirm">Reset</string>
+    <string name="profile_reset_cancel">Cancel</string>
+    <string name="profile_privacy_policy">Privacy Policy</string>
+    <string name="profile_choose_theme">CHOOSE YOUR THEME</string>
 
-    <!-- Sentence Builder -->
-    <string name="sentence_builder_placeholder">Tap words below to build the sentence!</string>
-    <string name="sentence_builder_remove_hint">↑ Tap a placed word to remove it</string>
-    <string name="sentence_builder_word_bank">Word Bank</string>
-    <string name="sentence_builder_all_words_placed">All words placed!</string>
-    <string name="sentence_builder_feedback_3_title">Perfect! 🎉</string>
-    <string name="sentence_builder_feedback_2_title">Almost! 👍</string>
-    <string name="sentence_builder_feedback_1_title">Good try! 💪</string>
-    <string name="sentence_builder_feedback_0_title">Try again! 😅</string>
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- SUBJECT SCREEN -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="subject_ai_practice">AI Practice Mode</string>
+    <string name="subject_ai_practice_desc">Unlimited questions • 3 difficulty levels</string>
+    <string name="subject_chapters_count">%1$d chapters</string>
 
-    <!-- Word Runner -->
-    <string name="word_runner_caught_progress">✅ %1$d / %2$d</string>
-    <string name="word_runner_word_progress">%1$d / %2$d</string>
-    <string name="word_runner_skip">⏩  SKIP</string>
-    <string name="word_runner_catch">🎯  CATCH</string>
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- PROGRESS SCREEN -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="progress_title">📊 My Progress</string>
+    <string name="progress_track_chapters">Track all %1$d chapters</string>
+    <string name="progress_not_started">Not started</string>
+    <string name="progress_sets_avg">%1$d/4 sets · avg %2$d%%</string>
 
-    <!-- Battle Quiz -->
-    <string name="battle_you">👦 You</string>
-    <string name="battle_bot">Bot 🤖</string>
-    <string name="battle_vs">VS</string>
-    <string name="battle_round">Round %1$d of %2$d</string>
-    <string name="battle_hit">HIT!</string>
-    <string name="battle_hit_sub">Bot takes damage!</string>
-    <string name="battle_ouch">OUCH!</string>
-    <string name="battle_ouch_sub">You take damage!</string>
-    <string name="battle_victory">Victory!</string>
-    <string name="battle_good_fight">Good fight!</string>
-    <string name="battle_defeated">Defeated!</string>
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- PRACTICE MODE -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="practice_ai_practice">AI Practice</string>
+    <string name="practice_question">Question %1$d of %2$d</string>
 
-    <!-- Match Pairs -->
-    <string name="match_pairs_matched">✅ %1$d / %2$d matched</string>
-    <string name="match_pairs_mismatches">❌ %1$d mismatches</string>
-    <string name="match_pairs_hint">Tap two cards that go together!</string>
-    <string name="match_pairs_hidden">?</string>
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- CHAPTER DETAIL -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="chapter_adaptive_difficulty">Adaptive Difficulty</string>
+    <string name="chapter_timed_mode">Timed Mode</string>
+    <string name="chapter_sets">Sets</string>
+    <string name="chapter_your_performance">Your Performance</string>
 
-    <!-- Sentence Builder accessibility -->
-    <string name="cd_sentence_chip">%1$s. %2$s. %3$s</string>
-    <string name="cd_sentence_chip_in_sentence">In sentence</string>
-    <string name="cd_sentence_chip_in_bank">In word bank</string>
-    <string name="cd_sentence_chip_action_remove">Double tap to remove</string>
-    <string name="cd_sentence_chip_action_add">Double tap to add</string>
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- WEAK TOPICS -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="weak_topics_less_than_60">&lt; 60% accuracy</string>
+    <string name="weak_topics_more">+%1$d more weak topics</string>
+    <string name="weak_topics_practice_improve">Practice these to improve (&lt; 60% accuracy)</string>
+    <string name="weak_topics_areas_detected">Weak Areas Detected</string>
 
-    <!-- Battle Quiz accessibility -->
-    <string name="cd_battle_option">%1$s. %2$s. %3$s</string>
-    <string name="cd_option_selected">Selected</string>
-    <string name="cd_option_not_selected">Not selected</string>
-    <string name="cd_option_locked">Locked</string>
-    <string name="cd_option_correct">Correct</string>
-    <string name="cd_option_incorrect">Incorrect</string>
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- BONUS XP -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="bonus_speed_bonus">Speed Bonus</string>
+    <string name="bonus_xp_format">+%1$d XP</string>
 
-    <!-- Word Runner accessibility -->
-    <string name="cd_word_runner_skip">Skip</string>
-    <string name="cd_word_runner_catch">Catch</string>
-    <string name="announce_good_catch">Correct catch</string>
-    <string name="announce_bad_catch">Wrong catch</string>
-    <string name="announce_miss">Missed a correct word</string>
-    <string name="announce_dodge">Skipped a distractor</string>
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- ONBOARDING -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="onboarding_brightminds">BrightMinds</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next →</string>
+    <string name="onboarding_lets_go">Let\'s Start! 🚀</string>
 
-    <!-- Settings -->
-    <string name="settings_title">Settings</string>
-    <string name="settings_sound_haptics">SOUND &amp; HAPTICS</string>
-    <string name="settings_sound_effects">Sound Effects</string>
-    <string name="settings_background_music">Background Music</string>
-    <string name="settings_haptic_feedback">Haptic Feedback</string>
-    <string name="settings_parent_settings">PARENT SETTINGS</string>
-    <string name="settings_unlock_parent_settings">Unlock Parent Settings</string>
-    <string name="settings_about">ABOUT</string>
-    <string name="settings_app_version">App Version</string>
-    <string name="settings_privacy_policy">Privacy Policy</string>
-    <string name="settings_privacy_policy_sub">View our privacy policy</string>
-    <string name="privacy_policy_url">https://nitinsameer.github.io/word-wizard/</string>
-    <string name="settings_contact_us">Contact Us</string>
-    <string name="settings_contact_email">nitinsameer@gmail.com</string>
-    <string name="settings_parent_dialog_title">Parent Settings</string>
-    <string name="settings_parent_dialog_body">Parent controls are not implemented yet.</string>
-    <string name="settings_privacy_dialog_body">This app stores game progress locally on your device. No personal data is collected by default.</string>
-    <string name="ok">OK</string>
+    <!-- Streamlined Feature Slides (2 slides only) -->
+    <string name="onboarding_slide1_title">Learn &amp; Practice</string>
+    <string name="onboarding_slide1_subtitle">Master subjects the fun way</string>
+    <string name="onboarding_slide1_bullet1">Hindi, English, Math, Gk , EVS, Comvpute &amp; Reasoning</string>
+    <string name="onboarding_slide1_bullet2">AI-powered hints when you\'re stuck</string>
+    <string name="onboarding_slide1_bullet3">Unlimited practice with AI questions</string>
+    <string name="onboarding_slide1_bullet4">Works 100% offline — no internet needed</string>
 
-    <!-- Settings: Parent gate -->
-    <string name="settings_parent_locked_hint">Locked. Unlock to manage parent controls.</string>
-    <string name="settings_parent_enter_pin">Enter PIN</string>
-    <string name="settings_parent_set_pin">Set a PIN</string>
-    <string name="settings_parent_set_pin_hint">Set a 4-digit PIN to protect Parent Settings.</string>
-    <string name="settings_parent_pin">PIN</string>
-    <string name="settings_parent_pin_confirm">Confirm PIN</string>
-    <string name="settings_parent_pin_error_length">PIN must be 4 digits</string>
-    <string name="settings_parent_pin_error_match">PINs don’t match</string>
-    <string name="settings_parent_pin_error_wrong">Wrong PIN</string>
-    <string name="settings_unlock">Unlock</string>
-    <string name="settings_change_pin">Change PIN</string>
-    <string name="settings_change_pin_sub">Update your 4-digit PIN</string>
-    <string name="settings_lock_now">Lock now</string>
-    <string name="settings_lock_now_sub">Lock Parent Settings immediately</string>
-    <string name="cancel">Cancel</string>
-    <string name="save">Save</string>
+    <string name="onboarding_slide2_title">Track Progress &amp; Earn Rewards</string>
+    <string name="onboarding_slide2_subtitle">Stay motivated every day</string>
+    <string name="onboarding_slide2_bullet1">Daily streaks &amp; many badges to unlock</string>
+    <string name="onboarding_slide2_bullet2">5 beautiful themes to choose from</string>
+    <string name="onboarding_slide2_bullet3">Scoreboard tracks your progress</string>
+    <string name="onboarding_slide2_bullet4">Confetti celebrations when you ace it</string>
+
+    <!-- Slide 3 &amp; 4 (for compatibility - can be removed if onboarding is streamlined to 2 slides) -->
+    <string name="onboarding_slide3_title">Daily Challenges</string>
+    <string name="onboarding_slide3_subtitle">Test your skills every day</string>
+    <string name="onboarding_slide3_bullet1">New challenge every day</string>
+    <string name="onboarding_slide3_bullet2">Earn bonus XP and badges</string>
+    <string name="onboarding_slide3_bullet3">Track your streak</string>
+    <string name="onboarding_slide3_bullet4">Compete with yourself</string>
+
+    <string name="onboarding_slide4_title">Personalize Your Experience</string>
+    <string name="onboarding_slide4_subtitle">Make it yours</string>
+    <string name="onboarding_slide4_bullet1">Choose your avatar</string>
+    <string name="onboarding_slide4_bullet2">Pick your favorite theme</string>
+    <string name="onboarding_slide4_bullet3">Set your learning goals</string>
+    <string name="onboarding_slide4_bullet4">Track your achievements</string>
+
+    <!-- Login Screen (Combined with Consent) -->
+    <string name="onboarding_one_last_step">One Last Step!</string>
+    <string name="onboarding_whats_your_name">What\'s your name?</string>
+    <string name="onboarding_name_subtitle">Choose an avatar and tell us your name</string>
+    <string name="onboarding_your_name_placeholder">Your name</string>
+    <string name="onboarding_start_learning">Start Learning! 🚀</string>
+    <string name="onboarding_back">← Back</string>
+
+    <string name="login_title">Welcome to BrightMinds!</string>
+    <string name="login_subtitle">Let\'s get started</string>
+    <string name="login_name_label">What\'s your name?</string>
+    <string name="login_name_placeholder">Your name here...</string>
+    <string name="login_emoji_label">Choose your avatar</string>
+    <string name="login_start_button">Start Learning! 🚀</string>
+    <string name="login_consent_text">I confirm I am the parent/guardian and agree to the Privacy Policy</string>
+    <string name="login_consent_required">* Parent/guardian consent required</string>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- PARENTAL CONSENT -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="consent_parent_guardian">Parent / Guardian</string>
+    <string name="consent_required_title">Consent Required</string>
+    <string name="consent_i_agree">I Agree — Continue 🚀</string>
+    <string name="consent_agree_disclaimer">By tapping \"I Agree\" you confirm you are the parent or guardian of the child who will use this app.</string>
+    <string name="consent_parent_check">I confirm I am the parent or guardian of the child who will use this app.</string>
+    <string name="consent_privacy_check">I have read and agree to the Privacy Policy and Terms of Use.</string>
+    <string name="consent_analytics_check">Allow anonymous usage analytics to help improve the app. No personal data collected. (Optional)</string>
+    <string name="consent_required_note">* Required to continue</string>
+    <string name="consent_info_age">BrightMinds is designed for children aged 6–10 years.</string>
+    <string name="consent_info_data">We do not collect personal data. All progress is stored only on this device.</string>
+    <string name="consent_info_ads">No ads, no in-app purchases, no social features.</string>
+    <string name="consent_info_offline">AI hint features work fully offline — no internet required.</string>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- THEME SWITCHER -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="theme_choose">CHOOSE YOUR THEME</string>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- NAVIGATION LABELS -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="nav_home">HOME</string>
+    <string name="nav_daily">DAILY</string>
+    <string name="nav_progress">PROGRESS</string>
+    <string name="nav_profile">PROFILE</string>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- ERROR MESSAGES -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="error_failed_to_complete_daily_challenge">Failed to complete daily challenge</string>
+    <string name="error_failed_to_load_chapters">Failed to load quiz chapters</string>
+    <string name="error_something_went_wrong">Something went wrong</string>
+    <string name="error_failed_to_load_challenge">Failed to load daily challenge. Please try again.</string>
+    <string name="error_failed_to_save_challenge">Failed to save challenge completion. Please try again.</string>
+    <string name="error_retry">Try Again</string>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <!-- INPUT VALIDATION ERRORS -->
+    <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
+    <string name="validation_name_empty">Name cannot be empty</string>
+    <string name="validation_name_too_short">Name must be at least 2 characters</string>
+    <string name="validation_name_too_long">Name must be less than 8 characters</string>
+    <string name="validation_name_invalid_chars">Name can only contain letters, numbers, spaces, hyphens, and apostrophes</string>
+    <string name="validation_emoji_empty">Emoji cannot be empty</string>
+    <string name="validation_emoji_invalid">Invalid emoji</string>
+    <string name="validation_emoji_not_approved">Emoji not in approved list</string>
+    <string name="validation_answer_empty">Answer cannot be empty</string>
+    <string name="validation_answer_too_long">Answer is too long</string>
+    <string name="validation_email_empty">Email cannot be empty</string>
+    <string name="validation_email_invalid">Invalid email format</string>
+    <string name="validation_email_too_long">Email is too long</string>
+    <string name="validation_grade_invalid">Grade must be between 1 and 3</string>
+    <string name="validation_age_too_young">Child must be at least 6 years old</string>
+    <string name="validation_age_too_old">This app is designed for ages 6-10</string>
+    <string name="validation_consent_parent_required">Parent/Guardian confirmation is required</string>
+    <string name="validation_consent_privacy_required">Privacy Policy and Terms acceptance is required</string>
+    <string name="validation_failed_to_save">Failed to save profile. Please try again.</string>
+
 </resources>

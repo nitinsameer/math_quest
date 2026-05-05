@@ -52,11 +52,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.nishaantech.mathwiz.MathWizApp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.compose.ui.res.stringResource
+import com.nishaantech.mathwiz.R
 import com.nishaantech.mathwiz.data.model.Chapter
 import com.nishaantech.mathwiz.data.model.PlayerState
-import com.nishaantech.mathwiz.ui.theme.AppStrings
 import com.nishaantech.mathwiz.ui.theme.BottomNavClearance
 import com.nishaantech.mathwiz.ui.theme.CornerRadius
 import com.nishaantech.mathwiz.ui.theme.FontSizes
@@ -68,18 +68,22 @@ import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
 import com.nishaantech.mathwiz.ui.theme.ProgressBarHeight
 import com.nishaantech.mathwiz.ui.theme.SemanticColors
 import com.nishaantech.mathwiz.ui.theme.Spacing
+import com.nishaantech.mathwiz.util.Logger
+import com.nishaantech.mathwiz.util.AccessibilityHelper.accessibleDescription
+import com.nishaantech.mathwiz.util.AccessibilityHelper.accessibleProgress
 import kotlinx.coroutines.delay
 
 @Composable
 fun ProgressScreen(
     onChapterClick: (String) -> Unit,
-    viewModel: ProgressViewModel = viewModel(
-        factory = ProgressViewModel.factory(
-            LocalContext.current.applicationContext as MathWizApp,
-        ),
-    ),
+    viewModel: ProgressViewModel = hiltViewModel()
 ) {
     val view = LocalView.current
+    
+    // ✅ Log screen view
+    LaunchedEffect(Unit) {
+        Logger.trackScreenView("ProgressScreen")
+    }
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as Activity).window
@@ -88,37 +92,55 @@ fun ProgressScreen(
     }
 
     val playerState by viewModel.playerState.collectAsState()
-    val chapters = viewModel.chapters
+    val chapters by viewModel.chapters.collectAsState()
+    val isLoading by viewModel.isLoading.collectAsState()
+    
+    if (isLoading) {
+        Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Text(
+                text = "Loading...",
+                style = KidsTextStyles.bodyPrimary.copy(color = LocalAppTheme.current.colors.textSecond)
+            )
+        }
+        return
+    }
+    
     val grouped = chapters.groupBy { it.subject }
 
-    LazyColumn(
+    Column(
         modifier = Modifier
             .fillMaxSize()
             .statusBarsPadding(),
     ) {
-        item { ProgressHeader(chapters.size) }
+        // Sticky header
+        ProgressHeader(chapters.size)
 
-        grouped.forEach { (subject, subjectChapters) ->
-            item {
-                Text(
-                    text = subject.uppercase(),
-                    modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 6.dp),
-                    style = KidsTextStyles.sectionLabel.copy(color = LocalAppTheme.current.colors.textSecond),
-                )
+        // Scrollable content
+        LazyColumn(
+            modifier = Modifier.fillMaxSize()
+        ) {
+            grouped.forEach { (subject, subjectChapters) ->
+                item {
+                    Text(
+                        text = subject.uppercase(),
+                        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 6.dp),
+                        style = KidsTextStyles.sectionLabel.copy(color = LocalAppTheme.current.colors.textSecond),
+                    )
+                }
+                itemsIndexed(subjectChapters, key = { _, ch -> ch.id }) { index, chapter ->
+                    ProgressRow(
+                        chapter = chapter,
+                        playerState = playerState,
+                        onClick = { onChapterClick(chapter.id) },
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        index = index,
+                    )
+                    Spacer(Modifier.height(10.dp))
+                }
             }
-            itemsIndexed(subjectChapters, key = { _, ch -> ch.id }) { index, chapter ->
-                ProgressRow(
-                    chapter = chapter,
-                    playerState = playerState,
-                    onClick = { onChapterClick(chapter.id) },
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    index = index,
-                )
-                Spacer(Modifier.height(10.dp))
-            }
+
+            item { Spacer(Modifier.height(BottomNavClearance.SAFE.dp)) }
         }
-
-        item { Spacer(Modifier.height(BottomNavClearance.SAFE.dp)) }
     }
 }
 
@@ -133,12 +155,12 @@ private fun ProgressHeader(chapterCount: Int) {
             .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 12.dp),
     ) {
         Text(
-            text = AppStrings.PROGRESS_TITLE,
+            text = stringResource(R.string.progress_title),
             style = KidsTextStyles.screenTitle.copy(color = theme.colors.textPrimary),
         )
         Spacer(Modifier.height(Spacing.EXTRA_SMALL.dp))
         Text(
-            text = String.format(AppStrings.PROGRESS_TRACK_CHAPTERS, chapterCount),
+            text = stringResource(R.string.progress_track_chapters, chapterCount),
             style = KidsTextStyles.cardSubtitle.copy(color = theme.colors.textSecond),
         )
     }
@@ -219,8 +241,8 @@ private fun ProgressRow(
             )
             Spacer(Modifier.height(2.dp))
             Text(
-                text = if (setsCompleted == 0) AppStrings.PROGRESS_NOT_STARTED
-                       else String.format(AppStrings.PROGRESS_SETS_AVG, setsCompleted, avgScore),
+                text = if (setsCompleted == 0) stringResource(R.string.progress_not_started)
+                       else stringResource(R.string.progress_sets_avg, setsCompleted, avgScore),
                 style = KidsTextStyles.progressSubtitle.copy(color = theme.colors.textSecond),
             )
             Spacer(Modifier.height(6.dp))

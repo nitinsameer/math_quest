@@ -158,7 +158,7 @@ fun PracticeModeScreen(
                             style = KidsTextStyles.cardTitle.copy(color = theme.colors.btnText),
                         )
                         Text(
-                            text = "$decoded • Grade 2",
+                            text = "$decoded ",
                             style = KidsTextStyles.microLabel.copy(color = theme.colors.btnText.copy(alpha = 0.85f)),
                         )
                     }
@@ -251,7 +251,7 @@ fun PracticeModeScreen(
                     ) {
                         Text(
                             text = currentQuestion.question,
-                            style = KidsTextStyles.optionText.copy(color = theme.colors.textPrimary, textAlign = TextAlign.Center),
+                            style = KidsTextStyles.questionText.copy(color = theme.colors.textPrimary),
                         )
                     }
                 }
@@ -329,7 +329,7 @@ fun PracticeModeScreen(
                     .graphicsLayer { alpha = shimmerAlpha },
             ) {
                 Text(
-                    text = "🤖 AI-Generated • Grade 2 • Unlimited Practice • No Internet Required",
+                    text = "🤖 AI-Generated • Unlimited Practice • No Internet Required",
                     style = KidsTextStyles.microLabel.copy(color = theme.colors.accentPrimary, textAlign = TextAlign.Center),
                     modifier = Modifier.fillMaxWidth(),
                 )
@@ -419,7 +419,7 @@ private fun OptionButton(
         ) {
             Text(
                 text = text,
-                style = KidsTextStyles.cardSubtitle.copy(color = theme.colors.textPrimary),
+                style = KidsTextStyles.optionText.copy(color = theme.colors.textPrimary),
                 modifier = Modifier.weight(1f),
             )
             when {

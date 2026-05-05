@@ -136,10 +136,14 @@ class DailyChallengeManager(
             
             // Convert to DailyChallengeQuestion
             val challengeQuestions = selectedQuestions.map { q ->
+                // Shuffle options to randomize correct answer position
+                val shuffledOptions = q.options.shuffled()
+                val newCorrectAnswer = q.correctAnswer // Keep track of correct answer
+                
                 com.nishaantech.mathwiz.data.model.DailyChallengeQuestion(
                     question = q.question,
-                    correctAnswer = q.correctAnswer,
-                    options = q.options,
+                    correctAnswer = newCorrectAnswer,
+                    options = shuffledOptions,
                     hints = q.hints,
                     subject = q.subject,
                     chapterId = q.chapterId,
@@ -214,16 +218,23 @@ class DailyChallengeManager(
         score: Int,
         correctAnswers: Int,
         totalQuestions: Int,
+        userAnswers: List<String> = emptyList(),
     ) = withContext(Dispatchers.IO) {
         try {
             val challenge = getTodayChallenge() ?: return@withContext
             val today = LocalDate.now().format(DATE_FORMATTER)
+
+            // Update questions with user answers
+            val updatedQuestions = challenge.questions.mapIndexed { index, question ->
+                question.copy(userAnswer = userAnswers.getOrNull(index) ?: "")
+            }
 
             // Update challenge as completed
             val completedChallenge = challenge.copy(
                 isCompleted = true,
                 score = score,
                 correctAnswers = correctAnswers,
+                questions = updatedQuestions,
             )
 
             saveDailyChallenge(completedChallenge)
@@ -233,7 +244,7 @@ class DailyChallengeManager(
 
             // Update stats for each subject in the challenge
             val subjectScores = mutableMapOf<String, Pair<Int, Int>>() // subject -> (correct, total)
-            challenge.questions.forEach { q ->
+            updatedQuestions.forEach { q ->
                 val current = subjectScores[q.subject] ?: Pair(0, 0)
                 val isCorrect = q.userAnswer == q.correctAnswer
                 subjectScores[q.subject] = Pair(

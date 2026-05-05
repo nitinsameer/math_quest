@@ -49,6 +49,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
@@ -58,7 +59,6 @@ import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import com.nishaantech.mathwiz.MathWizApp
 import com.nishaantech.mathwiz.R
-import com.nishaantech.mathwiz.ui.theme.AppStrings
 import com.nishaantech.mathwiz.ui.theme.EmojiSizes
 import com.nishaantech.mathwiz.ui.theme.KidsTextStyles
 import com.nishaantech.mathwiz.ui.theme.OnboardingColors
@@ -70,7 +70,12 @@ fun ParentalConsentScreen(
 ) {
     val context = LocalContext.current
     val scope   = rememberCoroutineScope()
-    val repo    = remember { (context.applicationContext as MathWizApp).playerRepository }
+    val repo    = remember {
+        dagger.hilt.android.EntryPointAccessors.fromApplication(
+            context.applicationContext,
+            com.nishaantech.mathwiz.di.RepositoryEntryPoint::class.java
+        ).playerRepository()
+    }
 
     var parentChecked    by remember { mutableStateOf(false) }
     var privacyChecked   by remember { mutableStateOf(false) }
@@ -123,44 +128,59 @@ fun ParentalConsentScreen(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 28.dp)
-                .padding(top = 32.dp, bottom = 32.dp),
+                .padding(top = 24.dp, bottom = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            // ── Top Section: Logo and Title ────────────────────────────────────
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                // ── Mascot ────────────────────────────────────────────────────────
+                Image(
+                    painter            = painterResource(R.drawable.brightminds_mascot),
+                    contentDescription = stringResource(R.string.onboarding_brightminds),
+                    contentScale       = ContentScale.Fit,
+                    modifier           = Modifier
+                        .size(100.dp)
+                        .graphicsLayer {
+                            transformOrigin = androidx.compose.ui.graphics.TransformOrigin.Center
+                            rotationZ = wobble
+                        },
+                )
 
-            // ── Mascot ────────────────────────────────────────────────────────
-            Image(
-                painter            = painterResource(R.drawable.brightminds_mascot),
-                contentDescription = AppStrings.ONBOARDING_BRIGHTMINDS,
-                contentScale       = ContentScale.Fit,
-                modifier           = Modifier
-                    .size(110.dp)
-                    .graphicsLayer {
-                        transformOrigin = androidx.compose.ui.graphics.TransformOrigin.Center
-                        rotationZ = wobble
+                Spacer(Modifier.height(16.dp))
+
+                // ── BrightMinds Branding ──────────────────────────────────────────
+                Text(
+                    text = buildAnnotatedString {
+                        withStyle(SpanStyle(color = Color.White)) { append("Bright") }
+                        withStyle(SpanStyle(color = Color(0xFFFFE066))) { append("Minds") }
                     },
-            )
+                    style = KidsTextStyles.heroName.copy(textAlign = TextAlign.Center),
+                )
+
+                Spacer(Modifier.height(12.dp))
+
+                // ── Title ─────────────────────────────────────────────────────────
+                Text(
+                    text = buildAnnotatedString {
+                        val parts = stringResource(R.string.consent_parent_guardian).split(" / ")
+                        withStyle(SpanStyle(color = Color.White)) { append(parts[0]) }
+                        withStyle(SpanStyle(color = Color(0xFFFFE066))) { append(" / ${parts[1]}") }
+                    },
+                    style = KidsTextStyles.heroName.copy(textAlign = TextAlign.Center, fontSize = 24.sp),
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text  = stringResource(R.string.consent_required_title),
+                    style = KidsTextStyles.cardSubtitle.copy(
+                        color = Color(0xFF9F67FF),
+                        textAlign = TextAlign.Center
+                    ),
+                )
+            }
 
             Spacer(Modifier.height(20.dp))
-
-            // ── Title ─────────────────────────────────────────────────────────
-            Text(
-                text = buildAnnotatedString {
-                    val parts = AppStrings.CONSENT_PARENT_GUARDIAN.split(" / ")
-                    withStyle(SpanStyle(color = Color.White)) { append(parts[0]) }
-                    withStyle(SpanStyle(color = Color(0xFFFFE066))) { append(" / ${parts[1]}") }
-                },
-                style = KidsTextStyles.heroName.copy(textAlign = TextAlign.Center),
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                text  = AppStrings.CONSENT_REQUIRED_TITLE,
-                style = KidsTextStyles.cardSubtitle.copy(
-                    color = Color(0xFF9F67FF),
-                    textAlign = TextAlign.Center
-                ),
-            )
-
-            Spacer(Modifier.height(24.dp))
 
             // ── Info card ─────────────────────────────────────────────────────
             Box(
@@ -169,17 +189,17 @@ fun ParentalConsentScreen(
                     .clip(RoundedCornerShape(24.dp))
                     .background(Color.White.copy(alpha = 0.07f))
                     .border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(24.dp))
-                    .padding(20.dp),
+                    .padding(16.dp),
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    InfoRow(icon = "🧒", text = AppStrings.CONSENT_INFO_AGE)
-                    InfoRow(icon = "🔒", text = AppStrings.CONSENT_INFO_DATA)
-                    InfoRow(icon = "📵", text = AppStrings.CONSENT_INFO_ADS)
-                    InfoRow(icon = "🌐", text = AppStrings.CONSENT_INFO_OFFLINE)
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    InfoRow(icon = "🧒", text = stringResource(R.string.consent_info_age))
+                    InfoRow(icon = "🔒", text = stringResource(R.string.consent_info_data))
+                    InfoRow(icon = "📵", text = stringResource(R.string.consent_info_ads))
+                    InfoRow(icon = "🌐", text = stringResource(R.string.consent_info_offline))
                 }
             }
 
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(16.dp))
 
             // ── Consent checkboxes ────────────────────────────────────────────
             Box(
@@ -188,28 +208,28 @@ fun ParentalConsentScreen(
                     .clip(RoundedCornerShape(24.dp))
                     .background(Color.White.copy(alpha = 0.07f))
                     .border(1.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(24.dp))
-                    .padding(20.dp),
+                    .padding(16.dp),
             ) {
-                Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
 
                     ConsentCheckRow(
                         checked   = parentChecked,
                         onChecked = { parentChecked = it },
-                        label     = AppStrings.CONSENT_PARENT_CHECK,
+                        label     = stringResource(R.string.consent_parent_check),
                         required  = true,
                     )
 
                     ConsentCheckRow(
                         checked   = privacyChecked,
                         onChecked = { privacyChecked = it },
-                        label     = AppStrings.CONSENT_PRIVACY_CHECK,
+                        label     = stringResource(R.string.consent_privacy_check),
                         required  = true,
                     )
 
                     ConsentCheckRow(
                         checked   = analyticsChecked,
                         onChecked = { analyticsChecked = it },
-                        label     = AppStrings.CONSENT_ANALYTICS_CHECK,
+                        label     = stringResource(R.string.consent_analytics_check),
                         required  = false,
                     )
                 }
@@ -219,7 +239,7 @@ fun ParentalConsentScreen(
 
             // Required fields note
             Text(
-                text  = AppStrings.CONSENT_REQUIRED_NOTE,
+                text  = stringResource(R.string.consent_required_note),
                 style = KidsTextStyles.microLabel.copy(
                     color = Color.White.copy(alpha = 0.40f)
                 ),
@@ -228,7 +248,7 @@ fun ParentalConsentScreen(
                     .padding(start = 4.dp),
             )
 
-            Spacer(Modifier.height(28.dp))
+            Spacer(Modifier.height(20.dp))
 
             // ── Agree button ──────────────────────────────────────────────────
             Box(
@@ -253,7 +273,16 @@ fun ParentalConsentScreen(
                             indication        = null,
                         ) {
                             scope.launch {
+                                // Save parental consent to PlayerRepository (single source of truth)
                                 repo.saveConsentGiven()
+                                
+                                // Save analytics consent separately
+                                repo.saveAnalyticsConsent(analyticsChecked)
+                                
+                                // Initialize analytics if consent was given
+                                val app = context.applicationContext as? MathWizApp
+                                app?.initializeAnalyticsWithConsent(analyticsChecked)
+                                
                                 onConsentGiven()
                             }
                         } else Modifier
@@ -261,7 +290,7 @@ fun ParentalConsentScreen(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text  = AppStrings.CONSENT_I_AGREE,
+                    text  = stringResource(R.string.consent_i_agree),
                     style = KidsTextStyles.buttonPrimary.copy(
                         color = Color.White,
                         letterSpacing = 0.3.sp
@@ -273,7 +302,7 @@ fun ParentalConsentScreen(
 
             // Fine print
             Text(
-                text      = AppStrings.CONSENT_AGREE_DISCLAIMER,
+                text      = stringResource(R.string.consent_agree_disclaimer),
                 style     = KidsTextStyles.finePrint.copy(
                     color = Color.White.copy(alpha = 0.35f),
                     textAlign = TextAlign.Center
@@ -328,16 +357,22 @@ private fun ConsentCheckRow(
                 indication        = null,
             ) { onChecked(!checked) },
     ) {
-        Checkbox(
-            checked         = checked,
-            onCheckedChange = onChecked,
-            colors          = CheckboxDefaults.colors(
-                checkedColor         = OnboardingColors.CONSENT_ACCENT,
-                uncheckedColor       = Color.White.copy(alpha = 0.40f),
-                checkmarkColor       = Color.White,
-            ),
-            modifier = Modifier.size(24.dp),
-        )
+        // Minimum touch target size of 48dp for accessibility
+        Box(
+            modifier = Modifier.size(48.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Checkbox(
+                checked         = checked,
+                onCheckedChange = onChecked,
+                colors          = CheckboxDefaults.colors(
+                    checkedColor         = OnboardingColors.CONSENT_ACCENT,
+                    uncheckedColor       = Color.White.copy(alpha = 0.40f),
+                    checkmarkColor       = Color.White,
+                ),
+                modifier = Modifier.size(24.dp),
+            )
+        }
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text  = buildAnnotatedString {

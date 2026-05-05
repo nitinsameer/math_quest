@@ -4,10 +4,11 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.nishaantech.mathwiz.util.Logger
 
 @Database(
     entities = [ChapterEntity::class, QuizSetEntity::class, QuizQuestionEntity::class],
-    version = 2,
+    version = 5,
     exportSchema = false,
 )
 abstract class QuizDatabase : RoomDatabase() {
@@ -24,14 +25,12 @@ abstract class QuizDatabase : RoomDatabase() {
                     QuizDatabase::class.java,
                     "quiz.db",
                 )
-                .addMigrations(MIGRATION_1_2)
-                .build().also { INSTANCE = it }
+                .addMigrations(*DatabaseMigrations.getAllMigrations())
+                .build().also { 
+                    INSTANCE = it
+                    Logger.info("QuizDatabase", "✅ Database initialized with version ${VersionMigrationManager.CURRENT_VERSION}")
+                    DatabaseMigrations.logMigrationInfo()
+                }
             }
-
-        private val MIGRATION_1_2 = object : androidx.room.migration.Migration(1, 2) {
-            override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
-                db.execSQL("ALTER TABLE quiz_questions ADD COLUMN hints TEXT NOT NULL DEFAULT '[]'")
-            }
-        }
     }
 }

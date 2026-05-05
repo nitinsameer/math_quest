@@ -9,10 +9,16 @@ sealed class Screen(val route: String) {
     object Progress        : Screen("progress")
     object Profile         : Screen("profile")
     object Badges          : Screen("badges")
+    object ParentDashboard : Screen("parent_dashboard")
 
     object DailyChallengeQuiz : Screen("daily_challenge_quiz/{challengeId}") {
         const val ARG_CHALLENGE_ID = "challengeId"
         fun createRoute(challengeId: String) = "daily_challenge_quiz/$challengeId"
+    }
+
+    object DailyChallengeResult : Screen("daily_challenge_result/{challengeId}") {
+        const val ARG_CHALLENGE_ID = "challengeId"
+        fun createRoute(challengeId: String) = "daily_challenge_result/$challengeId"
     }
 
     object ChapterDetail : Screen("chapter/{chapterId}") {

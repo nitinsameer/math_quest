@@ -66,11 +66,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.nishaantech.mathwiz.MathWizApp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.compose.ui.res.stringResource
+import com.nishaantech.mathwiz.R
 import com.nishaantech.mathwiz.data.SoundManager
 import com.nishaantech.mathwiz.ui.theme.AnimationDurations
-import com.nishaantech.mathwiz.ui.theme.AppStrings
 import com.nishaantech.mathwiz.ui.theme.FontSizes
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
 import com.nishaantech.mathwiz.ui.theme.KidsTextStyles
@@ -85,11 +85,7 @@ import kotlinx.coroutines.delay
 fun DailyChallengeQuizScreen(
     onFinish: (score: Int, correct: Int, total: Int) -> Unit,
     onBack: () -> Unit,
-    viewModel: DailyChallengeQuizViewModel = viewModel(
-        factory = DailyChallengeQuizViewModel.factory(
-            LocalContext.current.applicationContext as MathWizApp
-        )
-    ),
+    viewModel: DailyChallengeQuizViewModel = hiltViewModel()
 ) {
     val theme = LocalAppTheme.current
     val uiState by viewModel.uiState.collectAsState()
@@ -117,13 +113,13 @@ fun DailyChallengeQuizScreen(
             onDismissRequest = { showExitDialog = false },
             title = {
                 Text(
-                    AppStrings.DAILY_CHALLENGE_EXIT_TITLE,
+                    stringResource(R.string.daily_challenge_exit_title),
                     style = KidsTextStyles.buttonPrimary.copy(color = theme.colors.textPrimary)
                 )
             },
             text = {
                 Text(
-                    AppStrings.DAILY_CHALLENGE_EXIT_BODY,
+                    stringResource(R.string.daily_challenge_exit_body),
                     style = KidsTextStyles.bodySecondary.copy(color = theme.colors.textSecond)
                 )
             },
@@ -150,7 +146,7 @@ fun DailyChallengeQuizScreen(
             modifier = Modifier.fillMaxSize().background(theme.colors.bgPrimary),
             contentAlignment = Alignment.Center
         ) {
-            Text(AppStrings.DAILY_CHALLENGE_LOADING_QUIZ, style = KidsTextStyles.bodySecondary.copy(color = theme.colors.textSecond))
+            Text(stringResource(R.string.daily_challenge_loading_quiz), style = KidsTextStyles.bodySecondary.copy(color = theme.colors.textSecond))
         }
         return
     }
@@ -209,7 +205,7 @@ fun DailyChallengeQuizScreen(
                     answer == challenge.questions.getOrNull(index)?.correctAnswer
                 }.size
                 Text(
-                    text = String.format(AppStrings.QUIZ_SCORE_PILL, correctCount, challenge.questions.size),
+                    text = stringResource(R.string.quiz_score_pill, correctCount, challenge.questions.size),
                     style = KidsTextStyles.quizTopBar.copy(color = theme.colors.accentPrimary),
                 )
             }
@@ -354,7 +350,7 @@ fun DailyChallengeQuizScreen(
                 ) {
                     val isLast = uiState.currentQuestionIndex == challenge.questions.size - 1
                     GradientButton(
-                        text = if (isLast) AppStrings.QUIZ_SEE_RESULTS else AppStrings.QUIZ_NEXT_QUESTION,
+                        text = if (isLast) stringResource(R.string.quiz_see_results) else stringResource(R.string.quiz_next_question),
                         onClick = {
                             if (isLast) {
                                 // Complete challenge

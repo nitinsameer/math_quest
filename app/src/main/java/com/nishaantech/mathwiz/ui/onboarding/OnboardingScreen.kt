@@ -28,6 +28,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -46,7 +48,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -73,13 +77,14 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.nishaantech.mathwiz.MathWizApp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.compose.ui.res.stringResource
 import com.nishaantech.mathwiz.R
-import com.nishaantech.mathwiz.ui.theme.AppStrings
 import com.nishaantech.mathwiz.ui.theme.EmojiSizes
 import com.nishaantech.mathwiz.ui.theme.KidsTextStyles
 import com.nishaantech.mathwiz.ui.theme.OnboardingColors
+import com.nishaantech.mathwiz.util.Logger
+import androidx.compose.runtime.LaunchedEffect
 
 // ── Feature slide data ────────────────────────────────────────────────────────
 
@@ -92,79 +97,81 @@ private data class FeatureSlide(
     val bgColor: Color,
 )
 
-private val featureSlides = listOf(
-    FeatureSlide(
-        emoji    = "\uD83E\uDDE0",  // 🧠
-        title    = AppStrings.ONBOARDING_SLIDE1_TITLE,
-        subtitle = AppStrings.ONBOARDING_SLIDE1_SUBTITLE,
-        bullets  = listOf(
-            "\uD83D\uDCDA" to AppStrings.ONBOARDING_SLIDE1_BULLET1,
-            "\u2753"       to AppStrings.ONBOARDING_SLIDE1_BULLET2,
-            "\u23F1\uFE0F" to AppStrings.ONBOARDING_SLIDE1_BULLET3,
-            "\u2B50"       to AppStrings.ONBOARDING_SLIDE1_BULLET4,
-        ),
-        accentColor = OnboardingColors.SLIDE_1_ACCENT,
-        bgColor     = OnboardingColors.SLIDE_1_BG,
-    ),
-    FeatureSlide(
-        emoji    = "\uD83E\uDD16",  // 🤖
-        title    = AppStrings.ONBOARDING_SLIDE2_TITLE,
-        subtitle = AppStrings.ONBOARDING_SLIDE2_SUBTITLE,
-        bullets  = listOf(
-            "\uD83D\uDCA1" to AppStrings.ONBOARDING_SLIDE2_BULLET1,
-            "\uD83C\uDFAF" to AppStrings.ONBOARDING_SLIDE2_BULLET2,
-            "\uD83D\uDCCA" to AppStrings.ONBOARDING_SLIDE2_BULLET3,
-            "\uD83D\uDD13" to AppStrings.ONBOARDING_SLIDE2_BULLET4,
-        ),
-        accentColor = OnboardingColors.SLIDE_2_ACCENT,
-        bgColor     = OnboardingColors.SLIDE_2_BG,
-    ),
-    FeatureSlide(
-        emoji    = "\uD83D\uDD25",  // 🔥
-        title    = AppStrings.ONBOARDING_SLIDE3_TITLE,
-        subtitle = AppStrings.ONBOARDING_SLIDE3_SUBTITLE,
-        bullets  = listOf(
-            "\uD83D\uDD25" to AppStrings.ONBOARDING_SLIDE3_BULLET1,
-            "\uD83C\uDFC5" to AppStrings.ONBOARDING_SLIDE3_BULLET2,
-            "\uD83C\uDFC6" to AppStrings.ONBOARDING_SLIDE3_BULLET3,
-            "\uD83C\uDF89" to AppStrings.ONBOARDING_SLIDE3_BULLET4,
-        ),
-        accentColor = OnboardingColors.SLIDE_3_ACCENT,
-        bgColor     = OnboardingColors.SLIDE_3_BG,
-    ),
-    FeatureSlide(
-        emoji    = "\uD83C\uDFA8",  // 🎨
-        title    = AppStrings.ONBOARDING_SLIDE4_TITLE,
-        subtitle = AppStrings.ONBOARDING_SLIDE4_SUBTITLE,
-        bullets  = listOf(
-            "\uD83E\uDDD9" to AppStrings.ONBOARDING_SLIDE4_BULLET1,
-            "\uD83C\uDF0C" to AppStrings.ONBOARDING_SLIDE4_BULLET2,
-            "\uD83C\uDF3F" to AppStrings.ONBOARDING_SLIDE4_BULLET3,
-            "\uD83C\uDF6D" to AppStrings.ONBOARDING_SLIDE4_BULLET4,
-        ),
-        accentColor = OnboardingColors.SLIDE_4_ACCENT,
-        bgColor     = OnboardingColors.SLIDE_4_BG,
-    ),
-)
-
 // ── Entry point ───────────────────────────────────────────────────────────────
 
 @Composable
 fun OnboardingScreen(
     onComplete: () -> Unit,
-    viewModel: OnboardingViewModel = viewModel(
-        factory = OnboardingViewModel.factory(
-            LocalContext.current.applicationContext as MathWizApp
-        )
-    ),
+    viewModel: OnboardingViewModel = hiltViewModel()
 ) {
     val view = LocalView.current
+    
+    // ✅ Log screen view
+    LaunchedEffect(Unit) {
+        Logger.trackScreenView("OnboardingScreen")
+    }
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as Activity).window
             WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
         }
     }
+
+    // Initialize featureSlides inside composable to use stringResource
+    val featureSlides = listOf(
+        FeatureSlide(
+            emoji    = "\uD83E\uDDE0",  // 🧠
+            title    = stringResource(R.string.onboarding_slide1_title),
+            subtitle = stringResource(R.string.onboarding_slide1_subtitle),
+            bullets  = listOf(
+                "\uD83D\uDCDA" to stringResource(R.string.onboarding_slide1_bullet1),
+                "\u2753"       to stringResource(R.string.onboarding_slide1_bullet2),
+                "\u23F1\uFE0F" to stringResource(R.string.onboarding_slide1_bullet3),
+                "\u2B50"       to stringResource(R.string.onboarding_slide1_bullet4),
+            ),
+            accentColor = OnboardingColors.SLIDE_1_ACCENT,
+            bgColor     = OnboardingColors.SLIDE_1_BG,
+        ),
+        FeatureSlide(
+            emoji    = "\uD83E\uDD16",  // 🤖
+            title    = stringResource(R.string.onboarding_slide2_title),
+            subtitle = stringResource(R.string.onboarding_slide2_subtitle),
+            bullets  = listOf(
+                "\uD83D\uDCA1" to stringResource(R.string.onboarding_slide2_bullet1),
+                "\uD83C\uDFAF" to stringResource(R.string.onboarding_slide2_bullet2),
+                "\uD83D\uDCCA" to stringResource(R.string.onboarding_slide2_bullet3),
+                "\uD83D\uDD13" to stringResource(R.string.onboarding_slide2_bullet4),
+            ),
+            accentColor = OnboardingColors.SLIDE_2_ACCENT,
+            bgColor     = OnboardingColors.SLIDE_2_BG,
+        ),
+        FeatureSlide(
+            emoji    = "\uD83D\uDD25",  // 🔥
+            title    = stringResource(R.string.onboarding_slide3_title),
+            subtitle = stringResource(R.string.onboarding_slide3_subtitle),
+            bullets  = listOf(
+                "\uD83D\uDD25" to stringResource(R.string.onboarding_slide3_bullet1),
+                "\uD83C\uDFC5" to stringResource(R.string.onboarding_slide3_bullet2),
+                "\uD83C\uDFC6" to stringResource(R.string.onboarding_slide3_bullet3),
+                "\uD83C\uDF89" to stringResource(R.string.onboarding_slide3_bullet4),
+            ),
+            accentColor = OnboardingColors.SLIDE_3_ACCENT,
+            bgColor     = OnboardingColors.SLIDE_3_BG,
+        ),
+        FeatureSlide(
+            emoji    = "\uD83C\uDFA8",  // 🎨
+            title    = stringResource(R.string.onboarding_slide4_title),
+            subtitle = stringResource(R.string.onboarding_slide4_subtitle),
+            bullets  = listOf(
+                "\uD83E\uDDD9" to stringResource(R.string.onboarding_slide4_bullet1),
+                "\uD83C\uDF0C" to stringResource(R.string.onboarding_slide4_bullet2),
+                "\uD83C\uDF3F" to stringResource(R.string.onboarding_slide4_bullet3),
+                "\uD83C\uDF6D" to stringResource(R.string.onboarding_slide4_bullet4),
+            ),
+            accentColor = OnboardingColors.SLIDE_4_ACCENT,
+            bgColor     = OnboardingColors.SLIDE_4_BG,
+        ),
+    )
 
     // step 0..3 = feature slides, step 4 = name entry
     var step by remember { mutableIntStateOf(0) }
@@ -245,7 +252,7 @@ private fun FeatureSlideScreen(
     ) {
         // Skip button top-right
         Text(
-            text = AppStrings.ONBOARDING_SKIP,
+            text = stringResource(R.string.onboarding_skip),
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .padding(20.dp)
@@ -352,7 +359,7 @@ private fun FeatureSlideScreen(
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
-                    text  = if (step == featureSlides.size - 1) AppStrings.ONBOARDING_LETS_GO else AppStrings.ONBOARDING_NEXT,
+                    text  = if (step == totalSteps - 2) stringResource(R.string.onboarding_lets_go) else stringResource(R.string.onboarding_next),
                     style = KidsTextStyles.buttonPrimary.copy(
                         color = Color.White,
                         letterSpacing = 0.3.sp
@@ -375,6 +382,7 @@ private fun NameEntryScreen(
 ) {
     val focusManager = LocalFocusManager.current
     val isEnabled = viewModel.nameInput.trim().length >= 2
+    var showEmojiPicker by remember { mutableStateOf(false) }
 
     // Wobble — same as feature slides
     val infiniteTransition = rememberInfiniteTransition(label = "wizard")
@@ -418,7 +426,7 @@ private fun NameEntryScreen(
             // BrightMinds mascot with wobble
             Image(
                 painter            = painterResource(R.drawable.brightminds_mascot),
-                contentDescription = AppStrings.ONBOARDING_BRIGHTMINDS,
+                contentDescription = stringResource(R.string.onboarding_brightminds),
                 contentScale       = ContentScale.Fit,
                 modifier           = Modifier
                     .size(120.dp)
@@ -440,7 +448,7 @@ private fun NameEntryScreen(
             )
             Spacer(Modifier.height(6.dp))
             Text(
-                text  = AppStrings.ONBOARDING_ONE_LAST_STEP,
+                text  = stringResource(R.string.onboarding_one_last_step),
                 style = KidsTextStyles.cardSubtitle.copy(
                     color = OnboardingColors.NAME_SLIDE_ACCENT,
                     textAlign = TextAlign.Center
@@ -460,7 +468,7 @@ private fun NameEntryScreen(
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(
-                        text  = AppStrings.ONBOARDING_WHATS_YOUR_NAME,
+                        text  = stringResource(R.string.onboarding_whats_your_name),
                         style = KidsTextStyles.sectionTitle.copy(
                             color = Color.White,
                             textAlign = TextAlign.Center
@@ -468,60 +476,102 @@ private fun NameEntryScreen(
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        text  = AppStrings.ONBOARDING_NAME_SUBTITLE,
+                        text  = stringResource(R.string.onboarding_name_subtitle),
                         style = KidsTextStyles.caption.copy(
                             color = Color.White.copy(alpha = 0.65f),
                             textAlign = TextAlign.Center
                         ),
                     )
                     Spacer(Modifier.height(20.dp))
-                    OutlinedTextField(
-                        value         = viewModel.nameInput,
-                        onValueChange = viewModel::onNameChange,
-                        modifier      = Modifier.fillMaxWidth(),
-                        textStyle     = KidsTextStyles.cardTitle.copy(
-                            textAlign = TextAlign.Center,
-                            color = Color.White
-                        ),
-                        placeholder = {
-                            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    
+                    // Name input and Emoji picker side by side
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        // Name input field (left side)
+                        Column(modifier = Modifier.weight(1f)) {
+                            OutlinedTextField(
+                                value         = viewModel.nameInput,
+                                onValueChange = viewModel::onNameChange,
+                                modifier      = Modifier
+                                    .fillMaxWidth()
+                                    .height(56.dp),
+                                textStyle     = KidsTextStyles.cardTitle.copy(
+                                    textAlign = TextAlign.Center,
+                                    color = Color.White
+                                ),
+                                placeholder = {
+                                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                        Text(
+                                            text  = "Ishaan",
+                                            style = KidsTextStyles.cardTitle.copy(
+                                                color = Color.White.copy(alpha = 0.35f)
+                                            ),
+                                        )
+                                    }
+                                },
+                                isError = viewModel.nameError.isNotEmpty(),
+                                singleLine    = true,
+                                shape         = RoundedCornerShape(14.dp),
+                                colors        = OutlinedTextFieldDefaults.colors(
+                                    focusedContainerColor   = Color.White.copy(alpha = 0.10f),
+                                    unfocusedContainerColor = Color.White.copy(alpha = 0.06f),
+                                    focusedBorderColor      = if (viewModel.nameError.isNotEmpty()) Color(0xFFEF4444) else OnboardingColors.NAME_SLIDE_ACCENT,
+                                    unfocusedBorderColor    = if (viewModel.nameError.isNotEmpty()) Color(0xFFEF4444) else Color.White.copy(alpha = 0.20f),
+                                    cursorColor             = OnboardingColors.NAME_SLIDE_ACCENT,
+                                ),
+                                keyboardOptions = KeyboardOptions(
+                                    capitalization = KeyboardCapitalization.Words,
+                                    imeAction      = ImeAction.Done,
+                                ),
+                                keyboardActions = KeyboardActions(
+                                    onDone = {
+                                        focusManager.clearFocus()
+                                        viewModel.onConfirm(onComplete)
+                                    },
+                                ),
+                            )
+                            
+                            // Error message
+                            if (viewModel.nameError.isNotEmpty()) {
+                                Spacer(Modifier.height(4.dp))
                                 Text(
-                                    text  = AppStrings.ONBOARDING_YOUR_NAME_PLACEHOLDER,
-                                    style = KidsTextStyles.cardTitle.copy(
-                                        color = Color.White.copy(alpha = 0.35f)
+                                    text = viewModel.nameError,
+                                    style = KidsTextStyles.caption.copy(
+                                        color = Color(0xFFEF4444)
                                     ),
                                 )
                             }
-                        },
-                        singleLine    = true,
-                        shape         = RoundedCornerShape(14.dp),
-                        colors        = OutlinedTextFieldDefaults.colors(
-                            focusedContainerColor   = Color.White.copy(alpha = 0.10f),
-                            unfocusedContainerColor = Color.White.copy(alpha = 0.06f),
-                            focusedBorderColor      = OnboardingColors.NAME_SLIDE_ACCENT,
-                            unfocusedBorderColor    = Color.White.copy(alpha = 0.20f),
-                            cursorColor             = OnboardingColors.NAME_SLIDE_ACCENT,
-                        ),
-                        keyboardOptions = KeyboardOptions(
-                            capitalization = KeyboardCapitalization.Words,
-                            imeAction      = ImeAction.Done,
-                        ),
-                        keyboardActions = KeyboardActions(
-                            onDone = {
-                                focusManager.clearFocus()
-                                viewModel.onConfirm(onComplete)
-                            },
-                        ),
-                    )
+                        }
+                        
+                        // Emoji picker button (right side)
+                        Box(
+                            modifier = Modifier
+                                .size(56.dp)
+                                .clip(RoundedCornerShape(14.dp))
+                                .background(Color.White.copy(alpha = 0.12f))
+                                .border(1.5.dp, Color.White.copy(alpha = 0.25f), RoundedCornerShape(14.dp))
+                                .clickableNoRipple { showEmojiPicker = true },
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Text(
+                                text = viewModel.selectedEmoji,
+                                fontSize = 28.sp,
+                            )
+                        }
+                    }
+                    
                     Spacer(Modifier.height(20.dp))
                     // Gradient button — same style as feature slide Next button
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(56.dp)
-                            .graphicsLayer { alpha = if (isEnabled) 1f else 0.35f }
+                            .graphicsLayer { alpha = if (isEnabled && !viewModel.isLoading) 1f else 0.35f }
                             .shadow(
-                                elevation = if (isEnabled) 8.dp else 0.dp,
+                                elevation = if (isEnabled && !viewModel.isLoading) 8.dp else 0.dp,
                                 shape     = RoundedCornerShape(16.dp),
                                 spotColor = OnboardingColors.NAME_SLIDE_ACCENT.copy(alpha = 0.4f),
                             )
@@ -532,20 +582,40 @@ private fun NameEntryScreen(
                                 )
                             )
                             .then(
-                                if (isEnabled) Modifier.clickableNoRipple {
+                                if (isEnabled && !viewModel.isLoading) Modifier.clickableNoRipple {
                                     focusManager.clearFocus()
                                     viewModel.onConfirm(onComplete)
                                 } else Modifier
                             ),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(
-                            text  = AppStrings.ONBOARDING_START_LEARNING,
-                            style = KidsTextStyles.buttonPrimary.copy(
-                                color = Color.White,
-                                letterSpacing = 0.3.sp
-                            ),
-                        )
+                        if (viewModel.isLoading) {
+                            // Loading indicator
+                            val infiniteTransition = rememberInfiniteTransition(label = "loading")
+                            val rotation by infiniteTransition.animateFloat(
+                                initialValue = 0f,
+                                targetValue = 360f,
+                                animationSpec = infiniteRepeatable(tween(1000, easing = androidx.compose.animation.core.LinearEasing)),
+                                label = "loadingRotation"
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .size(24.dp)
+                                    .border(2.dp, Color.White.copy(alpha = 0.3f), CircleShape)
+                                    .border(2.dp, Color.White, CircleShape)
+                                    .graphicsLayer {
+                                        rotationZ = rotation
+                                    }
+                            )
+                        } else {
+                            Text(
+                                text  = stringResource(R.string.onboarding_start_learning),
+                                style = KidsTextStyles.buttonPrimary.copy(
+                                    color = Color.White,
+                                    letterSpacing = 0.3.sp
+                                ),
+                            )
+                        }
                     }
                 }
             }
@@ -559,13 +629,24 @@ private fun NameEntryScreen(
 
             // Back link
             Text(
-                text = AppStrings.ONBOARDING_BACK,
+                text = stringResource(R.string.onboarding_back),
                 modifier = Modifier.clickableNoRipple(onBack),
                 style = KidsTextStyles.caption.copy(
                     color = Color.White.copy(alpha = 0.55f)
                 ),
             )
         }
+    }
+
+    // Emoji picker dialog
+    if (showEmojiPicker) {
+        OnboardingEmojiPickerDialog(
+            currentEmoji = viewModel.selectedEmoji,
+            onEmojiSelected = { emoji ->
+                viewModel.onEmojiChange(emoji)
+            },
+            onDismiss = { showEmojiPicker = false },
+        )
     }
 }
 
@@ -603,4 +684,87 @@ private fun Modifier.clickableNoRipple(onClick: () -> Unit): Modifier = composed
         indication        = null,
         onClick           = onClick,
     )
+}
+
+// ── Emoji Picker Dialog ────────────────────────────────────────────────────────
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun OnboardingEmojiPickerDialog(
+    currentEmoji: String,
+    onEmojiSelected: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val availableEmojis = listOf(
+        "🦁", "🐯", "🐻", "🐼", "🐨", "🦊", "🐶", "🐱", "🐰",
+        "🐹", "🐭", "🐷", "🐮", "🐸", "🐵", "🦉", "🦄", "🐙",
+        "🦖", "🦕", "🐢", "🐝", "🦋", "🐞", "🚀", "⭐", "🌈", "🎈"
+    )
+    
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.7f))
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onDismiss
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            modifier = Modifier
+                .padding(32.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .background(OnboardingColors.NAME_SLIDE_BG)
+                .border(2.dp, Color.White.copy(alpha = 0.2f), RoundedCornerShape(24.dp))
+                .padding(24.dp)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = {} // Prevent dismiss when clicking inside
+                ),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                text = "Choose Your Avatar",
+                style = KidsTextStyles.sectionTitle.copy(color = Color.White),
+            )
+            Spacer(Modifier.height(16.dp))
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                availableEmojis.forEach { emoji ->
+                    Box(
+                        modifier = Modifier
+                            .size(56.dp)
+                            .clip(CircleShape)
+                            .background(
+                                if (currentEmoji == emoji) OnboardingColors.NAME_SLIDE_ACCENT.copy(alpha = 0.3f)
+                                else Color.White.copy(alpha = 0.10f)
+                            )
+                            .border(
+                                width = if (currentEmoji == emoji) 2.dp else 1.dp,
+                                color = if (currentEmoji == emoji) OnboardingColors.NAME_SLIDE_ACCENT
+                                else Color.White.copy(alpha = 0.2f),
+                                shape = CircleShape
+                            )
+                            .clickable(
+                                interactionSource = remember { MutableInteractionSource() },
+                                indication = null,
+                                onClick = {
+                                    onEmojiSelected(emoji)
+                                    onDismiss()
+                                }
+                            ),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(emoji, fontSize = 28.sp)
+                    }
+                }
+            }
+        }
+    }
 }

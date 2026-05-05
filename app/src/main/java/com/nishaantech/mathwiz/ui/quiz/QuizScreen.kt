@@ -66,12 +66,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.nishaantech.mathwiz.MathWizApp
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.res.stringResource
+import com.nishaantech.mathwiz.R
+import com.nishaantech.mathwiz.data.QuizRepository
 import com.nishaantech.mathwiz.data.SoundManager
 import com.nishaantech.mathwiz.ui.LocalPlayerViewModel
-import com.nishaantech.mathwiz.ui.theme.AppStrings
 import com.nishaantech.mathwiz.ui.theme.ContentPadding
 import com.nishaantech.mathwiz.ui.theme.CornerRadius
 import com.nishaantech.mathwiz.ui.theme.EmojiSizes
@@ -83,6 +85,11 @@ import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
 import com.nishaantech.mathwiz.ui.theme.SemanticColors
 import com.nishaantech.mathwiz.ui.theme.Spacing
 import com.nishaantech.mathwiz.ui.theme.TouchTargets
+import com.nishaantech.mathwiz.util.AccessibilityHelper.accessibleDescription
+import com.nishaantech.mathwiz.util.AccessibilityHelper.accessibleButton
+import com.nishaantech.mathwiz.util.AccessibilityHelper.accessibleProgress
+import com.nishaantech.mathwiz.util.AccessibilityHelper.accessibleError
+import com.nishaantech.mathwiz.util.Logger
 import kotlinx.coroutines.delay
 
 @Composable
@@ -92,18 +99,22 @@ fun QuizScreen(
     timedModeEnabled: Boolean = false,
     onFinish: (score: Int, correct: Int, total: Int, timedBonusXp: Int, timedModeActive: Boolean) -> Unit,
     onBack: () -> Unit,
+    quizRepository: QuizRepository,
     viewModel: QuizViewModel = viewModel(
-        key     = "$chapterId-$setIndex",
-        factory = QuizViewModel.factory(
-            chapterId, setIndex, timedModeEnabled,
-            LocalContext.current.applicationContext as MathWizApp,
-        ),
+        key = "$chapterId-$setIndex",
+        factory = QuizViewModel.factory(chapterId, setIndex, timedModeEnabled, quizRepository)
     ),
 ) {
     val theme = LocalAppTheme.current
     val playerVm = LocalPlayerViewModel.current
     val state by viewModel.state.collectAsState()
     var showQuitDialog by remember { mutableStateOf(false) }
+
+    // ✅ Log quiz screen view
+    LaunchedEffect(chapterId, setIndex) {
+        Logger.trackScreenView("QuizScreen")
+        Logger.trackQuizStart(chapterId, setIndex, timedModeEnabled)
+    }
 
     val view = LocalView.current
     if (!view.isInEditMode) {
@@ -125,10 +136,10 @@ fun QuizScreen(
                 if (state.timedModeActive && !state.isAnswered) viewModel.startTimer()
             },
             title = {
-                Text(AppStrings.QUIZ_QUIT_TITLE, style = KidsTextStyles.buttonPrimary.copy(color = theme.colors.textPrimary))
+                Text(stringResource(R.string.quiz_quit_title), style = KidsTextStyles.buttonPrimary.copy(color = theme.colors.textPrimary))
             },
             text = {
-                Text(AppStrings.QUIZ_EXIT_BODY, style = KidsTextStyles.bodySecondary.copy(color = theme.colors.textSecond))
+                Text(stringResource(R.string.quiz_exit_body), style = KidsTextStyles.bodySecondary.copy(color = theme.colors.textSecond))
             },
             confirmButton = {
                 TextButton(onClick = {
@@ -136,7 +147,7 @@ fun QuizScreen(
                     showQuitDialog = false
                     onBack()
                 }) {
-                    Text(AppStrings.QUIZ_EXIT_CONFIRM, style = KidsTextStyles.bodyPrimary.copy(color = SemanticColors.ERROR))
+                    Text(stringResource(R.string.quiz_exit_confirm), style = KidsTextStyles.bodyPrimary.copy(color = SemanticColors.ERROR))
                 }
             },
             dismissButton = {
@@ -144,9 +155,12 @@ fun QuizScreen(
                     showQuitDialog = false
                     if (state.timedModeActive && !state.isAnswered) viewModel.startTimer()
                 }) {
-                    Text(AppStrings.QUIZ_CONTINUE, style = KidsTextStyles.bodyPrimary.copy(color = theme.colors.accentPrimary))
+                    Text(stringResource(R.string.quiz_continue), style = KidsTextStyles.bodyPrimary.copy(color = theme.colors.accentPrimary))
                 }
             },
+            containerColor = theme.colors.bgCard,
+            titleContentColor = theme.colors.textPrimary,
+            textContentColor = theme.colors.textSecond,
         )
     }
 
@@ -194,7 +208,7 @@ fun QuizScreen(
                     style = KidsTextStyles.quizTopBar.copy(color = theme.colors.textPrimary),
                 )
                 Text(
-                    text  = String.format(AppStrings.QUIZ_QUESTION, state.currentIndex + 1, state.totalQuestions),
+                    text  = stringResource(R.string.quiz_question, state.currentIndex + 1, state.totalQuestions),
                     style = KidsTextStyles.quizSubtitle.copy(color = theme.colors.textSecond),
                 )
             }
@@ -216,7 +230,7 @@ fun QuizScreen(
                     .padding(horizontal = 12.dp, vertical = 5.dp),
             ) {
                 Text(
-                    text  = String.format(AppStrings.QUIZ_SCORE_PILL, state.correctCount, state.totalQuestions),
+                    text  = stringResource(R.string.quiz_score_pill, state.correctCount, state.totalQuestions),
                     style = KidsTextStyles.quizTopBar.copy(color = theme.colors.accentPrimary),
                 )
             }
@@ -229,7 +243,12 @@ fun QuizScreen(
                 .padding(horizontal = 16.dp)
                 .height(8.dp)
                 .clip(RoundedCornerShape(8.dp))
-                .background(theme.colors.bgSecondary),
+                .background(theme.colors.bgSecondary)
+                .accessibleProgress(
+                    current = state.currentIndex + 1,
+                    total = state.totalQuestions,
+                    label = "Quiz progress"
+                ),
         ) {
             Box(
                 modifier = Modifier
@@ -293,6 +312,29 @@ fun QuizScreen(
                 }
             }
 
+            // ✅ NEW: Error message display (rate limit or other errors)
+            if (state.errorMessage.isNotEmpty()) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(Color(0xFFEF4444).copy(alpha = 0.15f))
+                        .border(1.5.dp, Color(0xFFEF4444), RoundedCornerShape(12.dp))
+                        .padding(12.dp)
+                        .accessibleError(state.errorMessage),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = state.errorMessage,
+                        style = KidsTextStyles.caption.copy(
+                            color = Color(0xFFEF4444),
+                            textAlign = TextAlign.Center
+                        ),
+                    )
+                }
+                Spacer(Modifier.height(12.dp))
+            }
+
             // Options — staggered fade+slide up, keyed on question index
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 state.options.forEachIndexed { optIndex, option ->
@@ -307,6 +349,7 @@ fun QuizScreen(
                         },
                         onClick = { viewModel.selectAnswer(option) },
                         entranceDelay = state.currentIndex * 0 + optIndex * 40, // stagger per option
+                        enabled = state.errorMessage.isEmpty(), // ✅ NEW: Disable if rate limited
                     )
                 }
             }
@@ -346,7 +389,7 @@ fun QuizScreen(
             ) {
                 val isLast = state.currentIndex == state.totalQuestions - 1
                 GradientButton(
-                    text    = if (isLast) AppStrings.QUIZ_SEE_RESULTS else AppStrings.QUIZ_NEXT_QUESTION,
+                    text    = if (isLast) stringResource(R.string.quiz_see_results) else stringResource(R.string.quiz_next_question),
                     onClick = {
                         viewModel.advance { score, correct, total, timedBonusXp ->
                             playerVm.recordQuizResult(chapterId, setIndex, score, correct, total, timedBonusXp)
@@ -377,7 +420,7 @@ private fun TimeUpFeedback(correctAnswer: String) {
     ) {
         Text("\u23F0", fontSize = EmojiSizes.SMALL.sp)
         Text(
-            text  = String.format(AppStrings.QUIZ_TIMES_UP, correctAnswer),
+            text  = stringResource(R.string.quiz_times_up, correctAnswer),
             style = KidsTextStyles.bodySecondary.copy(color = theme.colors.textPrimary),
         )
     }
@@ -388,10 +431,18 @@ private fun TimeUpFeedback(correctAnswer: String) {
 private enum class OptionState { IDLE, CORRECT, WRONG, DIMMED, CORRECT_TIMEOUT }
 
 @Composable
-private fun OptionButton(text: String, state: OptionState, onClick: () -> Unit, entranceDelay: Int = 0) {
+private fun OptionButton(text: String, state: OptionState, onClick: () -> Unit, entranceDelay: Int = 0, enabled: Boolean = true) {
     val theme = LocalAppTheme.current
     val haptic  = LocalHapticFeedback.current
     val density = LocalDensity.current
+
+    // ✅ Accessibility description for screen readers
+    val accessibilityLabel = when (state) {
+        OptionState.CORRECT -> "Correct answer: $text"
+        OptionState.WRONG -> "Wrong answer: $text"
+        OptionState.DIMMED -> "Not selected: $text"
+        else -> "Option: $text"
+    }
 
     // Staggered entrance: fade + slide up
     val optAlpha = remember(text) { Animatable(0f) }
@@ -474,7 +525,7 @@ private fun OptionButton(text: String, state: OptionState, onClick: () -> Unit, 
             .background(bg)
             .border(borderWidth, border, RoundedCornerShape(16.dp))
             .then(
-                if (state == OptionState.IDLE)
+                if (state == OptionState.IDLE && enabled)
                     Modifier.clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication        = null,
@@ -482,7 +533,8 @@ private fun OptionButton(text: String, state: OptionState, onClick: () -> Unit, 
                     )
                 else Modifier
             )
-            .padding(horizontal = 20.dp, vertical = 16.dp),
+            .padding(horizontal = 20.dp, vertical = 16.dp)
+            .accessibleButton(accessibilityLabel),
     ) {
         Text(
             text  = "$prefix$text",

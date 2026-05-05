@@ -42,8 +42,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.nishaantech.mathwiz.MathWizApp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.nishaantech.mathwiz.data.model.Chapter
 import com.nishaantech.mathwiz.data.model.PlayerState
 import com.nishaantech.mathwiz.ui.LocalPlayerViewModel
@@ -61,18 +60,15 @@ fun SubjectScreen(
     onChapterClick: (String) -> Unit,
     onBack: () -> Unit,
     onPracticeClick: (subjectName: String) -> Unit = {},
-    viewModel: HomeViewModel = viewModel(
-        factory = HomeViewModel.factory(
-            LocalContext.current.applicationContext as MathWizApp
-        )
-    ),
+    viewModel: HomeViewModel = hiltViewModel()
 ) {
     val theme = LocalAppTheme.current
     val playerVm = LocalPlayerViewModel.current
     val playerState by playerVm.playerState.collectAsState()
 
     val decodedSubject = subjectName.replace("|", "/")
-    val chapters = viewModel.chapters.filter { it.subject == decodedSubject }
+    val chapters by viewModel.chapters.collectAsState()
+    val filteredChapters = chapters.filter { it.subject == decodedSubject }
     val subjectMeta = SubjectColors.byName[decodedSubject]
     val subjectIcon = subjectMeta?.icon ?: "📚"
     val accentColor = subjectMeta?.color ?: theme.colors.accentPrimary
@@ -128,7 +124,7 @@ fun SubjectScreen(
                             ),
                         )
                         Text(
-                            text = "${chapters.size} chapters",
+                            text = "${filteredChapters.size} chapters",
                             style = KidsTextStyles.microLabel.copy(
                                 color = theme.colors.btnText.copy(alpha = 0.8f),
                             ),
@@ -152,7 +148,7 @@ fun SubjectScreen(
                     onPracticeClick = onPracticeClick,
                 )
             }
-            itemsIndexed(chapters) { index, chapter ->
+            itemsIndexed(filteredChapters) { index, chapter ->
                 ChapterCard(
                     chapter = chapter,
                     playerState = playerState,
@@ -204,7 +200,7 @@ private fun AIPracticeCard(
                 )
                 Spacer(Modifier.height(2.dp))
                 Text(
-                    text = "Unlimited Grade 2 questions • 3 difficulty levels",
+                    text = "Unlimited questions • 3 difficulty levels",
                     style = KidsTextStyles.microLabel.copy(color = theme.colors.btnText.copy(alpha = 0.85f)),
                 )
             }
@@ -291,19 +287,6 @@ private fun ChapterCard(
                             color = theme.colors.textPrimary,
                         ),
                     )
-                    if (isWeak) {
-                        Box(
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(20.dp))
-                                .background(SemanticColors.ERROR.copy(alpha = 0.12f))
-                                .padding(horizontal = 6.dp, vertical = 2.dp),
-                        ) {
-                            Text(
-                                text = "⚠️ ${accuracy}%",
-                                style = KidsTextStyles.microLabel.copy(color = SemanticColors.ERROR),
-                            )
-                        }
-                    }
                 }
                 Spacer(Modifier.height(2.dp))
                 Text(

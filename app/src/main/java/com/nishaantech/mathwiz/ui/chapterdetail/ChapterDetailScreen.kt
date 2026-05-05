@@ -46,8 +46,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.nishaantech.mathwiz.MathWizApp
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.nishaantech.mathwiz.data.model.Chapter
 import com.nishaantech.mathwiz.data.model.PlayerState
 import androidx.compose.material3.MaterialTheme
@@ -69,81 +68,99 @@ fun ChapterDetailScreen(
     chapterId: String,
     onBack: () -> Unit,
     onSetClick: (setIndex: Int) -> Unit,
-    viewModel: ChapterDetailViewModel = viewModel(
-        key = chapterId,
-        factory = ChapterDetailViewModel.factory(
-            chapterId,
-            LocalContext.current.applicationContext as MathWizApp,
-        ),
-    ),
+    viewModel: ChapterDetailViewModel = hiltViewModel(),
 ) {
     val theme = LocalAppTheme.current
     val playerVm = LocalPlayerViewModel.current
-    val chapter = viewModel.chapter
+    
+    // ✅ FIX: Collect loading and error states
+    val chapter by viewModel.chapter.collectAsState()
+    val isLoading by viewModel.isLoading.collectAsState()
+    val error by viewModel.error.collectAsState()
     val playerState by viewModel.playerState.collectAsState()
+
+    // ✅ FIX: Handle loading and error states
+    when {
+        isLoading -> {
+            LoadingScreen()
+            return
+        }
+        error != null -> {
+            ErrorScreen(
+                message = error ?: "Unknown error",
+                onRetry = { viewModel.retry() },
+                onBack = onBack
+            )
+            return
+        }
+        chapter == null -> {
+            ErrorScreen(
+                message = "Chapter not found",
+                onRetry = { viewModel.retry() },
+                onBack = onBack
+            )
+            return
+        }
+    }
+
+    // ✅ FIX: Use local variable to avoid smart cast issues
+    val currentChapter = chapter ?: return
 
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(theme.colors.bgPrimary)
-            .statusBarsPadding()
-            .verticalScroll(rememberScrollState()),
+            .statusBarsPadding(),
     ) {
-        if (chapter == null) {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("Chapter not found", color = theme.colors.textSecond)
-            }
-            return@Column
+        // Sticky header
+        TopBar(chapter = currentChapter, onBack = onBack)
+
+        // Scrollable content
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+        ) {
+            Spacer(Modifier.height(16.dp))
+
+            TimedModeToggleCard(
+                isEnabled = playerState.timedModeEnabled,
+                onToggle  = { playerVm.setTimedMode(!playerState.timedModeEnabled) },
+                modifier  = Modifier.padding(horizontal = 16.dp),
+            )
+
+            Spacer(Modifier.height(20.dp))
+
+            DifficultySection(
+                emoji = "\uD83C\uDF31",
+                label = "Beginner",
+                chipLabel = "Sets 1 & 2",
+                chipBg = DoneGreenBg,
+                chipColor = DoneGreen,
+                subtitle = "Simple questions to build confidence",
+                setIndices = listOf(0, 1),
+                chapter = currentChapter,
+                playerState = playerState,
+                onSetClick = onSetClick,
+            )
+
+            Spacer(Modifier.height(20.dp))
+
+            DifficultySection(
+                emoji = "\uD83D\uDD25",
+                label = "Pro",
+                chipLabel = "Sets 3 & 4",
+                chipBg = ProOrangeBg,
+                chipColor = ProOrange,
+                subtitle = "Challenging questions for the Math Wizard in you!",
+                setIndices = listOf(2, 3),
+                chapter = currentChapter,
+                playerState = playerState,
+                onSetClick = onSetClick,
+            )
+
+            Spacer(Modifier.height(32.dp))
         }
-
-        TopBar(chapter = chapter, onBack = onBack)
-
-        Spacer(Modifier.height(16.dp))
-
-        // Accuracy / weak area card — only shown after first attempt
-        AdaptiveDifficultyCard(
-            playerState = playerState,
-            chapterId = chapter.id,
-            modifier = Modifier.padding(horizontal = 16.dp),
-        )
-
-        TimedModeToggleCard(
-            isEnabled = playerState.timedModeEnabled,
-            onToggle  = { playerVm.setTimedMode(!playerState.timedModeEnabled) },
-            modifier  = Modifier.padding(horizontal = 16.dp),
-        )
-
-        Spacer(Modifier.height(20.dp))
-
-        DifficultySection(
-            emoji = "\uD83C\uDF31",
-            label = "Beginner",
-            chipLabel = "Sets 1 & 2",
-            chipBg = DoneGreenBg,
-            chipColor = DoneGreen,
-            subtitle = "Simple questions to build confidence",
-            setIndices = listOf(0, 1),
-            chapter = chapter,
-            playerState = playerState,
-            onSetClick = onSetClick,
-        )
-
-        Spacer(Modifier.height(20.dp))
-
-        DifficultySection(
-            emoji = "\uD83D\uDD25",
-            label = "Pro",
-            chipLabel = "Sets 3 & 4",
-            chipBg = ProOrangeBg,
-            chipColor = ProOrange,
-            subtitle = "Challenging questions for the Math Wizard in you!",
-            setIndices = listOf(2, 3),
-            chapter = chapter,
-            playerState = playerState,
-            onSetClick = onSetClick,
-        )
-
-        Spacer(Modifier.height(32.dp))
     }
 }
 
@@ -189,7 +206,7 @@ private fun TopBar(chapter: Chapter, onBack: () -> Unit) {
                 ),
             )
             Text(
-                text = "Grade 2 \u00B7 4 Sets \u00B7 ${chapter.subtitle}",
+                text = "4 Sets \u00B7 ${chapter.subtitle}",
                 style = KidsTextStyles.microLabel.copy(
                     color = theme.colors.textSecond,
                 ),
@@ -382,3 +399,125 @@ private fun SetTileCard(
 
 
 
+
+
+// ── Loading Screen ────────────────────────────────────────────────────────────
+
+@Composable
+private fun LoadingScreen() {
+    val theme = LocalAppTheme.current
+    
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(theme.colors.bgPrimary),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Text(
+                text = "📚",
+                fontSize = 64.sp,
+            )
+            
+            Text(
+                text = "Loading chapter...",
+                style = KidsTextStyles.sectionTitle.copy(color = theme.colors.textPrimary),
+            )
+        }
+    }
+}
+
+// ── Error Screen ──────────────────────────────────────────────────────────────
+
+@Composable
+private fun ErrorScreen(
+    message: String,
+    onRetry: () -> Unit,
+    onBack: () -> Unit,
+) {
+    val theme = LocalAppTheme.current
+    
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(theme.colors.bgPrimary)
+            .statusBarsPadding(),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            modifier = Modifier.padding(32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(20.dp),
+        ) {
+            Text(
+                text = "😕",
+                fontSize = 80.sp,
+            )
+            
+            Text(
+                text = "Oops!",
+                style = KidsTextStyles.heroName.copy(color = theme.colors.textPrimary),
+            )
+            
+            Text(
+                text = message,
+                style = KidsTextStyles.bodySecondary.copy(
+                    color = theme.colors.textSecond,
+                    textAlign = TextAlign.Center
+                ),
+            )
+            
+            Spacer(Modifier.height(8.dp))
+            
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                // Back button
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(56.dp)
+                        .shadow(4.dp, RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(theme.colors.bgSecondary)
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = onBack
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = "Go Back",
+                        style = KidsTextStyles.buttonPrimary.copy(color = theme.colors.textPrimary),
+                    )
+                }
+                
+                // Retry button
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(56.dp)
+                        .shadow(4.dp, RoundedCornerShape(16.dp))
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(theme.colors.accentPrimary)
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = onRetry
+                        ),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        text = "Try Again",
+                        style = KidsTextStyles.buttonPrimary.copy(color = Color.White),
+                    )
+                }
+            }
+        }
+    }
+}

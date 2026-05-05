@@ -5,10 +5,14 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.nishaantech.mathwiz.MathWizApp
-import com.nishaantech.mathwiz.data.QuizDataSource
+import com.nishaantech.mathwiz.data.QuizRepository
 import com.nishaantech.mathwiz.data.model.QuizQuestion
+import com.nishaantech.mathwiz.util.ErrorRecovery
+import com.nishaantech.mathwiz.util.FirebaseAnalyticsManager
+import com.nishaantech.mathwiz.util.RateLimiter
+import com.nishaantech.mathwiz.util.Logger
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -35,23 +39,39 @@ data class QuizUiState(
     val currentHintLevel: Int = 0,  // 0 = no hint shown, 1-3 = hint levels
     val showHintDialog: Boolean = false,
     val hintsRemaining: Int = 3,   // NEW: Track remaining hints (3 per question)
+    val rateLimitWaitMs: Long = 0, // NEW: Rate limit wait time
+    val errorMessage: String = "", // NEW: Error message for user
 )
 
+/**
+ * ViewModel for the Quiz screen.
+ * 
+ * Note: This ViewModel uses factory pattern instead of @HiltViewModel
+ * because it needs runtime parameters (chapterId, setIndex, timedModeEnabled).
+ * The QuizRepository is injected via Hilt in the factory.
+ * 
+ * ✅ Integrated rate limiting to prevent rapid-fire submissions
+ * ✅ Integrated error recovery for resilient operations
+ */
 class QuizViewModel(
     val chapterId: String,
     val setIndex: Int,
     private val timedModeEnabled: Boolean = false,
-    private val app: MathWizApp,
+    private val quizRepository: QuizRepository
 ) : ViewModel() {
 
-    private val questions: List<QuizQuestion> = run {
-        val raw = QuizDataSource.getAllChapters()
+    // ✅ FIX: Load questions from repository instead of singleton
+    private val questions: List<QuizQuestion> = runBlocking {
+        val raw = quizRepository.getAllChapters()
             .find { it.id == chapterId }
             ?.sets?.getOrNull(setIndex)
             ?.questions
             ?: emptyList()
         raw.map { q -> q.copy(options = q.options.shuffled()) }
     }
+
+    // ✅ NEW: Rate limiter for quiz submissions (5 submissions per 5 seconds)
+    private val submissionRateLimiter = RateLimiter(maxRequests = 5, windowMs = 5000L)
 
     private val _state = MutableStateFlow(stateAt(0, 0))
     val state: StateFlow<QuizUiState> = _state.asStateFlow()
@@ -60,6 +80,13 @@ class QuizViewModel(
     private val QUESTION_TIME = 30
 
     init {
+        // Log quiz started
+        viewModelScope.launch {
+            val chapter = quizRepository.getAllChapters().find { it.id == chapterId }
+            val difficulty = if (timedModeEnabled) "timed" else "normal"
+            FirebaseAnalyticsManager.logQuizStarted(chapterId, chapter?.name ?: chapterId, difficulty)
+        }
+        
         if (timedModeEnabled) startTimer()
     }
 
@@ -118,29 +145,53 @@ class QuizViewModel(
         else           -> 0
     }
 
+    /**
+     * Select an answer with rate limiting and error recovery
+     */
     fun selectAnswer(answer: String) {
-        val s = _state.value
-        if (s.isAnswered) return
-        stopTimer()
-        val isCorrect = answer == s.correctAnswer
-        val correct = if (isCorrect) s.correctCount + 1 else s.correctCount
-        _state.value = s.copy(
-            selectedAnswer = answer,
-            isAnswered     = true,
-            correctCount   = correct,
-        )
-        if (isCorrect && s.timedModeActive) {
-            val bonus = calcBonusXp(s.timeLeftSeconds)
-            _state.update { it.copy(
-                timedBonusXp    = it.timedBonusXp + bonus,
-                showBonusPopup  = bonus > 0,
-                bonusPopupValue = bonus,
-            )}
-            if (bonus > 0) {
-                viewModelScope.launch {
-                    delay(1000L)
-                    _state.update { it.copy(showBonusPopup = false) }
+        viewModelScope.launch {
+            // ✅ Check rate limit
+            if (!submissionRateLimiter.allowRequest()) {
+                val waitTime = submissionRateLimiter.getWaitTimeMs()
+                _state.update { it.copy(
+                    rateLimitWaitMs = waitTime,
+                    errorMessage = "Please wait ${(waitTime / 1000) + 1} seconds before submitting again"
+                )}
+                return@launch
+            }
+
+            // ✅ Clear previous error
+            _state.update { it.copy(errorMessage = "") }
+
+            // ✅ Use error recovery for resilient operation
+            try {
+                val s = _state.value
+                if (s.isAnswered) return@launch
+                stopTimer()
+                val isCorrect = answer == s.correctAnswer
+                val correct = if (isCorrect) s.correctCount + 1 else s.correctCount
+                _state.value = s.copy(
+                    selectedAnswer = answer,
+                    isAnswered     = true,
+                    correctCount   = correct,
+                )
+                if (isCorrect && s.timedModeActive) {
+                    val bonus = calcBonusXp(s.timeLeftSeconds)
+                    _state.update { it.copy(
+                        timedBonusXp    = it.timedBonusXp + bonus,
+                        showBonusPopup  = bonus > 0,
+                        bonusPopupValue = bonus,
+                    )}
+                    if (bonus > 0) {
+                        delay(1000L)
+                        _state.update { it.copy(showBonusPopup = false) }
+                    }
                 }
+            } catch (e: Exception) {
+                _state.update { it.copy(
+                    errorMessage = "Failed to submit answer. Please try again."
+                )}
+                Logger.error("QuizViewModel", "Error submitting answer", e)
             }
         }
     }
@@ -152,6 +203,24 @@ class QuizViewModel(
             val score = (s.correctCount * 100) / questions.size
             val bonusXp = s.timedBonusXp
             _state.value = s.copy(isComplete = true)
+            
+            // ✅ Log quiz completion
+            viewModelScope.launch {
+                val chapter = quizRepository.getAllChapters().find { it.id == chapterId }
+                val difficulty = if (timedModeEnabled) "timed" else "normal"
+                FirebaseAnalyticsManager.logQuizCompleted(
+                    chapterId = chapterId,
+                    chapterName = chapter?.name ?: chapterId,
+                    score = score,
+                    correct = s.correctCount,
+                    total = questions.size,
+                    difficulty = difficulty
+                )
+            }
+            
+            Logger.trackQuizCompletion(chapterId, score, s.correctCount, questions.size)
+            Logger.info("QuizViewModel", "✅ Quiz completed: $score% (${ s.correctCount}/${questions.size})")
+            
             onComplete(score, s.correctCount, questions.size, bonusXp)
         } else {
             _state.value = stateAt(nextIndex, s.correctCount, s.timedBonusXp)
@@ -184,14 +253,18 @@ class QuizViewModel(
     }
 
     companion object {
+        /**
+         * Factory for creating QuizViewModel with runtime parameters.
+         * QuizRepository is injected via Hilt.
+         */
         fun factory(
             chapterId: String,
             setIndex: Int,
             timedModeEnabled: Boolean,
-            app: MathWizApp,
+            quizRepository: QuizRepository
         ): ViewModelProvider.Factory =
             viewModelFactory {
-                initializer { QuizViewModel(chapterId, setIndex, timedModeEnabled, app) }
+                initializer { QuizViewModel(chapterId, setIndex, timedModeEnabled, quizRepository) }
             }
     }
 }

@@ -19,7 +19,8 @@ enum class Subject {
     ENGLISH_GRAMMAR,
     ENVIRONMENTAL_STUDIES,
     GENERAL_KNOWLEDGE,
-    HINDI
+    HINDI,
+    LOGICAL_REASONING
 }
 
 data class Badge(
@@ -33,8 +34,27 @@ data class Badge(
     val icon: String,                        // Icon emoji
     val iconResId: Int,                      // Icon resource
     val color: Color,                        // Badge color
+    
+    // LEVEL REQUIREMENTS
     val requiredLevel: Int = 1,              // Minimum level to unlock
-    val requiredSetCompletion: Int = 0,      // Number of sets to complete (0-100%)
+    
+    // COMPLETION REQUIREMENTS (for chapter/subject badges)
+    val requiredSetsPercentage: Int = 0,     // Percentage of sets to complete (0-100%)
+    val requiredMinSets: Int = 0,            // Minimum number of sets to complete
+    
+    // ACCURACY REQUIREMENTS (for accuracy badges)
+    val requiredAccuracy: Int = 0,           // Minimum accuracy percentage (0-100%)
+    
+    // STREAK REQUIREMENTS (for streak badges)
+    val requiredStreak: Int = 0,             // Number of days for streak
+    
+    // DAILY CHALLENGE REQUIREMENTS
+    val requiredDailyChallenges: Int = 0,    // Number of daily challenges to complete
+    
+    // LEGACY FIELD (kept for backward compatibility, will be removed)
+    @Deprecated("Use requiredSetsPercentage, requiredAccuracy, or requiredStreak instead")
+    val requiredSetCompletion: Int = 0,      // DEPRECATED - use specific fields above
+    
     val isUnlocked: Boolean = false,         // Current unlock status
     val unlockedAt: Long? = null             // Timestamp when unlocked
 )

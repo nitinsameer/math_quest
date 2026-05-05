@@ -707,7 +707,7 @@
             {"question":"What gets wetter as it dries?","correctAnswer":"Towel","options":["Towel","Cloth","Sponge","Rain"],"hints":["Used after bath","Dries things","Absorbs water"]},
             {"question":"What has keys but can't open locks?","correctAnswer":"Keyboard","options":["Keyboard","Door","Lock","Keychain"],"hints":["Computer item","Typing","Buttons"]},
             {"question":"What has a ring but no finger?","correctAnswer":"Phone","options":["Phone","Hand","Bell","Clock"],"hints":["Makes sound","Used to call","Rings"]},
-            {"question":"What has legs but cannot walk?","correctAnswer":"Table","options":["Table","Dog","Man","Chair"],"hints":["Furniture","Stands still","Has legs"]},
+            {"question":"What has legs but cannot walk?","correctAnswer":"Table","options":["Table","Dog","Man","Clock"],"hints":["Furniture","Stands still","Has legs"]},
             {"question":"What is always in front of you but you can’t see it?","correctAnswer":"Future","options":["Future","Air","Shadow","Light"],"hints":["Time","Not yet","Always ahead"]},
             {"question":"What has a mouth but cannot eat?","correctAnswer":"River","options":["River","Dog","Man","Fish"],"hints":["Water body","Flows","Mouth is end"]},
             {"question":"What can fly without wings?","correctAnswer":"Time","options":["Time","Bird","Plane","Kite"],"hints":["Not real object","Moves fast","Cannot stop"]},

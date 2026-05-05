@@ -12,10 +12,15 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
@@ -24,16 +29,20 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.nishaantech.mathwiz.MathWizApp
+import androidx.navigation.navOptions
+import com.nishaantech.mathwiz.data.QuizRepository
 import com.nishaantech.mathwiz.ui.LocalPlayerViewModel
 import com.nishaantech.mathwiz.ui.PlayerViewModel
 import com.nishaantech.mathwiz.ui.badges.BadgesScreen
 import com.nishaantech.mathwiz.ui.chapterdetail.ChapterDetailScreen
+import com.nishaantech.mathwiz.ui.components.LevelUpDialog
 import com.nishaantech.mathwiz.ui.dailychallenge.DailyChallengeQuizScreen
+import com.nishaantech.mathwiz.ui.dailychallenge.DailyChallengeResultScreen
 import com.nishaantech.mathwiz.ui.dailychallenge.DailyChallengeScreen
 import com.nishaantech.mathwiz.ui.home.HomeScreen
 import com.nishaantech.mathwiz.ui.onboarding.OnboardingScreen
 import com.nishaantech.mathwiz.ui.onboarding.ParentalConsentScreen
+import com.nishaantech.mathwiz.ui.parent.ParentDashboardScreen
 import com.nishaantech.mathwiz.ui.practice.PracticeModeScreen
 import com.nishaantech.mathwiz.ui.profile.ProfileScreen
 import com.nishaantech.mathwiz.ui.progress.ProgressScreen
@@ -47,10 +56,9 @@ fun MathWizNavGraph(
     navController: NavHostController = rememberNavController(),
     startDestination: String = Screen.Onboarding.route,
     modifier: Modifier = Modifier,
-    playerViewModel: PlayerViewModel = viewModel(
-        factory = PlayerViewModel.factory(LocalContext.current.applicationContext as MathWizApp),
-    ),
+    playerViewModel: PlayerViewModel,
     themeViewModel: com.nishaantech.mathwiz.ui.theme.ThemeViewModel,
+    quizRepository: QuizRepository,
 ) {
 
     val currentEntry by navController.currentBackStackEntryAsState()
@@ -67,6 +75,28 @@ fun MathWizNavGraph(
 
     CompositionLocalProvider(LocalPlayerViewModel provides playerViewModel) {
     val theme = com.nishaantech.mathwiz.ui.theme.LocalAppTheme.current
+    
+    // ═══════════════════════════════════════════════════════════════════════════
+    // LEVEL UP DIALOG - Shows celebration when player levels up
+    // ═══════════════════════════════════════════════════════════════════════════
+    var showLevelUpDialog by remember { androidx.compose.runtime.mutableStateOf(false) }
+    var levelUpValue by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    
+    androidx.compose.runtime.LaunchedEffect(Unit) {
+        playerViewModel.levelUpEvent.collect { newLevel ->
+            levelUpValue = newLevel
+            showLevelUpDialog = true
+        }
+    }
+    
+    if (showLevelUpDialog) {
+        com.nishaantech.mathwiz.ui.components.LevelUpDialog(
+            level = levelUpValue,
+            onDismiss = { showLevelUpDialog = false }
+        )
+    }
+    // ═══════════════════════════════════════════════════════════════════════════
+    
     Scaffold(
         modifier = modifier,
         containerColor = theme.colors.bgPrimary,
@@ -80,13 +110,23 @@ fun MathWizNavGraph(
                     currentRoute = currentRoute,
                     onNavigate = { route ->
                         if (route != currentRoute) {
-                            navController.navigate(route) {
-                                popUpTo(Screen.Home.route) {
-                                    saveState = true
-                                    inclusive = false
-                                }
-                                launchSingleTop = true
-                                restoreState = true
+                            try {
+                                // ✅ FIX: Use proper navigation with back stack management
+                                // This prevents duplicate screens and ensures clean navigation
+                                navController.navigate(route, navOptions {
+                                    popUpTo(navController.graph.startDestinationId) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                })
+                            } catch (e: Exception) {
+                                // ✅ FIX: Add error handling for navigation failures
+                                com.nishaantech.mathwiz.util.Logger.trackError(
+                                    "BottomNav",
+                                    "Navigation failed to $route from $currentRoute",
+                                    e
+                                )
                             }
                         }
                     },
@@ -112,22 +152,29 @@ fun MathWizNavGraph(
             },
         ) {
 
-            // ── Parental Consent ──────────────────────────────────────────────
+            // ── Parental Consent (COPPA/GDPR Compliance) ──────────────────────
             composable(
-                route           = Screen.ParentalConsent.route,
+                route          = Screen.ParentalConsent.route,
                 enterTransition = { fadeIn(tween(400)) },
                 exitTransition  = { fadeOut(tween(300)) },
             ) {
                 ParentalConsentScreen(
                     onConsentGiven = {
-                        navController.navigate(Screen.Onboarding.route) {
+                        // After consent, check if player has name
+                        val playerState = playerViewModel.playerState.value
+                        val nextDestination = if (playerState.playerName.isNotBlank()) {
+                            Screen.Home.route
+                        } else {
+                            Screen.Onboarding.route
+                        }
+                        navController.navigate(nextDestination) {
                             popUpTo(Screen.ParentalConsent.route) { inclusive = true }
                         }
                     },
                 )
             }
 
-            // ── Onboarding (Feature Slides + Name Entry) ─────────────────────
+            // ── Onboarding (2 Feature Slides + Login with Consent) ───────────
             composable(
                 route          = Screen.Onboarding.route,
                 enterTransition = { fadeIn(tween(400)) },
@@ -154,6 +201,9 @@ fun MathWizNavGraph(
                     onChapterClick = { subjectName ->
                         navController.navigate(Screen.Subject.createRoute(subjectName))
                     },
+                    onDailyChallengeClick = {
+                        navController.navigate(Screen.DailyChallenge.route)
+                    },
                     onBadgesClick = { navController.navigate(Screen.Badges.route) },
                 )
             }
@@ -172,6 +222,11 @@ fun MathWizNavGraph(
                             Screen.DailyChallengeQuiz.createRoute(challengeId)
                         )
                     },
+                    onViewResults = { challengeId ->
+                        navController.navigate(
+                            Screen.DailyChallengeResult.createRoute(challengeId)
+                        )
+                    },
                 )
             }
 
@@ -185,15 +240,42 @@ fun MathWizNavGraph(
                 ),
                 enterTransition  = { slideInVertically(tween(380)) { it / 4 } + fadeIn(tween(380)) },
                 popExitTransition = { slideOutVertically(tween(280)) { it / 4 } + fadeOut(tween(200)) },
-            ) {
+            ) { backStackEntry ->
+                val challengeId = backStackEntry.arguments?.getString(Screen.DailyChallengeQuiz.ARG_CHALLENGE_ID) ?: ""
                 DailyChallengeQuizScreen(
                     onFinish = { _, _, _ ->
-                        // Return to Daily Challenge tab, clearing the quiz from back stack
-                        navController.navigate(Screen.DailyChallenge.route) {
-                            popUpTo(Screen.DailyChallengeQuiz.route) { inclusive = true }
+                        // ✅ FIX: Simply pop back to Daily Challenge screen to show inline results
+                        navController.popBackStack()
+                    },
+                    onBack = { 
+                        // ✅ FIX: Simple pop back for natural navigation
+                        navController.popBackStack() 
+                    },
+                )
+            }
+
+            // ── Daily Challenge Result ───────────────────────────────────────
+            composable(
+                route     = Screen.DailyChallengeResult.route,
+                arguments = listOf(
+                    navArgument(Screen.DailyChallengeResult.ARG_CHALLENGE_ID) {
+                        type = NavType.StringType
+                    },
+                ),
+                enterTransition  = { slideInVertically(tween(380)) { it / 4 } + fadeIn(tween(380)) },
+                popExitTransition = { slideOutVertically(tween(280)) { it / 4 } + fadeOut(tween(200)) },
+            ) {
+                DailyChallengeResultScreen(
+                    onBack = {
+                        // ✅ FIX: Use simple popBackStack for natural back navigation
+                        // If pop fails, explicitly navigate to Daily Challenge screen
+                        if (!navController.popBackStack()) {
+                            navController.navigate(Screen.DailyChallenge.route) {
+                                popUpTo(Screen.Home.route) { inclusive = false }
+                                launchSingleTop = true
+                            }
                         }
                     },
-                    onBack = { navController.popBackStack() },
                 )
             }
 
@@ -262,6 +344,7 @@ fun MathWizNavGraph(
                     chapterId        = chapterId,
                     setIndex         = setIndex,
                     timedModeEnabled = playerViewModel.playerState.value.timedModeEnabled,
+                    quizRepository   = quizRepository,
                     onFinish         = { score, correct, total, timedBonusXp, timedModeActive ->
                         navController.navigate(
                             Screen.Result.createRoute(chapterId, setIndex, score, correct, total, timedBonusXp, timedModeActive)
@@ -339,6 +422,7 @@ fun MathWizNavGraph(
             ) {
                 ProfileScreen(
                     onBadgesClick = { navController.navigate(Screen.Badges.route) },
+                    onParentDashboardClick = { navController.navigate(Screen.ParentDashboard.route) },
                     themeViewModel = themeViewModel,
                 )
             }
@@ -346,6 +430,13 @@ fun MathWizNavGraph(
             // ── Badges ────────────────────────────────────────────────────────
             composable(Screen.Badges.route) {
                 BadgesScreen()
+            }
+
+            // ── Parent Dashboard ──────────────────────────────────────────────
+            composable(Screen.ParentDashboard.route) {
+                ParentDashboardScreen(
+                    onBackClick = { navController.popBackStack() }
+                )
             }
 
             // ── Practice ──────────────────────────────────────────────────────

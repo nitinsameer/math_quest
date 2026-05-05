@@ -62,6 +62,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
@@ -73,15 +74,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.nishaantech.mathwiz.MathWizApp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.compose.ui.res.stringResource
+import com.nishaantech.mathwiz.R
 import com.nishaantech.mathwiz.data.model.Chapter
 import com.nishaantech.mathwiz.data.model.PlayerState
 import com.nishaantech.mathwiz.data.model.streakDateKey
 import com.nishaantech.mathwiz.ui.LocalPlayerViewModel
 import androidx.compose.material3.MaterialTheme
 import com.nishaantech.mathwiz.ui.theme.AnimationColors
-import com.nishaantech.mathwiz.ui.theme.AppStrings
 import com.nishaantech.mathwiz.ui.theme.BottomNavClearance
 import com.nishaantech.mathwiz.ui.theme.ContentPadding
 import com.nishaantech.mathwiz.ui.theme.CornerRadius
@@ -97,19 +98,22 @@ import com.nishaantech.mathwiz.ui.theme.SemanticColors
 import com.nishaantech.mathwiz.ui.theme.Spacing
 import com.nishaantech.mathwiz.ui.theme.SubjectColors
 import com.nishaantech.mathwiz.ui.theme.LocalAppTheme
+import com.nishaantech.mathwiz.util.Logger
 
 @Composable
 fun HomeScreen(
     onChapterClick: (String) -> Unit,
+    onDailyChallengeClick: () -> Unit = {},
     onBadgesClick: () -> Unit = {}, 
-    viewModel: HomeViewModel = viewModel(
-        factory = HomeViewModel.factory(
-            LocalContext.current.applicationContext as MathWizApp
-        )
-    ),
+    viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val theme = LocalAppTheme.current
     val view = LocalView.current
+    
+    // ✅ Log screen view
+    LaunchedEffect(Unit) {
+        Logger.trackScreenView("HomeScreen")
+    }
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as Activity).window
@@ -118,7 +122,14 @@ fun HomeScreen(
     }
 
     val playerState by viewModel.playerState.collectAsState()
-    val chapters = viewModel.chapters
+    val dailyChallenge by viewModel.dailyChallenge.collectAsState()
+    val isChallengeCompleted by viewModel.isChallengeCompleted.collectAsState()
+    
+    // ✅ FIX: Collect loading and error states
+    val chapters by viewModel.chapters.collectAsState()
+    val isLoading by viewModel.isLoading.collectAsState()
+    val error by viewModel.error.collectAsState()
+    
     val playerVm = LocalPlayerViewModel.current
     var toastMessage by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(Unit) {
@@ -137,11 +148,39 @@ fun HomeScreen(
     }
 
     Box(Modifier.fillMaxSize()) {
-        LazyColumn(modifier = Modifier.fillMaxSize()) {
-            item { HomeHeader(playerState) }
-            item { StreakCard(playerState) }
-            item { ChapterShelf(chapters, playerState, onChapterClick) }
-            item { Spacer(Modifier.height(BottomNavClearance.SAFE.dp)) }
+        // ✅ FIX: Handle loading and error states
+        when {
+            isLoading -> {
+                LoadingScreen()
+            }
+            error != null -> {
+                ErrorScreen(
+                    message = error ?: "Unknown error",
+                    onRetry = { viewModel.retry() }
+                )
+            }
+            else -> {
+                Column(Modifier.fillMaxSize()) {
+                    // Sticky header
+                    HomeHeader(playerState)
+                    
+                    // Scrollable content
+                    LazyColumn(
+                        modifier = Modifier
+                            .fillMaxSize()
+                    .weight(1f)
+            ) {
+                item { StreakCard(playerState) }
+                item { 
+                    DailyChallengeCard(
+                        dailyChallenge = dailyChallenge,
+                        isCompleted = isChallengeCompleted,
+                        onClick = onDailyChallengeClick
+                    )
+                }
+                item { ChapterShelf(chapters, playerState, onChapterClick) }
+                item { Spacer(Modifier.height(BottomNavClearance.SAFE.dp)) }
+            }
         }
 
         AnimatedVisibility(
@@ -163,8 +202,10 @@ fun HomeScreen(
                 )
             }
         }
-    }
-}
+            } // Close when else block
+        } // Close when block
+    } // Close Box
+} // Close HomeScreen
 
 // ── Header ────────────────────────────────────────────────────────────────────
 
@@ -244,32 +285,132 @@ private fun HomeHeader(playerState: PlayerState) {
             }
         }
 
-        Column {
-            // Welcome text
-            Text(
-                text = AppStrings.HOME_WELCOME_BACK,
-                style = KidsTextStyles.greeting.copy(
-                    color = Color.White.copy(alpha = Opacity.TEXT_ON_HERO),
-                ),
-            )
-            Spacer(Modifier.height(2.dp))
-            // Name
-            Text(
-                text = String.format(AppStrings.HOME_HI_NAME, playerState.playerName),
-                style = KidsTextStyles.heroName.copy(color = Color.White),
-            )
-            Spacer(Modifier.height(10.dp))
-            // XP · Level · Best streak — compact single row
-            Row(horizontalArrangement = Arrangement.spacedBy(Spacing.LARGE.dp)) {
-                StatChip(icon = "⭐", label = String.format(AppStrings.HOME_CHIP_XP, playerState.totalXp))
-                StatChip(icon = "🚀", label = String.format(AppStrings.HOME_CHIP_LEVEL, playerState.level))
-                StatChip(icon = "🔥", label = String.format(AppStrings.HOME_CHIP_BEST, playerState.longestStreak))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            // Left: Welcome text + name + stats
+            Column(modifier = Modifier.weight(1f)) {
+                // Welcome text
+                Text(
+                    text = stringResource(R.string.home_welcome_back),
+                    style = KidsTextStyles.greeting.copy(
+                        color = Color.White.copy(alpha = Opacity.TEXT_ON_HERO),
+                    ),
+                )
+                Spacer(Modifier.height(2.dp))
+                // Name (without emoji)
+                Text(
+                    text = stringResource(R.string.home_hi_name, playerState.playerName),
+                    style = KidsTextStyles.heroName.copy(color = Color.White),
+                )
+                Spacer(Modifier.height(10.dp))
+                // XP · Level — compact single row
+                Row(horizontalArrangement = Arrangement.spacedBy(Spacing.LARGE.dp)) {
+                    StatChip(icon = "⭐", label = stringResource(R.string.home_chip_xp, playerState.totalXp))
+                    StatChip(icon = "🚀", label = stringResource(R.string.home_chip_level, playerState.level))
+                }
+                
+                // ✅ NEW: XP Progress bar to next level
+                Spacer(Modifier.height(8.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    // Progress bar
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(6.dp)
+                            .clip(RoundedCornerShape(3.dp))
+                            .background(Color.White.copy(alpha = 0.2f)),
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth(playerState.progressToNextLevel)
+                                .height(6.dp)
+                                .clip(RoundedCornerShape(3.dp))
+                                .background(Color.White),
+                        )
+                    }
+                    // XP to next level text
+                    Text(
+                        text = "${playerState.xpToNextLevel} XP to Level ${playerState.level + 1}",
+                        style = KidsTextStyles.caption.copy(color = Color.White.copy(alpha = 0.7f)),
+                    )
+                }
             }
+            
+            // Right: Animated profile avatar with shimmer ring
+            HomeProfileAvatar(playerState)
         }
     }
 }
 
 // ── Scoreboard Card ───────────────────────────────────────────────────────────
+
+// ── Home Profile Avatar — Animated with shimmer ring ────────────────────────
+
+@Composable
+private fun HomeProfileAvatar(playerState: PlayerState) {
+    val theme = LocalAppTheme.current
+
+    // ── Avatar entrance animation ─────────────────────────────────────────────
+    val avatarScale = remember { Animatable(0.5f) }
+    val avatarAlpha = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        avatarAlpha.animateTo(1f, tween(400, easing = FastOutSlowInEasing))
+        avatarScale.animateTo(
+            1f,
+            spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        )
+    }
+
+    // ── Shimmer ring animation ────────────────────────────────────────────────
+    val shimmerTransition = rememberInfiniteTransition(label = "homeAvatarShimmer")
+    val shimmerAlpha by shimmerTransition.animateFloat(
+        initialValue  = 0.4f,
+        targetValue   = 1f,
+        animationSpec = infiniteRepeatable(tween(1200), RepeatMode.Reverse),
+        label         = "homeAvatarShimmerAlpha",
+    )
+
+    Box(
+        contentAlignment = Alignment.Center,
+        modifier = Modifier
+            .size(70.dp)
+            .graphicsLayer { alpha = avatarAlpha.value },
+    ) {
+        // Shimmer ring canvas
+        androidx.compose.foundation.Canvas(modifier = Modifier.matchParentSize()) {
+            val r = size.minDimension / 2f
+            drawCircle(
+                brush = Brush.sweepGradient(
+                    colors = listOf(
+                        Color.White.copy(alpha = shimmerAlpha),
+                        Color.White.copy(alpha = 0.05f),
+                        Color.White.copy(alpha = shimmerAlpha * 0.6f),
+                        Color.White.copy(alpha = 0.05f),
+                        Color.White.copy(alpha = shimmerAlpha),
+                    ),
+                ),
+                radius = r,
+                style  = Stroke(width = 2.5f),
+            )
+        }
+
+        // Avatar circle with emoji — NOT editable (read-only display)
+        Box(
+            modifier = Modifier
+                .size(60.dp)
+                .graphicsLayer { scaleX = avatarScale.value; scaleY = avatarScale.value }
+                .clip(CircleShape)
+                .border(2.dp, Color.White.copy(alpha = 0.55f), CircleShape)
+                .background(theme.colors.bgCard),
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(text = playerState.playerEmoji, fontSize = 32.sp)
+        }
+    }
+}
 
 // ── Stat chip — shared by HomeHeader ─────────────────────────────────────────
 
@@ -300,8 +441,27 @@ private fun ChapterShelf(
     onChapterClick: (String) -> Unit,
 ) {
     val theme = LocalAppTheme.current
+    
+    // ✅ Log chapter data for debugging
+    LaunchedEffect(chapters) {
+        Logger.info("ChapterShelf", "📊 Received ${chapters.size} chapters")
+        if (chapters.isNotEmpty()) {
+            chapters.groupBy { it.subject }.forEach { (subject, subjectChapters) ->
+                Logger.info("ChapterShelf", "  📚 $subject: ${subjectChapters.size} chapters")
+            }
+        } else {
+            Logger.trackError("ChapterShelf", "⚠️ No chapters received!", null)
+        }
+    }
+    
     // Group chapters by subject, preserving insertion order
     val grouped = chapters.groupBy { it.subject }
+    
+    // ✅ Validate grouping
+    if (grouped.isEmpty()) {
+        Logger.trackError("ChapterShelf", "⚠️ Grouping resulted in empty map!", null)
+        return
+    }
 
     Column(modifier = Modifier.padding(horizontal = 16.dp)) {
         Row(
@@ -311,12 +471,17 @@ private fun ChapterShelf(
             Text(text = "🪐", fontSize = EmojiSizes.SMALL.sp)
             Spacer(Modifier.size(Spacing.MEDIUM.dp))
             Text(
-                text = AppStrings.HOME_SUBJECTS,
+                text = stringResource(R.string.home_subjects),
                 style = KidsTextStyles.sectionLabel.copy(color = theme.colors.textSecond),
             )
         }
+        
+        // ✅ Log before rendering
+        Logger.info("ChapterShelf", "🎨 Rendering ${grouped.size} subject groups")
+        
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             grouped.entries.forEachIndexed { index, (subject, subjectChapters) ->
+                Logger.info("ChapterShelf", "  🎨 Rendering subject: $subject (${subjectChapters.size} chapters)")
                 SubjectCard(
                     subject = subject,
                     chapters = subjectChapters,
@@ -341,6 +506,15 @@ private fun SubjectCard(
     val subjectMeta = SubjectColors.byName[subject]
     val icon = subjectMeta?.icon ?: "📚"
     val accentColor = subjectMeta?.color ?: theme.colors.accentPrimary
+
+    // ✅ Log subject card rendering
+    LaunchedEffect(subject) {
+        Logger.info("SubjectCard", "🎨 Rendering SubjectCard for: $subject")
+        if (subjectMeta == null) {
+            Logger.trackError("SubjectCard", "⚠️ Subject '$subject' not found in SubjectColors.byName", null)
+            Logger.info("SubjectCard", "Available subjects: ${SubjectColors.byName.keys.joinToString(", ")}")
+        }
+    }
 
     val totalSets = chapters.sumOf { it.sets.size }
     val completedSets = chapters.sumOf { ch ->
@@ -418,7 +592,7 @@ private fun SubjectCard(
                         horizontalArrangement = Arrangement.spacedBy(Spacing.MEDIUM.dp),
                     ) {
                         Text(
-                            text = String.format(AppStrings.HOME_CHAPTERS_SETS, chapters.size, totalSets),
+                            text = stringResource(R.string.home_chapters_sets, chapters.size, totalSets),
                             style = KidsTextStyles.cardSubtitle.copy(color = theme.colors.textSecond),
                         )
                         if (weakCount > 0) {
@@ -427,7 +601,7 @@ private fun SubjectCard(
                                 style = KidsTextStyles.cardSubtitle.copy(color = theme.colors.textSecond),
                             )
                             Text(
-                                text = String.format(AppStrings.HOME_WEAK_LABEL, weakCount),
+                                text = stringResource(R.string.home_weak_label, weakCount),
                                 style = KidsTextStyles.cardSubtitle.copy(
                                     color      = SemanticColors.ERROR,
                                     fontWeight = FontWeight.Bold,
@@ -464,8 +638,8 @@ private fun SubjectCard(
                         )
                     }
                     Text(
-                        text = if (completedSets == 0) AppStrings.HOME_NOT_STARTED
-                               else String.format(AppStrings.HOME_PROGRESS_LABEL, completedSets, totalSets, completedChapters),
+                        text = if (completedSets == 0) stringResource(R.string.home_not_started)
+                               else stringResource(R.string.home_progress_label, completedSets, totalSets, completedChapters),
                         style = KidsTextStyles.caption.copy(color = theme.colors.textSecond),
                     )
                 }
@@ -563,7 +737,7 @@ private fun StreakCard(playerState: PlayerState) {
                         style = KidsTextStyles.streakCount.copy(color = AnimationColors.STREAK_ORANGE),
                     )
                     Text(
-                        text = AppStrings.STREAK_DAY,
+                        text = stringResource(R.string.streak_day),
                         style = KidsTextStyles.streakLabel.copy(color = theme.colors.textSecond),
                         modifier = Modifier.padding(bottom = 2.dp),
                     )
@@ -634,3 +808,228 @@ private fun StreakDot(isDone: Boolean, isToday: Boolean, label: String, index: I
 
 
 
+
+// ── Daily Challenge Card ──────────────────────────────────────────────────────
+
+@Composable
+private fun DailyChallengeCard(
+    dailyChallenge: com.nishaantech.mathwiz.data.model.DailyChallenge?,
+    isCompleted: Boolean,
+    onClick: () -> Unit,
+) {
+    val theme = LocalAppTheme.current
+
+    // Card entrance animation
+    val cardAlpha = remember { Animatable(0f) }
+    val cardOffset = remember { Animatable(30f) }
+    LaunchedEffect(Unit) {
+        delay(200)
+        cardAlpha.animateTo(1f, tween(300))
+        cardOffset.animateTo(0f, tween(300, easing = FastOutSlowInEasing))
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .graphicsLayer {
+                alpha = cardAlpha.value
+                translationY = cardOffset.value
+            }
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .shadow(4.dp, RoundedCornerShape(20.dp))
+                .clip(RoundedCornerShape(20.dp))
+                .background(
+                    Brush.horizontalGradient(
+                        colors = listOf(
+                            theme.colors.accentPrimary,
+                            theme.colors.accentSecond,
+                        )
+                    )
+                )
+                .clickable(onClick = onClick)
+                .padding(20.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        Text(
+                            text = "🎯",
+                            fontSize = 24.sp,
+                        )
+                        Text(
+                            text = "DAILY CHALLENGE",
+                            style = KidsTextStyles.microLabel.copy(
+                                color = Color.White.copy(alpha = 0.85f),
+                                letterSpacing = 1.2.sp,
+                            ),
+                        )
+                    }
+
+                    Spacer(Modifier.height(8.dp))
+
+                    if (dailyChallenge != null) {
+                        Text(
+                            text = "Today's Mixed Challenge",
+                            style = KidsTextStyles.cardTitle.copy(
+                                color = Color.White,
+                            ),
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            text = "${dailyChallenge.questionCount} Questions • All Subjects",
+                            style = KidsTextStyles.microLabel.copy(
+                                color = Color.White.copy(alpha = 0.75f),
+                            ),
+                        )
+                    } else {
+                        Text(
+                            text = "Loading today's challenge...",
+                            style = KidsTextStyles.caption.copy(
+                                color = Color.White.copy(alpha = 0.75f),
+                            ),
+                        )
+                    }
+
+                    Spacer(Modifier.height(12.dp))
+
+                    // Status chip
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(
+                                if (isCompleted) Color(0xFF10B981) // Green
+                                else Color.White.copy(alpha = 0.2f)
+                            )
+                            .padding(horizontal = 12.dp, vertical = 6.dp)
+                    ) {
+                        Text(
+                            text = if (isCompleted) "✓ Completed" else "Start Challenge",
+                            style = KidsTextStyles.microLabel.copy(
+                                color = Color.White,
+                                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
+                            ),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+// ── Loading Screen ────────────────────────────────────────────────────────────
+
+@Composable
+private fun LoadingScreen() {
+    val theme = LocalAppTheme.current
+    
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(theme.colors.bgPrimary),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            // Animated loading emoji
+            val infiniteTransition = rememberInfiniteTransition(label = "loading")
+            val rotation by infiniteTransition.animateFloat(
+                initialValue = 0f,
+                targetValue = 360f,
+                animationSpec = infiniteRepeatable(
+                    animation = tween(1000, easing = LinearEasing),
+                    repeatMode = RepeatMode.Restart
+                ),
+                label = "loadingRotation"
+            )
+            
+            Text(
+                text = "🎯",
+                fontSize = 64.sp,
+                modifier = Modifier.graphicsLayer { rotationZ = rotation }
+            )
+            
+            Text(
+                text = "Loading...",
+                style = KidsTextStyles.sectionTitle.copy(color = theme.colors.textPrimary),
+            )
+        }
+    }
+}
+
+// ── Error Screen ──────────────────────────────────────────────────────────────
+
+@Composable
+private fun ErrorScreen(
+    message: String,
+    onRetry: () -> Unit,
+) {
+    val theme = LocalAppTheme.current
+    
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(theme.colors.bgPrimary),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            modifier = Modifier.padding(32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(20.dp),
+        ) {
+            Text(
+                text = "😕",
+                fontSize = 80.sp,
+            )
+            
+            Text(
+                text = "Oops!",
+                style = KidsTextStyles.heroName.copy(color = theme.colors.textPrimary),
+            )
+            
+            Text(
+                text = message,
+                style = KidsTextStyles.bodySecondary.copy(
+                    color = theme.colors.textSecond,
+                    textAlign = TextAlign.Center
+                ),
+            )
+            
+            Spacer(Modifier.height(8.dp))
+            
+            // Retry button
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(56.dp)
+                    .shadow(4.dp, RoundedCornerShape(16.dp))
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(theme.colors.accentPrimary)
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = onRetry
+                    ),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    text = "Try Again",
+                    style = KidsTextStyles.buttonPrimary.copy(color = Color.White),
+                )
+            }
+        }
+    }
+}

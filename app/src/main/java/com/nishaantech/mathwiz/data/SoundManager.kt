@@ -27,6 +27,15 @@ object SoundManager {
     // C5 → E5 → G5 → C6 fanfare
     fun playComplete() = play(listOf(523.25 to 110, 659.25 to 110, 783.99 to 110, 1046.50 to 380))
 
+    // Badge unlock: G5 → B5 → D6 → G6 → B6 celebratory chime with extra flair
+    fun playBadgeUnlock() = play(listOf(
+        783.99 to 100,   // G5
+        987.77 to 100,   // B5
+        1174.66 to 100,  // D6
+        1567.98 to 200,  // G6 (longer)
+        1975.53 to 300   // B6 (triumphant finish)
+    ))
+
     private fun play(notes: List<Pair<Double, Int>>) {
         if (!enabled) return
         scope.launch {

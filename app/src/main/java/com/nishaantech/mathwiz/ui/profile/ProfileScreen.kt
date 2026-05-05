@@ -1,6 +1,8 @@
 ﻿package com.nishaantech.mathwiz.ui.profile
 
 import android.app.Activity
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -20,19 +22,26 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -42,8 +51,10 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,9 +65,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -65,16 +80,19 @@ import com.nishaantech.mathwiz.data.BadgeDefinitions
 import com.nishaantech.mathwiz.data.model.PlayerState
 import com.nishaantech.mathwiz.ui.LocalPlayerViewModel
 import com.nishaantech.mathwiz.ui.theme.*
+import com.nishaantech.mathwiz.util.Logger
 
 @Composable
 fun ProfileScreen(
     onBadgesClick: () -> Unit,
+    onParentDashboardClick: () -> Unit,
     themeViewModel: ThemeViewModel,
 ) {
     val playerVm = LocalPlayerViewModel.current
     val playerState by playerVm.playerState.collectAsState()
     val currentTheme by themeViewModel.activeTheme.collectAsState()
-    var showResetDialog by remember { mutableStateOf(false) }
+    var showEmojiPicker by remember { mutableStateOf(false) }
+    var showNameEditor by remember { mutableStateOf(false) }
     val theme = LocalAppTheme.current
 
     val view = LocalView.current
@@ -85,48 +103,19 @@ fun ProfileScreen(
         }
     }
 
-    if (showResetDialog) {
-        AlertDialog(
-            onDismissRequest = { showResetDialog = false },
-            title = {
-                Text(
-                    "Reset Progress?",
-                    style = KidsTextStyles.buttonPrimary.copy(color = theme.colors.textPrimary),
-                )
-            },
-            text = {
-                Text(
-                    "This will erase all your quiz scores, XP, and badges. This cannot be undone.",
-                    style = KidsTextStyles.bodySecondary.copy(color = theme.colors.textSecond),
-                )
-            },
-            confirmButton = {
-                TextButton(onClick = { playerVm.resetProgress(); showResetDialog = false }) {
-                    Text(
-                        "Reset",
-                        style = KidsTextStyles.bodyPrimary.copy(color = Color(0xFFEF4444)),
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showResetDialog = false }) {
-                    Text(
-                        "Cancel",
-                        style = KidsTextStyles.bodyPrimary.copy(color = theme.colors.accentPrimary),
-                    )
-                }
-            },
-        )
-    }
-
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(theme.colors.bgPrimary)
-            .statusBarsPadding()
-            .verticalScroll(rememberScrollState()),
-    ) {
-        ProfileHero(playerState)
+    Box(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(theme.colors.bgPrimary)
+                .statusBarsPadding()
+                .verticalScroll(rememberScrollState()),
+        ) {
+            ProfileHero(
+                playerState = playerState,
+                onAvatarClick = { showEmojiPicker = true },
+                onNameClick = { showNameEditor = true }
+            )
 
         Spacer(Modifier.height(20.dp))
 
@@ -147,17 +136,53 @@ fun ProfileScreen(
         ProfileOptions(
             badgeCount    = playerState.unlockedBadges.size,
             onBadgesClick = onBadgesClick,
-            onResetClick  = { showResetDialog = true },
+            onParentDashboardClick = onParentDashboardClick,
         )
 
         Spacer(Modifier.height(32.dp))
     }
-}
+    
+    // Dialogs rendered on top
+    if (showEmojiPicker) {
+        val scope = rememberCoroutineScope()
+        val context = LocalContext.current
+        EmojiPickerDialog(
+            currentEmoji = playerState.playerEmoji,
+            onEmojiSelected = { emoji ->
+                scope.launch {
+                    val repo = dagger.hilt.android.EntryPointAccessors.fromApplication(
+                        context.applicationContext,
+                        com.nishaantech.mathwiz.di.RepositoryEntryPoint::class.java
+                    ).playerRepository()
+                    repo.savePlayerEmoji(emoji)
+                }
+                showEmojiPicker = false
+            },
+            onDismiss = { showEmojiPicker = false }
+        )
+    }
+    
+    if (showNameEditor) {
+        NameEditorDialog(
+            currentName = playerState.playerName,
+            onNameSaved = { name ->
+                playerVm.setPlayerName(name)
+                showNameEditor = false
+            },
+            onDismiss = { showNameEditor = false }
+        )
+    }
+    }  // Close Box
+}  // Close ProfileScreen
 
 // ── Hero ──────────────────────────────────────────────────────────────────────
 
 @Composable
-private fun ProfileHero(playerState: PlayerState) {
+private fun ProfileHero(
+    playerState: PlayerState,
+    onAvatarClick: () -> Unit,
+    onNameClick: () -> Unit
+) {
     val theme = LocalAppTheme.current
 
     // ── Avatar entrance ───────────────────────────────────────────────────────
@@ -259,12 +284,27 @@ private fun ProfileHero(playerState: PlayerState) {
                     ),
                 )
                 Spacer(Modifier.height(2.dp))
-                Text(
-                    text  = playerState.playerName.ifBlank { "Wizard" },
-                    style = KidsTextStyles.screenTitle.copy(
-                        color = Color.White,
-                    ),
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    modifier = Modifier.clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = onNameClick
+                    )
+                ) {
+                    Text(
+                        text  = playerState.playerName.ifBlank { "Wizard" },
+                        style = KidsTextStyles.screenTitle.copy(
+                            color = Color.White,
+                        ),
+                    )
+                    Text(
+                        text = "✏️",
+                        fontSize = 16.sp,
+                        modifier = Modifier.offset(y = (-2).dp)
+                    )
+                }
                 Spacer(Modifier.height(6.dp))
                 Text(
                     text  = "Grade 2 \u00B7 Bright Minds \uD83E\uDDD9",
@@ -273,10 +313,11 @@ private fun ProfileHero(playerState: PlayerState) {
                     ),
                 )
                 Spacer(Modifier.height(10.dp))
-                // XP · Level chips — same style as HomeHeader StatChip
+                // XP · Level · Streak chips — same style as HomeHeader StatChip
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     ProfileStatChip(icon = "⭐", label = "${playerState.totalXp} XP")
                     ProfileStatChip(icon = "🚀", label = "Lv ${playerState.level}")
+                    ProfileStatChip(icon = "🔥", label = "${playerState.longestStreak}d best")
                 }
             }
 
@@ -307,10 +348,18 @@ private fun ProfileHero(playerState: PlayerState) {
                         .graphicsLayer { scaleX = avatarScale.value; scaleY = avatarScale.value }
                         .clip(CircleShape)
                         .border(2.5.dp, Color.White.copy(alpha = 0.55f), CircleShape)
-                        .background(theme.colors.bgCard),
+                        .background(theme.colors.bgCard)
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = onAvatarClick
+                        ),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text(text = theme.navEmojis.profile, fontSize = 36.sp)
+                    Text(
+                        text = playerState.playerEmoji.ifBlank { "🧙" },
+                        fontSize = 36.sp
+                    )
                 }
             }
         }
@@ -616,9 +665,10 @@ private fun ThemeChip(
 private fun ProfileOptions(
     badgeCount: Int,
     onBadgesClick: () -> Unit,
-    onResetClick: () -> Unit,
+    onParentDashboardClick: () -> Unit,
 ) {
     val theme = LocalAppTheme.current
+    val context = LocalContext.current
     val unlocked = badgeCount
     val total    = BadgeDefinitions.ALL.size
 
@@ -660,13 +710,25 @@ private fun ProfileOptions(
             index   = 0,
         )
 
-        // Reset row
+        // Parent Dashboard row
         OptionRow(
-            icon  = "🗑️",
-            label = "Reset All Progress",
+            icon  = "👨‍👩‍👧",
+            label = "Parent Dashboard",
             trailingContent = null,
-            onClick = onResetClick,
+            onClick = onParentDashboardClick,
             index   = 1,
+        )
+
+        // Privacy Policy row
+        OptionRow(
+            icon  = "🔒",
+            label = "Privacy Policy",
+            trailingContent = null,
+            onClick = {
+                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://nitinsameer.github.io/math-wizard/"))
+                context.startActivity(intent)
+            },
+            index   = 2,
         )
     }
 }
@@ -721,5 +783,227 @@ private fun OptionRow(
                 color = theme.colors.textSecond,
             ),
         )
+    }
+}
+
+
+// ── Emoji Picker Dialog ───────────────────────────────────────────────────────
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun EmojiPickerDialog(
+    currentEmoji: String,
+    onEmojiSelected: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val theme = LocalAppTheme.current
+    val availableEmojis = listOf(
+        "🦁", "🐯", "🐻", "🐼", "🐨", "🦊", "🐶", "🐱", "🐰",
+        "🐹", "🐭", "🐷", "🐮", "🐸", "🐵", "🦉", "🦄", "🐙",
+        "🦖", "🦕", "🐢", "🐝", "🦋", "🐞", "🚀", "⭐", "🌈", "🎈"
+    )
+    
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.7f))
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onDismiss
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            modifier = Modifier
+                .padding(32.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .background(theme.colors.bgCard)
+                .border(2.dp, theme.colors.border, RoundedCornerShape(24.dp))
+                .padding(24.dp)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = {}
+                ),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                text = "Choose Your Avatar",
+                style = KidsTextStyles.sectionTitle.copy(color = theme.colors.textPrimary),
+            )
+            Spacer(Modifier.height(16.dp))
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                availableEmojis.forEach { emoji ->
+                    Box(
+                        modifier = Modifier
+                            .size(56.dp)
+                            .clip(CircleShape)
+                            .background(
+                                if (currentEmoji == emoji) theme.colors.accentPrimary.copy(alpha = 0.2f)
+                                else theme.colors.bgSecondary
+                            )
+                            .border(
+                                width = if (currentEmoji == emoji) 2.dp else 1.dp,
+                                color = if (currentEmoji == emoji) theme.colors.accentPrimary
+                                else theme.colors.border,
+                                shape = CircleShape
+                            )
+                            .clickable { onEmojiSelected(emoji) },
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(emoji, fontSize = 28.sp)
+                    }
+                }
+            }
+        }
+    }
+}
+
+// ── Name Editor Dialog ────────────────────────────────────────────────────────
+
+@Composable
+private fun NameEditorDialog(
+    currentName: String,
+    onNameSaved: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val theme = LocalAppTheme.current
+    var editedName by remember { mutableStateOf(currentName) }
+    var showError by remember { mutableStateOf(false) }
+    val errorMessage = remember { mutableStateOf("") }
+    
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.7f))
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+                onClick = onDismiss
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(
+            modifier = Modifier
+                .padding(32.dp)
+                .clip(RoundedCornerShape(24.dp))
+                .background(theme.colors.bgCard)
+                .border(2.dp, theme.colors.border, RoundedCornerShape(24.dp))
+                .padding(24.dp)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = {}
+                ),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            Text(
+                text = "Edit Your Name",
+                style = KidsTextStyles.sectionTitle.copy(color = theme.colors.textPrimary),
+            )
+            Spacer(Modifier.height(16.dp))
+            
+            OutlinedTextField(
+                value = editedName,
+                onValueChange = { 
+                    if (it.length <= 8) {
+                        editedName = it
+                        showError = false
+                    }
+                },
+                modifier = Modifier.fillMaxWidth(),
+                textStyle = KidsTextStyles.cardTitle.copy(
+                    textAlign = TextAlign.Center,
+                    color = theme.colors.textPrimary
+                ),
+                placeholder = {
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        Text(
+                            text = "Enter your name",
+                            style = KidsTextStyles.cardTitle.copy(
+                                color = theme.colors.textSecond.copy(alpha = 0.5f)
+                            ),
+                        )
+                    }
+                },
+                singleLine = true,
+                shape = RoundedCornerShape(14.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedContainerColor = theme.colors.bgSecondary,
+                    unfocusedContainerColor = theme.colors.bgSecondary,
+                    focusedBorderColor = theme.colors.accentPrimary,
+                    unfocusedBorderColor = theme.colors.border,
+                    cursorColor = theme.colors.accentPrimary,
+                ),
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = KeyboardType.Text,
+                    imeAction = ImeAction.Done,
+                    capitalization = KeyboardCapitalization.Words,
+                ),
+            )
+            
+            if (showError) {
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    text = "❌ ${errorMessage.value}",
+                    style = KidsTextStyles.microLabel.copy(color = Color(0xFFEF4444)),
+                )
+            }
+            
+            Spacer(Modifier.height(16.dp))
+            
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(
+                        "Cancel",
+                        style = KidsTextStyles.bodyPrimary.copy(color = Color(0xFFEF4444)),
+                    )
+                }
+                
+                TextButton(
+                    onClick = {
+                        val trimmed = editedName.trim()
+                        when {
+                            trimmed.isEmpty() -> {
+                                showError = true
+                                errorMessage.value = "Name cannot be empty"
+                            }
+                            trimmed.length < 2 -> {
+                                showError = true
+                                errorMessage.value = "Name must be at least 2 characters"
+                            }
+                            trimmed.length > 8 -> {
+                                showError = true
+                                errorMessage.value = "Name must be 8 characters or less"
+                            }
+                            !trimmed.matches(Regex("^[a-zA-Z0-9\\s\\-']+$")) -> {
+                                showError = true
+                                errorMessage.value = "Only letters, numbers, spaces, and hyphens allowed"
+                            }
+                            else -> {
+                                onNameSaved(trimmed)
+                            }
+                        }
+                    },
+                    modifier = Modifier.weight(1f),
+                ) {
+                    Text(
+                        "Save",
+                        style = KidsTextStyles.bodyPrimary.copy(color = theme.colors.accentPrimary),
+                    )
+                }
+            }
+        }
     }
 }

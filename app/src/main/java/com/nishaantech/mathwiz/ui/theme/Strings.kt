@@ -91,8 +91,8 @@ object AppStrings {
 
     // ── PROFILE ───────────────────────────────────────────────────────────────
     const val PROFILE_MY_PROFILE     = "My Profile"
-    const val PROFILE_GRADE_TAGLINE  = "Grade 2 · Bright Minds 🧙"
-    const val PROFILE_GRADE_2        = "Grade 2 · Math Wizard 🧙"  // legacy alias
+    const val PROFILE_GRADE_TAGLINE  = "Kids 5-8 Years · Bright Minds 🧙"
+    const val PROFILE_GRADE_2        = "Kids 5-8 Years · Math Wizard 🧙"  // legacy alias
     const val PROFILE_SCOREBOARD     = "MY SCOREBOARD"
     const val PROFILE_MY_BADGES      = "My Badges"
     const val PROFILE_BADGE_COUNT    = "%d / %d"                // use String.format()
@@ -106,7 +106,7 @@ object AppStrings {
 
     // ── SUBJECT SCREEN ────────────────────────────────────────────────────────
     const val SUBJECT_AI_PRACTICE      = "AI Practice Mode"
-    const val SUBJECT_AI_PRACTICE_DESC = "Unlimited Grade 2 questions • 3 difficulty levels"
+    const val SUBJECT_AI_PRACTICE_DESC = "Unlimited questions • 3 difficulty levels"
     const val SUBJECT_CHAPTERS_COUNT   = "%d chapters"          // use String.format()
 
     // ── PROGRESS SCREEN ───────────────────────────────────────────────────────
@@ -137,45 +137,58 @@ object AppStrings {
 
     // ── ONBOARDING ────────────────────────────────────────────────────────────
     const val ONBOARDING_BRIGHTMINDS         = "BrightMinds"
-    const val ONBOARDING_ONE_LAST_STEP       = "One last step!"
-    const val ONBOARDING_WHATS_YOUR_NAME     = "What's your name?"
-    const val ONBOARDING_NAME_SUBTITLE       = "Enter your name to start your math adventure!"
-    const val ONBOARDING_YOUR_NAME_PLACEHOLDER = "Your name here..."
-    const val ONBOARDING_CHOOSE_EMOJI        = "Choose your profile emoji"
-    const val ONBOARDING_START_LEARNING      = "Start Learning! 🚀"
     const val ONBOARDING_SKIP                = "Skip"
     const val ONBOARDING_NEXT                = "Next →"
-    const val ONBOARDING_LETS_GO             = "Let's go! 🚀"
+    const val ONBOARDING_LETS_GO             = "Let's Start! 🚀"
+    
+    // Streamlined Feature Slides (2 slides only)
+    const val ONBOARDING_SLIDE1_TITLE        = "Learn & Practice"
+    const val ONBOARDING_SLIDE1_SUBTITLE     = "Master Subjects the fun way"
+    //const val ONBOARDING_SLIDE1_BULLET1      = "11 chapters with 440+ questions"
+    const val ONBOARDING_SLIDE1_BULLET1      = "Hindi, English, Math, Gk , EVS, Comvpute & Reasoning"
+    const val ONBOARDING_SLIDE1_BULLET2      = "AI-powered hints when you're stuck"
+    const val ONBOARDING_SLIDE1_BULLET3      = "Unlimited practice with AI questions"
+    const val ONBOARDING_SLIDE1_BULLET4      = "Works 100% offline — no internet needed"
+    
+    const val ONBOARDING_SLIDE2_TITLE        = "Track Progress & Earn Rewards"
+    const val ONBOARDING_SLIDE2_SUBTITLE     = "Stay motivated every day"
+    const val ONBOARDING_SLIDE2_BULLET1      = "Daily streaks & many badges to unlock"
+    const val ONBOARDING_SLIDE2_BULLET2      = "5 beautiful themes to choose from"
+    const val ONBOARDING_SLIDE2_BULLET3      = "Scoreboard tracks your progress"
+    const val ONBOARDING_SLIDE2_BULLET4      = "Confetti celebrations when you ace it"
+    
+    // Slide 3 & 4 (for compatibility - can be removed if onboarding is streamlined to 2 slides)
+    const val ONBOARDING_SLIDE3_TITLE        = "Daily Challenges"
+    const val ONBOARDING_SLIDE3_SUBTITLE     = "Test your skills every day"
+    const val ONBOARDING_SLIDE3_BULLET1      = "New challenge every day"
+    const val ONBOARDING_SLIDE3_BULLET2      = "Earn bonus XP and badges"
+    const val ONBOARDING_SLIDE3_BULLET3      = "Track your streak"
+    const val ONBOARDING_SLIDE3_BULLET4      = "Compete with yourself"
+    
+    const val ONBOARDING_SLIDE4_TITLE        = "Personalize Your Experience"
+    const val ONBOARDING_SLIDE4_SUBTITLE     = "Make it yours"
+    const val ONBOARDING_SLIDE4_BULLET1      = "Choose your avatar"
+    const val ONBOARDING_SLIDE4_BULLET2      = "Pick your favorite theme"
+    const val ONBOARDING_SLIDE4_BULLET3      = "Set your learning goals"
+    const val ONBOARDING_SLIDE4_BULLET4      = "Track your achievements"
+    
+    // Login Screen (Combined with Consent)
+    const val ONBOARDING_ONE_LAST_STEP       = "One Last Step!"
+    const val ONBOARDING_WHATS_YOUR_NAME     = "What's your name?"
+    const val ONBOARDING_NAME_SUBTITLE       = "Choose an avatar and tell us your name"
+    const val ONBOARDING_YOUR_NAME_PLACEHOLDER = "Your name"
+    const val ONBOARDING_START_LEARNING      = "Start Learning! 🚀"
     const val ONBOARDING_BACK                = "← Back"
     
-    // Feature Slides
-    const val ONBOARDING_SLIDE1_TITLE        = "Smart Quizzes"
-    const val ONBOARDING_SLIDE1_SUBTITLE     = "Learn maths the fun way"
-    const val ONBOARDING_SLIDE1_BULLET1      = "11 chapters covering Grade 2 maths"
-    const val ONBOARDING_SLIDE1_BULLET2      = "10 questions per set, 4 sets per chapter"
-    const val ONBOARDING_SLIDE1_BULLET3      = "Timed mode for bonus XP"
-    const val ONBOARDING_SLIDE1_BULLET4      = "Earn XP and level up as you go"
-    
-    const val ONBOARDING_SLIDE2_TITLE        = "AI-Powered Help"
-    const val ONBOARDING_SLIDE2_SUBTITLE     = "Never get stuck again"
-    const val ONBOARDING_SLIDE2_BULLET1      = "3-level progressive hints per question"
-    const val ONBOARDING_SLIDE2_BULLET2      = "AI generates unlimited practice questions"
-    const val ONBOARDING_SLIDE2_BULLET3      = "Adapts to Easy, Medium and Hard difficulty"
-    const val ONBOARDING_SLIDE2_BULLET4      = "All AI features work offline — no internet needed"
-    
-    const val ONBOARDING_SLIDE3_TITLE        = "Streaks & Badges"
-    const val ONBOARDING_SLIDE3_SUBTITLE     = "Stay motivated every day"
-    const val ONBOARDING_SLIDE3_BULLET1      = "Daily streak keeps you coming back"
-    const val ONBOARDING_SLIDE3_BULLET2      = "21 badges to unlock across all chapters"
-    const val ONBOARDING_SLIDE3_BULLET3      = "Scoreboard tracks your overall progress"
-    const val ONBOARDING_SLIDE3_BULLET4      = "Confetti celebration when you ace a set"
-    
-    const val ONBOARDING_SLIDE4_TITLE        = "5 Themes"
-    const val ONBOARDING_SLIDE4_SUBTITLE     = "Make it yours"
-    const val ONBOARDING_SLIDE4_BULLET1      = "Classic — warm purple, the original look"
-    const val ONBOARDING_SLIDE4_BULLET2      = "Space Galaxy — dark stars and twinkling effects"
-    const val ONBOARDING_SLIDE4_BULLET3      = "Jungle Explorer — dark green with floating leaves"
-    const val ONBOARDING_SLIDE4_BULLET4      = "Candy Shop — soft pink and sweet vibes"
+    // Login Screen (Combined with Consent)
+    const val LOGIN_TITLE                    = "Welcome to BrightMinds!"
+    const val LOGIN_SUBTITLE                 = "Let's get started"
+    const val LOGIN_NAME_LABEL               = "What's your name?"
+    const val LOGIN_NAME_PLACEHOLDER         = "Your name here..."
+    const val LOGIN_EMOJI_LABEL              = "Choose your avatar"
+    const val LOGIN_START_BUTTON             = "Start Learning! 🚀"
+    const val LOGIN_CONSENT_TEXT             = "I confirm I am the parent/guardian and agree to the Privacy Policy"
+    const val LOGIN_CONSENT_REQUIRED         = "* Parent/guardian consent required"
 
     // ── PARENTAL CONSENT ──────────────────────────────────────────────────────
     const val CONSENT_PARENT_GUARDIAN        = "Parent / Guardian"

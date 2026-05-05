@@ -42,8 +42,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
-import androidx.lifecycle.viewmodel.compose.viewModel
-import com.nishaantech.mathwiz.MathWizApp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.compose.ui.res.stringResource
+import com.nishaantech.mathwiz.R
 import com.nishaantech.mathwiz.ui.components.ErrorState
 import com.nishaantech.mathwiz.ui.components.LoadingState
 import com.nishaantech.mathwiz.ui.theme.FredokaOneFontFamily
@@ -53,19 +54,30 @@ import com.nishaantech.mathwiz.ui.theme.NunitoFontFamily
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.statusBarsPadding
 import com.nishaantech.mathwiz.ui.theme.BottomNavClearance
-import com.nishaantech.mathwiz.ui.theme.*
+import com.nishaantech.mathwiz.ui.theme.Spacing
+import com.nishaantech.mathwiz.ui.theme.AnimationColors
+import com.nishaantech.mathwiz.ui.theme.EmojiSizes
+import com.nishaantech.mathwiz.ui.theme.SemanticColors
+import com.nishaantech.mathwiz.ui.theme.CornerRadius
+import com.nishaantech.mathwiz.ui.theme.ContentPadding
+import com.nishaantech.mathwiz.ui.theme.FontSizes
+import com.nishaantech.mathwiz.util.Logger
+import androidx.compose.runtime.LaunchedEffect
 
 @Composable
 fun DailyChallengeScreen(
     onChallengeStart: (challengeId: String) -> Unit,
-    viewModel: DailyChallengeViewModel = viewModel(
-        factory = DailyChallengeViewModel.factory(
-            LocalContext.current.applicationContext as MathWizApp
-        )
-    ),
+    onViewResults: (challengeId: String) -> Unit,
+    viewModel: DailyChallengeViewModel = hiltViewModel()
 ) {
     val theme = LocalAppTheme.current
     val uiState by viewModel.uiState.collectAsState()
+
+    // ✅ Log screen view and reload on each composition
+    LaunchedEffect(Unit) {
+        Logger.trackScreenView("DailyChallengeScreen")
+        viewModel.refreshChallenge()
+    }
 
     val view = LocalView.current
     if (!view.isInEditMode) {
@@ -77,7 +89,7 @@ fun DailyChallengeScreen(
 
     Column(
         modifier = Modifier
-            .fillMaxSize()
+            .fillMaxWidth()
             .background(theme.colors.bgPrimary)
             .statusBarsPadding()
             .verticalScroll(rememberScrollState())
@@ -87,7 +99,7 @@ fun DailyChallengeScreen(
     ) {
         // Header
         Text(
-            text = "🎯 ${AppStrings.DAILY_CHALLENGE}",
+            text = "🎯 ${stringResource(R.string.daily_challenge)}",
             style = KidsTextStyles.screenTitle.copy(
                 fontWeight = FontWeight.Bold,
                 color = theme.colors.textPrimary,
@@ -103,7 +115,7 @@ fun DailyChallengeScreen(
         // Loading State
         if (uiState.isLoading) {
             LoadingState(
-                message = AppStrings.DAILY_CHALLENGE_LOADING,
+                message = stringResource(R.string.daily_challenge_loading),
                 modifier = Modifier.fillMaxWidth(),
             )
         }
@@ -126,11 +138,29 @@ fun DailyChallengeScreen(
                     onChallengeStart(uiState.todayChallenge!!.id)
                 },
             )
-        }
-
-        // Statistics
-        if (uiState.stats.isNotEmpty()) {
-            StatisticsSection(stats = uiState.stats)
+            
+            // Show results and questions inline when completed
+            if (uiState.isChallengeCompleted && uiState.todayChallenge!!.isCompleted) {
+                // Results Summary Card
+                ResultsSummaryCard(challenge = uiState.todayChallenge!!)
+                
+                // Questions Review
+                Text(
+                    text = "📝 ${stringResource(R.string.daily_challenge_review)}",
+                    style = KidsTextStyles.cardTitle.copy(
+                        fontWeight = FontWeight.Bold,
+                        color = theme.colors.textPrimary,
+                    ),
+                    modifier = Modifier.padding(top = Spacing.MEDIUM.dp)
+                )
+                
+                uiState.todayChallenge!!.questions.forEachIndexed { index, question ->
+                    QuestionReviewCard(
+                        questionNumber = index + 1,
+                        question = question,
+                    )
+                }
+            }
         }
 
         Spacer(modifier = Modifier.height(32.dp))
@@ -175,7 +205,7 @@ private fun StreakCard(
                 ),
             )
             Text(
-                text = AppStrings.STREAK_DAY,
+                text = stringResource(R.string.streak_day),
                 style = KidsTextStyles.microLabel.copy(
                     color = Color.White.copy(alpha = 0.8f),
                 ),
@@ -200,7 +230,7 @@ private fun StreakCard(
                 ),
             )
             Text(
-                text = AppStrings.DAILY_CHALLENGE_BEST_STREAK,
+                text = stringResource(R.string.daily_challenge_best_streak),
                 style = KidsTextStyles.microLabel.copy(
                     color = Color.White.copy(alpha = 0.8f),
                 ),
@@ -240,13 +270,13 @@ private fun ChallengeCard(
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
-                            text = AppStrings.DAILY_CHALLENGE,
+                            text = stringResource(R.string.daily_challenge),
                             style = KidsTextStyles.caption.copy(
                                 color = theme.colors.textSecond,
                             ),
                         )
                         Text(
-                            text = AppStrings.DAILY_CHALLENGE_MIXED,
+                            text = stringResource(R.string.daily_challenge_mixed),
                             style = KidsTextStyles.cardTitle.copy(
                                 fontWeight = FontWeight.Bold,
                                 color = theme.colors.textPrimary,
@@ -271,43 +301,11 @@ private fun ChallengeCard(
                         .padding(Spacing.HUGE.dp),
                     horizontalArrangement = Arrangement.spacedBy(Spacing.GIANT.dp),
                 ) {
-                    DetailItem(icon = "📚", label = AppStrings.DAILY_CHALLENGE_QUESTIONS, value = "${challenge.questionCount}", modifier = Modifier.weight(1f))
-                    DetailItem(icon = "⭐", label = AppStrings.DAILY_CHALLENGE_REWARD, value = "${challenge.xpReward} XP", modifier = Modifier.weight(1f))
-                }
-                
-                // Show score if completed
-                if (isCompleted) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(CornerRadius.MEDIUM.dp))
-                            .background(theme.colors.accentPrimary.copy(alpha = 0.1f))
-                            .padding(Spacing.HUGE.dp),
-                        horizontalArrangement = Arrangement.spacedBy(Spacing.GIANT.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = "🎯",
-                            fontSize = 24.sp,
-                        )
-                        Column {
-                            Text(
-                                text = "Score: ${challenge.score}%",
-                                style = KidsTextStyles.caption.copy(
-                                    color = theme.colors.textPrimary,
-                                ),
-                            )
-                            Text(
-                                text = "Correct: ${challenge.correctAnswers}/${challenge.questionCount}",
-                                style = KidsTextStyles.microLabel.copy(
-                                    color = theme.colors.textSecond,
-                                ),
-                            )
-                        }
-                    }
+                    DetailItem(icon = "📚", label = stringResource(R.string.daily_challenge_questions), value = "${challenge.questionCount}", modifier = Modifier.weight(1f))
+                    DetailItem(icon = "⭐", label = stringResource(R.string.daily_challenge_reward), value = "${challenge.xpReward} XP", modifier = Modifier.weight(1f))
                 }
 
-                // Start Button or Completed Message
+                // Start Button or Completed Button
                 if (!isCompleted) {
                     Box(
                         modifier = Modifier
@@ -336,23 +334,38 @@ private fun ChallengeCard(
                     }
                 } else {
                     Column(verticalArrangement = Arrangement.spacedBy(Spacing.LARGE.dp)) {
+                        // Completed Button (disabled, non-clickable)
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(48.dp)
                                 .clip(RoundedCornerShape(12.dp))
-                                .background(theme.colors.bgSecondary),
+                                .background(theme.colors.bgSecondary)
+                                .border(
+                                    2.dp,
+                                    theme.colors.border,
+                                    RoundedCornerShape(12.dp)
+                                ),
                             contentAlignment = Alignment.Center,
                         ) {
-                            Text(
-                                text = AppStrings.DAILY_CHALLENGE_COMPLETED,
-                                style = KidsTextStyles.buttonSecondary.copy(
-                                    color = theme.colors.accentPrimary,
-                                ),
-                            )
+                            Row(
+                                horizontalArrangement = Arrangement.spacedBy(Spacing.SMALL.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    text = "✅",
+                                    fontSize = 20.sp,
+                                )
+                                Text(
+                                    text = "Completed",
+                                    style = KidsTextStyles.buttonSecondary.copy(
+                                        color = theme.colors.textSecond,
+                                    ),
+                                )
+                            }
                         }
                         Text(
-                            text = AppStrings.DAILY_CHALLENGE_COME_BACK,
+                            text = stringResource(R.string.daily_challenge_come_back),
                             style = KidsTextStyles.microLabel.copy(
                                 color = theme.colors.textSecond,
                                 textAlign = TextAlign.Center,
@@ -397,60 +410,234 @@ private fun DetailItem(
 }
 
 @Composable
-private fun StatisticsSection(
-    stats: Map<String, com.nishaantech.mathwiz.data.model.DailyChallengeStats>,
+private fun ResultsSummaryCard(
+    challenge: com.nishaantech.mathwiz.data.model.DailyChallenge,
+) {
+    val theme = LocalAppTheme.current
+    val stars = when {
+        challenge.score >= 90 -> 3
+        challenge.score >= 70 -> 2
+        challenge.score >= 60 -> 1
+        else -> 0
+    }
+    val xpEarned = challenge.correctAnswers * 10
+
+    AnimatedVisibility(
+        visible = true,
+        enter = slideInVertically(spring(dampingRatio = Spring.DampingRatioMediumBouncy)) + fadeIn(),
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(20.dp))
+                .background(
+                    Brush.verticalGradient(
+                        listOf(
+                            theme.colors.accentPrimary.copy(alpha = 0.15f),
+                            theme.colors.accentSecond.copy(alpha = 0.1f)
+                        )
+                    )
+                )
+                .border(2.dp, theme.colors.accentPrimary.copy(alpha = 0.3f), RoundedCornerShape(20.dp))
+                .padding(24.dp),
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(Spacing.LARGE.dp),
+            ) {
+                // Celebration emoji
+                Text(
+                    text = if (stars == 3) "🎉" else if (stars >= 2) "🌟" else "👍",
+                    fontSize = 48.sp,
+                )
+
+                // Stars
+                Text(
+                    text = "⭐".repeat(stars) + "☆".repeat((3 - stars).coerceAtLeast(0)),
+                    style = KidsTextStyles.heroName.copy(
+                        color = theme.colors.textPrimary,
+                        letterSpacing = 4.sp,
+                    ),
+                )
+
+                // Score
+                Text(
+                    text = "${challenge.score}%",
+                    style = KidsTextStyles.heroName.copy(
+                        fontSize = 48.sp,
+                        color = theme.colors.accentPrimary,
+                    ),
+                )
+
+                // Stats Row
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                ) {
+                    StatItem(
+                        icon = "✅",
+                        label = "Correct",
+                        value = "${challenge.correctAnswers}",
+                    )
+                    StatItem(
+                        icon = "❌",
+                        label = "Wrong",
+                        value = "${challenge.questionCount - challenge.correctAnswers}",
+                    )
+                    StatItem(
+                        icon = "⭐",
+                        label = "XP Earned",
+                        value = "+$xpEarned",
+                    )
+                }
+
+                // Motivational message
+                val message = when {
+                    stars == 3 -> "Perfect! You're a champion! 🏆"
+                    stars == 2 -> "Great job! Keep it up! 💪"
+                    stars == 1 -> "Good effort! Try again tomorrow! 🌟"
+                    else -> "Keep practicing! You'll do better! 💪"
+                }
+                
+                Text(
+                    text = message,
+                    style = KidsTextStyles.bodyPrimary.copy(
+                        color = theme.colors.textPrimary,
+                        textAlign = TextAlign.Center,
+                    ),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun StatItem(
+    icon: String,
+    label: String,
+    value: String,
 ) {
     val theme = LocalAppTheme.current
 
     Column(
-        verticalArrangement = Arrangement.spacedBy(Spacing.HUGE.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(Spacing.EXTRA_SMALL.dp),
     ) {
+        Text(text = icon, fontSize = 24.sp)
         Text(
-            text = AppStrings.DAILY_CHALLENGE_STATISTICS,
-            style = KidsTextStyles.caption.copy(
+            text = value,
+            style = KidsTextStyles.cardTitle.copy(
+                fontWeight = FontWeight.Bold,
                 color = theme.colors.textPrimary,
             ),
         )
+        Text(
+            text = label,
+            style = KidsTextStyles.microLabel.copy(
+                color = theme.colors.textSecond,
+            ),
+        )
+    }
+}
 
-        stats.forEach { (subject, stat) ->
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(theme.colors.bgCard)
-                    .border(1.5.dp, theme.colors.border, RoundedCornerShape(12.dp))
-                    .padding(12.dp),
+@Composable
+private fun QuestionReviewCard(
+    questionNumber: Int,
+    question: com.nishaantech.mathwiz.data.model.DailyChallengeQuestion,
+) {
+    val theme = LocalAppTheme.current
+    val isCorrect = question.userAnswer == question.correctAnswer
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(CornerRadius.LARGE.dp))
+            .background(theme.colors.bgCard)
+            .border(
+                Spacing.EXTRA_SMALL.dp,
+                if (isCorrect) SemanticColors.SUCCESS else SemanticColors.ERROR,
+                RoundedCornerShape(CornerRadius.LARGE.dp)
+            )
+            .padding(Spacing.LARGE.dp),
+    ) {
+        Column(
+            verticalArrangement = Arrangement.spacedBy(Spacing.MEDIUM.dp),
+        ) {
+            // Question header
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
+                Text(
+                    text = "Question $questionNumber",
+                    style = KidsTextStyles.caption.copy(
+                        fontWeight = FontWeight.Bold,
+                        color = theme.colors.textPrimary,
+                    ),
+                )
+
+                // Subject tag
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(CornerRadius.SMALL.dp))
+                        .background(theme.colors.accentPrimary.copy(alpha = 0.15f))
+                        .padding(horizontal = Spacing.MEDIUM.dp, vertical = Spacing.EXTRA_SMALL.dp),
                 ) {
-                    Column(verticalArrangement = Arrangement.spacedBy(Spacing.SMALL.dp)) {
-                        Text(
-                            text = subject.uppercase(),
-                            style = KidsTextStyles.caption.copy(
-                                color = theme.colors.textPrimary,
-                            ),
-                        )
-                        Text(
-                            text = "${stat.completedCount} completed • Avg: ${String.format("%.1f", stat.averageScore)}%",
-                            style = KidsTextStyles.microLabel.copy(
-                                color = theme.colors.textSecond,
-                            ),
-                        )
+                    Text(
+                        text = question.subject,
+                        style = KidsTextStyles.microLabel.copy(
+                            color = theme.colors.accentPrimary,
+                        ),
+                    )
+                }
+            }
+
+            // Question text
+            Text(
+                text = question.question,
+                style = KidsTextStyles.bodyPrimary.copy(
+                    color = theme.colors.textPrimary,
+                ),
+            )
+
+            // Options
+            Column(
+                verticalArrangement = Arrangement.spacedBy(Spacing.SMALL.dp),
+            ) {
+                question.options.forEach { option ->
+                    val isUserAnswer = option == question.userAnswer
+                    val isCorrectAnswer = option == question.correctAnswer
+
+                    val backgroundColor = when {
+                        isCorrectAnswer -> SemanticColors.SUCCESS.copy(alpha = 0.15f)
+                        isUserAnswer && !isCorrect -> SemanticColors.ERROR.copy(alpha = 0.15f)
+                        else -> theme.colors.bgSecondary
+                    }
+
+                    val borderColor = when {
+                        isCorrectAnswer -> SemanticColors.SUCCESS
+                        isUserAnswer && !isCorrect -> SemanticColors.ERROR
+                        else -> theme.colors.border
                     }
 
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(8.dp))
-                            .background(theme.colors.accentPrimary.copy(alpha = 0.2f))
-                            .padding(horizontal = 8.dp, vertical = 4.dp),
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(CornerRadius.MEDIUM.dp))
+                            .background(backgroundColor)
+                            .border(
+                                1.5.dp,
+                                borderColor,
+                                RoundedCornerShape(CornerRadius.MEDIUM.dp)
+                            )
+                            .padding(horizontal = Spacing.MEDIUM.dp, vertical = Spacing.SMALL.dp),
                     ) {
                         Text(
-                            text = "${stat.averageScore.toInt()}%",
-                            style = KidsTextStyles.microLabel.copy(
-                                color = theme.colors.accentPrimary,
+                            text = option,
+                            style = KidsTextStyles.bodySecondary.copy(
+                                color = theme.colors.textPrimary,
+                                fontWeight = if (isCorrectAnswer || isUserAnswer) FontWeight.Bold else FontWeight.Normal,
                             ),
                         )
                     }
@@ -459,4 +646,3 @@ private fun StatisticsSection(
         }
     }
 }
-

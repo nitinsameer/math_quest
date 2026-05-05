@@ -55,9 +55,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
+import androidx.compose.ui.res.stringResource
+import com.nishaantech.mathwiz.R
 import com.nishaantech.mathwiz.data.SoundManager
 import com.nishaantech.mathwiz.ui.theme.AnimationColors
-import com.nishaantech.mathwiz.ui.theme.AppStrings
 import com.nishaantech.mathwiz.ui.theme.ContentPadding
 import com.nishaantech.mathwiz.ui.theme.CornerRadius
 import com.nishaantech.mathwiz.ui.theme.EmojiSizes
@@ -72,6 +73,8 @@ import com.nishaantech.mathwiz.ui.theme.ScoreThresholds
 import com.nishaantech.mathwiz.ui.theme.SemanticColors
 import com.nishaantech.mathwiz.ui.theme.ThemeColorPalettes
 import com.nishaantech.mathwiz.ui.theme.ThemeKey
+import com.nishaantech.mathwiz.ui.components.BadgeUnlockAnimation
+import com.nishaantech.mathwiz.util.Logger
 
 
 @Composable
@@ -86,6 +89,12 @@ fun ResultScreen(
 ) {
     val theme = LocalAppTheme.current
     val view = LocalView.current
+    
+    // ✅ Log screen view and result
+    LaunchedEffect(Unit) {
+        Logger.trackScreenView("ResultScreen")
+        Logger.info("ResultScreen", "Quiz result: $score% ($correct/$total)")
+    }
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as Activity).window
@@ -107,9 +116,9 @@ fun ResultScreen(
         playerVm.badgeEvent.collect { badges ->
             badges.forEach { badge ->
                 currentBadge = badge
-                delay(3200)
+                delay(3700) // Wait for animation to complete
                 currentBadge = null
-                delay(200)
+                delay(300)
             }
         }
     }
@@ -120,10 +129,10 @@ fun ResultScreen(
         else        -> "\uD83D\uDCAA"
     }
     val message = when {
-        score >= ScoreThresholds.EXCELLENT -> AppStrings.RESULT_OUTSTANDING
-        score >= ScoreThresholds.GOOD      -> AppStrings.RESULT_GREAT_JOB
-        score >= ScoreThresholds.FAIR      -> AppStrings.RESULT_GOOD_EFFORT
-        else                               -> AppStrings.RESULT_KEEP_PRACTISING
+        score >= ScoreThresholds.EXCELLENT -> stringResource(R.string.result_outstanding)
+        score >= ScoreThresholds.GOOD      -> stringResource(R.string.result_great_job)
+        score >= ScoreThresholds.FAIR      -> stringResource(R.string.result_good_effort)
+        else                               -> stringResource(R.string.result_keep_practising)
     }
 
     Box(Modifier.fillMaxSize()) {
@@ -148,23 +157,14 @@ fun ResultScreen(
             style = KidsTextStyles.resultMessage.copy(color = theme.colors.textPrimary),
         )
 
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(40.dp))
 
-        // Duolingo-style Scoreboard
-        DuolingoStyleScoreboard(
-            score = score,
-            correct = correct,
-            total = total,
+        // 3 BIG BEAUTIFUL ANIMATED STARS
+        AnimatedStarsDisplay(
             stars = stars,
+            totalXp = correct * 10 + timedBonusXp,
+            modifier = Modifier.padding(horizontal = 24.dp)
         )
-
-        if (timedModeActive && timedBonusXp > 0) {
-            Spacer(Modifier.height(16.dp))
-            BonusXpCard(
-                bonusXp  = timedBonusXp,
-                modifier = Modifier.padding(horizontal = 32.dp),
-            )
-        }
 
         Spacer(Modifier.height(32.dp))
 
@@ -220,51 +220,13 @@ fun ResultScreen(
     }
 
     if (stars >= 2) ConfettiOverlay()
-
-    AnimatedVisibility(
-        visible = currentBadge != null,
-        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 32.dp),
-        enter = slideInVertically(tween(380)) { it / 2 } + fadeIn(tween(380)),
-        exit  = slideOutVertically(tween(280)) { it / 2 } + fadeOut(tween(200)),
-    ) {
-        currentBadge?.let { BadgeToastCard(it) }
-    }
     } // Box
-}
-
-@Composable
-private fun BadgeToastCard(badge: Badge) {
-    val theme = LocalAppTheme.current
-    Box(
-        modifier = Modifier
-            .padding(horizontal = 24.dp)
-            .shadow(12.dp, RoundedCornerShape(24.dp), spotColor = badge.color.copy(alpha = 0.25f))
-            .clip(RoundedCornerShape(24.dp))
-            .background(theme.colors.bgCard)
-            .border(2.dp, badge.color.copy(alpha = 0.4f), RoundedCornerShape(24.dp))
-            .padding(horizontal = 24.dp, vertical = 16.dp),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            Text(badge.icon, fontSize = 40.sp)
-            Column {
-                Text(
-                    text = "BADGE UNLOCKED",
-                    style = KidsTextStyles.badgeCategory.copy(color = badge.color),
-                )
-                Text(
-                    text = badge.name,
-                    style = KidsTextStyles.badgeName.copy(color = theme.colors.textPrimary),
-                )
-                Text(
-                    text = badge.description,
-                    style = KidsTextStyles.badgeDescription.copy(color = theme.colors.textSecond),
-                )
-            }
-        }
-    }
+    
+    // Badge unlock animation overlay (full screen with its own confetti)
+    BadgeUnlockAnimation(
+        badge = currentBadge,
+        onDismiss = { currentBadge = null }
+    )
 }
 
 @Composable

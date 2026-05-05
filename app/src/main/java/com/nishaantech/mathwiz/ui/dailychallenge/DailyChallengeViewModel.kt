@@ -1,19 +1,19 @@
 package com.nishaantech.mathwiz.ui.dailychallenge
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.nishaantech.mathwiz.MathWizApp
 import com.nishaantech.mathwiz.data.DailyChallengeManager
 import com.nishaantech.mathwiz.data.model.DailyChallenge
 import com.nishaantech.mathwiz.data.model.DailyChallengeProgress
 import com.nishaantech.mathwiz.data.model.DailyChallengeStats
+import com.nishaantech.mathwiz.util.FirebaseAnalyticsManager
+import com.nishaantech.mathwiz.util.Logger
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
 data class DailyChallengeUiState(
     val todayChallenge: DailyChallenge? = null,
@@ -26,14 +26,23 @@ data class DailyChallengeUiState(
     val longestStreak: Int = 0,
 )
 
-class DailyChallengeViewModel(
-    private val dailyChallengeManager: DailyChallengeManager,
+/**
+ * ViewModel for the Daily Challenge screen.
+ * 
+ * ✅ Uses Hilt for dependency injection.
+ * ✅ Integrated logging for data operations
+ */
+@HiltViewModel
+class DailyChallengeViewModel @Inject constructor(
+    private val dailyChallengeManager: DailyChallengeManager
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(DailyChallengeUiState())
     val uiState: StateFlow<DailyChallengeUiState> = _uiState.asStateFlow()
 
     init {
+        // Log screen view
+        FirebaseAnalyticsManager.logScreenView("daily_challenge_screen")
         loadDailyChallenge()
     }
 
@@ -45,11 +54,18 @@ class DailyChallengeViewModel(
             try {
                 _uiState.value = _uiState.value.copy(isLoading = true, errorMessage = "")
 
+                // ✅ Log daily challenge loading
+                val startTime = Logger.startTimer("DailyChallengeViewModel.loadDailyChallenge")
+
                 val challenge = dailyChallengeManager.getTodayChallenge()
                 val progress = dailyChallengeManager.getProgress()
                 val stats = dailyChallengeManager.getStats()
                 val isCompleted = dailyChallengeManager.isTodayChallengeCompleted()
                 val (currentStreak, longestStreak) = dailyChallengeManager.getStreakStatus()
+
+                Logger.info("DailyChallengeViewModel", "✅ Daily challenge loaded: ${challenge?.id}")
+                Logger.info("DailyChallengeViewModel", "Streak: $currentStreak (longest: $longestStreak)")
+                Logger.endTimer("DailyChallengeViewModel.loadDailyChallenge", startTime)
 
                 _uiState.value = _uiState.value.copy(
                     todayChallenge = challenge,
@@ -71,37 +87,16 @@ class DailyChallengeViewModel(
     }
 
     /**
-     * Complete today's daily challenge
-     */
-    fun completeDailyChallenge(score: Int, correctAnswers: Int, totalQuestions: Int) {
-        viewModelScope.launch {
-            try {
-                dailyChallengeManager.completeDailyChallenge(score, correctAnswers, totalQuestions)
-                
-                // Reload state
-                loadDailyChallenge()
-            } catch (e: Exception) {
-                _uiState.value = _uiState.value.copy(
-                    errorMessage = "Failed to save challenge completion. Please try again."
-                )
-            }
-        }
-    }
-
-    /**
      * Retry loading daily challenge
      */
     fun retryLoadChallenge() {
         loadDailyChallenge()
     }
 
-    companion object {
-        fun factory(app: MathWizApp): ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                DailyChallengeViewModel(
-                    DailyChallengeManager(app, app.quizRepository)
-                )
-            }
-        }
+    /**
+     * Refresh challenge state (called when returning to screen)
+     */
+    fun refreshChallenge() {
+        loadDailyChallenge()
     }
 }
