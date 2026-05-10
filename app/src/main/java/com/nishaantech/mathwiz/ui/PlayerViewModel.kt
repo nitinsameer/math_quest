@@ -10,6 +10,7 @@ import com.nishaantech.mathwiz.data.QuizRepository
 import com.nishaantech.mathwiz.data.model.Badge
 import com.nishaantech.mathwiz.data.model.BadgeType
 import com.nishaantech.mathwiz.data.model.PlayerState
+import com.nishaantech.mathwiz.data.model.Subject
 import com.nishaantech.mathwiz.util.FirebaseAnalyticsManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -57,6 +58,10 @@ class PlayerViewModel @Inject constructor(
     // NEW: Level up event - emits the new level when player levels up
     private val _levelUpEvent = MutableSharedFlow<Int>(extraBufferCapacity = 1, replay = 1)
     val levelUpEvent: SharedFlow<Int> = _levelUpEvent.asSharedFlow()
+    
+    // ✅ FIX #31: Add caching for badge checking to improve performance
+    private var badgeCheckCache: Map<String, Boolean> = emptyMap()
+    private var lastCachedPlayerState: PlayerState? = null
 
     fun recordQuizResult(
         chapterId: String,
@@ -67,33 +72,74 @@ class PlayerViewModel @Inject constructor(
         timedBonusXp: Int = 0,
     ) {
         viewModelScope.launch {
-            // ✅ FIX: Load from repository instead of singleton
-            val totalSets = quizRepository.getAllChapters()
-                .find { it.id == chapterId }?.sets?.size ?: 4
-            val withSet = playerState.value.withSetCompleted(chapterId, setIndex, score, correctCount, totalSets)
-            val withBonus = if (timedBonusXp > 0) withSet.copy(totalXp = withSet.totalXp + timedBonusXp) else withSet
-            val (withStreak, isNewDay) = withBonus.withStreakUpdated()
-            // Bonus XP for maintaining streak: 5 XP per day, capped at 50 for 10+ day streaks
-            val streakBonus = if (isNewDay) minOf(withStreak.streak * 5, 50) else 0
-            val withStreakXp = if (streakBonus > 0) withStreak.copy(totalXp = withStreak.totalXp + streakBonus) else withStreak
-            val (withBadges, newBadges) = checkAndApplyBadges(withStreakXp)
-            
-            // Track level up
-            val oldLevel = playerState.value.level
-            val newLevel = withBadges.level
-            if (newLevel > oldLevel) {
-                FirebaseAnalyticsManager.logLevelUp(newLevel, withBadges.totalXp)
-                _levelUpEvent.emit(newLevel) // Emit level up event for UI
+            try {
+                // ✅ FIX #32: Validate set index before recording
+                val chapter = quizRepository.getAllChapters().find { it.id == chapterId }
+                if (chapter == null) {
+                    com.nishaantech.mathwiz.util.Logger.warning("PlayerViewModel", "Chapter not found: $chapterId")
+                    return@launch
+                }
+                
+                if (setIndex < 0 || setIndex >= chapter.sets.size) {
+                    com.nishaantech.mathwiz.util.Logger.warning(
+                        "PlayerViewModel",
+                        "Invalid setIndex: $setIndex for chapter $chapterId with ${chapter.sets.size} sets"
+                    )
+                    return@launch
+                }
+                
+                // ✅ FIX #8: Validate score and correct count before recording
+                if (score < 0 || score > 100) {
+                    com.nishaantech.mathwiz.util.Logger.error("PlayerViewModel", "CRITICAL: Invalid score: $score (must be 0-100)")
+                    return@launch
+                }
+                if (correctCount < 0 || correctCount > 10) {
+                    com.nishaantech.mathwiz.util.Logger.error("PlayerViewModel", "CRITICAL: Invalid correct count: $correctCount (must be 0-10)")
+                    return@launch
+                }
+                
+                // ✅ FIX #1: Use thread-safe version to prevent race conditions
+                val totalSets = chapter.sets.size
+                val withSet = com.nishaantech.mathwiz.data.model.PlayerState.withSetCompletedSafe(
+                    playerState.value,
+                    chapterId,
+                    setIndex,
+                    score,
+                    correctCount,
+                    totalSets
+                )
+                val withBonus = if (timedBonusXp > 0) withSet.copy(totalXp = withSet.totalXp + timedBonusXp) else withSet
+                val (withStreak, isNewDay) = withBonus.withStreakUpdated()
+                // Bonus XP for maintaining streak: 5 XP per day, capped at 50 for 10+ day streaks
+                val streakBonus = if (isNewDay) minOf(withStreak.streak * 5, 50) else 0
+                val withStreakXp = if (streakBonus > 0) withStreak.copy(totalXp = withStreak.totalXp + streakBonus) else withStreak
+                val (withBadges, newBadges) = checkAndApplyBadges(withStreakXp)
+                
+                // Track level up
+                val oldLevel = playerState.value.level
+                val newLevel = withBadges.level
+                if (newLevel > oldLevel) {
+                    FirebaseAnalyticsManager.logLevelUp(newLevel, withBadges.totalXp)
+                    _levelUpEvent.emit(newLevel) // Emit level up event for UI
+                }
+                
+                // Track badges earned
+                newBadges.forEach { badge ->
+                    FirebaseAnalyticsManager.logBadgeEarned(badge.id, badge.name)
+                }
+                
+                repo.savePlayerState(withBadges)
+                if (isNewDay) _streakEvent.emit(withStreak.streak)
+                if (newBadges.isNotEmpty()) _badgeEvent.emit(newBadges)
+            } catch (e: IllegalArgumentException) {
+                // ✅ FIX #8: Handle validation errors from withSetCompletedSafe
+                com.nishaantech.mathwiz.util.Logger.error("PlayerViewModel", "Validation error recording quiz result: ${e.message}", e)
+                com.nishaantech.mathwiz.util.Logger.trackError("PlayerViewModel", "Invalid quiz data: ${e.message}", e)
+            } catch (e: Exception) {
+                // ✅ FIX #3: Proper error handling instead of silent failures
+                com.nishaantech.mathwiz.util.Logger.error("PlayerViewModel", "Error recording quiz result", e)
+                com.nishaantech.mathwiz.util.Logger.trackError("PlayerViewModel", "Quiz result recording failed: ${e.message}", e)
             }
-            
-            // Track badges earned
-            newBadges.forEach { badge ->
-                FirebaseAnalyticsManager.logBadgeEarned(badge.id, badge.name)
-            }
-            
-            repo.savePlayerState(withBadges)
-            if (isNewDay) _streakEvent.emit(withStreak.streak)
-            if (newBadges.isNotEmpty()) _badgeEvent.emit(newBadges)
         }
     }
 
@@ -111,37 +157,55 @@ class PlayerViewModel @Inject constructor(
             val dailyChallengeXp = 100
             val withXp = currentState.copy(totalXp = currentState.totalXp + dailyChallengeXp)
             
+            // ✅ SYNC: Update PlayerState with daily challenge streak
+            // This ensures home screen shows the daily challenge streak
+            val withSyncedStreak = withXp.copy(
+                streak = progress.currentStreak,
+                longestStreak = maxOf(withXp.longestStreak, progress.currentStreak)
+            )
+            
             // Check for daily challenge badges
             val newBadges = mutableListOf<Badge>()
             
+            // ✅ FIX #30: Add null safety checks for badge lookup
             // Daily Warrior - 1st completion
             if (progress.completedChallenges == 1 && !currentState.unlockedBadges.contains("daily_warrior")) {
-                newBadges.add(BadgeDefinitions.getAllBadges().find { it.id == "daily_warrior" }!!)
+                BadgeDefinitions.getAllBadges().find { it.id == "daily_warrior" }?.let {
+                    newBadges.add(it)
+                }
             }
             
             // Weekly Champion - 7 completions
             if (progress.completedChallenges == 7 && !currentState.unlockedBadges.contains("weekly_champion")) {
-                newBadges.add(BadgeDefinitions.getAllBadges().find { it.id == "weekly_champion" }!!)
+                BadgeDefinitions.getAllBadges().find { it.id == "weekly_champion" }?.let {
+                    newBadges.add(it)
+                }
             }
             
             // Monthly Master - 30 completions
             if (progress.completedChallenges == 30 && !currentState.unlockedBadges.contains("monthly_master")) {
-                newBadges.add(BadgeDefinitions.getAllBadges().find { it.id == "monthly_master" }!!)
+                BadgeDefinitions.getAllBadges().find { it.id == "monthly_master" }?.let {
+                    newBadges.add(it)
+                }
             }
             
             // Perfect Day - 90%+ accuracy
             if (score >= 90 && !currentState.unlockedBadges.contains("perfect_day")) {
-                newBadges.add(BadgeDefinitions.getAllBadges().find { it.id == "perfect_day" }!!)
+                BadgeDefinitions.getAllBadges().find { it.id == "perfect_day" }?.let {
+                    newBadges.add(it)
+                }
             }
             
             // Unstoppable - 7-day streak
             if (progress.currentStreak == 7 && !currentState.unlockedBadges.contains("unstoppable")) {
-                newBadges.add(BadgeDefinitions.getAllBadges().find { it.id == "unstoppable" }!!)
+                BadgeDefinitions.getAllBadges().find { it.id == "unstoppable" }?.let {
+                    newBadges.add(it)
+                }
             }
             
-            // Update state with new badges
-            val updatedState = withXp.copy(
-                unlockedBadges = withXp.unlockedBadges + newBadges.map { it.id }
+            // Update state with new badges and synced streak
+            val updatedState = withSyncedStreak.copy(
+                unlockedBadges = withSyncedStreak.unlockedBadges + newBadges.map { it.id }
             )
             
             // Track daily challenge completion
@@ -180,6 +244,18 @@ class PlayerViewModel @Inject constructor(
     }
 
     private fun checkAndApplyBadges(state: PlayerState): Pair<PlayerState, List<Badge>> {
+        // ✅ FIX #31: Use cache if player state hasn't changed
+        if (lastCachedPlayerState == state && badgeCheckCache.isNotEmpty()) {
+            val newBadges = mutableListOf<Badge>()
+            BadgeDefinitions.getAllBadges().forEach { badge ->
+                if (state.unlockedBadges.contains(badge.id)) return@forEach
+                if (badgeCheckCache[badge.id] == true) {
+                    newBadges.add(badge)
+                }
+            }
+            return state.copy(unlockedBadges = state.unlockedBadges + newBadges.map { it.id }) to newBadges
+        }
+        
         val newBadges = mutableListOf<Badge>()
         var updatedState = state
 
@@ -219,8 +295,31 @@ class PlayerViewModel @Inject constructor(
                 )
             }
         }
+        
+        // ✅ FIX #31: Update cache
+        lastCachedPlayerState = state
+        badgeCheckCache = BadgeDefinitions.getAllBadges().associate { badge ->
+            badge.id to newBadges.any { it.id == badge.id }
+        }
 
         return updatedState to newBadges
+    }
+
+    /**
+     * Get the chapter ID prefix for a subject based on actual JSON structure
+     * Maps Subject enum to the actual chapter ID prefixes used in the JSON files
+     * ✅ FIX #11: Fix Math subject prefix (should be empty string, not "math_")
+     */
+    private fun getChapterIdPrefixForSubject(subject: Subject): String {
+        return when (subject) {
+            Subject.MATHEMATICS -> ""  // Math chapters: "ch1", "ch2", etc. (no prefix)
+            Subject.COMPUTER -> "comp_"
+            Subject.ENGLISH_GRAMMAR -> "eng_"
+            Subject.ENVIRONMENTAL_STUDIES -> "evs_"
+            Subject.GENERAL_KNOWLEDGE -> "gk_"
+            Subject.HINDI -> "hindi_"
+            Subject.LOGICAL_REASONING -> "reason_"
+        }
     }
 
     /**
@@ -241,10 +340,12 @@ class PlayerViewModel @Inject constructor(
 
         // SPECIAL CASE: First Steps badges (subject-level, not chapter-specific)
         if (badge.chapter == null && badge.id.startsWith("first_")) {
+            // Get the correct chapter ID prefix for this subject
+            val chapterIdPrefix = getChapterIdPrefixForSubject(subject)
+            
             // Count total sets completed across ALL chapters in this subject
-            val subjectPrefix = subject.name.lowercase()
             val totalSetsInSubject = state.chapterProgress.entries
-                .filter { it.key.startsWith(subjectPrefix) }
+                .filter { it.key.startsWith(chapterIdPrefix) }
                 .sumOf { it.value.count { setProgress -> setProgress.done } }
             
             // Need at least 1 set completed
@@ -252,7 +353,7 @@ class PlayerViewModel @Inject constructor(
             
             // Check if any chapter in this subject has >0% accuracy
             val hasAnyAccuracy = state.chapterAccuracy.entries
-                .filter { it.key.startsWith(subjectPrefix) }
+                .filter { it.key.startsWith(chapterIdPrefix) }
                 .any { it.value.accuracyPercentage > 0 }
             
             return hasAnyAccuracy
@@ -260,7 +361,8 @@ class PlayerViewModel @Inject constructor(
 
         // NORMAL CASE: Chapter-specific badges
         val chapter = badge.chapter ?: return false
-        val chapterId = "${subject.name.lowercase()}_ch$chapter"
+        val chapterIdPrefix = getChapterIdPrefixForSubject(subject)
+        val chapterId = "${chapterIdPrefix}ch$chapter"
 
         // Count how many distinct sets have been completed (done == true) in this chapter
         val completedSetCount = state.chapterProgress[chapterId]?.count { it.done } ?: 0
@@ -285,10 +387,11 @@ class PlayerViewModel @Inject constructor(
     private fun checkSubjectMastery(state: PlayerState, badge: Badge): Boolean {
         val subject      = badge.subject ?: return false
         val chapterCount = BadgeDefinitions.getChapterCount(subject)
+        val chapterIdPrefix = getChapterIdPrefixForSubject(subject)
 
         var completedChapters = 0
         for (ch in 1..chapterCount) {
-            val chapterId = "${subject.name.lowercase()}_ch$ch"
+            val chapterId = "${chapterIdPrefix}ch$ch"
             val completedSetCount = state.chapterProgress[chapterId]?.count { it.done } ?: 0
             if (completedSetCount < 2) continue
             val accuracy = state.chapterAccuracy[chapterId] ?: continue

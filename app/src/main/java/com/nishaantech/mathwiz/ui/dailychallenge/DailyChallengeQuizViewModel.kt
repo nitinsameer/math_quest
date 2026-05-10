@@ -133,8 +133,12 @@ class DailyChallengeQuizViewModel @Inject constructor(
     fun completeChallenge(onComplete: (score: Int, correct: Int, total: Int) -> Unit) {
         viewModelScope.launch {
             try {
+                com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeQuizViewModel", "🎯 completeChallenge() triggered")
                 val currentState = _uiState.value
-                val challenge = currentState.challenge ?: return@launch
+                val challenge = currentState.challenge ?: run {
+                    com.nishaantech.mathwiz.util.Logger.error("DailyChallengeQuizViewModel", "❌ challenge is null — cannot complete")
+                    return@launch
+                }
                 
                 // Calculate score
                 var correctCount = 0
@@ -146,14 +150,17 @@ class DailyChallengeQuizViewModel @Inject constructor(
                 
                 val total = challenge.questions.size
                 val score = (correctCount * 100) / total
+                com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeQuizViewModel", "📊 Score calculated: $score ($correctCount/$total correct)")
                 
                 // Save completion to manager with user answers
+                com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeQuizViewModel", "⏳ Calling dailyChallengeManager.completeDailyChallenge()...")
                 dailyChallengeManager.completeDailyChallenge(
                     score = score,
                     correctAnswers = correctCount,
                     totalQuestions = total,
                     userAnswers = currentState.userAnswers
                 )
+                com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeQuizViewModel", "✅ completeDailyChallenge() returned — awarding XP...")
                 
                 // Award XP to player by updating player state
                 val playerState = playerRepository.playerStateFlow.first()
@@ -161,13 +168,16 @@ class DailyChallengeQuizViewModel @Inject constructor(
                     totalXp = playerState.totalXp + challenge.xpReward
                 )
                 playerRepository.savePlayerState(updatedPlayerState)
+                com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeQuizViewModel", "🌟 XP awarded: +${challenge.xpReward}")
                 
                 _uiState.value = currentState.copy(isCompleted = true)
                 
-                // Callback with results
+                // Callback with results — this triggers navController.popBackStack()
+                com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeQuizViewModel", "🚀 Invoking onComplete($score, $correctCount, $total) — navigation should fire now")
                 onComplete(score, correctCount, total)
                 
             } catch (e: Exception) {
+                com.nishaantech.mathwiz.util.Logger.error("DailyChallengeQuizViewModel", "❌ Exception in completeChallenge: ${e.message}", e)
                 _uiState.value = _uiState.value.copy(
                     errorMessage = "Failed to save challenge: ${e.message}"
                 )

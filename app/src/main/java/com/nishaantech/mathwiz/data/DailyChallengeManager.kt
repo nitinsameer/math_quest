@@ -13,6 +13,7 @@ import com.nishaantech.mathwiz.data.model.DailyChallengeStats
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import java.time.LocalDate
@@ -23,6 +24,7 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(na
 
 /**
  * Manages daily challenges generation and tracking
+ * ✅ FIX #4: Add Mutex for atomic operations in retry loop
  */
 class DailyChallengeManager(
     private val context: Context,
@@ -31,6 +33,9 @@ class DailyChallengeManager(
 
     private val dataStore = context.dataStore
     private val json = Json
+    
+    // ✅ FIX #4: Add Mutex for thread-safe daily challenge generation
+    private val challengeGenerationMutex = kotlinx.coroutines.sync.Mutex()
 
     companion object {
         private val DAILY_CHALLENGE_KEY = stringPreferencesKey("daily_challenge")
@@ -52,38 +57,43 @@ class DailyChallengeManager(
     /**
      * Get today's daily challenge
      * Generates a new one if it doesn't exist or if the date has changed
+     * ✅ FIX #4: Use Mutex to ensure atomic operations
+     * ✅ FIX #24: Add timezone awareness
      */
     suspend fun getTodayChallenge(): DailyChallenge? = withContext(Dispatchers.IO) {
-        try {
-            val today = LocalDate.now().format(DATE_FORMATTER)
-            val existingChallenge = getCurrentChallenge()
+        challengeGenerationMutex.withLock {
+            try {
+                val today = LocalDate.now(java.time.ZoneId.systemDefault()).format(DATE_FORMATTER)
+                val existingChallenge = getCurrentChallenge()
 
-            // If challenge exists and is for today, return it
-            if (existingChallenge != null && existingChallenge.date == today) {
-                return@withContext existingChallenge
-            }
+                // If challenge exists and is for today, return it
+                if (existingChallenge != null && existingChallenge.date == today) {
+                    return@withContext existingChallenge
+                }
 
-            // Generate new challenge for today
-            
-            // Retry up to 3 times if chapters aren't loaded yet
-            var newChallenge: DailyChallenge? = null
-            repeat(3) { attempt ->
-                if (newChallenge != null) return@repeat
+                // Generate new challenge for today
                 
-                if (attempt > 0) {
-                    kotlinx.coroutines.delay(500) // Wait 500ms before retry
+                // Retry up to 3 times if chapters aren't loaded yet
+                var newChallenge: DailyChallenge? = null
+                repeat(3) { attempt ->
+                    if (newChallenge != null) return@repeat
+                    
+                    if (attempt > 0) {
+                        kotlinx.coroutines.delay(500) // Wait 500ms before retry
+                    }
+                    
+                    newChallenge = generateDailyChallenge(today)
                 }
                 
-                newChallenge = generateDailyChallenge(today)
+                if (newChallenge != null) {
+                    saveDailyChallenge(newChallenge)
+                }
+                
+                newChallenge
+            } catch (e: Exception) {
+                com.nishaantech.mathwiz.util.Logger.error("DailyChallengeManager", "Error getting today's challenge", e)
+                null
             }
-            
-            if (newChallenge != null) {
-                saveDailyChallenge(newChallenge)
-            }
-            
-            newChallenge
-        } catch (e: Exception) {
-            null
         }
     }
 
@@ -107,12 +117,35 @@ class DailyChallengeManager(
 
     private fun generateChallengeFromChapters(date: String, chapters: List<Chapter>): DailyChallenge? {
         try {
+            // ✅ FIX #23: Add handling for empty chapter list
+            if (chapters.isEmpty()) {
+                com.nishaantech.mathwiz.util.Logger.warning("DailyChallengeManager", "No chapters available for daily challenge")
+                return null
+            }
+            
             // Collect all questions from all subjects
             val allQuestions = mutableListOf<DailyChallengeQuestionData>()
             
             chapters.forEach { chapter ->
+                // ✅ FIX #27: Add null checks for chapter data
+                if (chapter.sets.isEmpty()) {
+                    com.nishaantech.mathwiz.util.Logger.warning("DailyChallengeManager", "Chapter ${chapter.id} has no sets")
+                    return@forEach
+                }
+                
                 chapter.sets.forEach { set ->
+                    if (set.questions.isEmpty()) {
+                        com.nishaantech.mathwiz.util.Logger.warning("DailyChallengeManager", "Set in chapter ${chapter.id} has no questions")
+                        return@forEach
+                    }
+                    
                     set.questions.forEach { question ->
+                        // ✅ FIX #28: Add validation for empty options list
+                        if (question.options.isEmpty()) {
+                            com.nishaantech.mathwiz.util.Logger.warning("DailyChallengeManager", "Question has empty options list")
+                            return@forEach
+                        }
+                        
                         allQuestions.add(
                             DailyChallengeQuestionData(
                                 question = question.question,
@@ -128,6 +161,7 @@ class DailyChallengeManager(
             }
             
             if (allQuestions.isEmpty()) {
+                com.nishaantech.mathwiz.util.Logger.warning("DailyChallengeManager", "No valid questions found for daily challenge")
                 return null
             }
             
@@ -165,6 +199,7 @@ class DailyChallengeManager(
 
             return challenge
         } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.error("DailyChallengeManager", "Error generating challenge from chapters", e)
             return null
         }
     }
@@ -213,6 +248,9 @@ class DailyChallengeManager(
 
     /**
      * Complete today's daily challenge
+     * ✅ FIX #26: Add duplicate check for concurrent completions
+     * ✅ FIX #DEADLOCK: Use getCurrentChallenge() instead of getTodayChallenge() to avoid
+     *    re-acquiring challengeGenerationMutex (non-reentrant) while already holding it.
      */
     suspend fun completeDailyChallenge(
         score: Int,
@@ -220,58 +258,89 @@ class DailyChallengeManager(
         totalQuestions: Int,
         userAnswers: List<String> = emptyList(),
     ) = withContext(Dispatchers.IO) {
-        try {
-            val challenge = getTodayChallenge() ?: return@withContext
-            val today = LocalDate.now().format(DATE_FORMATTER)
+        com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeManager", "🏁 completeDailyChallenge() called — score=$score, correct=$correctAnswers/$totalQuestions")
+        challengeGenerationMutex.withLock {
+            com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeManager", "🔒 Mutex acquired — reading challenge from DataStore directly (no re-lock)")
+            try {
+                // ✅ FIX #DEADLOCK: Was getTodayChallenge() which re-acquires the mutex → deadlock.
+                // getCurrentChallenge() reads DataStore directly without touching the mutex.
+                val challenge = getCurrentChallenge() ?: run {
+                    com.nishaantech.mathwiz.util.Logger.warning("DailyChallengeManager", "⚠️ No challenge found in DataStore — aborting completion")
+                    return@withContext
+                }
+                
+                com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeManager", "📋 Challenge loaded: id=${challenge.id}, isCompleted=${challenge.isCompleted}")
+                
+                // ✅ FIX #26: Check if already completed to prevent duplicate processing
+                if (challenge.isCompleted) {
+                    com.nishaantech.mathwiz.util.Logger.warning("DailyChallengeManager", "⚠️ Daily challenge already completed today — skipping")
+                    return@withContext
+                }
+                
+                val today = LocalDate.now(java.time.ZoneId.systemDefault()).format(DATE_FORMATTER)
 
-            // Update questions with user answers
-            val updatedQuestions = challenge.questions.mapIndexed { index, question ->
-                question.copy(userAnswer = userAnswers.getOrNull(index) ?: "")
-            }
+                // Update questions with user answers
+                val updatedQuestions = challenge.questions.mapIndexed { index, question ->
+                    question.copy(userAnswer = userAnswers.getOrNull(index) ?: "")
+                }
 
-            // Update challenge as completed
-            val completedChallenge = challenge.copy(
-                isCompleted = true,
-                score = score,
-                correctAnswers = correctAnswers,
-                questions = updatedQuestions,
-            )
-
-            saveDailyChallenge(completedChallenge)
-
-            // Update progress
-            updateProgress(today, score)
-
-            // Update stats for each subject in the challenge
-            val subjectScores = mutableMapOf<String, Pair<Int, Int>>() // subject -> (correct, total)
-            updatedQuestions.forEach { q ->
-                val current = subjectScores[q.subject] ?: Pair(0, 0)
-                val isCorrect = q.userAnswer == q.correctAnswer
-                subjectScores[q.subject] = Pair(
-                    current.first + if (isCorrect) 1 else 0,
-                    current.second + 1
+                // Update challenge as completed
+                val completedChallenge = challenge.copy(
+                    isCompleted = true,
+                    score = score,
+                    correctAnswers = correctAnswers,
+                    questions = updatedQuestions,
                 )
+
+                com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeManager", "💾 Saving completed challenge to DataStore...")
+                saveDailyChallenge(completedChallenge)
+                com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeManager", "✅ Challenge saved successfully")
+
+                // Update progress
+                com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeManager", "📈 Updating streak/progress...")
+                updateProgress(today, score)
+
+                // Update stats for each subject in the challenge
+                val subjectScores = mutableMapOf<String, Pair<Int, Int>>() // subject -> (correct, total)
+                updatedQuestions.forEach { q ->
+                    val current = subjectScores[q.subject] ?: Pair(0, 0)
+                    val isCorrect = q.userAnswer == q.correctAnswer
+                    subjectScores[q.subject] = Pair(
+                        current.first + if (isCorrect) 1 else 0,
+                        current.second + 1
+                    )
+                }
+                
+                // ✅ FIX #13: Fix daily challenge subject score calculation
+                // Update stats for each subject
+                subjectScores.forEach { (subject, counts) ->
+                    // ✅ FIX #29: Add division by zero check
+                    val subjectScore = if (counts.second > 0) {
+                        (counts.first * 100) / counts.second
+                    } else {
+                        0
+                    }
+                    updateStats(subject, subjectScore)
+                }
+                
+                com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeManager", "🎉 completeDailyChallenge() finished — onComplete callback will now fire")
+            } catch (e: Exception) {
+                com.nishaantech.mathwiz.util.Logger.error("DailyChallengeManager", "❌ Error completing daily challenge", e)
             }
-            
-            // Update stats for each subject
-            subjectScores.forEach { (subject, counts) ->
-                val subjectScore = (counts.first * 100) / counts.second
-                updateStats(subject, subjectScore)
-            }
-        } catch (e: Exception) {
-            // Silently fail
         }
+        com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeManager", "🔓 Mutex released")
     }
 
     /**
      * Update daily challenge progress
+     * ✅ FIX #24: Add timezone awareness
      */
     private suspend fun updateProgress(today: String, score: Int) = withContext(Dispatchers.IO) {
         try {
             val currentProgress = getProgress()
             
             val lastCompletedDate = currentProgress.lastCompletedDate
-            val yesterday = LocalDate.now().minusDays(1).format(DATE_FORMATTER)
+            val yesterday = LocalDate.now(java.time.ZoneId.systemDefault()).minusDays(1).format(DATE_FORMATTER)
             
             // Calculate streak
             val newStreak = if (lastCompletedDate == yesterday) {
@@ -298,7 +367,7 @@ class DailyChallengeManager(
                 )
             }
         } catch (e: Exception) {
-            // Silently fail
+            com.nishaantech.mathwiz.util.Logger.error("DailyChallengeManager", "Error updating progress", e)
         }
     }
 

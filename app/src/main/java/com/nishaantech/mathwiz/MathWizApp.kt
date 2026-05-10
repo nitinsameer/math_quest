@@ -73,6 +73,10 @@ class MathWizApp : Application() {
         performanceMonitor = PerformanceMonitor(this)
         Logger.info("MathWizApp", "✅ Performance monitor initialized")
         
+        // ✅ FIX #12: Initialize SoundManager with proper coroutine scope
+        com.nishaantech.mathwiz.data.SoundManager.initialize()
+        Logger.info("MathWizApp", "✅ SoundManager initialized")
+        
         // Log version migration info
         val versionManager = VersionMigrationManager()
         versionManager.logVersionInfo(VersionMigrationManager.CURRENT_VERSION)
@@ -153,4 +157,18 @@ class MathWizApp : Application() {
      * Get the performance monitor instance
      */
     fun getPerformanceMonitor(): PerformanceMonitor = performanceMonitor
+
+    /**
+     * Cleanup resources when app is terminated.
+     * ✅ FIX #12: Properly cleanup SoundManager coroutines
+     */
+    override fun onTerminate() {
+        super.onTerminate()
+        
+        // Cleanup SoundManager to cancel all pending coroutines
+        com.nishaantech.mathwiz.data.SoundManager.cleanup()
+        Logger.info("MathWizApp", "✅ SoundManager cleaned up")
+        
+        Logger.info("MathWizApp", "🛑 MathWiz App terminated")
+    }
 }

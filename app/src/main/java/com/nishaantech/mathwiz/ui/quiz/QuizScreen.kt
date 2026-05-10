@@ -42,6 +42,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -108,6 +109,7 @@ fun QuizScreen(
     val theme = LocalAppTheme.current
     val playerVm = LocalPlayerViewModel.current
     val state by viewModel.state.collectAsState()
+    val isLoadingQuestions by viewModel.isLoadingQuestions.collectAsState()  // ✅ NEW
     var showQuitDialog by remember { mutableStateOf(false) }
 
     // ✅ Log quiz screen view
@@ -169,6 +171,61 @@ fun QuizScreen(
         animationSpec  = tween(400),
         label          = "quizProgress",
     )
+
+    // ✅ FIX #1: Show loading indicator while questions load
+    if (isLoadingQuestions) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(theme.colors.bgPrimary),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                CircularProgressIndicator(
+                    color = theme.colors.accentPrimary,
+                    modifier = Modifier.size(48.dp)
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    "Loading quiz...",
+                    style = KidsTextStyles.bodyPrimary.copy(
+                        color = theme.colors.textPrimary
+                    )
+                )
+            }
+        }
+        return  // ← Exit early while loading
+    }
+
+    // ✅ Check if questions failed to load
+    if (state.totalQuestions == 0) {
+        Box(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(theme.colors.bgPrimary),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    "Failed to load quiz",
+                    style = KidsTextStyles.bodyPrimary.copy(
+                        color = SemanticColors.ERROR
+                    )
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                TextButton(onClick = onBack) {
+                    Text("Go Back", style = KidsTextStyles.buttonPrimary)
+                }
+            }
+        }
+        return  // ← Exit early on error
+    }
 
     Column(
         modifier = Modifier

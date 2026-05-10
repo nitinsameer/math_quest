@@ -208,7 +208,22 @@ class QuizRepository(private val context: Context) {
             }
             
             return chaptersWithData.map { chapterWithSets ->
-                val sets = chapterWithSets.sets.map { setWithQuestions ->
+                // ✅ FIX #33: Sort sets by level (BEGINNER first, then PRO) and then by setNumber
+                // This ensures consistent ordering: BEGINNER-1, BEGINNER-2, PRO-1, PRO-2
+                val sortedSets = chapterWithSets.sets.sortedWith(compareBy(
+                    { setWithQuestions ->
+                        // Sort by level: BEGINNER (0) comes before PRO (1)
+                        when (setWithQuestions.set.level) {
+                            "BEGINNER" -> 0
+                            "INTERMEDIATE" -> 1
+                            "PRO" -> 2
+                            else -> 3
+                        }
+                    },
+                    { it.set.setNumber }  // Then sort by setNumber within each level
+                ))
+                
+                val sets = sortedSets.map { setWithQuestions ->
                     val questions = setWithQuestions.questions.map { q ->
                         val opts = gson.fromJson(q.options, Array<String>::class.java).toList()
                         val hints = gson.fromJson(q.hints, Array<String>::class.java).toList()
@@ -225,6 +240,10 @@ class QuizRepository(private val context: Context) {
                         questions = questions,
                     )
                 }
+                
+                // ✅ FIX #33: Log the sorted sets to verify correct ordering
+                Logger.info("QuizRepository", "✅ Chapter ${chapterWithSets.chapter.name}: Sets ordered as ${sets.map { "${it.level}(${it.setNumber})" }.joinToString(", ")}")
+                
                 Chapter(
                     id = chapterWithSets.chapter.id,
                     subject = chapterWithSets.chapter.subject,

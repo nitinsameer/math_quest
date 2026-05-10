@@ -237,7 +237,7 @@
     <string name="consent_privacy_check">I have read and agree to the Privacy Policy and Terms of Use.</string>
     <string name="consent_analytics_check">Allow anonymous usage analytics to help improve the app. No personal data collected. (Optional)</string>
     <string name="consent_required_note">* Required to continue</string>
-    <string name="consent_info_age">BrightMinds is designed for children aged 6–10 years.</string>
+    <string name="consent_info_age">BrightMinds is designed for children aged 5–10 years.</string>
     <string name="consent_info_data">We do not collect personal data. All progress is stored only on this device.</string>
     <string name="consent_info_ads">No ads, no in-app purchases, no social features.</string>
     <string name="consent_info_offline">AI hint features work fully offline — no internet required.</string>
@@ -281,8 +281,8 @@
     <string name="validation_email_invalid">Invalid email format</string>
     <string name="validation_email_too_long">Email is too long</string>
     <string name="validation_grade_invalid">Grade must be between 1 and 3</string>
-    <string name="validation_age_too_young">Child must be at least 6 years old</string>
-    <string name="validation_age_too_old">This app is designed for ages 6-10</string>
+    <string name="validation_age_too_young">Child must be at least 5 years old</string>
+    <string name="validation_age_too_old">This app is designed for ages 5–10</string>
     <string name="validation_consent_parent_required">Parent/Guardian confirmation is required</string>
     <string name="validation_consent_privacy_required">Privacy Policy and Terms acceptance is required</string>
     <string name="validation_failed_to_save">Failed to save profile. Please try again.</string>

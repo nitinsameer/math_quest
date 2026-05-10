@@ -353,6 +353,8 @@ fun DailyChallengeQuizScreen(
                         text = if (isLast) stringResource(R.string.quiz_see_results) else stringResource(R.string.quiz_next_question),
                         onClick = {
                             if (isLast) {
+                                // Play completion fanfare before saving
+                                SoundManager.playComplete()
                                 // Complete challenge
                                 viewModel.completeChallenge { score, correct, total ->
                                     onFinish(score, correct, total)

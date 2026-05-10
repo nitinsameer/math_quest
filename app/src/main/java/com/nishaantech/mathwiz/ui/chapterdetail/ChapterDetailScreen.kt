@@ -131,33 +131,50 @@ fun ChapterDetailScreen(
 
             Spacer(Modifier.height(20.dp))
 
-            DifficultySection(
-                emoji = "\uD83C\uDF31",
-                label = "Beginner",
-                chipLabel = "Sets 1 & 2",
-                chipBg = DoneGreenBg,
-                chipColor = DoneGreen,
-                subtitle = "Simple questions to build confidence",
-                setIndices = listOf(0, 1),
-                chapter = currentChapter,
-                playerState = playerState,
-                onSetClick = onSetClick,
-            )
+            // ✅ FIX #32: Filter sets by actual difficulty level instead of hardcoded indices
+            // This prevents data loss when sets are reordered or JSON structure changes
+            val beginnerSets = currentChapter.sets
+                .mapIndexed { idx, set -> idx to set }
+                .filter { (_, set) -> set.level == com.nishaantech.mathwiz.data.model.QuizLevel.BEGINNER }
+                .map { (idx, _) -> idx }
+            
+            if (beginnerSets.isNotEmpty()) {
+                DifficultySection(
+                    emoji = "\uD83C\uDF31",
+                    label = "Beginner",
+                    chipLabel = "Sets ${beginnerSets.map { it + 1 }.joinToString(" & ")}",
+                    chipBg = DoneGreenBg,
+                    chipColor = DoneGreen,
+                    subtitle = "Simple questions to build confidence",
+                    setIndices = beginnerSets,
+                    chapter = currentChapter,
+                    playerState = playerState,
+                    onSetClick = onSetClick,
+                )
 
-            Spacer(Modifier.height(20.dp))
+                Spacer(Modifier.height(20.dp))
+            }
 
-            DifficultySection(
-                emoji = "\uD83D\uDD25",
-                label = "Pro",
-                chipLabel = "Sets 3 & 4",
-                chipBg = ProOrangeBg,
-                chipColor = ProOrange,
-                subtitle = "Challenging questions for the Math Wizard in you!",
-                setIndices = listOf(2, 3),
-                chapter = currentChapter,
-                playerState = playerState,
-                onSetClick = onSetClick,
-            )
+            // ✅ FIX #32: Filter sets by actual difficulty level instead of hardcoded indices
+            val proSets = currentChapter.sets
+                .mapIndexed { idx, set -> idx to set }
+                .filter { (_, set) -> set.level == com.nishaantech.mathwiz.data.model.QuizLevel.PRO }
+                .map { (idx, _) -> idx }
+            
+            if (proSets.isNotEmpty()) {
+                DifficultySection(
+                    emoji = "\uD83D\uDD25",
+                    label = "Pro",
+                    chipLabel = "Sets ${proSets.map { it + 1 }.joinToString(" & ")}",
+                    chipBg = ProOrangeBg,
+                    chipColor = ProOrange,
+                    subtitle = "Challenging questions for the Math Wizard in you!",
+                    setIndices = proSets,
+                    chapter = currentChapter,
+                    playerState = playerState,
+                    onSetClick = onSetClick,
+                )
+            }
 
             Spacer(Modifier.height(32.dp))
         }

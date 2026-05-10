@@ -3,6 +3,9 @@ package com.nishaantech.mathwiz.util
 import android.content.Context
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.nishaantech.mathwiz.BuildConfig
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 
 object FirebaseCrashlyticsManager {
 
@@ -22,25 +25,60 @@ object FirebaseCrashlyticsManager {
     fun recordException(exception: Throwable, tag: String = "") {
         if (!isInitialized || !BuildConfig.ENABLE_CRASH_REPORTING) return
         
-        if (tag.isNotEmpty()) {
-            crashlytics.setCustomKey("tag", tag)
+        // ✅ FIX: Dispatch to background thread to prevent main thread blocking
+        GlobalScope.launch(Dispatchers.IO) {
+            try {
+                if (tag.isNotEmpty()) {
+                    crashlytics.setCustomKey("tag", tag)
+                }
+                crashlytics.recordException(exception)
+            } catch (e: Exception) {
+                // Silently fail to prevent crashes
+            }
         }
-        crashlytics.recordException(exception)
     }
 
     fun recordError(message: String, exception: Throwable? = null, tag: String = "") {
         if (!isInitialized || !BuildConfig.ENABLE_CRASH_REPORTING) return
         
-        if (tag.isNotEmpty()) {
-            crashlytics.setCustomKey("tag", tag)
+        // ✅ FIX: Dispatch to background thread to prevent main thread blocking
+        GlobalScope.launch(Dispatchers.IO) {
+            try {
+                if (tag.isNotEmpty()) {
+                    crashlytics.setCustomKey("tag", tag)
+                }
+                crashlytics.log(message)
+                exception?.let { crashlytics.recordException(it) }
+            } catch (e: Exception) {
+                // Silently fail to prevent crashes
+            }
         }
-        crashlytics.log(message)
-        exception?.let { crashlytics.recordException(it) }
     }
 
     fun log(message: String) {
         if (!isInitialized || !BuildConfig.ENABLE_CRASH_REPORTING) return
-        crashlytics.log(message)
+        
+        // ✅ FIX: Dispatch to background thread to prevent main thread blocking
+        GlobalScope.launch(Dispatchers.IO) {
+            try {
+                crashlytics.log(message)
+            } catch (e: Exception) {
+                // Silently fail to prevent crashes
+            }
+        }
+    }
+
+    fun setCustomKey(key: String, value: String) {
+        if (!isInitialized || !BuildConfig.ENABLE_CRASH_REPORTING) return
+        
+        // ✅ FIX: Dispatch to background thread to prevent main thread blocking
+        GlobalScope.launch(Dispatchers.IO) {
+            try {
+                crashlytics.setCustomKey(key, value)
+            } catch (e: Exception) {
+                // Silently fail to prevent crashes
+            }
+        }
     }
 
     /**
@@ -51,10 +89,5 @@ object FirebaseCrashlyticsManager {
     fun setUserId(userId: String) {
         // Intentionally disabled for COPPA compliance
         // Kids apps must not collect or transmit personally identifiable information
-    }
-
-    fun setCustomKey(key: String, value: String) {
-        if (!isInitialized || !BuildConfig.ENABLE_CRASH_REPORTING) return
-        crashlytics.setCustomKey(key, value)
     }
 }

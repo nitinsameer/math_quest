@@ -38,8 +38,8 @@ class XpLevelConfigTest {
     }
 
     @Test
-    fun `getXpForLevel returns 100 for level 2`() {
-        assertEquals(100, XpLevelConfig.getXpForLevel(2))
+    fun `getXpForLevel returns 50 for level 2`() {
+        assertEquals(50, XpLevelConfig.getXpForLevel(2))
     }
 
     @Test

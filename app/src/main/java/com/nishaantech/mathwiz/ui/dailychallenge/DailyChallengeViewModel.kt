@@ -47,23 +47,28 @@ class DailyChallengeViewModel @Inject constructor(
     }
 
     /**
-     * Load today's daily challenge
+     * Load today's daily challenge.
+     * ✅ FIX: Call getTodayChallenge() only ONCE and derive isCompleted from the result
+     * directly, instead of calling isTodayChallengeCompleted() which calls getTodayChallenge()
+     * again — causing two concurrent mutex acquisitions and a deadlock/hang on the screen.
      */
     private fun loadDailyChallenge() {
         viewModelScope.launch {
             try {
                 _uiState.value = _uiState.value.copy(isLoading = true, errorMessage = "")
 
-                // ✅ Log daily challenge loading
                 val startTime = Logger.startTimer("DailyChallengeViewModel.loadDailyChallenge")
 
+                // Single call to getTodayChallenge() — derive isCompleted from the result
                 val challenge = dailyChallengeManager.getTodayChallenge()
+                val isCompleted = challenge?.isCompleted ?: false
+
                 val progress = dailyChallengeManager.getProgress()
                 val stats = dailyChallengeManager.getStats()
-                val isCompleted = dailyChallengeManager.isTodayChallengeCompleted()
+                // getStreakStatus() reads progress only (no mutex) — safe to call separately
                 val (currentStreak, longestStreak) = dailyChallengeManager.getStreakStatus()
 
-                Logger.info("DailyChallengeViewModel", "✅ Daily challenge loaded: ${challenge?.id}")
+                Logger.info("DailyChallengeViewModel", "✅ Daily challenge loaded: ${challenge?.id}, isCompleted=$isCompleted")
                 Logger.info("DailyChallengeViewModel", "Streak: $currentStreak (longest: $longestStreak)")
                 Logger.endTimer("DailyChallengeViewModel.loadDailyChallenge", startTime)
 
@@ -78,6 +83,7 @@ class DailyChallengeViewModel @Inject constructor(
                 )
 
             } catch (e: Exception) {
+                Logger.error("DailyChallengeViewModel", "❌ Failed to load daily challenge", e)
                 _uiState.value = _uiState.value.copy(
                     isLoading = false,
                     errorMessage = "Failed to load daily challenge. Please try again."

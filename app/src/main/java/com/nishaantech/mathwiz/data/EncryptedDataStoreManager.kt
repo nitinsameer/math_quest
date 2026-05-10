@@ -19,100 +19,177 @@ import kotlinx.coroutines.flow.map
  * - Master key stored in Android Keystore (hardware-backed when available)
  * - Automatic key rotation on API 23+
  * - Tamper detection through GCM authentication
+ * ✅ FIX #15, #16: Proper error handling for encryption operations
  */
 class EncryptedDataStoreManager(private val context: Context) {
 
     private val masterKey: MasterKey by lazy {
-        MasterKey.Builder(context)
-            .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-            .build()
+        try {
+            MasterKey.Builder(context)
+                .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
+                .build()
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.error("EncryptedDataStoreManager", "Error creating master key", e)
+            throw e
+        }
     }
 
     private val encryptedSharedPreferences by lazy {
-        EncryptedSharedPreferences.create(
-            context,
-            ENCRYPTED_PREFS_NAME,
-            masterKey,
-            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
-        )
+        try {
+            EncryptedSharedPreferences.create(
+                context,
+                ENCRYPTED_PREFS_NAME,
+                masterKey,
+                EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+            )
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.error("EncryptedDataStoreManager", "Error creating encrypted preferences", e)
+            throw e
+        }
     }
 
     /**
      * Save encrypted string value
+     * ✅ FIX #16: Add proper error handling
      */
     fun saveString(key: String, value: String) {
-        encryptedSharedPreferences.edit().putString(key, value).apply()
+        try {
+            encryptedSharedPreferences.edit().putString(key, value).apply()
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.error("EncryptedDataStoreManager", "Error saving string for key: $key", e)
+            throw e
+        }
     }
 
     /**
      * Retrieve encrypted string value
+     * ✅ FIX #16: Add proper error handling
      */
     fun getString(key: String, defaultValue: String = ""): String {
-        return encryptedSharedPreferences.getString(key, defaultValue) ?: defaultValue
+        return try {
+            encryptedSharedPreferences.getString(key, defaultValue) ?: defaultValue
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.error("EncryptedDataStoreManager", "Error retrieving string for key: $key", e)
+            defaultValue
+        }
     }
 
     /**
      * Save encrypted boolean value
+     * ✅ FIX #16: Add proper error handling
      */
     fun saveBoolean(key: String, value: Boolean) {
-        encryptedSharedPreferences.edit().putBoolean(key, value).apply()
+        try {
+            encryptedSharedPreferences.edit().putBoolean(key, value).apply()
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.error("EncryptedDataStoreManager", "Error saving boolean for key: $key", e)
+            throw e
+        }
     }
 
     /**
      * Retrieve encrypted boolean value
+     * ✅ FIX #16: Add proper error handling
      */
     fun getBoolean(key: String, defaultValue: Boolean = false): Boolean {
-        return encryptedSharedPreferences.getBoolean(key, defaultValue)
+        return try {
+            encryptedSharedPreferences.getBoolean(key, defaultValue)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.error("EncryptedDataStoreManager", "Error retrieving boolean for key: $key", e)
+            defaultValue
+        }
     }
 
     /**
      * Save encrypted integer value
+     * ✅ FIX #16: Add proper error handling
      */
     fun saveInt(key: String, value: Int) {
-        encryptedSharedPreferences.edit().putInt(key, value).apply()
+        try {
+            encryptedSharedPreferences.edit().putInt(key, value).apply()
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.error("EncryptedDataStoreManager", "Error saving int for key: $key", e)
+            throw e
+        }
     }
 
     /**
      * Retrieve encrypted integer value
+     * ✅ FIX #16: Add proper error handling
      */
     fun getInt(key: String, defaultValue: Int = 0): Int {
-        return encryptedSharedPreferences.getInt(key, defaultValue)
+        return try {
+            encryptedSharedPreferences.getInt(key, defaultValue)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.error("EncryptedDataStoreManager", "Error retrieving int for key: $key", e)
+            defaultValue
+        }
     }
 
     /**
      * Save encrypted long value
+     * ✅ FIX #16: Add proper error handling
      */
     fun saveLong(key: String, value: Long) {
-        encryptedSharedPreferences.edit().putLong(key, value).apply()
+        try {
+            encryptedSharedPreferences.edit().putLong(key, value).apply()
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.error("EncryptedDataStoreManager", "Error saving long for key: $key", e)
+            throw e
+        }
     }
 
     /**
      * Retrieve encrypted long value
+     * ✅ FIX #16: Add proper error handling
      */
     fun getLong(key: String, defaultValue: Long = 0L): Long {
-        return encryptedSharedPreferences.getLong(key, defaultValue)
+        return try {
+            encryptedSharedPreferences.getLong(key, defaultValue)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.error("EncryptedDataStoreManager", "Error retrieving long for key: $key", e)
+            defaultValue
+        }
     }
 
     /**
      * Clear all encrypted data
+     * ✅ FIX #16: Add proper error handling
      */
     fun clearAll() {
-        encryptedSharedPreferences.edit().clear().apply()
+        try {
+            encryptedSharedPreferences.edit().clear().apply()
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.error("EncryptedDataStoreManager", "Error clearing all data", e)
+            throw e
+        }
     }
 
     /**
      * Check if key exists
+     * ✅ FIX #16: Add proper error handling
      */
     fun contains(key: String): Boolean {
-        return encryptedSharedPreferences.contains(key)
+        return try {
+            encryptedSharedPreferences.contains(key)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.error("EncryptedDataStoreManager", "Error checking if key exists: $key", e)
+            false
+        }
     }
 
     /**
      * Remove specific key
+     * ✅ FIX #16: Add proper error handling
      */
     fun remove(key: String) {
-        encryptedSharedPreferences.edit().remove(key).apply()
+        try {
+            encryptedSharedPreferences.edit().remove(key).apply()
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.error("EncryptedDataStoreManager", "Error removing key: $key", e)
+            throw e
+        }
     }
 
     companion object {

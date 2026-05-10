@@ -1,0 +1,86 @@
+﻿{
+  "subject": "Computer",
+  "chapters": [
+    {
+      "chapterId": "comp_ch01",
+      "chapterName": "Introduction to Computers",
+      "chapterNumber": 1,
+      "icon": "💻",
+      "subtitle": "What is a computer and its parts",
+      "colorHex": "0xFF8B5CF6",
+      "backgroundColorHex": "0xFFEDE9FE",
+      "levels": [
+        {
+          "level": "BEGINNER",
+          "sets": [
+            {
+              "setNumber": 1,
+              "questions": [
+                {"question": "🖥️ What is a computer?", "correctAnswer": "An electronic machine that processes data", "options": ["An electronic machine that processes data", "A toy for playing games", "A book with information", "A pen for writing"], "hints": ["Think about what you use to do homework.", "It has a screen and keyboard.", "The answer is An electronic machine that processes data."]},
+                {"question": "⌨️ Which device helps you type on a computer?", "correctAnswer": "Keyboard", "options": ["Keyboard", "Monitor", "Printer", "Speaker"], "hints": ["You use this to enter text and commands.", "It has many buttons with letters.", "The answer is Keyboard."]},
+                {"question": "🖱️ What is a mouse used for?", "correctAnswer": "To move the cursor and click", "options": ["To move the cursor and click", "To type letters", "To print documents", "To play music"], "hints": ["You hold this in your hand.", "It helps you select things on screen.", "The answer is To move the cursor and click."]},
+                {"question": "🖥️ What does a monitor do?", "correctAnswer": "Shows pictures and text on screen", "options": ["Shows pictures and text on screen", "Stores files and data", "Prints documents", "Plays music"], "hints": ["This is the screen you look at.", "It displays what the computer is doing.", "The answer is Shows pictures and text on screen."]},
+                {"question": "🖨️ What is a printer?", "correctAnswer": "A machine that prints documents on paper", "options": ["A machine that prints documents on paper", "A device that stores data", "A device that displays images", "A device that plays sounds"], "hints": ["It makes paper copies of your work.", "You use it to get hard copies.", "The answer is A machine that prints documents on paper."]},
+                {"question": "💾 What is a hard disk?", "correctAnswer": "A device that stores files and programs", "options": ["A device that stores files and programs", "A device that displays images", "A device that prints documents", "A device that plays music"], "hints": ["This keeps your files safe.", "It stores data even when computer is off.", "The answer is A device that stores files and programs."]},
+                {"question": "🧠 What is the CPU?", "correctAnswer": "The brain of the computer", "options": ["The brain of the computer", "The screen of the computer", "The keyboard of the computer", "The printer of the computer"], "hints": ["It processes all the instructions.", "CPU stands for Central Processing Unit.", "The answer is The brain of the computer."]},
+                {"question": "🔌 What is RAM?", "correctAnswer": "Temporary memory for running programs", "options": ["Temporary memory for running programs", "Permanent storage for files", "A device for printing", "A device for displaying images"], "hints": ["This memory is cleared when you turn off the computer.", "It helps programs run faster.", "The answer is Temporary memory for running programs."]},
+                {"question": "📱 What is an input device?", "correctAnswer": "A device that sends data to the computer", "options": ["A device that sends data to the computer", "A device that shows data from computer", "A device that stores data", "A device that prints data"], "hints": ["Keyboard and mouse are examples.", "You use it to give commands to computer.", "The answer is A device that sends data to the computer."]},
+                {"question": "📺 What is an output device?", "correctAnswer": "A device that shows results from computer", "options": ["A device that shows results from computer", "A device that receives data from user", "A device that stores data", "A device that processes data"], "hints": ["Monitor and printer are examples.", "Computer sends information to this device.", "The answer is A device that shows results from computer."]}
+              ]
+            },
+            {
+              "setNumber": 2,
+              "questions": [
+                {"question": "🎮 What is software?", "correctAnswer": "Programs and applications that run on computer", "options": ["Programs and applications that run on computer", "Physical parts you can touch", "The screen of the computer", "The keyboard of the computer"], "hints": ["Windows, MS Word, and games are examples.", "You cannot touch software.", "The answer is Programs and applications that run on computer."]},
+                {"question": "🔧 What is hardware?", "correctAnswer": "Physical parts of the computer", "options": ["Physical parts of the computer", "Programs that run on computer", "Data stored in files", "Internet connections"], "hints": ["You can touch and see hardware.", "Monitor, keyboard, and mouse are hardware.", "The answer is Physical parts of the computer."]},
+                {"question": "💾 What does RAM do?", "correctAnswer": "Stores temporary data while programs run", "options": ["Stores temporary data while programs run", "Permanently stores files", "Displays images on screen", "Prints documents"], "hints": ["RAM is cleared when you turn off the computer.", "It helps programs run faster.", "The answer is Stores temporary data while programs run."]},
+                {"question": "🔌 What is a power supply?", "correctAnswer": "Provides electricity to the computer", "options": ["Provides electricity to the computer", "Stores files and data", "Displays information", "Processes instructions"], "hints": ["Without this, the computer cannot turn on.", "It converts wall electricity for the computer.", "The answer is Provides electricity to the computer."]},
+                {"question": "🎧 What is a speaker?", "correctAnswer": "An output device that produces sound", "options": ["An output device that produces sound", "An input device for typing", "A device for storing data", "A device for printing"], "hints": ["You hear music and sounds from this.", "It is an output device.", "The answer is An output device that produces sound."]},
+                {"question": "📷 What is a scanner?", "correctAnswer": "An input device that copies images into computer", "options": ["An input device that copies images into computer", "A device that prints documents", "A device that displays images", "A device that stores files"], "hints": ["You use this to copy photos into your computer.", "It is an input device.", "The answer is An input device that copies images into computer."]},
+                {"question": "🖲️ What is a touchpad?", "correctAnswer": "An input device to move cursor on laptop", "options": ["An input device to move cursor on laptop", "A device that displays images", "A device that prints documents", "A device that stores data"], "hints": ["Laptops have this instead of a mouse.", "You touch it with your finger.", "The answer is An input device to move cursor on laptop."]},
+                {"question": "🔊 What is a microphone?", "correctAnswer": "An input device that records sound", "options": ["An input device that records sound", "A device that plays music", "A device that displays images", "A device that prints documents"], "hints": ["You use this to record your voice.", "It is an input device.", "The answer is An input device that records sound."]},
+                {"question": "📡 What is a modem?", "correctAnswer": "A device that connects computer to internet", "options": ["A device that connects computer to internet", "A device that stores files", "A device that displays images", "A device that prints documents"], "hints": ["Without this, you cannot access the internet.", "It converts signals for internet connection.", "The answer is A device that connects computer to internet."]},
+                {"question": "🌐 What is the internet?", "correctAnswer": "A network connecting computers worldwide", "options": ["A network connecting computers worldwide", "A single computer", "A type of software", "A type of hardware"], "hints": ["It connects billions of computers.", "You use it to browse websites.", "The answer is A network connecting computers worldwide."]}
+              ]
+            }
+          ]
+        },
+        {
+          "level": "PRO",
+          "sets": [
+            {
+              "setNumber": 3,
+              "questions": [
+                {"question": "⚙️ What does the motherboard do?", "correctAnswer": "Connects all computer parts together", "options": ["Connects all computer parts together", "Stores files permanently", "Displays images on screen", "Prints documents"], "hints": ["It is the main circuit board.", "All components plug into this.", "The answer is Connects all computer parts together."]},
+                {"question": "🔥 What is a graphics card?", "correctAnswer": "A component that creates images for display", "options": ["A component that creates images for display", "A device that stores data", "A device that prints documents", "A device that connects to internet"], "hints": ["Gamers use this for better graphics.", "It processes visual information.", "The answer is A component that creates images for display."]},
+                {"question": "🌡️ What is a cooling fan?", "correctAnswer": "Keeps the computer from overheating", "options": ["Keeps the computer from overheating", "Stores files and data", "Displays images on screen", "Prints documents"], "hints": ["Computers generate heat when running.", "This prevents damage from heat.", "The answer is Keeps the computer from overheating."]},
+                {"question": "💿 What is a CD/DVD drive?", "correctAnswer": "Reads and writes data on discs", "options": ["Reads and writes data on discs", "Displays images on screen", "Prints documents", "Connects to internet"], "hints": ["You can insert CDs and DVDs into this.", "It reads data from optical discs.", "The answer is Reads and writes data on discs."]},
+                {"question": "🔋 What is a battery in a laptop?", "correctAnswer": "Provides power when not plugged in", "options": ["Provides power when not plugged in", "Stores files permanently", "Displays images on screen", "Connects to internet"], "hints": ["Laptops can work without being plugged in.", "This stores electrical energy.", "The answer is Provides power when not plugged in."]},
+                {"question": "🖲️ What is a USB port?", "correctAnswer": "Connects external devices to computer", "options": ["Connects external devices to computer", "Stores files permanently", "Displays images on screen", "Prints documents"], "hints": ["You plug USB drives and devices here.", "USB stands for Universal Serial Bus.", "The answer is Connects external devices to computer."]},
+                {"question": "🔌 What is an HDMI port?", "correctAnswer": "Connects monitor or TV to computer", "options": ["Connects monitor or TV to computer", "Stores files permanently", "Processes data", "Prints documents"], "hints": ["You use this to connect to a TV.", "It carries video and audio signals.", "The answer is Connects monitor or TV to computer."]},
+                {"question": "🎮 What is a sound card?", "correctAnswer": "Processes audio and produces sound", "options": ["Processes audio and produces sound", "Stores files permanently", "Displays images on screen", "Connects to internet"], "hints": ["This makes your computer produce sound.", "It processes audio data.", "The answer is Processes audio and produces sound."]},
+                {"question": "🌐 What is a network card?", "correctAnswer": "Connects computer to network or internet", "options": ["Connects computer to network or internet", "Stores files permanently", "Displays images on screen", "Prints documents"], "hints": ["This allows internet connection.", "It sends and receives data over network.", "The answer is Connects computer to network or internet."]},
+                {"question": "⚡ What is a power supply unit (PSU)?", "correctAnswer": "Converts wall electricity for computer use", "options": ["Converts wall electricity for computer use", "Stores files permanently", "Displays images on screen", "Prints documents"], "hints": ["It takes electricity from the wall outlet.", "It provides correct voltage to components.", "The answer is Converts wall electricity for computer use."]}
+              ]
+            },
+            {
+              "setNumber": 4,
+              "questions": [
+                {"question": "🖥️ What is a server?", "correctAnswer": "A powerful computer that serves data to other computers", "options": ["A powerful computer that serves data to other computers", "A small personal computer", "A device for printing", "A device for displaying images"], "hints": ["Servers store websites and data.", "Many computers connect to servers.", "The answer is A powerful computer that serves data to other computers."]},
+                {"question": "☁️ What is cloud storage?", "correctAnswer": "Storing files on internet servers instead of local computer", "options": ["Storing files on internet servers instead of local computer", "Storing files on hard disk", "Storing files on USB drive", "Storing files on CD"], "hints": ["You can access cloud storage from anywhere.", "Google Drive and Dropbox are examples.", "The answer is Storing files on internet servers instead of local computer."]},
+                {"question": "🔐 What is encryption?", "correctAnswer": "Converting data into secret code for security", "options": ["Converting data into secret code for security", "Storing data on hard disk", "Displaying data on screen", "Printing data on paper"], "hints": ["Encryption protects your passwords.", "Only authorized people can read encrypted data.", "The answer is Converting data into secret code for security."]},
+                {"question": "🦠 What is malware?", "correctAnswer": "Harmful software that damages computer", "options": ["Harmful software that damages computer", "Useful software for work", "Software for playing games", "Software for displaying images"], "hints": ["Viruses and spyware are types of malware.", "Antivirus software protects against malware.", "The answer is Harmful software that damages computer."]},
+                {"question": "🔒 What is a firewall?", "correctAnswer": "Software that protects computer from unauthorized access", "options": ["Software that protects computer from unauthorized access", "Hardware that stores data", "Device that displays images", "Device that prints documents"], "hints": ["Firewall blocks dangerous connections.", "It acts like a security guard.", "The answer is Software that protects computer from unauthorized access."]},
+                {"question": "📊 What is a database?", "correctAnswer": "Organized collection of data stored on computer", "options": ["Organized collection of data stored on computer", "A single file", "A type of software", "A type of hardware"], "hints": ["Databases store large amounts of organized data.", "Banks use databases to store customer information.", "The answer is Organized collection of data stored on computer."]},
+                {"question": "⚙️ What is an operating system?", "correctAnswer": "Software that manages computer hardware and programs", "options": ["Software that manages computer hardware and programs", "A type of hardware", "A device for printing", "A device for displaying images"], "hints": ["Windows, Mac OS, and Linux are operating systems.", "It controls all computer operations.", "The answer is Software that manages computer hardware and programs."]},
+                {"question": "🌐 What is a browser?", "correctAnswer": "Software used to view websites on internet", "options": ["Software used to view websites on internet", "A device for printing", "A device for storing data", "A device for displaying images"], "hints": ["Chrome, Firefox, and Safari are browsers.", "You use browser to access websites.", "The answer is Software used to view websites on internet."]},
+                {"question": "📧 What is email?", "correctAnswer": "Electronic messages sent over internet", "options": ["Electronic messages sent over internet", "Physical letters", "Telephone calls", "Text messages"], "hints": ["Gmail and Outlook are email services.", "You send and receive emails online.", "The answer is Electronic messages sent over internet."]},
+                {"question": "💾 What is a backup?", "correctAnswer": "Copy of important files stored separately for safety", "options": ["Copy of important files stored separately for safety", "Original file on computer", "File on USB drive", "File on CD"], "hints": ["Backups protect against data loss.", "You should backup important files regularly.", "The answer is Copy of important files stored separately for safety."]}
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

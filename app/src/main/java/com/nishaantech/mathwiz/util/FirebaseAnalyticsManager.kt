@@ -4,6 +4,9 @@ import android.content.Context
 import android.os.Bundle
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.nishaantech.mathwiz.BuildConfig
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
 
 object FirebaseAnalyticsManager {
 
@@ -23,31 +26,45 @@ object FirebaseAnalyticsManager {
     fun logEvent(eventName: String, params: Map<String, Any> = emptyMap()) {
         if (!isInitialized || !BuildConfig.ENABLE_ANALYTICS) return
         
-        val bundle = Bundle().apply {
-            params.forEach { (key, value) ->
-                when (value) {
-                    is String -> putString(key, value)
-                    is Int -> putInt(key, value)
-                    is Long -> putLong(key, value)
-                    is Double -> putDouble(key, value)
-                    is Boolean -> putBoolean(key, value)
-                    else -> putString(key, value.toString())
+        // ✅ FIX: Dispatch to background thread to prevent main thread blocking
+        GlobalScope.launch(Dispatchers.IO) {
+            try {
+                val bundle = Bundle().apply {
+                    params.forEach { (key, value) ->
+                        when (value) {
+                            is String -> putString(key, value)
+                            is Int -> putInt(key, value)
+                            is Long -> putLong(key, value)
+                            is Double -> putDouble(key, value)
+                            is Boolean -> putBoolean(key, value)
+                            else -> putString(key, value.toString())
+                        }
+                    }
                 }
+                analytics.logEvent(eventName, bundle)
+            } catch (e: Exception) {
+                // Silently fail to prevent crashes
             }
         }
-        analytics.logEvent(eventName, bundle)
     }
 
     fun logScreenView(screenName: String, screenClass: String = "") {
         if (!isInitialized || !BuildConfig.ENABLE_ANALYTICS) return
         
-        val bundle = Bundle().apply {
-            putString(FirebaseAnalytics.Param.SCREEN_NAME, screenName)
-            if (screenClass.isNotEmpty()) {
-                putString(FirebaseAnalytics.Param.SCREEN_CLASS, screenClass)
+        // ✅ FIX: Dispatch to background thread to prevent main thread blocking
+        GlobalScope.launch(Dispatchers.IO) {
+            try {
+                val bundle = Bundle().apply {
+                    putString(FirebaseAnalytics.Param.SCREEN_NAME, screenName)
+                    if (screenClass.isNotEmpty()) {
+                        putString(FirebaseAnalytics.Param.SCREEN_CLASS, screenClass)
+                    }
+                }
+                analytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle)
+            } catch (e: Exception) {
+                // Silently fail to prevent crashes
             }
         }
-        analytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle)
     }
 
     fun logQuizStart(chapterId: String, setIndex: Int, timedMode: Boolean) {

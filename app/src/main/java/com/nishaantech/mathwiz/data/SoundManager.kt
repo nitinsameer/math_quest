@@ -6,17 +6,49 @@ import android.media.AudioTrack
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.sin
 
+/**
+ * SoundManager provides audio feedback for quiz interactions.
+ * 
+ * ✅ FIX #12: Proper coroutine lifecycle management
+ * - Coroutines are properly cancelled on cleanup
+ * - No memory leaks from uncancelled coroutines
+ * - Tied to app lifecycle via MathWizApp
+ */
 object SoundManager {
 
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private var scope: CoroutineScope? = null
     private const val SAMPLE_RATE = 44100
 
     var enabled = true
+
+    /**
+     * Initialize SoundManager with a new coroutine scope.
+     * Called from MathWizApp.onCreate()
+     */
+    fun initialize() {
+        if (scope != null) {
+            // Already initialized, clean up old scope first
+            cleanup()
+        }
+        scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    }
+
+    /**
+     * Cleanup SoundManager and cancel all pending coroutines.
+     * Called from MathWizApp.onTerminate() or when reinitializing
+     * 
+     * ✅ FIX #12: Properly cancel all coroutines to prevent leaks
+     */
+    fun cleanup() {
+        scope?.coroutineContext?.get(kotlinx.coroutines.Job)?.cancel()
+        scope = null
+    }
 
     // C5 → E5 → G5 ascending chime
     fun playCorrect()  = play(listOf(523.25 to 90,  659.25 to 90,  783.99 to 160))
@@ -38,7 +70,15 @@ object SoundManager {
 
     private fun play(notes: List<Pair<Double, Int>>) {
         if (!enabled) return
-        scope.launch {
+        
+        // ✅ FIX #12: Check if scope is initialized before launching
+        val currentScope = scope
+        if (currentScope == null) {
+            com.nishaantech.mathwiz.util.Logger.warning("SoundManager", "SoundManager not initialized. Call initialize() first.")
+            return
+        }
+        
+        currentScope.launch {
             notes.forEach { (freq, ms) ->
                 val samples = generateNote(freq, ms)
                 val track   = buildTrack(samples)

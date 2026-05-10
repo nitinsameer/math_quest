@@ -12,7 +12,6 @@ import com.nishaantech.mathwiz.util.FirebaseAnalyticsManager
 import com.nishaantech.mathwiz.util.RateLimiter
 import com.nishaantech.mathwiz.util.Logger
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -60,38 +59,61 @@ class QuizViewModel(
     private val quizRepository: QuizRepository
 ) : ViewModel() {
 
-    // ✅ FIX: Load questions from repository instead of singleton
-    private val questions: List<QuizQuestion> = runBlocking {
-        val raw = quizRepository.getAllChapters()
-            .find { it.id == chapterId }
-            ?.sets?.getOrNull(setIndex)
-            ?.questions
-            ?: emptyList()
-        raw.map { q -> q.copy(options = q.options.shuffled()) }
-    }
+    // ✅ FIX #1: ASYNC LOADING - NON-BLOCKING
+    private val _questions = MutableStateFlow<List<QuizQuestion>>(emptyList())
+    val questions: StateFlow<List<QuizQuestion>> = _questions.asStateFlow()
+
+    private val _isLoadingQuestions = MutableStateFlow(true)
+    val isLoadingQuestions: StateFlow<Boolean> = _isLoadingQuestions.asStateFlow()
 
     // ✅ NEW: Rate limiter for quiz submissions (5 submissions per 5 seconds)
     private val submissionRateLimiter = RateLimiter(maxRequests = 5, windowMs = 5000L)
 
-    private val _state = MutableStateFlow(stateAt(0, 0))
+    private val _state = MutableStateFlow(QuizUiState())
     val state: StateFlow<QuizUiState> = _state.asStateFlow()
 
     private var timerJob: Job? = null
     private val QUESTION_TIME = 30
 
     init {
-        // Log quiz started
+        // Load questions asynchronously
         viewModelScope.launch {
-            val chapter = quizRepository.getAllChapters().find { it.id == chapterId }
-            val difficulty = if (timedModeEnabled) "timed" else "normal"
-            FirebaseAnalyticsManager.logQuizStarted(chapterId, chapter?.name ?: chapterId, difficulty)
+            try {
+                _isLoadingQuestions.value = true
+                
+                val raw = quizRepository.getAllChapters()
+                    .find { it.id == chapterId }
+                    ?.sets?.getOrNull(setIndex)
+                    ?.questions
+                    ?: emptyList()
+                
+                _questions.value = raw.map { q -> 
+                    q.copy(options = q.options.shuffled()) 
+                }
+                
+                // Initialize state with first question
+                if (raw.isNotEmpty()) {
+                    _state.value = stateAt(0, 0)
+                }
+                
+                // Log quiz started
+                val chapter = quizRepository.getAllChapters().find { it.id == chapterId }
+                val difficulty = if (timedModeEnabled) "timed" else "normal"
+                FirebaseAnalyticsManager.logQuizStarted(chapterId, chapter?.name ?: chapterId, difficulty)
+                
+            } catch (e: Exception) {
+                Logger.error("QuizViewModel", "Error loading questions", e)
+                _questions.value = emptyList()
+            } finally {
+                _isLoadingQuestions.value = false
+            }
         }
         
         if (timedModeEnabled) startTimer()
     }
 
     private fun stateAt(index: Int, correctSoFar: Int, bonusXpSoFar: Int = 0): QuizUiState {
-        val q = questions.getOrNull(index)
+        val q = _questions.value.getOrNull(index)
             ?: return QuizUiState(
                 isComplete      = true,
                 correctCount    = correctSoFar,
@@ -100,7 +122,7 @@ class QuizViewModel(
             )
         return QuizUiState(
             currentIndex    = index,
-            totalQuestions  = questions.size,
+            totalQuestions  = _questions.value.size,
             questionText    = q.question,
             options         = q.options,
             correctAnswer   = q.correctAnswer,
@@ -129,8 +151,10 @@ class QuizViewModel(
     }
 
     fun stopTimer() {
+        // ✅ FIX #17 & #21: Properly cancel timer job
         timerJob?.cancel()
         timerJob = null
+        _state.update { it.copy(timeLeftSeconds = QUESTION_TIME, isTimeUp = false) }
     }
 
     private fun onTimeUp() {
@@ -199,8 +223,8 @@ class QuizViewModel(
     fun advance(onComplete: (score: Int, correct: Int, total: Int, timedBonusXp: Int) -> Unit) {
         val s = _state.value
         val nextIndex = s.currentIndex + 1
-        if (nextIndex >= questions.size) {
-            val score = (s.correctCount * 100) / questions.size
+        if (nextIndex >= _questions.value.size) {
+            val score = if (_questions.value.isNotEmpty()) (s.correctCount * 100) / _questions.value.size else 0
             val bonusXp = s.timedBonusXp
             _state.value = s.copy(isComplete = true)
             
@@ -213,15 +237,15 @@ class QuizViewModel(
                     chapterName = chapter?.name ?: chapterId,
                     score = score,
                     correct = s.correctCount,
-                    total = questions.size,
+                    total = _questions.value.size,
                     difficulty = difficulty
                 )
             }
             
-            Logger.trackQuizCompletion(chapterId, score, s.correctCount, questions.size)
-            Logger.info("QuizViewModel", "✅ Quiz completed: $score% (${ s.correctCount}/${questions.size})")
+            Logger.trackQuizCompletion(chapterId, score, s.correctCount, _questions.value.size)
+            Logger.info("QuizViewModel", "✅ Quiz completed: $score% (${s.correctCount}/${_questions.value.size})")
             
-            onComplete(score, s.correctCount, questions.size, bonusXp)
+            onComplete(score, s.correctCount, _questions.value.size, bonusXp)
         } else {
             _state.value = stateAt(nextIndex, s.correctCount, s.timedBonusXp)
             if (timedModeEnabled) startTimer()
@@ -244,7 +268,7 @@ class QuizViewModel(
     }
 
     fun getCurrentQuestion(): QuizQuestion? {
-        return questions.getOrNull(_state.value.currentIndex)
+        return _questions.value.getOrNull(_state.value.currentIndex)
     }
 
     override fun onCleared() {

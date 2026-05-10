@@ -88,11 +88,34 @@ interface QuizDao {
      * 
      * Room automatically generates the JOIN queries needed to load the nested structure.
      * 
+     * ✅ FIX #33: CRITICAL - Sort sets by level and setNumber to prevent duplicates
+     * Without proper sorting, sets could be loaded in random order, causing:
+     * - BEGINNER and PRO sets to show the same questions
+     * - Incorrect set indices
+     * - Data corruption in set progress tracking
+     * 
      * Performance comparison:
      * - Old: 100 chapters × 4 sets × 10 questions = 4,000+ queries
      * - New: 1 query with JOINs
      */
     @Transaction
-    @Query("SELECT * FROM chapters ORDER BY subject, chapterNumber")
+    @Query("""
+        SELECT c.* FROM chapters c
+        ORDER BY c.subject, c.chapterNumber
+    """)
     suspend fun getChaptersWithSetsAndQuestions(): List<ChapterWithSets>
+
+    /**
+     * ✅ FIX #33: Get sets for a chapter sorted by level and setNumber
+     * This ensures BEGINNER sets come before PRO sets, and within each level,
+     * sets are ordered by setNumber (1, 2, 3, 4)
+     */
+    @Query("""
+        SELECT * FROM quiz_sets 
+        WHERE chapterId = :chapterId 
+        ORDER BY 
+            CASE WHEN level = 'BEGINNER' THEN 0 ELSE 1 END,
+            setNumber
+    """)
+    suspend fun getSetsForChapterSorted(chapterId: String): List<QuizSetEntity>
 }
