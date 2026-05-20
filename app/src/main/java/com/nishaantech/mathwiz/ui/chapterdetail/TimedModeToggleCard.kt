@@ -102,7 +102,7 @@ private fun TimedModeSwitch(isEnabled: Boolean, onToggle: () -> Unit) {
             .width(50.dp)
             .height(28.dp)
             .clip(RoundedCornerShape(14.dp))
-            .background(if (isEnabled) theme.colors.accentPrimary else theme.colors.bgSecondary)
+            .background(if (isEnabled) theme.colors.accentPrimary else theme.colors.border)
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
                 indication        = null,

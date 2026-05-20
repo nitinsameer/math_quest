@@ -226,8 +226,22 @@ class PlayerViewModel @Inject constructor(
     }
 
     fun setTimedMode(enabled: Boolean) {
+        // ✅ FIX: Optimistic update - update state immediately for instant UI feedback
+        val currentState = playerState.value
+        val updatedState = currentState.copy(timedModeEnabled = enabled)
+        
+        // Update repository's internal cache immediately
+        repo.updatePlayerStateCache(updatedState)
+        
+        // Then persist to DataStore in background
         viewModelScope.launch {
-            repo.savePlayerState(playerState.value.copy(timedModeEnabled = enabled))
+            try {
+                repo.savePlayerState(updatedState)
+            } catch (e: Exception) {
+                // If save fails, revert to previous state
+                repo.updatePlayerStateCache(currentState)
+                com.nishaantech.mathwiz.util.Logger.error("PlayerViewModel", "Failed to save timed mode: ${e.message}", e)
+            }
         }
     }
 

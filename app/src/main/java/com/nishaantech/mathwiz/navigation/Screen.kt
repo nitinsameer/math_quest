@@ -21,6 +21,15 @@ sealed class Screen(val route: String) {
         fun createRoute(challengeId: String) = "daily_challenge_result/$challengeId"
     }
 
+    object DailyChallengeCompletion : Screen("daily_challenge_completion/{score}/{correct}/{total}/{stars}") {
+        const val ARG_SCORE = "score"
+        const val ARG_CORRECT = "correct"
+        const val ARG_TOTAL = "total"
+        const val ARG_STARS = "stars"
+        fun createRoute(score: Int, correct: Int, total: Int, stars: Int) = 
+            "daily_challenge_completion/$score/$correct/$total/$stars"
+    }
+
     object ChapterDetail : Screen("chapter/{chapterId}") {
         const val ARG_CHAPTER_ID = "chapterId"
         fun createRoute(chapterId: String) = "chapter/$chapterId"

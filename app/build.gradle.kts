@@ -26,7 +26,7 @@ android {
         applicationId = "com.nishaantech.mathwiz"
         minSdk = 26
         targetSdk = 35
-        versionCode = 8
+        versionCode = 9
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -62,7 +62,7 @@ android {
         debug {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            resValue("string", "app_name", "BrightMinds")
+            resValue("string", "app_name", "BMD")
             // Disable crash reporting in debug builds for easier debugging
             buildConfigField("boolean", "ENABLE_CRASH_REPORTING", "false")
             buildConfigField("boolean", "ENABLE_ANALYTICS", "false")
@@ -113,6 +113,9 @@ dependencies {
     
     // OkHttp for certificate pinning
     implementation(libs.okhttp)
+    
+    // Lottie for animations
+    implementation(libs.lottie.compose)
     
     ksp(libs.androidx.room.compiler)
     ksp(libs.hilt.compiler)

@@ -1,4 +1,4 @@
-package com.nishaantech.mathwiz.data
+﻿package com.nishaantech.mathwiz.data
 
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -10,7 +10,9 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.nishaantech.mathwiz.data.model.PlayerState
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.sync.Mutex
@@ -29,7 +31,7 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(na
  * - Automatic migration from unencrypted to encrypted storage on first run
  * - Tamper detection through GCM authentication
  * 
- * ✅ Thread-Safe: Uses Mutex for atomic state updates
+ * âœ… Thread-Safe: Uses Mutex for atomic state updates
  */
 open class PlayerRepository(
     private val context: Context,
@@ -45,9 +47,12 @@ open class PlayerRepository(
     private val ENCRYPTED_ANALYTICS_CONSENT_KEY = "encrypted_analytics_consent"
     private val MIGRATION_COMPLETED_KEY = "migration_completed"
 
-    // ✅ NEW: Mutex for thread-safe state updates (prevents race conditions)
+    // âœ… NEW: Mutex for thread-safe state updates (prevents race conditions)
     private val stateMutex = Mutex()
 
+    
+    // ✅ NEW: In-memory state cache for optimistic updates (instant UI feedback)
+    private val _playerStateCache = MutableStateFlow<PlayerState?>(null)
     // Trigger re-emissions when data changes
     private val playerStateUpdateTrigger = MutableSharedFlow<Unit>(replay = 0)
 
@@ -92,31 +97,32 @@ open class PlayerRepository(
     /**
      * Get current player state as a Flow.
      * Reads from encrypted storage.
-     * ✅ FIX #3, #18, #19: Use proper flow without replay buffer to avoid duplicate emissions
+     * âœ… FIX #3, #18, #19: Use proper flow without replay buffer to avoid duplicate emissions
      */
-    open val playerStateFlow: Flow<PlayerState> = kotlinx.coroutines.flow.flow {
-        try {
-            val json = encryptedDataStoreManager.getString(ENCRYPTED_PLAYER_STATE_KEY, "")
-            val state = if (json.isNotEmpty()) {
-                runCatching { Json.decodeFromString<PlayerState>(json) }.getOrNull() ?: PlayerState()
-            } else {
-                PlayerState()
-            }
-            emit(state)
-        } catch (e: Exception) {
-            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error loading player state: ${e.message}", e)
-            // Only emit default state if not already cancelled
+    open val playerStateFlow: Flow<PlayerState> = merge(
+        _playerStateCache.filterNotNull(),
+        kotlinx.coroutines.flow.flow {
             try {
-                emit(PlayerState())
-            } catch (cancellationException: Exception) {
-                // Flow was cancelled, don't try to emit again
+                val json = encryptedDataStoreManager.getString(ENCRYPTED_PLAYER_STATE_KEY, "")
+                val state = if (json.isNotEmpty()) {
+                    runCatching { Json.decodeFromString<PlayerState>(json) }.getOrNull() ?: PlayerState()
+                } else {
+                    PlayerState()
+                }
+                emit(state)
+            } catch (e: Exception) {
+                com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error loading player state: ${e.message}", e)
+                try {
+                    emit(PlayerState())
+                } catch (cancellationException: Exception) {
+                    // Flow was cancelled
+                }
             }
+        }.catch { e ->
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Flow error in playerStateFlow: ${e.message}", e)
+            emit(PlayerState())
         }
-    }.catch { e ->
-        // Handle any flow exceptions gracefully
-        com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Flow error in playerStateFlow: ${e.message}", e)
-        emit(PlayerState())
-    }
+    )
 
     /**
      * Get parental consent status as a Flow.
@@ -175,11 +181,11 @@ open class PlayerRepository(
 
     /**
      * Save player name to encrypted storage.
-     * ✅ FIX #5: Add input validation for player name
+     * âœ… FIX #5: Add input validation for player name
      */
     open suspend fun savePlayerName(name: String) {
         try {
-            // ✅ FIX #5: Validate player name
+            // âœ… FIX #5: Validate player name
             if (name.isBlank()) {
                 com.nishaantech.mathwiz.util.Logger.warning("PlayerRepository", "Player name cannot be empty")
                 return
@@ -201,7 +207,7 @@ open class PlayerRepository(
     
     open suspend fun savePlayerNameAndEmoji(name: String, emoji: String) {
         try {
-            // ✅ FIX #5: Validate player name
+            // âœ… FIX #5: Validate player name
             if (name.isBlank()) {
                 com.nishaantech.mathwiz.util.Logger.warning("PlayerRepository", "Player name cannot be empty")
                 return
@@ -234,8 +240,8 @@ open class PlayerRepository(
     }
     
     open suspend fun savePlayerState(state: PlayerState) {
-        // ✅ FIX #1: Use Mutex for thread-safe state updates (prevents race conditions)
-        // ✅ FIX #2: Proper error handling instead of silent failures
+        // âœ… FIX #1: Use Mutex for thread-safe state updates (prevents race conditions)
+        // âœ… FIX #2: Proper error handling instead of silent failures
         stateMutex.withLock {
             try {
                 encryptedDataStoreManager.saveString(ENCRYPTED_PLAYER_STATE_KEY, Json.encodeToString(state))
@@ -244,12 +250,28 @@ open class PlayerRepository(
             } catch (e: Exception) {
                 com.nishaantech.mathwiz.util.Logger.error("PlayerRepository", "CRITICAL: Failed to save player state", e)
                 com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error saving player state: ${e.message}", e)
-                // ✅ FIX #3: Throw exception to indicate failure to caller
+                // âœ… FIX #3: Throw exception to indicate failure to caller
                 throw e
             }
         }
     }
     
+    /**
+     * âœ… NEW: Optimistic state update for immediate UI responsiveness
+     * Updates the internal state immediately without waiting for DataStore persistence.
+     * This is used for quick UI feedback (e.g., toggle buttons).
+     * The actual persistence happens separately via savePlayerState().
+     */
+    fun updatePlayerStateCache(state: PlayerState) {
+        try {
+            _playerStateCache.value = state
+            // Also trigger the update trigger to notify subscribers
+            playerStateUpdateTrigger.tryEmit(Unit)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.error("PlayerRepository", "Error in optimistic update: ${e.message}", e)
+        }
+    }
+
     open suspend fun clearAll() {
         try {
             encryptedDataStoreManager.clearAll()
@@ -271,3 +293,4 @@ open class PlayerRepository(
         }
     }
 }
+
