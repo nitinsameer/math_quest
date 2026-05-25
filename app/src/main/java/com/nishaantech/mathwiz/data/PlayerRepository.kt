@@ -109,6 +109,13 @@ open class PlayerRepository(
                 } else {
                     PlayerState()
                 }
+                
+                // ✅ FIX #33: Log loaded state to detect corruption
+                com.nishaantech.mathwiz.util.Logger.info(
+                    "PlayerRepository",
+                    "Loaded player state: timedMode=${state.timedModeEnabled}, chapters=${state.chapterProgress.size}, badges=${state.unlockedBadges.size}"
+                )
+                
                 emit(state)
             } catch (e: Exception) {
                 com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error loading player state: ${e.message}", e)
@@ -240,17 +247,28 @@ open class PlayerRepository(
     }
     
     open suspend fun savePlayerState(state: PlayerState) {
-        // âœ… FIX #1: Use Mutex for thread-safe state updates (prevents race conditions)
-        // âœ… FIX #2: Proper error handling instead of silent failures
+        // ✅ FIX #1: Use Mutex for thread-safe state updates (prevents race conditions)
+        // ✅ FIX #2: Proper error handling instead of silent failures
         stateMutex.withLock {
             try {
+                // ✅ FIX #33: Log state before saving to detect corruption
+                com.nishaantech.mathwiz.util.Logger.info(
+                    "PlayerRepository",
+                    "Saving player state: timedMode=${state.timedModeEnabled}, chapters=${state.chapterProgress.size}"
+                )
+                
                 encryptedDataStoreManager.saveString(ENCRYPTED_PLAYER_STATE_KEY, Json.encodeToString(state))
                 // Trigger flow re-emission
                 playerStateUpdateTrigger.emit(Unit)
+                
+                com.nishaantech.mathwiz.util.Logger.info(
+                    "PlayerRepository",
+                    "Player state saved successfully"
+                )
             } catch (e: Exception) {
                 com.nishaantech.mathwiz.util.Logger.error("PlayerRepository", "CRITICAL: Failed to save player state", e)
                 com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error saving player state: ${e.message}", e)
-                // âœ… FIX #3: Throw exception to indicate failure to caller
+                // ✅ FIX #3: Throw exception to indicate failure to caller
                 throw e
             }
         }

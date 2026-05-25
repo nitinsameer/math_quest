@@ -1,60 +1,192 @@
-# Add project specific ProGuard rules here.
-
-# Kotlin Coroutines
+# ============================================================================
+# KOTLIN & COROUTINES
+# ============================================================================
 -keepnames class kotlinx.coroutines.internal.MainDispatcherFactory {}
 -keepnames class kotlinx.coroutines.CoroutineExceptionHandler {}
+-keep class kotlinx.coroutines.internal.** { *; }
+-keep class kotlinx.coroutines.android.** { *; }
 
-# Kotlinx Serialization
--keepattributes *Annotation*, InnerClasses
--dontnote kotlinx.serialization.AnnotationsKt
--keepclassmembers class kotlinx.serialization.json.** {
-    *** Companion;
-}
--keepclasseswithmembers class kotlinx.serialization.json.** {
-    kotlinx.serialization.KSerializer serializer(...);
-}
--keep,includedescriptorclasses class com.nishaantech.mathwiz.**$$serializer { *; }
--keepclassmembers class com.nishaantech.mathwiz.** {
-    *** Companion;
-}
--keepclasseswithmembers class com.nishaantech.mathwiz.** {
-    kotlinx.serialization.KSerializer serializer(...);
+# ============================================================================
+# FIREBASE
+# ============================================================================
+-keep class com.google.firebase.analytics.** { *; }
+-keep class com.google.firebase.crashlytics.** { *; }
+-keep class com.google.android.gms.common.** { *; }
+-keep class com.google.android.gms.tasks.** { *; }
+-dontwarn com.google.firebase.**
+-dontwarn com.google.android.gms.**
+
+# ============================================================================
+# HILT DEPENDENCY INJECTION
+# ============================================================================
+-keep class dagger.hilt.** { *; }
+-keep class * extends dagger.hilt.android.lifecycle.HiltViewModel
+-keep @dagger.hilt.android.HiltAndroidApp class *
+-keep @dagger.hilt.android.AndroidEntryPoint class *
+
+# ============================================================================
+# ROOM DATABASE - CRITICAL: Keep all Room classes and annotations
+# ============================================================================
+-keep class androidx.room.** { *; }
+-keep @androidx.room.Entity class * { *; }
+-keep @androidx.room.Dao class * { *; }
+-keep @androidx.room.Database class * { *; }
+-keepclassmembers class * {
+    @androidx.room.* <methods>;
+    @androidx.room.* <fields>;
 }
 
-# Keep data/model classes (correct path)
--keep class com.nishaantech.mathwiz.data.model.** { *; }
--keepclassmembers class com.nishaantech.mathwiz.data.model.** { *; }
+# ============================================================================
+# GSON - CRITICAL: Keep all Gson classes and reflection support
+# ============================================================================
+-keep class com.google.gson.** { *; }
+-keep class sun.misc.Unsafe { *; }
+-keepattributes Signature
+-keepattributes EnclosingMethod
+-keepattributes InnerClasses
+-keepattributes SourceFile
+-keepattributes LineNumberTable
+-dontwarn sun.misc.**
 
-# CRITICAL: Keep Gson data classes for JSON deserialization
-# These are used in QuizRepository to parse asset JSON files
+# Keep Gson's internal classes
+-keep class com.google.gson.internal.** { *; }
+-keep class com.google.gson.stream.** { *; }
+-keep class com.google.gson.reflect.** { *; }
+
+# Keep TypeToken for generic type handling
+-keep class com.google.gson.reflect.TypeToken { *; }
+-keep class com.google.gson.reflect.TypeToken$* { *; }
+
+# Keep all classes that might be deserialized by Gson
+-keepclassmembers class * {
+    @com.google.gson.annotations.SerializedName <fields>;
+}
+
+# Keep Gson's internal reflection classes
+-keepclassmembers class com.google.gson.internal.** {
+    <fields>;
+    <init>(...);
+    public <methods>;
+}
+
+# ============================================================================
+# JSON DATA CLASSES - CRITICAL: Keep all data classes used for JSON parsing
+# ============================================================================
+# Keep all classes in QuizRepository (including inner data classes)
+-keep class com.nishaantech.mathwiz.data.QuizRepository { *; }
+
+# CRITICAL: Keep ALL data classes with their original names
+# These are the data classes (SubjectJson, ChapterJson, LevelJson, SetJson, QuestionJson)
+# that Gson needs to deserialize JSON. Use -keep (not -keepnames) to prevent renaming.
 -keep class com.nishaantech.mathwiz.data.SubjectJson { *; }
 -keep class com.nishaantech.mathwiz.data.ChapterJson { *; }
 -keep class com.nishaantech.mathwiz.data.LevelJson { *; }
 -keep class com.nishaantech.mathwiz.data.SetJson { *; }
 -keep class com.nishaantech.mathwiz.data.QuestionJson { *; }
--keepclassmembers class com.nishaantech.mathwiz.data.SubjectJson { *; }
--keepclassmembers class com.nishaantech.mathwiz.data.ChapterJson { *; }
--keepclassmembers class com.nishaantech.mathwiz.data.LevelJson { *; }
--keepclassmembers class com.nishaantech.mathwiz.data.SetJson { *; }
--keepclassmembers class com.nishaantech.mathwiz.data.QuestionJson { *; }
 
-# Gson configuration
--keepattributes Signature
--keepattributes *Annotation*
--keep class sun.misc.Unsafe { *; }
--keep class com.google.gson.stream.** { *; }
+# Also keep all members of these classes
+-keepclassmembers class com.nishaantech.mathwiz.data.SubjectJson {
+    <fields>;
+    <init>(...);
+    public <methods>;
+}
+-keepclassmembers class com.nishaantech.mathwiz.data.ChapterJson {
+    <fields>;
+    <init>(...);
+    public <methods>;
+}
+-keepclassmembers class com.nishaantech.mathwiz.data.LevelJson {
+    <fields>;
+    <init>(...);
+    public <methods>;
+}
+-keepclassmembers class com.nishaantech.mathwiz.data.SetJson {
+    <fields>;
+    <init>(...);
+    public <methods>;
+}
+-keepclassmembers class com.nishaantech.mathwiz.data.QuestionJson {
+    <fields>;
+    <init>(...);
+    public <methods>;
+}
 
-# DataStore
--keep class androidx.datastore.*.** { *; }
+# Keep all model classes completely
+-keep class com.nishaantech.mathwiz.data.model.** { *; }
+-keepclassmembers class com.nishaantech.mathwiz.data.model.** {
+    <fields>;
+    <init>(...);
+    public <methods>;
+}
 
-# Firebase
--keepattributes SourceFile,LineNumberTable
--keep public class * extends java.lang.Exception
--keep class com.google.firebase.** { *; }
--dontwarn com.google.firebase.**
+# ============================================================================
+# MODEL CLASSES - Keep all model classes completely
+# ============================================================================
+-keep class com.nishaantech.mathwiz.data.model.** { *; }
+-keep class com.nishaantech.mathwiz.data.db.** { *; }
 
-# OkHttp
--dontwarn okhttp3.**
--dontwarn okio.**
+# Keep all fields and methods in model classes
+-keepclassmembers class com.nishaantech.mathwiz.data.model.** {
+    <fields>;
+    <init>(...);
+    public <methods>;
+}
+
+-keepclassmembers class com.nishaantech.mathwiz.data.db.** {
+    <fields>;
+    <init>(...);
+    public <methods>;
+}
+
+# ============================================================================
+# OKHTTP & OKIO
+# ============================================================================
 -keep class okhttp3.** { *; }
 -keep interface okhttp3.** { *; }
+-keep class okio.** { *; }
+-dontwarn okhttp3.**
+-dontwarn okio.**
+
+# ============================================================================
+# DATASTORE
+# ============================================================================
+-keep class androidx.datastore.** { *; }
+
+# ============================================================================
+# SECURITY: Preserve line numbers for crash reporting
+# ============================================================================
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile
+
+# ============================================================================
+# SECURITY: Keep exception handling
+# ============================================================================
+-keepattributes Exceptions
+
+# ============================================================================
+# SECURITY: Keep annotations
+# ============================================================================
+-keepattributes *Annotation*,InnerClasses
+
+# ============================================================================
+# COMPATIBILITY: Keep native methods
+# ============================================================================
+-keepclasseswithmembernames class * {
+    native <methods>;
+}
+
+# ============================================================================
+# COMPATIBILITY: Keep view constructors for inflation
+# ============================================================================
+-keepclasseswithmembers class * {
+    public <init>(android.content.Context, android.util.AttributeSet);
+}
+
+# ============================================================================
+# LOGGING: Remove logging in release builds for performance
+# ============================================================================
+-assumenosideeffects class android.util.Log {
+    public static *** d(...);
+    public static *** v(...);
+    public static *** i(...);
+}

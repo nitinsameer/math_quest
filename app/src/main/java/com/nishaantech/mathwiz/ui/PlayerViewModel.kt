@@ -228,7 +228,22 @@ class PlayerViewModel @Inject constructor(
     fun setTimedMode(enabled: Boolean) {
         // ✅ FIX: Optimistic update - update state immediately for instant UI feedback
         val currentState = playerState.value
+        
+        // ✅ FIX #33: Log state before and after to detect corruption
+        com.nishaantech.mathwiz.util.Logger.info(
+            "PlayerViewModel",
+            "setTimedMode: enabled=$enabled, currentChapterProgress=${currentState.chapterProgress.size} chapters"
+        )
+        
         val updatedState = currentState.copy(timedModeEnabled = enabled)
+        
+        // ✅ FIX #33: Verify state was properly copied
+        if (updatedState.chapterProgress != currentState.chapterProgress) {
+            com.nishaantech.mathwiz.util.Logger.warning(
+                "PlayerViewModel",
+                "State corruption detected: chapterProgress changed during copy!"
+            )
+        }
         
         // Update repository's internal cache immediately
         repo.updatePlayerStateCache(updatedState)
@@ -237,10 +252,18 @@ class PlayerViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 repo.savePlayerState(updatedState)
+                com.nishaantech.mathwiz.util.Logger.info(
+                    "PlayerViewModel",
+                    "Timer mode saved successfully: enabled=$enabled"
+                )
             } catch (e: Exception) {
                 // If save fails, revert to previous state
                 repo.updatePlayerStateCache(currentState)
-                com.nishaantech.mathwiz.util.Logger.error("PlayerViewModel", "Failed to save timed mode: ${e.message}", e)
+                com.nishaantech.mathwiz.util.Logger.error(
+                    "PlayerViewModel",
+                    "Failed to save timed mode: ${e.message}",
+                    e
+                )
             }
         }
     }
@@ -274,7 +297,9 @@ class PlayerViewModel @Inject constructor(
         var updatedState = state
 
         BadgeDefinitions.getAllBadges().forEach { badge ->
-            if (state.unlockedBadges.contains(badge.id)) return@forEach
+            // ✅ FIX #34: Check against UPDATED state, not original state
+            // This prevents awarding the same badge multiple times in one check cycle
+            if (updatedState.unlockedBadges.contains(badge.id)) return@forEach
 
             val isUnlocked = when (badge.type) {
                 BadgeType.CHAPTER_COMPLETION -> {
@@ -282,21 +307,22 @@ class PlayerViewModel @Inject constructor(
                     if (badge.id.startsWith("daily_") || badge.id == "weekly_champion" || badge.id == "monthly_master") {
                         false
                     } else {
-                        checkChapterCompletion(state, badge)
+                        // ✅ FIX #34: Pass updatedState to ensure we check against current state
+                        checkChapterCompletion(updatedState, badge)
                     }
                 }
-                BadgeType.SUBJECT_MASTERY    -> checkSubjectMastery(state, badge)
-                BadgeType.LEVEL_MILESTONE    -> state.level >= badge.requiredLevel
+                BadgeType.SUBJECT_MASTERY    -> checkSubjectMastery(updatedState, badge)
+                BadgeType.LEVEL_MILESTONE    -> updatedState.level >= badge.requiredLevel
                 BadgeType.STREAK_ACHIEVEMENT -> {
                     // "unstoppable" is a daily-challenge streak — handled separately
                     if (badge.id == "unstoppable") false
-                    else state.streak >= badge.requiredStreak
+                    else updatedState.streak >= badge.requiredStreak
                 }
-                BadgeType.ACCURACY_EXPERT    -> checkAccuracyBadge(state, badge)
+                BadgeType.ACCURACY_EXPERT    -> checkAccuracyBadge(updatedState, badge)
                 BadgeType.PERFECT_SCORE      -> {
                     // "perfect_day" is a daily-challenge badge — handled separately
                     if (badge.id == "perfect_day") false
-                    else checkPerfectScore(state, badge)
+                    else checkPerfectScore(updatedState, badge)
                 }
                 BadgeType.SPEED_DEMON        -> false
                 BadgeType.CONSISTENCY_KING   -> false
@@ -370,6 +396,11 @@ class PlayerViewModel @Inject constructor(
                 .filter { it.key.startsWith(chapterIdPrefix) }
                 .any { it.value.accuracyPercentage > 0 }
             
+            com.nishaantech.mathwiz.util.Logger.info(
+                "PlayerViewModel",
+                "First Steps badge check: ${badge.id}, hasAnyAccuracy=$hasAnyAccuracy, totalSets=$totalSetsInSubject"
+            )
+            
             return hasAnyAccuracy
         }
 
@@ -389,6 +420,11 @@ class PlayerViewModel @Inject constructor(
             val accuracy = state.chapterAccuracy[chapterId] ?: return false
             if (accuracy.accuracyPercentage < badge.requiredAccuracy) return false
         }
+
+        com.nishaantech.mathwiz.util.Logger.info(
+            "PlayerViewModel",
+            "Chapter badge check: ${badge.id}, chapter=$chapterId, completedSets=$completedSetCount, accuracy=${state.chapterAccuracy[chapterId]?.accuracyPercentage ?: 0}"
+        )
 
         return true
     }

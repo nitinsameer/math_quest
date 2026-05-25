@@ -26,8 +26,8 @@ android {
         applicationId = "com.nishaantech.mathwiz"
         minSdk = 26
         targetSdk = 35
-        versionCode = 9
-        versionName = "1.0.0"
+        versionCode = 13
+        versionName = "1.0.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -45,6 +45,7 @@ android {
 
     buildTypes {
         release {
+            // ✅ FIX #35: Enable minification for smaller APK/AAB
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -82,6 +83,13 @@ android {
     }
     testOptions {
         unitTests.isReturnDefaultValues = true
+    }
+
+    // ✅ FIX: Explicitly include assets in the build
+    sourceSets {
+        getByName("main") {
+            assets.srcDirs("src/main/assets")
+        }
     }
 }
 

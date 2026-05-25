@@ -13,6 +13,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -365,6 +366,228 @@ fun MathWizNavGraph(
                         navController.navigate(Screen.ParentDashboard.route)
                     },
                     themeViewModel = themeViewModel,
+                )
+            }
+
+            // ════════════════════════════════════════════════════════════════════════════════════
+            // ──────────── Subject (from Home or Progress) ──────────────
+            // ════════════════════════════════════════════════════════════════════════════════════
+            composable(
+                route     = Screen.Subject.route,
+                arguments = listOf(
+                    navArgument(Screen.Subject.ARG_SUBJECT_NAME) {
+                        type = NavType.StringType
+                    },
+                ),
+                enterTransition  = { slideInHorizontally(tween(300)) { it } + fadeIn(tween(300)) },
+                exitTransition   = { slideOutHorizontally(tween(300)) { -it / 3 } + fadeOut(tween(150)) },
+                popEnterTransition  = { slideInHorizontally(tween(300)) { -it / 3 } + fadeIn(tween(300)) },
+                popExitTransition   = { slideOutHorizontally(tween(300)) { it } + fadeOut(tween(150)) },
+            ) { backStackEntry ->
+                val subjectName = backStackEntry.arguments?.getString(Screen.Subject.ARG_SUBJECT_NAME) ?: ""
+                SubjectScreen(
+                    subjectName = subjectName,
+                    onChapterClick = { chapterId ->
+                        navController.navigate(Screen.ChapterDetail.createRoute(chapterId))
+                    },
+                    onBack = {
+                        navController.popBackStack()
+                    },
+                    onPracticeClick = { subject ->
+                        navController.navigate(Screen.Practice.createRoute(subject))
+                    },
+                )
+            }
+
+            // ════════════════════════════════════════════════════════════════════════════════════
+            // ──────────── Chapter Detail (from Subject or Progress) ──────────────
+            // ════════════════════════════════════════════════════════════════════════════════════
+            composable(
+                route     = Screen.ChapterDetail.route,
+                arguments = listOf(
+                    navArgument(Screen.ChapterDetail.ARG_CHAPTER_ID) {
+                        type = NavType.StringType
+                    },
+                ),
+                enterTransition  = { slideInHorizontally(tween(300)) { it } + fadeIn(tween(300)) },
+                exitTransition   = { slideOutHorizontally(tween(300)) { -it / 3 } + fadeOut(tween(150)) },
+                popEnterTransition  = { slideInHorizontally(tween(300)) { -it / 3 } + fadeIn(tween(300)) },
+                popExitTransition   = { slideOutHorizontally(tween(300)) { it } + fadeOut(tween(150)) },
+            ) { backStackEntry ->
+                val chapterId = backStackEntry.arguments?.getString(Screen.ChapterDetail.ARG_CHAPTER_ID) ?: ""
+                ChapterDetailScreen(
+                    chapterId = chapterId,
+                    onBack = {
+                        navController.popBackStack()
+                    },
+                    onSetClick = { setIndex ->
+                        navController.navigate(
+                            Screen.Quiz.createRoute(chapterId, setIndex)
+                        )
+                    },
+                )
+            }
+
+            // ════════════════════════════════════════════════════════════════════════════════════
+            // ──────────── Quiz (from Chapter Detail) ──────────────
+            // ════════════════════════════════════════════════════════════════════════════════════
+            composable(
+                route     = Screen.Quiz.route,
+                arguments = listOf(
+                    navArgument(Screen.Quiz.ARG_CHAPTER_ID) {
+                        type = NavType.StringType
+                    },
+                    navArgument(Screen.Quiz.ARG_SET_INDEX) {
+                        type = NavType.IntType
+                    },
+                ),
+                enterTransition  = { slideInVertically(tween(380)) { it / 4 } + fadeIn(tween(380)) },
+                popExitTransition = { slideOutVertically(tween(280)) { it / 4 } + fadeOut(tween(200)) },
+            ) { backStackEntry ->
+                val chapterId = backStackEntry.arguments?.getString(Screen.Quiz.ARG_CHAPTER_ID) ?: ""
+                val setIndex = backStackEntry.arguments?.getInt(Screen.Quiz.ARG_SET_INDEX) ?: 0
+                
+                // ✅ FIX: Collect playerState to get timedModeEnabled setting
+                val playerState by playerViewModel.playerState.collectAsState()
+                
+                QuizScreen(
+                    chapterId = chapterId,
+                    setIndex = setIndex,
+                    timedModeEnabled = playerState.timedModeEnabled,
+                    onFinish = { score, correct, total, timedBonusXp, timedModeActive ->
+                        navController.navigate(
+                            Screen.Result.createRoute(
+                                chapterId = chapterId,
+                                setIndex = setIndex,
+                                score = score,
+                                correct = correct,
+                                total = total,
+                                timedBonusXp = timedBonusXp,
+                                timedModeActive = timedModeActive,
+                            )
+                        ) {
+                            popUpTo(Screen.Quiz.route) { inclusive = true }
+                        }
+                    },
+                    onBack = {
+                        navController.popBackStack()
+                    },
+                    quizRepository = quizRepository,
+                )
+            }
+
+            // ════════════════════════════════════════════════════════════════════════════════════
+            // ──────────── Result (from Quiz) ──────────────
+            // ════════════════════════════════════════════════════════════════════════════════════
+            composable(
+                route     = Screen.Result.route,
+                arguments = listOf(
+                    navArgument(Screen.Result.ARG_CHAPTER_ID) {
+                        type = NavType.StringType
+                    },
+                    navArgument(Screen.Result.ARG_SET_INDEX) {
+                        type = NavType.IntType
+                    },
+                    navArgument(Screen.Result.ARG_SCORE) {
+                        type = NavType.IntType
+                    },
+                    navArgument(Screen.Result.ARG_CORRECT) {
+                        type = NavType.IntType
+                    },
+                    navArgument(Screen.Result.ARG_TOTAL) {
+                        type = NavType.IntType
+                    },
+                    navArgument(Screen.Result.ARG_TIMED_BONUS_XP) {
+                        type = NavType.IntType
+                    },
+                    navArgument(Screen.Result.ARG_TIMED_MODE_ACTIVE) {
+                        type = NavType.BoolType
+                    },
+                ),
+                enterTransition  = { slideInVertically(tween(380)) { it / 4 } + fadeIn(tween(380)) },
+                popExitTransition = { slideOutVertically(tween(280)) { it / 4 } + fadeOut(tween(200)) },
+            ) { backStackEntry ->
+                val chapterId = backStackEntry.arguments?.getString(Screen.Result.ARG_CHAPTER_ID) ?: ""
+                val setIndex = backStackEntry.arguments?.getInt(Screen.Result.ARG_SET_INDEX) ?: 0
+                val score = backStackEntry.arguments?.getInt(Screen.Result.ARG_SCORE) ?: 0
+                val correct = backStackEntry.arguments?.getInt(Screen.Result.ARG_CORRECT) ?: 0
+                val total = backStackEntry.arguments?.getInt(Screen.Result.ARG_TOTAL) ?: 0
+                val timedBonusXp = backStackEntry.arguments?.getInt(Screen.Result.ARG_TIMED_BONUS_XP) ?: 0
+                val timedModeActive = backStackEntry.arguments?.getBoolean(Screen.Result.ARG_TIMED_MODE_ACTIVE) ?: false
+
+                ResultScreen(
+                    score = score,
+                    correct = correct,
+                    total = total,
+                    timedBonusXp = timedBonusXp,
+                    timedModeActive = timedModeActive,
+                    onReplay = {
+                        navController.navigate(
+                            Screen.Quiz.createRoute(chapterId, setIndex)
+                        ) {
+                            popUpTo(Screen.Result.route) { inclusive = true }
+                        }
+                    },
+                    onBackToChapter = {
+                        navController.navigate(Screen.ChapterDetail.createRoute(chapterId)) {
+                            popUpTo(Screen.ChapterDetail.route) { inclusive = false }
+                            launchSingleTop = true
+                        }
+                    },
+                )
+            }
+
+            // ════════════════════════════════════════════════════════════════════════════════════
+            // ──────────── Practice Mode (from Subject) ──────────────
+            // ════════════════════════════════════════════════════════════════════════════════════
+            composable(
+                route     = Screen.Practice.route,
+                arguments = listOf(
+                    navArgument(Screen.Practice.ARG_SUBJECT_NAME) {
+                        type = NavType.StringType
+                    },
+                ),
+                enterTransition  = { slideInHorizontally(tween(300)) { it } + fadeIn(tween(300)) },
+                exitTransition   = { slideOutHorizontally(tween(300)) { -it / 3 } + fadeOut(tween(150)) },
+                popEnterTransition  = { slideInHorizontally(tween(300)) { -it / 3 } + fadeIn(tween(300)) },
+                popExitTransition   = { slideOutHorizontally(tween(300)) { it } + fadeOut(tween(150)) },
+            ) { backStackEntry ->
+                val subjectName = backStackEntry.arguments?.getString(Screen.Practice.ARG_SUBJECT_NAME) ?: ""
+                PracticeModeScreen(
+                    subjectName = subjectName,
+                    onBack = {
+                        navController.popBackStack()
+                    },
+                )
+            }
+
+            // ════════════════════════════════════════════════════════════════════════════════════
+            // ──────────── Badges (from Home or Profile) ──────────────
+            // ════════════════════════════════════════════════════════════════════════════════════
+            composable(
+                route            = Screen.Badges.route,
+                enterTransition  = { slideInHorizontally(tween(300)) { it } + fadeIn(tween(300)) },
+                exitTransition   = { slideOutHorizontally(tween(300)) { -it / 3 } + fadeOut(tween(150)) },
+                popEnterTransition  = { slideInHorizontally(tween(300)) { -it / 3 } + fadeIn(tween(300)) },
+                popExitTransition   = { slideOutHorizontally(tween(300)) { it } + fadeOut(tween(150)) },
+            ) {
+                BadgesScreen()
+            }
+
+            // ════════════════════════════════════════════════════════════════════════════════════
+            // ──────────── Parent Dashboard (from Profile) ──────────────
+            // ════════════════════════════════════════════════════════════════════════════════════
+            composable(
+                route            = Screen.ParentDashboard.route,
+                enterTransition  = { slideInHorizontally(tween(300)) { it } + fadeIn(tween(300)) },
+                exitTransition   = { slideOutHorizontally(tween(300)) { -it / 3 } + fadeOut(tween(150)) },
+                popEnterTransition  = { slideInHorizontally(tween(300)) { -it / 3 } + fadeIn(tween(300)) },
+                popExitTransition   = { slideOutHorizontally(tween(300)) { it } + fadeOut(tween(150)) },
+            ) {
+                ParentDashboardScreen(
+                    onBackClick = {
+                        navController.popBackStack()
+                    },
                 )
             }
 

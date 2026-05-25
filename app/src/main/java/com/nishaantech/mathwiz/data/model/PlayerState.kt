@@ -164,10 +164,30 @@ data class PlayerState(
         )
 
         // ✅ FIX #8: Add bounds checking for XP calculation to prevent integer overflow
-        val xpGain = maxOf(0, score - prevBest)
+        // ✅ CRITICAL FIX: Only award XP if this is a NEW set completion (not a retry)
+        // If set was already completed (done=true), only award XP if score improved
+        val xpGain = when {
+            wasNewSet -> score  // First completion: award full score as XP
+            improved -> score - prevBest  // Retry with improvement: award improvement only
+            else -> 0  // Retry with no improvement: no XP
+        }
+        
         val newTotalXp = totalXp + xpGain
         // Cap XP at reasonable maximum (1 million XP = level ~100)
         val cappedXp = minOf(newTotalXp, 1_000_000)
+        
+        // ✅ CRITICAL FIX: Log XP changes for debugging
+        if (xpGain > 0) {
+            com.nishaantech.mathwiz.util.Logger.info(
+                "PlayerState",
+                "XP awarded: $xpGain (wasNewSet=$wasNewSet, improved=$improved, score=$score, prevBest=$prevBest)"
+            )
+        } else {
+            com.nishaantech.mathwiz.util.Logger.info(
+                "PlayerState",
+                "No XP awarded: set already completed with no improvement (wasNewSet=$wasNewSet, improved=$improved)"
+            )
+        }
 
         return copy(
             // XP reward = improvement over personal best (first attempt awards full score)

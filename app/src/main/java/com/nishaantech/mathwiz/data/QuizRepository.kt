@@ -72,26 +72,53 @@ class QuizRepository(private val context: Context) {
             
             var successCount = 0
             var failureCount = 0
+            val failedFiles = mutableListOf<String>()
             
             subjectFiles.forEach { fileName ->
                 try {
                     Logger.info("QuizRepository", "📂 Loading $fileName...")
+                    
+                    // Try to open the file
+                    val inputStream = try {
+                        context.assets.open("json/$fileName")
+                    } catch (e: Exception) {
+                        Logger.trackError("QuizRepository", "❌ Asset file not found: json/$fileName. Available assets: ${context.assets.list("json")?.joinToString(", ") ?: "unknown"}", e)
+                        failureCount++
+                        failedFiles.add(fileName)
+                        return@forEach
+                    }
+                    
                     // Read file on IO thread to avoid blocking main thread
-                    val json = context.assets.open("json/$fileName")
-                        .bufferedReader().use { it.readText() }
+                    val json = inputStream.bufferedReader().use { it.readText() }
+                    
+                    if (json.isBlank()) {
+                        Logger.trackError("QuizRepository", "❌ JSON file is empty: $fileName", null)
+                        failureCount++
+                        failedFiles.add(fileName)
+                        return@forEach
+                    }
                     
                     Logger.info("QuizRepository", "📝 Parsing JSON for $fileName (${json.length} bytes)...")
-                    val subjectData = gson.fromJson(json, SubjectJson::class.java)
+                    val subjectData = try {
+                        gson.fromJson(json, SubjectJson::class.java)
+                    } catch (e: Exception) {
+                        Logger.trackError("QuizRepository", "❌ Failed to parse JSON for $fileName: ${e.message}", e)
+                        failureCount++
+                        failedFiles.add(fileName)
+                        return@forEach
+                    }
                     
                     if (subjectData == null) {
                         Logger.trackError("QuizRepository", "❌ JSON parsed to null for $fileName", null)
                         failureCount++
+                        failedFiles.add(fileName)
                         return@forEach
                     }
                     
                     if (subjectData.chapters.isEmpty()) {
                         Logger.trackError("QuizRepository", "⚠️ No chapters found in $fileName", null)
                         failureCount++
+                        failedFiles.add(fileName)
                         return@forEach
                     }
                     
@@ -102,13 +129,17 @@ class QuizRepository(private val context: Context) {
                 } catch (e: Exception) {
                     Logger.trackError("QuizRepository", "❌ Failed to seed $fileName: ${e.message}", e)
                     failureCount++
+                    failedFiles.add(fileName)
                 }
             }
             
             Logger.info("QuizRepository", "📊 Seeding complete: $successCount succeeded, $failureCount failed")
+            if (failedFiles.isNotEmpty()) {
+                Logger.info("QuizRepository", "Failed files: ${failedFiles.joinToString(", ")}")
+            }
             
             if (successCount == 0) {
-                throw Exception("Failed to seed any subjects! All $failureCount files failed to load.")
+                throw Exception("Failed to seed any subjects! All $failureCount files failed to load. Failed files: ${failedFiles.joinToString(", ")}")
             }
         }
     }
