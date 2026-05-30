@@ -66,8 +66,10 @@ class QuizViewModel(
     private val _isLoadingQuestions = MutableStateFlow(true)
     val isLoadingQuestions: StateFlow<Boolean> = _isLoadingQuestions.asStateFlow()
 
-    // ✅ NEW: Rate limiter for quiz submissions (5 submissions per 5 seconds)
-    private val submissionRateLimiter = RateLimiter(maxRequests = 5, windowMs = 5000L)
+    // ✅ FIX #37: Disable rate limiter for quiz submissions
+    // Rate limiter was too strict (5 submissions per 5 seconds = 1 per second)
+    // This prevented normal quiz flow where users click answers quickly
+    // Removed: private val submissionRateLimiter = RateLimiter(maxRequests = 5, windowMs = 5000L)
 
     private val _state = MutableStateFlow(QuizUiState())
     val state: StateFlow<QuizUiState> = _state.asStateFlow()
@@ -170,20 +172,12 @@ class QuizViewModel(
     }
 
     /**
-     * Select an answer with rate limiting and error recovery
+     * Select an answer with error recovery
      */
     fun selectAnswer(answer: String) {
         viewModelScope.launch {
-            // ✅ Check rate limit
-            if (!submissionRateLimiter.allowRequest()) {
-                val waitTime = submissionRateLimiter.getWaitTimeMs()
-                _state.update { it.copy(
-                    rateLimitWaitMs = waitTime,
-                    errorMessage = "Please wait ${(waitTime / 1000) + 1} seconds before submitting again"
-                )}
-                return@launch
-            }
-
+            // ✅ FIX #37: Removed rate limiter - it was too strict and blocked normal quiz flow
+            
             // ✅ Clear previous error
             _state.update { it.copy(errorMessage = "") }
 
@@ -191,6 +185,17 @@ class QuizViewModel(
             try {
                 val s = _state.value
                 if (s.isAnswered) return@launch
+                
+                // ✅ FIX #5: Validate answer before processing
+                // Ensure answer is not empty
+                if (answer.isEmpty()) {
+                    _state.update { it.copy(
+                        errorMessage = "Invalid answer: answer cannot be empty"
+                    )}
+                    Logger.warning("QuizViewModel", "CRITICAL: Empty answer submitted")
+                    return@launch
+                }
+                
                 stopTimer()
                 val isCorrect = answer == s.correctAnswer
                 val correct = if (isCorrect) s.correctCount + 1 else s.correctCount

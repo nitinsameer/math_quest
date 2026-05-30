@@ -121,8 +121,10 @@ fun QuizScreen(
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
-            val window = (view.context as Activity).window
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = true
+            val window = (view.context as? Activity)?.window
+            if (window != null) {
+                WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = true
+            }
         }
     }
 
@@ -590,12 +592,14 @@ private fun OptionButton(text: String, state: OptionState, onClick: () -> Unit, 
                     )
                 else Modifier
             )
-            .padding(horizontal = 20.dp, vertical = 16.dp)
-            .accessibleButton(accessibilityLabel),
+            .padding(horizontal = 20.dp, vertical = 16.dp),
+        contentAlignment = Alignment.CenterStart  // ✅ FIX #38: Align text to center-start for consistency
     ) {
         Text(
             text  = "$prefix$text",
             style = KidsTextStyles.optionText.copy(color = textColor),
+            modifier = Modifier.fillMaxWidth(),  // ✅ FIX #38: Ensure text fills available width
+            textAlign = TextAlign.Start  // ✅ FIX #38: Align text to start (left)
         )
     }
 }

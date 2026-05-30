@@ -98,8 +98,10 @@ fun ProfileScreen(
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
-            val window = (view.context as Activity).window
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
+            val window = (view.context as? Activity)?.window
+            if (window != null) {
+                WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
+            }
         }
     }
 
@@ -149,13 +151,9 @@ fun ProfileScreen(
         EmojiPickerDialog(
             currentEmoji = playerState.playerEmoji,
             onEmojiSelected = { emoji ->
-                scope.launch {
-                    val repo = dagger.hilt.android.EntryPointAccessors.fromApplication(
-                        context.applicationContext,
-                        com.nishaantech.mathwiz.di.RepositoryEntryPoint::class.java
-                    ).playerRepository()
-                    repo.savePlayerEmoji(emoji)
-                }
+                // ✅ FIX: Use PlayerViewModel.setPlayerEmoji() instead of direct repo access
+                // This ensures the UI gets notified through the proper reactive flow
+                playerVm.setPlayerEmoji(emoji)
                 showEmojiPicker = false
             },
             onDismiss = { showEmojiPicker = false }
@@ -305,13 +303,6 @@ private fun ProfileHero(
                         modifier = Modifier.offset(y = (-2).dp)
                     )
                 }
-                Spacer(Modifier.height(6.dp))
-                Text(
-                    text  = "Grade 2 \u00B7 Bright Minds \uD83E\uDDD9",
-                    style = KidsTextStyles.microLabel.copy(
-                        color = Color.White.copy(alpha = 0.75f),
-                    ),
-                )
                 Spacer(Modifier.height(10.dp))
                 // XP · Level · Streak chips — same style as HomeHeader StatChip
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

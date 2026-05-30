@@ -534,15 +534,14 @@ class QuestionGeneratorTest {
 
     @Test
     fun testGenerateQuestionSetMoney() {
-        val questions = QuestionGenerator.generateQuestionSet("mon", QuestionGenerator.Difficulty.EASY, 3)
+        val questions = QuestionGenerator.generateQuestionSet("mon", QuestionGenerator.Difficulty.EASY, count = 3)
         
         assertEquals(3, questions.size)
         questions.forEach { question ->
             // Money questions should contain rupee symbol or be valid questions
             assertTrue(
                 question.question.contains("₹") || 
-                question.question.isNotEmpty(),
-                "Question should be valid: ${question.question}"
+                question.question.isNotEmpty()
             )
             assertEquals(4, question.options.size)
             assertTrue(question.options.contains(question.correctAnswer))
@@ -551,7 +550,7 @@ class QuestionGeneratorTest {
 
     @Test
     fun testGenerateQuestionSetGeometry() {
-        val questions = QuestionGenerator.generateQuestionSet("shp", QuestionGenerator.Difficulty.HARD, 4)
+        val questions = QuestionGenerator.generateQuestionSet("shp", QuestionGenerator.Difficulty.HARD, count = 4)
         
         assertEquals(4, questions.size)
         questions.forEach { question ->
@@ -569,15 +568,14 @@ class QuestionGeneratorTest {
 
     @Test
     fun testGenerateQuestionSetUnknownChapter() {
-        val questions = QuestionGenerator.generateQuestionSet("unknown", QuestionGenerator.Difficulty.EASY, 2)
+        val questions = QuestionGenerator.generateQuestionSet("unknown", QuestionGenerator.Difficulty.EASY, count = 2)
         
         assertEquals(2, questions.size)
         questions.forEach { question ->
             // Unknown chapter should default to addition or be a valid question
             assertTrue(
                 question.question.contains("+") || 
-                question.question.isNotEmpty(),
-                "Question should be valid: ${question.question}"
+                question.question.isNotEmpty()
             )
             assertEquals(4, question.options.size)
             assertTrue(question.options.contains(question.correctAnswer))

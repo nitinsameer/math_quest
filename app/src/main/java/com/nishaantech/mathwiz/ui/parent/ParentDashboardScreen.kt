@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -42,6 +43,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
@@ -75,8 +77,10 @@ fun ParentDashboardScreen(
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
-            val window = (view.context as Activity).window
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
+            val window = (view.context as? Activity)?.window
+            if (window != null) {
+                WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
+            }
         }
     }
 
@@ -386,38 +390,108 @@ private fun WeakAreasCard(weakTopics: List<Pair<String, Int>>) {
 
 @Composable
 private fun WeakTopicRow(chapterId: String, accuracy: Int) {
-    // Convert chapter ID to readable name
-    val chapterName = chapterId
-        .replace("_", " ")
-        .split(" ")
-        .joinToString(" ") { word ->
-            word.replaceFirstChar { it.uppercase() }
-        }
-        .replace("Math ", "")
-        .replace("Eng ", "")
-        .replace("Hindi ", "")
-        .replace("Comp ", "")
-        .replace("Evs ", "")
-        .replace("Gk ", "")
-        .replace("Lr ", "")
+    val theme = LocalAppTheme.current
+    
+    // Map chapter IDs to exact names from JSON files
+    val chapterDisplayName = when (chapterId) {
+        // Math chapters
+        "num" -> "Numbers up to 1000"
+        "add" -> "Addition"
+        "sub" -> "Subtraction"
+        "mul" -> "Multiplication"
+        "div" -> "Division"
+        "frac" -> "Fractions"
+        "len" -> "Length"
+        "wgt" -> "Weight and Capacity"
+        "time" -> "Time"
+        "money" -> "Money"
+        "shapes" -> "Shapes and Patterns"
+        
+        // English chapters
+        "eng_sentences" -> "Sentences"
+        
+        // Computer chapters
+        "comp_ch01" -> "Introduction to Computers"
+        "comp_ch02" -> "Computer Hardware"
+        "comp_ch03" -> "Computer Software"
+        "comp_ch04" -> "Operating Systems"
+        "comp_ch05" -> "Networks & Internet"
+        
+        // Environmental Studies chapters
+        "evs_about_me" -> "About Me"
+        "evs_my_family" -> "My Family"
+        "evs_fun_with_family" -> "Fun With The Family"
+        "evs_growing_up" -> "Growing Up"
+        "evs_body_works" -> "How Our Body Works"
+        "evs_food_we_eat" -> "Food We Eat"
+        "evs_need_water" -> "We All Need Water"
+        "evs_houses" -> "Houses We Live In"
+        
+        // General Knowledge chapters
+        "gk_ch1" -> "I Love My India"
+        "gk_ch2" -> "Famous Indian Monuments"
+        "gk_ch3" -> "Independence Day"
+        "gk_ch4" -> "Something Missing"
+        "gk_ch5" -> "Good Neighbours"
+        "gk_ch6" -> "Guess My Name"
+        "gk_ch7" -> "Land Animals"
+        "gk_ch8" -> "Plants That Help Us"
+        "gk_ch9" -> "A Bright Smile"
+        "gk_ch10" -> "I Love My Bicycle"
+        "gk_ch11" -> "Good Habits"
+        "gk_ch12" -> "Superfoods"
+        "gk_ch13" -> "Water Animals"
+        "gk_ch14" -> "Being Happy"
+        "gk_ch15" -> "Animated Movies"
+        
+        // Hindi chapters
+        "hindi_varna" -> "वर्णमाला (Varnamala)"
+        "hindi_shabd" -> "शब्द (Shabd)"
+        "hindi_vakya" -> "वाक्य (Vakya)"
+        "hindi_naming_words" -> "नाम बाले शब्द (Naming Words)"
+        "hindi_gender" -> "लड़का-लड़की (Gender)"
+        "hindi_singular_plural" -> "एक-अनेक (Singular-Plural)"
+        
+        // Logical Reasoning chapters
+        "lr_ch01" -> "Patterns and Sequences"
+        "lr_ch02" -> "Analogies"
+        "lr_ch03" -> "Classification"
+        "lr_ch04" -> "Coding-Decoding"
+        "lr_ch05" -> "Direction Sense"
+        "lr_ch06" -> "Series Completion"
+        "lr_ch07" -> "Simple Reasoning"
+        "lr_ch08" -> "Blood Relations"
+        "lr_ch09" -> "Puzzles"
+        
+        // Fallback
+        else -> chapterId
+    }
     
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(Color.White.copy(alpha = 0.7f))
-            .padding(12.dp),
+            .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.SpaceBetween
     ) {
+        // Chapter name - use bodySecondary for consistency, but truncate if needed
         Text(
-            text = chapterName,
-            style = KidsTextStyles.caption.copy(color = Color(0xFF92400E)),
-            modifier = Modifier.weight(1f),
+            text = chapterDisplayName,
+            style = KidsTextStyles.bodySecondary.copy(color = Color(0xFF78350F)),
+            modifier = Modifier
+                .weight(1f)
+                .padding(end = 12.dp),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
         )
+        
+        // Accuracy percentage - use microLabel for secondary info
         Text(
             text = "$accuracy%",
-            style = KidsTextStyles.cardTitle.copy(color = Color(0xFFDC2626)),
+            style = KidsTextStyles.microLabel.copy(
+                color = Color(0xFFD97706),
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+            )
         )
     }
 }

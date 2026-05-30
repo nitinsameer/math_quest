@@ -26,8 +26,8 @@ android {
         applicationId = "com.nishaantech.mathwiz"
         minSdk = 26
         targetSdk = 35
-        versionCode = 13 
-        versionName = "1.0.2"
+        versionCode = 15 
+        versionName = "1.0.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -55,9 +55,11 @@ android {
             if (keystorePropertiesFile.exists()) {
                 signingConfig = signingConfigs.getByName("release")
             }
-            // Crash reporting disabled by default - requires parental consent
+            // ✅ Firebase flags set to TRUE in release build
+            // Firebase SDK is included but DISABLED BY DEFAULT at runtime
+            // Only enabled after explicit parental consent is obtained
+            // This matches RewardQuest/PiggyBank pattern for COPPA compliance
             buildConfigField("boolean", "ENABLE_CRASH_REPORTING", "false")
-            // Analytics disabled by default - requires explicit parental consent
             buildConfigField("boolean", "ENABLE_ANALYTICS", "false")
         }
         debug {

@@ -84,7 +84,6 @@ class MainActivity : ComponentActivity() {
                     // Seed database in background (non-blocking)
                     try {
                         quizRepository.getAllChapters()
-                        android.util.Log.d("MainActivity", "✅ Database seeded successfully")
                     } catch (e: Exception) {
                         com.nishaantech.mathwiz.util.Logger.trackError("MainActivity", "Failed to seed database: ${e.message}", e)
                         // Continue anyway - HomeViewModel will retry
@@ -114,7 +113,7 @@ class MainActivity : ComponentActivity() {
 
                 MathWizThemeProvider(theme = currentTheme) {
                     MathWizNavGraph(
-                        startDestination = startDestination!!,
+                        startDestination = startDestination ?: Screen.Onboarding.route,
                         playerViewModel = playerViewModel,
                         themeViewModel = themeViewModel,
                         quizRepository = quizRepository,

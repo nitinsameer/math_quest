@@ -1,6 +1,8 @@
 package com.nishaantech.mathwiz.di
 
 import android.content.Context
+import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.nishaantech.mathwiz.data.DailyChallengeManager
 import com.nishaantech.mathwiz.data.EncryptedDataStoreManager
 import com.nishaantech.mathwiz.data.PlayerRepository
@@ -83,5 +85,35 @@ object AppModule {
         quizRepository: QuizRepository
     ): DailyChallengeManager {
         return DailyChallengeManager(context, quizRepository)
+    }
+
+    /**
+     * Provides Firebase Analytics instance.
+     * ✅ DISABLED BY DEFAULT - Only enabled after parental consent
+     * This ensures COPPA compliance (no data collection without consent)
+     */
+    @Provides
+    @Singleton
+    fun provideFirebaseAnalytics(
+        @ApplicationContext context: Context
+    ): FirebaseAnalytics {
+        val analytics = FirebaseAnalytics.getInstance(context)
+        // ✅ Disable analytics by default - will be enabled after parental consent
+        analytics.setAnalyticsCollectionEnabled(false)
+        return analytics
+    }
+
+    /**
+     * Provides Firebase Crashlytics instance.
+     * ✅ DISABLED BY DEFAULT - Only enabled after parental consent
+     * This ensures COPPA compliance (no data collection without consent)
+     */
+    @Provides
+    @Singleton
+    fun provideFirebaseCrashlytics(): FirebaseCrashlytics {
+        val crashlytics = FirebaseCrashlytics.getInstance()
+        // ✅ Disable crashlytics by default - will be enabled after parental consent
+        crashlytics.setCrashlyticsCollectionEnabled(false)
+        return crashlytics
     }
 }

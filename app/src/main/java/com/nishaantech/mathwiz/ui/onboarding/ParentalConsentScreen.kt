@@ -57,6 +57,8 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
+import com.google.firebase.analytics.FirebaseAnalytics
+import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.nishaantech.mathwiz.MathWizApp
 import com.nishaantech.mathwiz.R
 import com.nishaantech.mathwiz.ui.theme.EmojiSizes
@@ -87,17 +89,21 @@ fun ParentalConsentScreen(
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
-            val window = (view.context as Activity).window
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
+            val window = (view.context as? Activity)?.window
+            if (window != null) {
+                WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
+            }
         }
     }
 
     // Subtle mascot wobble
     val infiniteTransition = rememberInfiniteTransition(label = "mascot")
     val wobble by infiniteTransition.animateFloat(
-        initialValue = -4f, targetValue = 4f,
+        initialValue = -4f,
+        targetValue = 4f,
         animationSpec = infiniteRepeatable(
-            tween(2000, easing = FastOutSlowInEasing), RepeatMode.Reverse
+            tween(2000, easing = FastOutSlowInEasing),
+            RepeatMode.Reverse
         ),
         label = "wobble",
     )
@@ -131,11 +137,11 @@ fun ParentalConsentScreen(
                 .padding(top = 24.dp, bottom = 24.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            // ── Top Section: Logo and Title ────────────────────────────────────
+            // ── Top Section: Logo and Title ──
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                // ── Mascot ────────────────────────────────────────────────────────
+                // ── Mascot ──
                 Image(
                     painter            = painterResource(R.drawable.brightminds_mascot),
                     contentDescription = stringResource(R.string.onboarding_brightminds),
@@ -150,7 +156,7 @@ fun ParentalConsentScreen(
 
                 Spacer(Modifier.height(16.dp))
 
-                // ── BrightMinds Branding ──────────────────────────────────────────
+                // ── BrightMinds Branding ──
                 Text(
                     text = buildAnnotatedString {
                         withStyle(SpanStyle(color = Color.White)) { append("Bright") }
@@ -161,7 +167,7 @@ fun ParentalConsentScreen(
 
                 Spacer(Modifier.height(12.dp))
 
-                // ── Title ─────────────────────────────────────────────────────────
+                // ── Title ──
                 Text(
                     text = buildAnnotatedString {
                         val parts = stringResource(R.string.consent_parent_guardian).split(" / ")
@@ -182,7 +188,7 @@ fun ParentalConsentScreen(
 
             Spacer(Modifier.height(20.dp))
 
-            // ── Info card ─────────────────────────────────────────────────────
+            // ── Info card ──
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -192,16 +198,16 @@ fun ParentalConsentScreen(
                     .padding(16.dp),
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    InfoRow(icon = "🧒", text = stringResource(R.string.consent_info_age))
+                    InfoRow(icon = "👧", text = stringResource(R.string.consent_info_age))
                     InfoRow(icon = "🔒", text = stringResource(R.string.consent_info_data))
-                    InfoRow(icon = "📵", text = stringResource(R.string.consent_info_ads))
+                    InfoRow(icon = "📱", text = stringResource(R.string.consent_info_ads))
                     InfoRow(icon = "🌐", text = stringResource(R.string.consent_info_offline))
                 }
             }
 
             Spacer(Modifier.height(16.dp))
 
-            // ── Consent checkboxes ────────────────────────────────────────────
+            // ── Consent checkboxes ──
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -211,7 +217,6 @@ fun ParentalConsentScreen(
                     .padding(16.dp),
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-
                     ConsentCheckRow(
                         checked   = parentChecked,
                         onChecked = { parentChecked = it },
@@ -250,7 +255,7 @@ fun ParentalConsentScreen(
 
             Spacer(Modifier.height(20.dp))
 
-            // ── Agree button ──────────────────────────────────────────────────
+            // ── Agree button ──
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -275,14 +280,22 @@ fun ParentalConsentScreen(
                             scope.launch {
                                 // Save parental consent to PlayerRepository (single source of truth)
                                 repo.saveConsentGiven()
-                                
+
                                 // Save analytics consent separately
                                 repo.saveAnalyticsConsent(analyticsChecked)
-                                
-                                // Initialize analytics if consent was given
-                                val app = context.applicationContext as? MathWizApp
-                                app?.initializeAnalyticsWithConsent(analyticsChecked)
-                                
+
+                                // ✅ Enable Firebase Analytics if consent was given
+                                if (analyticsChecked) {
+                                    val analytics = FirebaseAnalytics.getInstance(context)
+                                    analytics.setAnalyticsCollectionEnabled(true)
+                                    com.nishaantech.mathwiz.util.Logger.info("ParentalConsentScreen", "✅ Firebase Analytics enabled with consent")
+                                }
+
+                                // ✅ Enable Firebase Crashlytics (always enabled after consent for crash monitoring)
+                                val crashlytics = FirebaseCrashlytics.getInstance()
+                                crashlytics.setCrashlyticsCollectionEnabled(true)
+                                com.nishaantech.mathwiz.util.Logger.info("ParentalConsentScreen", "✅ Firebase Crashlytics enabled")
+
                                 onConsentGiven()
                             }
                         } else Modifier
@@ -313,12 +326,12 @@ fun ParentalConsentScreen(
     }
 }
 
-// ── Sub-composables ───────────────────────────────────────────────────────────
+// ── Sub-composables ──
 
 @Composable
 private fun InfoRow(icon: String, text: String) {
     Row(
-        verticalAlignment     = Alignment.Top,
+        verticalAlignment    = Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Box(
@@ -348,9 +361,9 @@ private fun ConsentCheckRow(
     required: Boolean,
 ) {
     Row(
-        verticalAlignment     = Alignment.Top,
+        verticalAlignment    = Alignment.Top,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
-        modifier              = Modifier
+        modifier             = Modifier
             .fillMaxWidth()
             .clickable(
                 interactionSource = remember { MutableInteractionSource() },
@@ -363,12 +376,12 @@ private fun ConsentCheckRow(
             contentAlignment = Alignment.Center
         ) {
             Checkbox(
-                checked         = checked,
+                checked      = checked,
                 onCheckedChange = onChecked,
-                colors          = CheckboxDefaults.colors(
-                    checkedColor         = OnboardingColors.CONSENT_ACCENT,
-                    uncheckedColor       = Color.White.copy(alpha = 0.40f),
-                    checkmarkColor       = Color.White,
+                colors       = CheckboxDefaults.colors(
+                    checkedColor   = OnboardingColors.CONSENT_ACCENT,
+                    uncheckedColor = Color.White.copy(alpha = 0.40f),
+                    checkmarkColor = Color.White,
                 ),
                 modifier = Modifier.size(24.dp),
             )

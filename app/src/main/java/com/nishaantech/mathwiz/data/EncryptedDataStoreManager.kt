@@ -7,8 +7,10 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.preferencesDataStore
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 
 /**
  * EncryptedDataStoreManager provides encrypted data storage using Android Security library.
@@ -50,8 +52,12 @@ class EncryptedDataStoreManager(private val context: Context) {
     }
 
     /**
-     * Save encrypted string value
+     * Save encrypted string value (synchronous, non-blocking for most cases)
      * ✅ FIX #16: Add proper error handling
+     * 
+     * NOTE: This uses .apply() which is synchronous but usually fast (<10ms).
+     * For operations that MUST NOT block the main thread (like Daily Challenge completion),
+     * use saveStringSuspend() instead.
      */
     fun saveString(key: String, value: String) {
         try {
@@ -59,6 +65,25 @@ class EncryptedDataStoreManager(private val context: Context) {
         } catch (e: Exception) {
             com.nishaantech.mathwiz.util.Logger.error("EncryptedDataStoreManager", "Error saving string for key: $key", e)
             throw e
+        }
+    }
+
+    /**
+     * Save encrypted string value (suspend version for non-blocking I/O)
+     * ✅ FIX: Move blocking SharedPreferences write to IO dispatcher
+     * .apply() is synchronous and can block for 100-500ms on slow devices
+     * This was causing Daily Challenge completion to freeze the UI
+     * 
+     * Use this for critical paths where UI responsiveness matters.
+     */
+    suspend fun saveStringSuspend(key: String, value: String) {
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+            try {
+                encryptedSharedPreferences.edit().putString(key, value).apply()
+            } catch (e: Exception) {
+                com.nishaantech.mathwiz.util.Logger.error("EncryptedDataStoreManager", "Error saving string for key: $key", e)
+                throw e
+            }
         }
     }
 

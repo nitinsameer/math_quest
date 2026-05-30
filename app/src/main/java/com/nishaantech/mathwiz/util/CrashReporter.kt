@@ -2,27 +2,19 @@ package com.nishaantech.mathwiz.util
 
 import android.content.Context
 import android.util.Log
-import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
 /**
  * CrashReporter provides centralized crash and error logging.
- * Logs are stored locally and can be sent to analytics services.
+ * ✅ FIX #39: Removed local file storage for privacy compliance
+ * All crashes are sent to Firebase Crashlytics only (no local persistence)
  */
 class CrashReporter(private val context: Context) {
 
     companion object {
         private const val TAG = "CrashReporter"
-        private const val CRASH_LOG_DIR = "crash_logs"
-        private const val MAX_LOG_FILES = 10
-    }
-
-    private val crashLogDir: File by lazy {
-        File(context.filesDir, CRASH_LOG_DIR).apply {
-            if (!exists()) mkdirs()
-        }
     }
 
     /**
@@ -50,7 +42,7 @@ class CrashReporter(private val context: Context) {
                 appendLine("-".repeat(80))
             }
 
-            // Log to Logcat
+            // Log to Logcat (ephemeral, not persisted)
             when (severity) {
                 Severity.DEBUG -> Log.d(tag, logMessage)
                 Severity.INFO -> Log.i(tag, logMessage)
@@ -59,10 +51,7 @@ class CrashReporter(private val context: Context) {
                 Severity.CRITICAL -> Log.e(tag, "CRITICAL: $logMessage")
             }
 
-            // Save to file
-            saveCrashLog(logMessage, severity)
-
-            // Send to Firebase Crashlytics
+            // ✅ FIX #39: Send to Firebase Crashlytics only (no local storage)
             when (severity) {
                 Severity.CRITICAL, Severity.ERROR -> {
                     FirebaseCrashlyticsManager.recordException(exception, tag)
@@ -110,61 +99,6 @@ class CrashReporter(private val context: Context) {
             severity = Severity.WARNING,
             context = context
         )
-    }
-
-    /**
-     * Save crash log to file
-     */
-    private fun saveCrashLog(logMessage: String, severity: Severity) {
-        try {
-            val fileName = "crash_${System.currentTimeMillis()}.log"
-            val logFile = File(crashLogDir, fileName)
-            logFile.writeText(logMessage)
-
-            // Clean up old logs if exceeding max
-            cleanupOldLogs()
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed to save crash log", e)
-        }
-    }
-
-    /**
-     * Clean up old crash logs
-     */
-    private fun cleanupOldLogs() {
-        try {
-            val files = crashLogDir.listFiles() ?: return
-            if (files.size > MAX_LOG_FILES) {
-                files.sortedBy { it.lastModified() }
-                    .take(files.size - MAX_LOG_FILES)
-                    .forEach { it.delete() }
-            }
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed to cleanup logs", e)
-        }
-    }
-
-    /**
-     * Get all crash logs for debugging
-     */
-    fun getCrashLogs(): List<String> {
-        return try {
-            crashLogDir.listFiles()?.map { it.readText() } ?: emptyList()
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed to read crash logs", e)
-            emptyList()
-        }
-    }
-
-    /**
-     * Clear all crash logs
-     */
-    fun clearCrashLogs() {
-        try {
-            crashLogDir.listFiles()?.forEach { it.delete() }
-        } catch (e: Exception) {
-            Log.e(TAG, "Failed to clear crash logs", e)
-        }
     }
 
     enum class Severity {

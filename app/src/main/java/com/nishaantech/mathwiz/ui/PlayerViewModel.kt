@@ -48,6 +48,10 @@ class PlayerViewModel @Inject constructor(
         .map { true }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
+    // ✅ FIX #1: Expose consent status to UI
+    val consentGiven: StateFlow<Boolean> = repo.consentGivenFlow
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
     private val _streakEvent = MutableSharedFlow<Int>(extraBufferCapacity = 1)
     val streakEvent: SharedFlow<Int> = _streakEvent.asSharedFlow()
 
@@ -280,6 +284,34 @@ class PlayerViewModel @Inject constructor(
         }
     }
 
+    // ✅ FIX: Add setPlayerEmoji to properly update emoji through ViewModel
+    // This ensures the UI gets notified through the proper reactive flow
+    fun setPlayerEmoji(emoji: String) {
+        viewModelScope.launch {
+            repo.savePlayerEmoji(emoji)
+        }
+    }
+
+    // ✅ FIX #1: Save parental consent
+    fun saveConsentGiven(analyticsConsent: Boolean = false) {
+        viewModelScope.launch {
+            try {
+                repo.saveConsentGiven()
+                repo.saveAnalyticsConsent(analyticsConsent)
+                com.nishaantech.mathwiz.util.Logger.info(
+                    "PlayerViewModel",
+                    "Parental consent saved: analytics=$analyticsConsent"
+                )
+            } catch (e: Exception) {
+                com.nishaantech.mathwiz.util.Logger.error(
+                    "PlayerViewModel",
+                    "Error saving consent: ${e.message}",
+                    e
+                )
+            }
+        }
+    }
+
     private fun checkAndApplyBadges(state: PlayerState): Pair<PlayerState, List<Badge>> {
         // ✅ FIX #31: Use cache if player state hasn't changed
         if (lastCachedPlayerState == state && badgeCheckCache.isNotEmpty()) {
@@ -333,6 +365,11 @@ class PlayerViewModel @Inject constructor(
                 updatedState = updatedState.copy(
                     unlockedBadges = updatedState.unlockedBadges + badge.id
                 )
+                // ✅ FIX: Log badge unlock for debugging
+                com.nishaantech.mathwiz.util.Logger.info(
+                    "PlayerViewModel",
+                    "🎉 BADGE UNLOCKED: ${badge.id} - ${badge.name}"
+                )
             }
         }
         
@@ -349,11 +386,12 @@ class PlayerViewModel @Inject constructor(
      * Get the chapter ID prefix for a subject based on actual JSON structure
      * Maps Subject enum to the actual chapter ID prefixes used in the JSON files
      * ✅ FIX #11: Fix Math subject prefix (should be empty string, not "math_")
+     * ✅ FIX #35: Math chapters use custom IDs (num, add, sub, mul, div, etc.), not "ch1", "ch2"
      */
     private fun getChapterIdPrefixForSubject(subject: Subject): String {
         return when (subject) {
-            Subject.MATHEMATICS -> ""  // Math chapters: "ch1", "ch2", etc. (no prefix)
-            Subject.COMPUTER -> "comp_"
+            Subject.MATHEMATICS -> ""  // Math chapters: "num", "add", "sub", "mul", "div", etc. (custom IDs, no prefix)
+            Subject.COMPUTER -> "comp_ch"  // Computer chapters: "comp_ch01", "comp_ch02", etc.
             Subject.ENGLISH_GRAMMAR -> "eng_"
             Subject.ENVIRONMENTAL_STUDIES -> "evs_"
             Subject.GENERAL_KNOWLEDGE -> "gk_"
@@ -380,25 +418,35 @@ class PlayerViewModel @Inject constructor(
 
         // SPECIAL CASE: First Steps badges (subject-level, not chapter-specific)
         if (badge.chapter == null && badge.id.startsWith("first_")) {
-            // Get the correct chapter ID prefix for this subject
-            val chapterIdPrefix = getChapterIdPrefixForSubject(subject)
+            // For Math, check if ANY Math chapter has been started
+            // For other subjects, check if ANY chapter with the subject prefix has been started
+            val hasAnyProgress = if (subject == Subject.MATHEMATICS) {
+                // Math chapters: num, add, sub, mul, div, frac, len, wgt, time, money, shapes
+                val mathChapterIds = listOf("num", "add", "sub", "mul", "div", "frac", "len", "wgt", "time", "money", "shapes")
+                state.chapterProgress.keys.any { it in mathChapterIds }
+            } else {
+                val chapterIdPrefix = getChapterIdPrefixForSubject(subject)
+                state.chapterProgress.keys.any { it.startsWith(chapterIdPrefix) }
+            }
             
-            // Count total sets completed across ALL chapters in this subject
-            val totalSetsInSubject = state.chapterProgress.entries
-                .filter { it.key.startsWith(chapterIdPrefix) }
-                .sumOf { it.value.count { setProgress -> setProgress.done } }
-            
-            // Need at least 1 set completed
-            if (totalSetsInSubject < badge.requiredMinSets) return false
+            if (!hasAnyProgress) return false
             
             // Check if any chapter in this subject has >0% accuracy
-            val hasAnyAccuracy = state.chapterAccuracy.entries
-                .filter { it.key.startsWith(chapterIdPrefix) }
-                .any { it.value.accuracyPercentage > 0 }
+            val hasAnyAccuracy = if (subject == Subject.MATHEMATICS) {
+                val mathChapterIds = listOf("num", "add", "sub", "mul", "div", "frac", "len", "wgt", "time", "money", "shapes")
+                state.chapterAccuracy.entries
+                    .filter { it.key in mathChapterIds }
+                    .any { it.value.accuracyPercentage > 0 }
+            } else {
+                val chapterIdPrefix = getChapterIdPrefixForSubject(subject)
+                state.chapterAccuracy.entries
+                    .filter { it.key.startsWith(chapterIdPrefix) }
+                    .any { it.value.accuracyPercentage > 0 }
+            }
             
             com.nishaantech.mathwiz.util.Logger.info(
                 "PlayerViewModel",
-                "First Steps badge check: ${badge.id}, hasAnyAccuracy=$hasAnyAccuracy, totalSets=$totalSetsInSubject"
+                "First Steps badge check: ${badge.id}, subject=$subject, hasAnyAccuracy=$hasAnyAccuracy"
             )
             
             return hasAnyAccuracy
@@ -406,8 +454,17 @@ class PlayerViewModel @Inject constructor(
 
         // NORMAL CASE: Chapter-specific badges
         val chapter = badge.chapter ?: return false
-        val chapterIdPrefix = getChapterIdPrefixForSubject(subject)
-        val chapterId = "${chapterIdPrefix}ch$chapter"
+        
+        // Build the correct chapter ID based on subject
+        val chapterId = if (subject == Subject.MATHEMATICS) {
+            // Math chapters use custom IDs: num, add, sub, mul, div, frac, len, wgt, time, money, shapes
+            val mathChapterIds = listOf("num", "add", "sub", "mul", "div", "frac", "len", "wgt", "time", "money", "shapes")
+            if (chapter in 1..mathChapterIds.size) mathChapterIds[chapter - 1] else return false
+        } else {
+            // Other subjects use prefix + "ch" + number
+            val chapterIdPrefix = getChapterIdPrefixForSubject(subject)
+            "${chapterIdPrefix}ch${chapter.toString().padStart(2, '0')}"
+        }
 
         // Count how many distinct sets have been completed (done == true) in this chapter
         val completedSetCount = state.chapterProgress[chapterId]?.count { it.done } ?: 0
@@ -437,16 +494,31 @@ class PlayerViewModel @Inject constructor(
     private fun checkSubjectMastery(state: PlayerState, badge: Badge): Boolean {
         val subject      = badge.subject ?: return false
         val chapterCount = BadgeDefinitions.getChapterCount(subject)
-        val chapterIdPrefix = getChapterIdPrefixForSubject(subject)
 
         var completedChapters = 0
-        for (ch in 1..chapterCount) {
-            val chapterId = "${chapterIdPrefix}ch$ch"
-            val completedSetCount = state.chapterProgress[chapterId]?.count { it.done } ?: 0
-            if (completedSetCount < 2) continue
-            val accuracy = state.chapterAccuracy[chapterId] ?: continue
-            if (accuracy.accuracyPercentage >= badge.requiredAccuracy) {
-                completedChapters++
+        
+        if (subject == Subject.MATHEMATICS) {
+            // Math chapters use custom IDs: num, add, sub, mul, div, frac, len, wgt, time, money, shapes
+            val mathChapterIds = listOf("num", "add", "sub", "mul", "div", "frac", "len", "wgt", "time", "money", "shapes")
+            for (chapterId in mathChapterIds.take(chapterCount)) {
+                val completedSetCount = state.chapterProgress[chapterId]?.count { it.done } ?: 0
+                if (completedSetCount < 2) continue
+                val accuracy = state.chapterAccuracy[chapterId] ?: continue
+                if (accuracy.accuracyPercentage >= badge.requiredAccuracy) {
+                    completedChapters++
+                }
+            }
+        } else {
+            // Other subjects use prefix + "ch" + number
+            val chapterIdPrefix = getChapterIdPrefixForSubject(subject)
+            for (ch in 1..chapterCount) {
+                val chapterId = "${chapterIdPrefix}ch${ch.toString().padStart(2, '0')}"
+                val completedSetCount = state.chapterProgress[chapterId]?.count { it.done } ?: 0
+                if (completedSetCount < 2) continue
+                val accuracy = state.chapterAccuracy[chapterId] ?: continue
+                if (accuracy.accuracyPercentage >= badge.requiredAccuracy) {
+                    completedChapters++
+                }
             }
         }
 

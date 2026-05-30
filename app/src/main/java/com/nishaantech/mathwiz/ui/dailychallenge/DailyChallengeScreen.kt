@@ -82,8 +82,10 @@ fun DailyChallengeScreen(
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
-            val window = (view.context as Activity).window
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
+            val window = (view.context as? Activity)?.window
+            if (window != null) {
+                WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = false
+            }
         }
     }
 
@@ -130,35 +132,37 @@ fun DailyChallengeScreen(
         }
 
         // Challenge Card
-        if (uiState.todayChallenge != null && !uiState.isLoading) {
-            ChallengeCard(
-                challenge = uiState.todayChallenge!!,
-                isCompleted = uiState.isChallengeCompleted,
-                onStartChallenge = {
-                    onChallengeStart(uiState.todayChallenge!!.id)
-                },
-            )
-            
-            // Show results and questions inline when completed
-            if (uiState.isChallengeCompleted && uiState.todayChallenge!!.isCompleted) {
-                // Results Summary Card
-                ResultsSummaryCard(challenge = uiState.todayChallenge!!)
-                
-                // Questions Review
-                Text(
-                    text = "📝 ${stringResource(R.string.daily_challenge_review)}",
-                    style = KidsTextStyles.cardTitle.copy(
-                        fontWeight = FontWeight.Bold,
-                        color = theme.colors.textPrimary,
-                    ),
-                    modifier = Modifier.padding(top = Spacing.MEDIUM.dp)
+        uiState.todayChallenge?.let { challenge ->
+            if (!uiState.isLoading) {
+                ChallengeCard(
+                    challenge = challenge,
+                    isCompleted = uiState.isChallengeCompleted,
+                    onStartChallenge = {
+                        onChallengeStart(challenge.id)
+                    },
                 )
                 
-                uiState.todayChallenge!!.questions.forEachIndexed { index, question ->
-                    QuestionReviewCard(
-                        questionNumber = index + 1,
-                        question = question,
+                // Show results and questions inline when completed
+                if (uiState.isChallengeCompleted && challenge.isCompleted) {
+                    // Results Summary Card
+                    ResultsSummaryCard(challenge = challenge)
+                    
+                    // Questions Review
+                    Text(
+                        text = "📝 ${stringResource(R.string.daily_challenge_review)}",
+                        style = KidsTextStyles.cardTitle.copy(
+                            fontWeight = FontWeight.Bold,
+                            color = theme.colors.textPrimary,
+                        ),
+                        modifier = Modifier.padding(top = Spacing.MEDIUM.dp)
                     )
+                    
+                    challenge.questions.forEachIndexed { index, question ->
+                        QuestionReviewCard(
+                            questionNumber = index + 1,
+                            question = question,
+                        )
+                    }
                 }
             }
         }

@@ -4,20 +4,22 @@ import android.content.Context
 import android.os.Bundle
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.nishaantech.mathwiz.BuildConfig
+import com.nishaantech.mathwiz.MathWizApp
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.launch
 
 object FirebaseAnalyticsManager {
 
     private lateinit var analytics: FirebaseAnalytics
     private var isInitialized = false
+    private var appContext: Context? = null
 
     fun initialize(context: Context) {
         if (!BuildConfig.ENABLE_ANALYTICS) {
             return
         }
         
+        appContext = context.applicationContext
         analytics = FirebaseAnalytics.getInstance(context)
         analytics.setAnalyticsCollectionEnabled(true)
         isInitialized = true
@@ -26,24 +28,39 @@ object FirebaseAnalyticsManager {
     fun logEvent(eventName: String, params: Map<String, Any> = emptyMap()) {
         if (!isInitialized || !BuildConfig.ENABLE_ANALYTICS) return
         
-        // ✅ FIX: Dispatch to background thread to prevent main thread blocking
-        GlobalScope.launch(Dispatchers.IO) {
-            try {
-                val bundle = Bundle().apply {
-                    params.forEach { (key, value) ->
-                        when (value) {
-                            is String -> putString(key, value)
-                            is Int -> putInt(key, value)
-                            is Long -> putLong(key, value)
-                            is Double -> putDouble(key, value)
-                            is Boolean -> putBoolean(key, value)
-                            else -> putString(key, value.toString())
+        // ✅ SHOULD FIX #5: Validate event name and parameters
+        if (!isValidEventName(eventName)) {
+            Logger.warning("FirebaseAnalyticsManager", "⚠️ Invalid event name: '$eventName' (must be 1-40 chars, alphanumeric + underscore)")
+            return
+        }
+        
+        if (!isValidEventParams(params)) {
+            Logger.warning("FirebaseAnalyticsManager", "⚠️ Invalid event parameters for '$eventName' (max 25 params, max 100 chars per value)")
+            return
+        }
+        
+        // ✅ FIX #2: Use application scope instead of GlobalScope
+        // This ensures proper lifecycle management and prevents memory leaks
+        val app = appContext?.applicationContext as? MathWizApp
+        if (app != null) {
+            app.getApplicationScope().launch(Dispatchers.IO) {
+                try {
+                    val bundle = Bundle().apply {
+                        params.forEach { (key, value) ->
+                            when (value) {
+                                is String -> putString(key, value)
+                                is Int -> putInt(key, value)
+                                is Long -> putLong(key, value)
+                                is Double -> putDouble(key, value)
+                                is Boolean -> putBoolean(key, value)
+                                else -> putString(key, value.toString())
+                            }
                         }
                     }
+                    analytics.logEvent(eventName, bundle)
+                } catch (e: Exception) {
+                    // Silently fail to prevent crashes
                 }
-                analytics.logEvent(eventName, bundle)
-            } catch (e: Exception) {
-                // Silently fail to prevent crashes
             }
         }
     }
@@ -51,18 +68,21 @@ object FirebaseAnalyticsManager {
     fun logScreenView(screenName: String, screenClass: String = "") {
         if (!isInitialized || !BuildConfig.ENABLE_ANALYTICS) return
         
-        // ✅ FIX: Dispatch to background thread to prevent main thread blocking
-        GlobalScope.launch(Dispatchers.IO) {
-            try {
-                val bundle = Bundle().apply {
-                    putString(FirebaseAnalytics.Param.SCREEN_NAME, screenName)
-                    if (screenClass.isNotEmpty()) {
-                        putString(FirebaseAnalytics.Param.SCREEN_CLASS, screenClass)
+        // ✅ FIX #2: Use application scope instead of GlobalScope
+        val app = appContext?.applicationContext as? MathWizApp
+        if (app != null) {
+            app.getApplicationScope().launch(Dispatchers.IO) {
+                try {
+                    val bundle = Bundle().apply {
+                        putString(FirebaseAnalytics.Param.SCREEN_NAME, screenName)
+                        if (screenClass.isNotEmpty()) {
+                            putString(FirebaseAnalytics.Param.SCREEN_CLASS, screenClass)
+                        }
                     }
+                    analytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle)
+                } catch (e: Exception) {
+                    // Silently fail to prevent crashes
                 }
-                analytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle)
-            } catch (e: Exception) {
-                // Silently fail to prevent crashes
             }
         }
     }
@@ -155,5 +175,68 @@ object FirebaseAnalyticsManager {
     fun setUserProperty(name: String, value: String) {
         // Intentionally disabled for COPPA compliance
         // Kids apps must not collect or transmit personally identifiable information
+    }
+
+    // ✅ SHOULD FIX #5: Event validation helpers
+    
+    /**
+     * Validate event name according to Firebase Analytics requirements:
+     * - 1-40 characters
+     * - Alphanumeric and underscore only
+     * - Must start with letter or underscore
+     */
+    private fun isValidEventName(eventName: String): Boolean {
+        if (eventName.isEmpty() || eventName.length > 40) {
+            return false
+        }
+        
+        // Must start with letter or underscore
+        if (!eventName[0].isLetter() && eventName[0] != '_') {
+            return false
+        }
+        
+        // All characters must be alphanumeric or underscore
+        return eventName.all { it.isLetterOrDigit() || it == '_' }
+    }
+    
+    /**
+     * Validate event parameters according to Firebase Analytics requirements:
+     * - Max 25 parameters
+     * - Parameter names: 1-40 chars, alphanumeric + underscore
+     * - Parameter values: max 100 chars
+     */
+    private fun isValidEventParams(params: Map<String, Any>): Boolean {
+        // Max 25 parameters
+        if (params.size > 25) {
+            return false
+        }
+        
+        // Validate each parameter
+        params.forEach { (key, value) ->
+            // Validate parameter name
+            if (key.isEmpty() || key.length > 40) {
+                return false
+            }
+            
+            if (!key[0].isLetter() && key[0] != '_') {
+                return false
+            }
+            
+            if (!key.all { it.isLetterOrDigit() || it == '_' }) {
+                return false
+            }
+            
+            // Validate parameter value (max 100 chars)
+            val valueStr = when (value) {
+                is String -> value
+                else -> value.toString()
+            }
+            
+            if (valueStr.length > 100) {
+                return false
+            }
+        }
+        
+        return true
     }
 }

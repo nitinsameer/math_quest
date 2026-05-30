@@ -92,6 +92,18 @@ class DailyChallengeQuizViewModel @Inject constructor(
         val currentState = _uiState.value
         val currentIndex = currentState.currentQuestionIndex
         
+        // ✅ FIX #5: Validate answer before processing
+        if (answer.isEmpty()) {
+            com.nishaantech.mathwiz.util.Logger.warning("DailyChallengeQuizViewModel", "CRITICAL: Empty answer submitted")
+            return
+        }
+        
+        // Validate current index is within bounds
+        if (currentIndex < 0 || currentIndex >= currentState.userAnswers.size) {
+            com.nishaantech.mathwiz.util.Logger.error("DailyChallengeQuizViewModel", "CRITICAL: Invalid question index: $currentIndex")
+            return
+        }
+        
         // Update user answers
         val updatedAnswers = currentState.userAnswers.toMutableList()
         updatedAnswers[currentIndex] = answer
@@ -162,17 +174,20 @@ class DailyChallengeQuizViewModel @Inject constructor(
                 )
                 com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeQuizViewModel", "✅ completeDailyChallenge() returned — awarding XP...")
                 
-                // Award XP to player by updating player state
-                val playerState = playerRepository.playerStateFlow.first()
-                val updatedPlayerState = playerState.copy(
-                    totalXp = playerState.totalXp + challenge.xpReward
-                )
-                playerRepository.savePlayerState(updatedPlayerState)
-                com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeQuizViewModel", "🌟 XP awarded: +${challenge.xpReward}")
+                // ✅ FIX #3: Award XP to player with mutex protection to prevent race conditions
+                // This ensures atomic read-modify-write of player state
+                try {
+                    playerRepository.awardXpForDailyChallenge(challenge.xpReward)
+                    com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeQuizViewModel", "🌟 XP awarded: +${challenge.xpReward}")
+                } catch (xpError: Exception) {
+                    com.nishaantech.mathwiz.util.Logger.error("DailyChallengeQuizViewModel", "⚠️ Error awarding XP (continuing anyway): ${xpError.message}", xpError)
+                    // Continue anyway - don't block navigation
+                }
                 
                 _uiState.value = currentState.copy(isCompleted = true)
                 
-                // Callback with results — this triggers navController.popBackStack()
+                // ✅ FIX: Invoke callback IMMEDIATELY after state update
+                // This ensures navigation fires without delay
                 com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeQuizViewModel", "🚀 Invoking onComplete($score, $correctCount, $total) — navigation should fire now")
                 onComplete(score, correctCount, total)
                 
@@ -181,6 +196,22 @@ class DailyChallengeQuizViewModel @Inject constructor(
                 _uiState.value = _uiState.value.copy(
                     errorMessage = "Failed to save challenge: ${e.message}"
                 )
+                // ✅ FIX: Still invoke callback even on error so navigation doesn't freeze
+                // User should see results even if XP save failed
+                val currentState = _uiState.value
+                val challenge = currentState.challenge
+                if (challenge != null) {
+                    var correctCount = 0
+                    currentState.userAnswers.forEachIndexed { index, answer ->
+                        if (index < challenge.questions.size && answer == challenge.questions[index].correctAnswer) {
+                            correctCount++
+                        }
+                    }
+                    val total = challenge.questions.size
+                    val score = (correctCount * 100) / total
+                    com.nishaantech.mathwiz.util.Logger.debug("DailyChallengeQuizViewModel", "🚀 Invoking onComplete on error: $score, $correctCount, $total")
+                    onComplete(score, correctCount, total)
+                }
             }
         }
     }

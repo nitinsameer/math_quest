@@ -1,4 +1,4 @@
-﻿package com.nishaantech.mathwiz.data
+package com.nishaantech.mathwiz.data
 
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.sync.Mutex
@@ -31,7 +32,7 @@ private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(na
  * - Automatic migration from unencrypted to encrypted storage on first run
  * - Tamper detection through GCM authentication
  * 
- * âœ… Thread-Safe: Uses Mutex for atomic state updates
+ * ✅ Thread-Safe: Uses Mutex for atomic state updates
  */
 open class PlayerRepository(
     private val context: Context,
@@ -47,11 +48,11 @@ open class PlayerRepository(
     private val ENCRYPTED_ANALYTICS_CONSENT_KEY = "encrypted_analytics_consent"
     private val MIGRATION_COMPLETED_KEY = "migration_completed"
 
-    // âœ… NEW: Mutex for thread-safe state updates (prevents race conditions)
+    // ✅ NEW: Mutex for thread-safe state updates (prevents race conditions)
     private val stateMutex = Mutex()
 
     
-    // ✅ NEW: In-memory state cache for optimistic updates (instant UI feedback)
+    // ? NEW: In-memory state cache for optimistic updates (instant UI feedback)
     private val _playerStateCache = MutableStateFlow<PlayerState?>(null)
     // Trigger re-emissions when data changes
     private val playerStateUpdateTrigger = MutableSharedFlow<Unit>(replay = 0)
@@ -96,11 +97,39 @@ open class PlayerRepository(
 
     /**
      * Get current player state as a Flow.
-     * Reads from encrypted storage.
-     * âœ… FIX #3, #18, #19: Use proper flow without replay buffer to avoid duplicate emissions
+     * Reads from encrypted storage and re-emits whenever playerStateUpdateTrigger fires.
+     * ✅ FIX #3, #18, #19: Use proper flow without replay buffer to avoid duplicate emissions
+     * ✅ FIX #XP_SYNC: Listen to playerStateUpdateTrigger to re-emit updated state
      */
     open val playerStateFlow: Flow<PlayerState> = merge(
         _playerStateCache.filterNotNull(),
+        playerStateUpdateTrigger.flatMapLatest {
+            kotlinx.coroutines.flow.flow {
+                try {
+                    val json = encryptedDataStoreManager.getString(ENCRYPTED_PLAYER_STATE_KEY, "")
+                    val state = if (json.isNotEmpty()) {
+                        runCatching { Json.decodeFromString<PlayerState>(json) }.getOrNull() ?: PlayerState()
+                    } else {
+                        PlayerState()
+                    }
+                    
+                    // ? FIX #33: Log loaded state to detect corruption
+                    com.nishaantech.mathwiz.util.Logger.info(
+                        "PlayerRepository",
+                        "Loaded player state: timedMode=${state.timedModeEnabled}, chapters=${state.chapterProgress.size}, badges=${state.unlockedBadges.size}"
+                    )
+                    
+                    emit(state)
+                } catch (e: Exception) {
+                    com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error loading player state: ${e.message}", e)
+                    try {
+                        emit(PlayerState())
+                    } catch (cancellationException: Exception) {
+                        // Flow was cancelled
+                    }
+                }
+            }
+        },
         kotlinx.coroutines.flow.flow {
             try {
                 val json = encryptedDataStoreManager.getString(ENCRYPTED_PLAYER_STATE_KEY, "")
@@ -110,7 +139,7 @@ open class PlayerRepository(
                     PlayerState()
                 }
                 
-                // ✅ FIX #33: Log loaded state to detect corruption
+                // ? FIX #33: Log loaded state to detect corruption
                 com.nishaantech.mathwiz.util.Logger.info(
                     "PlayerRepository",
                     "Loaded player state: timedMode=${state.timedModeEnabled}, chapters=${state.chapterProgress.size}, badges=${state.unlockedBadges.size}"
@@ -188,11 +217,11 @@ open class PlayerRepository(
 
     /**
      * Save player name to encrypted storage.
-     * âœ… FIX #5: Add input validation for player name
+     * ✅ FIX #5: Add input validation for player name
      */
     open suspend fun savePlayerName(name: String) {
         try {
-            // âœ… FIX #5: Validate player name
+            // ✅ FIX #5: Validate player name
             if (name.isBlank()) {
                 com.nishaantech.mathwiz.util.Logger.warning("PlayerRepository", "Player name cannot be empty")
                 return
@@ -204,7 +233,8 @@ open class PlayerRepository(
             
             val current = getCurrentPlayerState()
             val updated = current.copy(playerName = name)
-            encryptedDataStoreManager.saveString(ENCRYPTED_PLAYER_STATE_KEY, Json.encodeToString(updated))
+            // ✅ FIX: Use suspend version to avoid blocking main thread
+            encryptedDataStoreManager.saveStringSuspend(ENCRYPTED_PLAYER_STATE_KEY, Json.encodeToString(updated))
             // Trigger flow re-emission
             playerStateUpdateTrigger.emit(Unit)
         } catch (e: Exception) {
@@ -214,7 +244,7 @@ open class PlayerRepository(
     
     open suspend fun savePlayerNameAndEmoji(name: String, emoji: String) {
         try {
-            // âœ… FIX #5: Validate player name
+            // ✅ FIX #5: Validate player name
             if (name.isBlank()) {
                 com.nishaantech.mathwiz.util.Logger.warning("PlayerRepository", "Player name cannot be empty")
                 return
@@ -226,7 +256,8 @@ open class PlayerRepository(
             
             val current = getCurrentPlayerState()
             val updated = current.copy(playerName = name, playerEmoji = emoji)
-            encryptedDataStoreManager.saveString(ENCRYPTED_PLAYER_STATE_KEY, Json.encodeToString(updated))
+            // ✅ FIX: Use suspend version to avoid blocking main thread
+            encryptedDataStoreManager.saveStringSuspend(ENCRYPTED_PLAYER_STATE_KEY, Json.encodeToString(updated))
             // Trigger flow re-emission
             playerStateUpdateTrigger.emit(Unit)
         } catch (e: Exception) {
@@ -238,7 +269,8 @@ open class PlayerRepository(
         try {
             val current = getCurrentPlayerState()
             val updated = current.copy(playerEmoji = emoji)
-            encryptedDataStoreManager.saveString(ENCRYPTED_PLAYER_STATE_KEY, Json.encodeToString(updated))
+            // ✅ FIX: Use suspend version to avoid blocking main thread
+            encryptedDataStoreManager.saveStringSuspend(ENCRYPTED_PLAYER_STATE_KEY, Json.encodeToString(updated))
             // Trigger flow re-emission
             playerStateUpdateTrigger.emit(Unit)
         } catch (e: Exception) {
@@ -247,35 +279,36 @@ open class PlayerRepository(
     }
     
     open suspend fun savePlayerState(state: PlayerState) {
-        // ✅ FIX #1: Use Mutex for thread-safe state updates (prevents race conditions)
-        // ✅ FIX #2: Proper error handling instead of silent failures
+        // ? FIX #1: Use Mutex for thread-safe state updates (prevents race conditions)
+        // ? FIX #2: Proper error handling instead of silent failures
         stateMutex.withLock {
             try {
-                // ✅ FIX #33: Log state before saving to detect corruption
+                // ? FIX #33: Log state before saving to detect corruption
                 com.nishaantech.mathwiz.util.Logger.info(
                     "PlayerRepository",
                     "Saving player state: timedMode=${state.timedModeEnabled}, chapters=${state.chapterProgress.size}"
                 )
                 
-                encryptedDataStoreManager.saveString(ENCRYPTED_PLAYER_STATE_KEY, Json.encodeToString(state))
+                // ✅ FIX: Use suspend version to avoid blocking main thread during Daily Challenge completion
+                encryptedDataStoreManager.saveStringSuspend(ENCRYPTED_PLAYER_STATE_KEY, Json.encodeToString(state))
                 // Trigger flow re-emission
                 playerStateUpdateTrigger.emit(Unit)
                 
                 com.nishaantech.mathwiz.util.Logger.info(
                     "PlayerRepository",
-                    "Player state saved successfully"
+                    "✅ Player state saved successfully - Badges: ${state.unlockedBadges.size}, XP: ${state.totalXp}"
                 )
             } catch (e: Exception) {
                 com.nishaantech.mathwiz.util.Logger.error("PlayerRepository", "CRITICAL: Failed to save player state", e)
                 com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error saving player state: ${e.message}", e)
-                // ✅ FIX #3: Throw exception to indicate failure to caller
+                // ? FIX #3: Throw exception to indicate failure to caller
                 throw e
             }
         }
     }
     
     /**
-     * âœ… NEW: Optimistic state update for immediate UI responsiveness
+     * ✅ NEW: Optimistic state update for immediate UI responsiveness
      * Updates the internal state immediately without waiting for DataStore persistence.
      * This is used for quick UI feedback (e.g., toggle buttons).
      * The actual persistence happens separately via savePlayerState().
@@ -310,5 +343,45 @@ open class PlayerRepository(
             PlayerState()
         }
     }
+    
+    /**
+     * ? FIX #3: Award XP for daily challenge with atomic mutex protection
+     * This prevents race conditions where multiple coroutines could read-modify-write XP simultaneously.
+     * 
+     * Example race condition without mutex:
+     * Thread 1: reads XP = 100
+     * Thread 2: reads XP = 100
+     * Thread 1: writes XP = 150 (100 + 50)
+     * Thread 2: writes XP = 150 (100 + 50) ? Lost 50 XP!
+     * 
+     * With mutex, only one thread can read-modify-write at a time.
+     */
+    suspend fun awardXpForDailyChallenge(xpReward: Int) {
+        stateMutex.withLock {
+            try {
+                val currentState = getCurrentPlayerState()
+                val newTotalXp = minOf(currentState.totalXp + xpReward, 1_000_000) // Cap at 1M XP
+                val updatedState = currentState.copy(totalXp = newTotalXp)
+                
+                com.nishaantech.mathwiz.util.Logger.info(
+                    "PlayerRepository",
+                    "Awarding daily challenge XP: +$xpReward (total: ${currentState.totalXp} → $newTotalXp)"
+                )
+                
+                // ✅ FIX #36: Save directly without calling savePlayerState to avoid mutex deadlock
+                // savePlayerState also tries to acquire stateMutex, which would deadlock
+                encryptedDataStoreManager.saveStringSuspend(ENCRYPTED_PLAYER_STATE_KEY, Json.encodeToString(updatedState))
+                // Trigger flow re-emission
+                playerStateUpdateTrigger.emit(Unit)
+                
+                com.nishaantech.mathwiz.util.Logger.info(
+                    "PlayerRepository",
+                    "✅ Daily challenge XP awarded and saved successfully"
+                )
+            } catch (e: Exception) {
+                com.nishaantech.mathwiz.util.Logger.error("PlayerRepository", "CRITICAL: Failed to award daily challenge XP", e)
+                throw e
+            }
+        }
+    }
 }
-

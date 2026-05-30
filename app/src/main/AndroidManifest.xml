@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- ✅ INTERNET permission required for Firebase (Crashlytics, Analytics) -->
+    <!-- Firebase is disabled by default and only enabled after parental consent -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    
     <!-- Vibration permission for haptic feedback during quiz interactions -->
     <uses-permission android:name="android.permission.VIBRATE" />
-    
-    <!-- 
-        INTERNET permission removed - app is fully offline.
-        Firebase SDK dependencies are included but not initialized without consent.
-        All quiz content is stored locally in assets and Room database.
-    -->
 
     <application
         android:name=".MathWizApp"

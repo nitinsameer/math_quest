@@ -56,7 +56,7 @@ import androidx.compose.material3.MaterialTheme
 @Composable
 fun MathWizNavGraph(
     navController: NavHostController = rememberNavController(),
-    startDestination: String = Screen.Onboarding.route,
+    startDestination: String = Screen.ParentalConsent.route,  // ✅ FIX #1: Start with consent screen
     modifier: Modifier = Modifier,
     playerViewModel: PlayerViewModel,
     themeViewModel: com.nishaantech.mathwiz.ui.theme.ThemeViewModel,
@@ -65,6 +65,7 @@ fun MathWizNavGraph(
 
     val currentEntry by navController.currentBackStackEntryAsState()
     val currentRoute = currentEntry?.destination?.route
+    val context = LocalContext.current
 
     val bottomNavRoutes = remember {
         setOf(
@@ -77,6 +78,25 @@ fun MathWizNavGraph(
 
     CompositionLocalProvider(LocalPlayerViewModel provides playerViewModel) {
     val theme = com.nishaantech.mathwiz.ui.theme.LocalAppTheme.current
+    
+    // ✅ FIX #1: Check if consent already given, skip to onboarding if so
+    val consentGiven by playerViewModel.consentGiven.collectAsState(initial = false)
+    val playerState by playerViewModel.playerState.collectAsState()
+    
+    LaunchedEffect(consentGiven, playerState.playerName) {
+        // If consent given and player name set, go to home
+        if (consentGiven && playerState.playerName.isNotEmpty()) {
+            navController.navigate(Screen.Home.route) {
+                popUpTo(Screen.ParentalConsent.route) { inclusive = true }
+            }
+        }
+        // If consent given but no player name, go to onboarding
+        else if (consentGiven && playerState.playerName.isEmpty()) {
+            navController.navigate(Screen.Onboarding.route) {
+                popUpTo(Screen.ParentalConsent.route) { inclusive = true }
+            }
+        }
+    }
     
     // ÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚ÂÃƒÂ¢Ã¢â‚¬Â¢Ã‚Â
     // LEVEL UP DIALOG - Shows celebration when player levels up
@@ -179,7 +199,7 @@ fun MathWizNavGraph(
                         navController.navigate(nextDestination) {
                             popUpTo(Screen.ParentalConsent.route) { inclusive = true }
                         }
-                    },
+                    }
                 )
             }
 
@@ -385,6 +405,14 @@ fun MathWizNavGraph(
                 popExitTransition   = { slideOutHorizontally(tween(300)) { it } + fadeOut(tween(150)) },
             ) { backStackEntry ->
                 val subjectName = backStackEntry.arguments?.getString(Screen.Subject.ARG_SUBJECT_NAME) ?: ""
+                
+                // ✅ FIX #6: Validate navigation arguments before using them
+                if (subjectName.isEmpty()) {
+                    com.nishaantech.mathwiz.util.Logger.error("NavGraph", "CRITICAL: Subject route missing subjectName argument")
+                    navController.popBackStack()
+                    return@composable
+                }
+                
                 SubjectScreen(
                     subjectName = subjectName,
                     onChapterClick = { chapterId ->
@@ -415,6 +443,14 @@ fun MathWizNavGraph(
                 popExitTransition   = { slideOutHorizontally(tween(300)) { it } + fadeOut(tween(150)) },
             ) { backStackEntry ->
                 val chapterId = backStackEntry.arguments?.getString(Screen.ChapterDetail.ARG_CHAPTER_ID) ?: ""
+                
+                // ✅ FIX #6: Validate navigation arguments before using them
+                if (chapterId.isEmpty()) {
+                    com.nishaantech.mathwiz.util.Logger.error("NavGraph", "CRITICAL: ChapterDetail route missing chapterId argument")
+                    navController.popBackStack()
+                    return@composable
+                }
+                
                 ChapterDetailScreen(
                     chapterId = chapterId,
                     onBack = {
@@ -446,6 +482,19 @@ fun MathWizNavGraph(
             ) { backStackEntry ->
                 val chapterId = backStackEntry.arguments?.getString(Screen.Quiz.ARG_CHAPTER_ID) ?: ""
                 val setIndex = backStackEntry.arguments?.getInt(Screen.Quiz.ARG_SET_INDEX) ?: 0
+                
+                // ✅ FIX #6: Validate navigation arguments before using them
+                if (chapterId.isEmpty()) {
+                    com.nishaantech.mathwiz.util.Logger.error("NavGraph", "CRITICAL: Quiz route missing chapterId argument")
+                    navController.popBackStack()
+                    return@composable
+                }
+                
+                if (setIndex < 0) {
+                    com.nishaantech.mathwiz.util.Logger.error("NavGraph", "CRITICAL: Quiz route invalid setIndex: $setIndex")
+                    navController.popBackStack()
+                    return@composable
+                }
                 
                 // ✅ FIX: Collect playerState to get timedModeEnabled setting
                 val playerState by playerViewModel.playerState.collectAsState()
@@ -514,6 +563,25 @@ fun MathWizNavGraph(
                 val total = backStackEntry.arguments?.getInt(Screen.Result.ARG_TOTAL) ?: 0
                 val timedBonusXp = backStackEntry.arguments?.getInt(Screen.Result.ARG_TIMED_BONUS_XP) ?: 0
                 val timedModeActive = backStackEntry.arguments?.getBoolean(Screen.Result.ARG_TIMED_MODE_ACTIVE) ?: false
+
+                // ✅ FIX #6: Validate navigation arguments before using them
+                if (chapterId.isEmpty()) {
+                    com.nishaantech.mathwiz.util.Logger.error("NavGraph", "CRITICAL: Result route missing chapterId argument")
+                    navController.popBackStack()
+                    return@composable
+                }
+                
+                if (total <= 0) {
+                    com.nishaantech.mathwiz.util.Logger.error("NavGraph", "CRITICAL: Result route invalid total: $total")
+                    navController.popBackStack()
+                    return@composable
+                }
+                
+                if (correct < 0 || correct > total) {
+                    com.nishaantech.mathwiz.util.Logger.error("NavGraph", "CRITICAL: Result route invalid correct: $correct (total: $total)")
+                    navController.popBackStack()
+                    return@composable
+                }
 
                 ResultScreen(
                     score = score,

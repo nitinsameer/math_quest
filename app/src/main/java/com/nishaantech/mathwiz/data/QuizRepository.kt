@@ -138,9 +138,57 @@ class QuizRepository(private val context: Context) {
                 Logger.info("QuizRepository", "Failed files: ${failedFiles.joinToString(", ")}")
             }
             
+            // ✅ SHOULD FIX #1: Improved error handling for JSON loading
             if (successCount == 0) {
-                throw Exception("Failed to seed any subjects! All $failureCount files failed to load. Failed files: ${failedFiles.joinToString(", ")}")
+                val errorMsg = "Failed to seed any subjects! All $failureCount files failed to load. Failed files: ${failedFiles.joinToString(", ")}"
+                Logger.error("QuizRepository", "CRITICAL: $errorMsg")
+                throw Exception(errorMsg)
             }
+            
+            // ✅ SHOULD FIX #1: Warn if some files failed (partial load)
+            if (failureCount > 0) {
+                Logger.warning("QuizRepository", "⚠️ PARTIAL LOAD: $successCount files loaded, but $failureCount files failed. This may cause missing content.")
+            }
+        }
+    }
+    
+    /**
+     * ✅ SHOULD FIX #1: Validate JSON loading works correctly
+     * This should be called during app initialization to catch JSON loading issues early
+     */
+    suspend fun validateJsonLoading(): Boolean = withContext(Dispatchers.IO) {
+        try {
+            Logger.info("QuizRepository", "🔍 Validating JSON loading...")
+            
+            var validCount = 0
+            subjectFiles.forEach { fileName ->
+                try {
+                    val inputStream = context.assets.open("json/$fileName")
+                    val json = inputStream.bufferedReader().use { it.readText() }
+                    
+                    if (json.isNotBlank()) {
+                        val subjectData = gson.fromJson(json, SubjectJson::class.java)
+                        if (subjectData != null && subjectData.chapters.isNotEmpty()) {
+                            validCount++
+                            Logger.info("QuizRepository", "✅ Validated $fileName: ${subjectData.subject}")
+                        }
+                    }
+                } catch (e: Exception) {
+                    Logger.warning("QuizRepository", "⚠️ Failed to validate $fileName: ${e.message}")
+                }
+            }
+            
+            val isValid = validCount == subjectFiles.size
+            if (isValid) {
+                Logger.info("QuizRepository", "✅ JSON loading validation PASSED: All $validCount files valid")
+            } else {
+                Logger.warning("QuizRepository", "⚠️ JSON loading validation PARTIAL: $validCount/${subjectFiles.size} files valid")
+            }
+            
+            return@withContext isValid
+        } catch (e: Exception) {
+            Logger.error("QuizRepository", "❌ JSON loading validation FAILED", e)
+            return@withContext false
         }
     }
 

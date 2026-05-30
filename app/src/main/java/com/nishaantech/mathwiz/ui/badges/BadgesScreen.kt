@@ -21,6 +21,7 @@ import androidx.compose.ui.draw.scale
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -58,7 +59,16 @@ fun BadgesScreen(
     // ✅ Log screen view
     LaunchedEffect(Unit) {
         Logger.trackScreenView("BadgesScreen")
-        Logger.info("BadgesScreen", "Badges: $unlockedCount/$totalCount unlocked")
+        Logger.info("BadgesScreen", "🏅 Badges Screen Opened")
+        Logger.info("BadgesScreen", "📊 Badges: $unlockedCount/$totalCount unlocked")
+        Logger.info("BadgesScreen", "🔑 Unlocked badge IDs: ${playerState.unlockedBadges}")
+        
+        // Log each badge status
+        allBadges.forEach { badge ->
+            if (badge.isUnlocked) {
+                Logger.info("BadgesScreen", "✅ UNLOCKED: ${badge.id} - ${badge.name}")
+            }
+        }
     }
     
     var selectedBadge by remember { mutableStateOf<Badge?>(null) }
@@ -288,91 +298,80 @@ fun SubjectBadgeGridItem(
         label = "subject_badge_scale"
     )
     
-    // Shimmer animation for unlocked badges
-    val shimmerAlpha by infiniteTransition.animateFloat(
-        initialValue = 0.3f,
-        targetValue = 0.8f,
+    // Glow animation for unlocked badges
+    val glowAlpha by infiniteTransition.animateFloat(
+        initialValue = 0.4f,
+        targetValue = 0.9f,
         animationSpec = infiniteRepeatable(
             animation = tween(1500, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
         ),
-        label = "subject_badge_shimmer"
+        label = "subject_badge_glow"
     )
     
-    // Hexagon-like shape with rounded corners
+    // ✅ FIX: Faded for locked, highlighted for unlocked
     Box(
         modifier = modifier
             .aspectRatio(1f)
             .scale(scale)
             .shadow(
-                elevation = if (badge.isUnlocked) 8.dp else 4.dp,
+                elevation = if (badge.isUnlocked) 12.dp else 2.dp,
                 shape = RoundedCornerShape(20.dp),
-                spotColor = if (badge.isUnlocked) badge.color else Color.Gray
+                spotColor = if (badge.isUnlocked) badge.color else Color.Transparent
             )
             .clip(RoundedCornerShape(20.dp))
             .background(
                 if (badge.isUnlocked)
                     Brush.radialGradient(
                         colors = listOf(
-                            badge.color.copy(alpha = 0.4f),
-                            badge.color.copy(alpha = 0.2f)
+                            badge.color.copy(alpha = 0.5f),
+                            badge.color.copy(alpha = 0.25f)
                         )
                     )
                 else
+                    // Faded grayscale for locked badges
                     Brush.radialGradient(
                         colors = listOf(
-                            Color(0xFFE8F4F8),
-                            Color(0xFFD0E8F0)
+                            Color(0xFFCCCCCC).copy(alpha = 0.3f),
+                            Color(0xFFAAAAAA).copy(alpha = 0.15f)
                         )
                     )
             )
             .border(
-                width = if (badge.isUnlocked) 3.dp else 2.dp,
+                width = if (badge.isUnlocked) 3.dp else 1.5.dp,
                 color = if (badge.isUnlocked)
-                    badge.color.copy(alpha = shimmerAlpha)
+                    badge.color.copy(alpha = glowAlpha)
                 else
-                    Color(0xFFB0C4DE).copy(alpha = 0.5f),
+                    Color(0xFF999999).copy(alpha = 0.3f),
                 shape = RoundedCornerShape(20.dp)
             )
-            .clickable { onBadgeClick(badge) },
+            .clickable(enabled = badge.isUnlocked) { onBadgeClick(badge) },
         contentAlignment = Alignment.Center
     ) {
         Box(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
-            // Badge icon
+            // Badge icon - bright for unlocked, faded for locked
             Text(
                 text = badge.icon,
                 fontSize = if (badge.isUnlocked) 48.sp else 40.sp,
-                modifier = Modifier.scale(if (badge.isUnlocked) 1f else 0.7f)
+                modifier = Modifier
+                    .scale(if (badge.isUnlocked) 1f else 0.7f)
+                    .graphicsLayer {
+                        alpha = if (badge.isUnlocked) 1f else 0.4f
+                    }
             )
             
-            // Lock icon for locked badges - LARGE AND PROMINENT
-            if (!badge.isUnlocked) {
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.Center)
-                        .size(56.dp)
-                        .shadow(4.dp, CircleShape)
-                        .clip(CircleShape)
-                        .background(Color(0xFF90A4AE).copy(alpha = 0.9f))
-                        .border(2.dp, Color.White.copy(alpha = 0.8f), CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text("🔒", fontSize = 32.sp)
-                }
-            }
-            
-            // Shine effect for unlocked badges
+            // Glow effect for unlocked badges
             if (badge.isUnlocked) {
                 Box(
                     modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .size(16.dp)
-                        .offset((-8).dp, 8.dp)
-                        .clip(CircleShape)
-                        .background(Color.White.copy(alpha = shimmerAlpha))
+                        .fillMaxSize()
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(
+                            badge.color.copy(alpha = glowAlpha * 0.15f)
+                        )
                 )
             }
         }
@@ -453,91 +452,80 @@ fun GlobalBadgeGridItem(
         label = "global_badge_scale"
     )
     
-    // Shimmer animation for unlocked badges
-    val shimmerAlpha by infiniteTransition.animateFloat(
-        initialValue = 0.3f,
-        targetValue = 0.8f,
+    // Glow animation for unlocked badges
+    val glowAlpha by infiniteTransition.animateFloat(
+        initialValue = 0.4f,
+        targetValue = 0.9f,
         animationSpec = infiniteRepeatable(
             animation = tween(1500, easing = FastOutSlowInEasing),
             repeatMode = RepeatMode.Reverse
         ),
-        label = "global_badge_shimmer"
+        label = "global_badge_glow"
     )
     
-    // Hexagon-like shape with rounded corners
+    // ✅ FIX: Faded for locked, highlighted for unlocked
     Box(
         modifier = modifier
             .aspectRatio(1f)
             .scale(scale)
             .shadow(
-                elevation = if (badge.isUnlocked) 8.dp else 4.dp,
+                elevation = if (badge.isUnlocked) 12.dp else 2.dp,
                 shape = RoundedCornerShape(20.dp),
-                spotColor = if (badge.isUnlocked) badge.color else Color.Gray
+                spotColor = if (badge.isUnlocked) badge.color else Color.Transparent
             )
             .clip(RoundedCornerShape(20.dp))
             .background(
                 if (badge.isUnlocked)
                     Brush.radialGradient(
                         colors = listOf(
-                            badge.color.copy(alpha = 0.4f),
-                            badge.color.copy(alpha = 0.2f)
+                            badge.color.copy(alpha = 0.5f),
+                            badge.color.copy(alpha = 0.25f)
                         )
                     )
                 else
+                    // Faded grayscale for locked badges
                     Brush.radialGradient(
                         colors = listOf(
-                            Color(0xFFE8F4F8),
-                            Color(0xFFD0E8F0)
+                            Color(0xFFCCCCCC).copy(alpha = 0.3f),
+                            Color(0xFFAAAAAA).copy(alpha = 0.15f)
                         )
                     )
             )
             .border(
-                width = if (badge.isUnlocked) 3.dp else 2.dp,
+                width = if (badge.isUnlocked) 3.dp else 1.5.dp,
                 color = if (badge.isUnlocked)
-                    badge.color.copy(alpha = shimmerAlpha)
+                    badge.color.copy(alpha = glowAlpha)
                 else
-                    Color(0xFFB0C4DE).copy(alpha = 0.5f),
+                    Color(0xFF999999).copy(alpha = 0.3f),
                 shape = RoundedCornerShape(20.dp)
             )
-            .clickable { onBadgeClick(badge) },
+            .clickable(enabled = badge.isUnlocked) { onBadgeClick(badge) },
         contentAlignment = Alignment.Center
     ) {
         Box(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
         ) {
-            // Badge icon
+            // Badge icon - bright for unlocked, faded for locked
             Text(
                 text = badge.icon,
                 fontSize = if (badge.isUnlocked) 48.sp else 40.sp,
-                modifier = Modifier.scale(if (badge.isUnlocked) 1f else 0.7f)
+                modifier = Modifier
+                    .scale(if (badge.isUnlocked) 1f else 0.7f)
+                    .graphicsLayer {
+                        alpha = if (badge.isUnlocked) 1f else 0.4f
+                    }
             )
             
-            // Lock icon for locked badges - LARGE AND PROMINENT
-            if (!badge.isUnlocked) {
-                Box(
-                    modifier = Modifier
-                        .align(Alignment.Center)
-                        .size(56.dp)
-                        .shadow(4.dp, CircleShape)
-                        .clip(CircleShape)
-                        .background(Color(0xFF90A4AE).copy(alpha = 0.9f))
-                        .border(2.dp, Color.White.copy(alpha = 0.8f), CircleShape),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Text("🔒", fontSize = 32.sp)
-                }
-            }
-            
-            // Shine effect for unlocked badges
+            // Glow effect for unlocked badges
             if (badge.isUnlocked) {
                 Box(
                     modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .size(16.dp)
-                        .offset((-8).dp, 8.dp)
-                        .clip(CircleShape)
-                        .background(Color.White.copy(alpha = shimmerAlpha))
+                        .fillMaxSize()
+                        .clip(RoundedCornerShape(20.dp))
+                        .background(
+                            badge.color.copy(alpha = glowAlpha * 0.15f)
+                        )
                 )
             }
         }

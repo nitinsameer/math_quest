@@ -12,6 +12,10 @@ import com.nishaantech.mathwiz.util.TamperDetectionManager
 import com.nishaantech.mathwiz.util.CertificatePinningManager
 import com.nishaantech.mathwiz.data.db.VersionMigrationManager
 import dagger.hilt.android.HiltAndroidApp
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 
 /**
  * Application class with Hilt dependency injection.
@@ -39,9 +43,17 @@ class MathWizApp : Application() {
     private lateinit var crashReporter: CrashReporter
     private lateinit var parentalControlsManager: ParentalControlsManager
     private lateinit var performanceMonitor: PerformanceMonitor
+    
+    // ✅ FIX #2: Application-level coroutine scope for Firebase operations
+    // Uses SupervisorJob so one failed coroutine doesn't cancel others
+    // Uses Dispatchers.IO for background operations
+    private val applicationScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     override fun onCreate() {
         super.onCreate()
+
+        // ✅ SHOULD FIX #2: Track startup performance
+        val startupStartTime = System.currentTimeMillis()
 
         // Initialize logger first (needed by other systems)
         Logger.info("MathWizApp", "🚀 Starting MathWiz App initialization...")
@@ -57,9 +69,9 @@ class MathWizApp : Application() {
         // Initialize certificate pinning
         CertificatePinningManager.logCertificatePinningInfo()
 
-        // DO NOT initialize Firebase services here - they will be initialized
-        // after parental consent is obtained in initializeAnalyticsWithConsent()
-        Logger.info("MathWizApp", "⏸️ Firebase services deferred until parental consent")
+        // ✅ Firebase is disabled by default in AppModule.provideFirebaseAnalytics()
+        // It will be enabled after parental consent is obtained in ParentalConsentScreen
+        Logger.info("MathWizApp", "⏸️ Firebase services disabled by default (will be enabled after parental consent)")
 
         // Initialize crash reporter (local only, no network)
         crashReporter = CrashReporter(this)
@@ -84,41 +96,12 @@ class MathWizApp : Application() {
         // Set up global exception handler for uncaught exceptions
         setupGlobalExceptionHandler()
         
-        Logger.info("MathWizApp", "✅ MathWiz App initialization complete")
-    }
-
-    /**
-     * Initialize analytics services after parental consent is obtained.
-     * This should be called from the UI after consent is given.
-     * 
-     * @param analyticsConsent Whether analytics consent was given (optional)
-     */
-    fun initializeAnalyticsWithConsent(analyticsConsent: Boolean = false) {
-        // Only initialize if consent was given and analytics is enabled
-        if (analyticsConsent && BuildConfig.ENABLE_ANALYTICS) {
-            FirebaseAnalyticsManager.initialize(this)
-            Logger.info("MathWizApp", "✅ Firebase Analytics initialized with consent")
-            
-            // Log session start
-            FirebaseAnalyticsManager.logSessionStart()
-        } else {
-            Logger.info("MathWizApp", "⏸️ Firebase Analytics disabled (no consent or disabled in build)")
-        }
-
-        // Initialize Crashlytics only if crash reporting is enabled
-        // Note: Crashlytics does not require explicit consent for kids apps if properly configured
-        // to not collect personal data, but we initialize it here for consistency
-        if (BuildConfig.ENABLE_CRASH_REPORTING) {
-            FirebaseCrashlyticsManager.initialize(this)
-            Logger.info("MathWizApp", "✅ Firebase Crashlytics initialized")
-            
-            // Log app initialization
-            crashReporter.logCrash(
-                exception = Exception("App initialized with consent"),
-                tag = "MathWizApp",
-                severity = CrashReporter.Severity.INFO,
-                context = "Version: ${BuildConfig.VERSION_NAME}, Debug: ${BuildConfig.DEBUG}"
-            )
+        // ✅ SHOULD FIX #2: Log startup performance
+        val startupTotalTime = System.currentTimeMillis() - startupStartTime
+        Logger.info("MathWizApp", "✅ MathWiz App initialization complete in ${startupTotalTime}ms")
+        
+        if (startupTotalTime > 3000) {
+            Logger.warning("MathWizApp", "⚠️ Slow startup detected: ${startupTotalTime}ms (target: <3000ms)")
         }
     }
 
@@ -157,13 +140,24 @@ class MathWizApp : Application() {
      * Get the performance monitor instance
      */
     fun getPerformanceMonitor(): PerformanceMonitor = performanceMonitor
+    
+    /**
+     * Get the application-level coroutine scope for Firebase operations
+     * ✅ FIX #2: Provides proper lifecycle management for background tasks
+     */
+    fun getApplicationScope(): CoroutineScope = applicationScope
 
     /**
      * Cleanup resources when app is terminated.
      * ✅ FIX #12: Properly cleanup SoundManager coroutines
+     * ✅ FIX #2: Cancel application scope to prevent memory leaks
      */
     override fun onTerminate() {
         super.onTerminate()
+        
+        // Cancel application scope to stop all pending Firebase operations
+        applicationScope.cancel()
+        Logger.info("MathWizApp", "✅ Application scope cancelled")
         
         // Cleanup SoundManager to cancel all pending coroutines
         com.nishaantech.mathwiz.data.SoundManager.cleanup()
