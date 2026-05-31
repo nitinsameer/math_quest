@@ -7,7 +7,7 @@ package com.nishaantech.mathwiz.ui.theme
 object AppStrings {
 
     // ── HOME SCREEN ───────────────────────────────────────────────────────────
-    const val HOME_WELCOME_BACK    = "Welcome back, sweetie!"   // greeting subtitle
+    const val HOME_WELCOME_BACK    = "Welcome back, champ!"   // greeting subtitle
     const val HOME_HI_NAME         = "Hi %s! 👋"               // use String.format()
     const val HOME_SUBJECTS        = "SUBJECTS"
     const val HOME_NOT_STARTED     = "Not started"

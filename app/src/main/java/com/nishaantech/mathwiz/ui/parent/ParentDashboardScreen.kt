@@ -391,9 +391,69 @@ private fun WeakAreasCard(weakTopics: List<Pair<String, Int>>) {
 @Composable
 private fun WeakTopicRow(chapterId: String, accuracy: Int) {
     val theme = LocalAppTheme.current
+    val context = androidx.compose.ui.platform.LocalContext.current
     
-    // Map chapter IDs to exact names from JSON files
-    val chapterDisplayName = when (chapterId) {
+    // ✅ FIX #37: Get chapter name dynamically from QuizRepository instead of hardcoded mapping
+    // This ensures chapter names always match the JSON source of truth
+    var chapterDisplayName by remember { mutableStateOf(chapterId) }
+    
+    LaunchedEffect(chapterId) {
+        try {
+            // Get all chapters from repository
+            val quizRepository = com.nishaantech.mathwiz.data.QuizRepository(context)
+            val allChapters = quizRepository.getAllChapters()
+            
+            // Find the chapter with matching ID
+            val chapter = allChapters.find { it.id == chapterId }
+            if (chapter != null) {
+                chapterDisplayName = chapter.name
+            } else {
+                // Fallback if chapter not found
+                chapterDisplayName = getChapterDisplayNameFallback(chapterId)
+            }
+        } catch (e: Exception) {
+            // Fallback to hardcoded mapping if repository lookup fails
+            com.nishaantech.mathwiz.util.Logger.warning("WeakTopicRow", "Failed to load chapter name for $chapterId: ${e.message}")
+            chapterDisplayName = getChapterDisplayNameFallback(chapterId)
+        }
+    }
+    
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        // Chapter name - use bodySecondary for consistency, but truncate if needed
+        Text(
+            text = chapterDisplayName,
+            style = KidsTextStyles.bodySecondary.copy(color = Color(0xFF78350F)),
+            modifier = Modifier
+                .weight(1f)
+                .padding(end = 12.dp),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+        )
+        
+        // Accuracy percentage - use microLabel for secondary info
+        Text(
+            text = "$accuracy%",
+            style = KidsTextStyles.microLabel.copy(
+                color = Color(0xFFD97706),
+                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+            )
+        )
+    }
+}
+
+/**
+ * ✅ FIX #37: Fallback mapping for chapter names
+ * Used when QuizRepository lookup fails or for performance optimization
+ * This is the single source of truth for chapter name mappings
+ */
+private fun getChapterDisplayNameFallback(chapterId: String): String {
+    return when (chapterId) {
         // Math chapters
         "num" -> "Numbers up to 1000"
         "add" -> "Addition"
@@ -407,8 +467,20 @@ private fun WeakTopicRow(chapterId: String, accuracy: Int) {
         "money" -> "Money"
         "shapes" -> "Shapes and Patterns"
         
-        // English chapters
+        // English chapters (all 13 chapters)
         "eng_sentences" -> "Sentences"
+        "eng_nouns" -> "Nouns"
+        "eng_articles" -> "Articles"
+        "eng_pronouns" -> "Pronouns"
+        "eng_adjectives" -> "Adjectives"
+        "eng_verbs" -> "Verbs"
+        "eng_adverbs" -> "Adverbs"
+        "eng_prepositions" -> "Prepositions"
+        "eng_conjunctions" -> "Conjunctions"
+        "eng_punctuations" -> "Punctuations"
+        "eng_vocabulary" -> "Vocabulary"
+        "eng_composition" -> "Composition"
+        "eng_comprehension" -> "Comprehension"
         
         // Computer chapters
         "comp_ch01" -> "Introduction to Computers"
@@ -465,34 +537,6 @@ private fun WeakTopicRow(chapterId: String, accuracy: Int) {
         
         // Fallback
         else -> chapterId
-    }
-    
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
-    ) {
-        // Chapter name - use bodySecondary for consistency, but truncate if needed
-        Text(
-            text = chapterDisplayName,
-            style = KidsTextStyles.bodySecondary.copy(color = Color(0xFF78350F)),
-            modifier = Modifier
-                .weight(1f)
-                .padding(end = 12.dp),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-        
-        // Accuracy percentage - use microLabel for secondary info
-        Text(
-            text = "$accuracy%",
-            style = KidsTextStyles.microLabel.copy(
-                color = Color(0xFFD97706),
-                fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
-            )
-        )
     }
 }
 

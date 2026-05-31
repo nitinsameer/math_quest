@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
 import javax.inject.Inject
 
 val LocalPlayerViewModel = compositionLocalOf<PlayerViewModel> {
@@ -66,6 +67,10 @@ class PlayerViewModel @Inject constructor(
     // ✅ FIX #31: Add caching for badge checking to improve performance
     private var badgeCheckCache: Map<String, Boolean> = emptyMap()
     private var lastCachedPlayerState: PlayerState? = null
+    
+    // ✅ FIX #36: Add mutex to prevent duplicate badge awards from rapid quiz completions
+    // This serializes badge checking and state updates to prevent race conditions
+    private val badgeCheckMutex = Mutex()
 
     fun recordQuizResult(
         chapterId: String,
@@ -76,6 +81,9 @@ class PlayerViewModel @Inject constructor(
         timedBonusXp: Int = 0,
     ) {
         viewModelScope.launch {
+            // ✅ FIX #36: Use mutex to serialize badge checking and prevent race conditions
+            // This ensures only one quiz result is processed at a time, preventing duplicate badges
+            badgeCheckMutex.lock()
             try {
                 // ✅ FIX #32: Validate set index before recording
                 val chapter = quizRepository.getAllChapters().find { it.id == chapterId }
@@ -143,6 +151,9 @@ class PlayerViewModel @Inject constructor(
                 // ✅ FIX #3: Proper error handling instead of silent failures
                 com.nishaantech.mathwiz.util.Logger.error("PlayerViewModel", "Error recording quiz result", e)
                 com.nishaantech.mathwiz.util.Logger.trackError("PlayerViewModel", "Quiz result recording failed: ${e.message}", e)
+            } finally {
+                // ✅ FIX #36: Always release the mutex to prevent deadlock
+                badgeCheckMutex.unlock()
             }
         }
     }

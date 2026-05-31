@@ -309,7 +309,7 @@ fun SubjectBadgeGridItem(
         label = "subject_badge_glow"
     )
     
-    // ✅ FIX: Faded for locked, highlighted for unlocked
+    // ✅ FIX #39: Allow both locked and unlocked badges to be clickable to show popup
     Box(
         modifier = modifier
             .aspectRatio(1f)
@@ -345,7 +345,7 @@ fun SubjectBadgeGridItem(
                     Color(0xFF999999).copy(alpha = 0.3f),
                 shape = RoundedCornerShape(20.dp)
             )
-            .clickable(enabled = badge.isUnlocked) { onBadgeClick(badge) },
+            .clickable { onBadgeClick(badge) },
         contentAlignment = Alignment.Center
     ) {
         Box(
@@ -463,7 +463,7 @@ fun GlobalBadgeGridItem(
         label = "global_badge_glow"
     )
     
-    // ✅ FIX: Faded for locked, highlighted for unlocked
+    // ✅ FIX #39: Allow both locked and unlocked badges to be clickable to show popup
     Box(
         modifier = modifier
             .aspectRatio(1f)
@@ -499,7 +499,7 @@ fun GlobalBadgeGridItem(
                     Color(0xFF999999).copy(alpha = 0.3f),
                 shape = RoundedCornerShape(20.dp)
             )
-            .clickable(enabled = badge.isUnlocked) { onBadgeClick(badge) },
+            .clickable { onBadgeClick(badge) },
         contentAlignment = Alignment.Center
     ) {
         Box(

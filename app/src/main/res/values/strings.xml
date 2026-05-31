@@ -6,7 +6,7 @@
     <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
     <!-- HOME SCREEN -->
     <!-- ═══════════════════════════════════════════════════════════════════════════════ -->
-    <string name="home_welcome_back">Welcome back, sweetie!</string>
+    <string name="home_welcome_back">Welcome back, champ!</string>
     <string name="home_hi_name">Hi %1$s! 👋</string>
     <string name="home_subjects">SUBJECTS</string>
     <string name="home_not_started">Not started</string>
