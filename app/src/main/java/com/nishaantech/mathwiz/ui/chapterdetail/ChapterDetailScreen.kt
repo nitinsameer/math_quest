@@ -223,7 +223,7 @@ private fun TopBar(chapter: Chapter, onBack: () -> Unit) {
                 ),
             )
             Text(
-                text = "4 Sets \u00B7 ${chapter.subtitle}",
+                text = "${chapter.sets.size} Sets \u00B7 ${chapter.subtitle}",
                 style = KidsTextStyles.microLabel.copy(
                     color = theme.colors.textSecond,
                 ),

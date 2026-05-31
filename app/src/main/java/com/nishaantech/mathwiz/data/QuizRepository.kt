@@ -1,6 +1,7 @@
 package com.nishaantech.mathwiz.data
 
 import android.content.Context
+import android.content.pm.PackageManager
 import com.google.gson.Gson
 import com.google.gson.annotations.SerializedName
 import com.nishaantech.mathwiz.data.db.ChapterEntity
@@ -41,22 +42,55 @@ class QuizRepository(private val context: Context) {
     /**
      * Returns all chapters. Seeds the DB from assets on first call.
      * Re-seeds if hints are missing (after migration from v1 to v2).
+     * Re-seeds if app version has changed (JSON content updates).
      * 
      * ⚠️ IMPORTANT: This method should be called from a background thread or coroutine
      * to avoid blocking the main thread during initial database seeding.
      */
     suspend fun getAllChapters(): List<Chapter> = withContext(Dispatchers.IO) {
         val chapterCount = dao.chapterCount()
-        Logger.info("QuizRepository", "Current chapter count in DB: $chapterCount")
         
-        if (chapterCount == 0 || dao.hintsAreMissing()) {
-            Logger.info("QuizRepository", "Seeding database on background thread...")
+        // ✅ FIX: Check if app version has changed (forces re-seeding on app update)
+        val shouldReseedForAppUpdate = checkAndUpdateAppVersion()
+        
+        if (chapterCount == 0 || dao.hintsAreMissing() || shouldReseedForAppUpdate) {
             seedDatabase()
         }
         
         val chapters = queryAllChapters()
-        Logger.info("QuizRepository", "✅ Retrieved ${chapters.size} chapters from database")
         chapters
+    }
+    
+    /**
+     * ✅ FIX: Check if app version has changed and update stored version.
+     * Returns true if app was updated (triggers re-seeding).
+     */
+    private fun checkAndUpdateAppVersion(): Boolean {
+        try {
+            val prefs = context.getSharedPreferences("quiz_app_state", Context.MODE_PRIVATE)
+            val lastStoredVersion = prefs.getInt("last_app_version", 0)
+            
+            // Get current app version code
+            val currentVersion = try {
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+                    context.packageManager.getPackageInfo(context.packageName, PackageManager.PackageInfoFlags.of(0)).longVersionCode.toInt()
+                } else {
+                    @Suppress("DEPRECATION")
+                    context.packageManager.getPackageInfo(context.packageName, 0).versionCode
+                }
+            } catch (e: Exception) {
+                return false
+            }
+            
+            if (lastStoredVersion < currentVersion) {
+                prefs.edit().putInt("last_app_version", currentVersion).apply()
+                return true
+            }
+            
+            return false
+        } catch (e: Exception) {
+            return false
+        }
     }
 
     // ── Seeding ───────────────────────────────────────────────────────────────
