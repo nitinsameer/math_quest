@@ -114,6 +114,29 @@ fun HomeScreen(
     LaunchedEffect(Unit) {
         Logger.trackScreenView("HomeScreen")
     }
+    
+    // ✅ PHASE 4: Track onboarding completion
+    LaunchedEffect(Unit) {
+        try {
+            val playerRepo = dagger.hilt.android.EntryPointAccessors
+                .fromApplication(view.context, com.nishaantech.mathwiz.di.RepositoryProvider::class.java)
+                .playerRepository()
+            
+            if (!playerRepo.hasOnboardingCompleted()) {
+                // Calculate time from onboarding start
+                val startTime = playerRepo.getOnboardingStartTime()
+                if (startTime > 0L) {
+                    val timeFromStart = (System.currentTimeMillis() - startTime) / 1000 / 60 // Convert to minutes
+                    com.nishaantech.mathwiz.util.FirebaseAnalyticsManager.logEvent("onboarding_completed", mapOf(
+                        "time_to_completion_minutes" to timeFromStart
+                    ))
+                }
+                playerRepo.markOnboardingCompleted()
+            }
+        } catch (e: Exception) {
+            Logger.trackError("HomeScreen", "Error tracking onboarding completion: ${e.message}", e)
+        }
+    }
     if (!view.isInEditMode) {
         SideEffect {
             val window = (view.context as? Activity)?.window

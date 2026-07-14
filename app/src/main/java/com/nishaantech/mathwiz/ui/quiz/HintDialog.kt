@@ -32,6 +32,13 @@ fun HintDialog(
 ) {
     val theme = LocalAppTheme.current
     val hint = HintGenerator.getHint(question, hintLevel)
+    
+    // ✅ PHASE 5: Track hint usage
+    androidx.compose.runtime.LaunchedEffect(hintLevel) {
+        com.nishaantech.mathwiz.util.FirebaseAnalyticsManager.logEvent("hint_used", mapOf(
+            "hint_level" to hintLevel
+        ))
+    }
 
     Dialog(onDismissRequest = onDismiss) {
         Card(

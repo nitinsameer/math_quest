@@ -72,6 +72,13 @@ fun SubjectScreen(
     val subjectMeta = SubjectColors.byName[decodedSubject]
     val subjectIcon = subjectMeta?.icon ?: "📚"
     val accentColor = subjectMeta?.color ?: theme.colors.accentPrimary
+    
+    // ✅ PHASE 5: Track subject engagement
+    LaunchedEffect(decodedSubject) {
+        com.nishaantech.mathwiz.util.FirebaseAnalyticsManager.logEvent("subject_opened", mapOf(
+            "subject" to decodedSubject
+        ))
+    }
 
     Column(
         modifier = Modifier

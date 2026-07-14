@@ -95,6 +95,13 @@ fun ParentalConsentScreen(
             }
         }
     }
+    
+    // ✅ PHASE 4: Track onboarding funnel - onboarding_started
+    SideEffect {
+        com.nishaantech.mathwiz.util.FirebaseAnalyticsManager.logEvent("onboarding_started", mapOf(
+            "source" to "parental_consent_screen"
+        ))
+    }
 
     // Subtle mascot wobble
     val infiniteTransition = rememberInfiniteTransition(label = "mascot")
@@ -278,6 +285,17 @@ fun ParentalConsentScreen(
                             indication        = null,
                         ) {
                             scope.launch {
+                                // ✅ PHASE 4: Track onboarding funnel
+                                com.nishaantech.mathwiz.util.FirebaseAnalyticsManager.logEvent(
+                                    "parental_consent_given",
+                                    mapOf(
+                                        "consent_type" to if (analyticsChecked) "full" else "crashlytics_only"
+                                    )
+                                )
+                                
+                                // Save onboarding start time
+                                repo.saveOnboardingStartTime()
+                                
                                 // Save parental consent to PlayerRepository (single source of truth)
                                 repo.saveConsentGiven()
 

@@ -109,41 +109,41 @@ object Logger {
 
     /**
      * Log quiz started
+     * ✅ DEPRECATED: Use FirebaseAnalyticsManager directly instead
      */
+    @Deprecated("Use FirebaseAnalyticsManager.logQuizStart() directly", level = DeprecationLevel.WARNING)
     fun logQuizStarted(chapterId: String, setIndex: Int, timedMode: Boolean) {
         trackQuizStart(chapterId, setIndex, timedMode)
-        FirebaseAnalyticsManager.logQuizStart(chapterId, setIndex, timedMode)
     }
 
     /**
      * Log quiz completed
+     * ✅ DEPRECATED: Use FirebaseAnalyticsManager directly instead
      */
+    @Deprecated("Use FirebaseAnalyticsManager.logQuizComplete() directly", level = DeprecationLevel.WARNING)
     fun logQuizCompleted(chapterId: String, score: Int, correct: Int, total: Int, timeTaken: Long = 0) {
         trackQuizCompletion(chapterId, score, correct, total)
-        FirebaseAnalyticsManager.logQuizComplete(chapterId, score, correct, total, timeTaken)
     }
 
     /**
      * Log daily challenge started
+     * ✅ DEPRECATED: Use FirebaseAnalyticsManager directly instead
      */
+    @Deprecated("Use FirebaseAnalyticsManager directly instead", level = DeprecationLevel.WARNING)
     fun logDailyChallengeStarted(challengeId: String) {
         trackAction("DailyChallengeStart", mapOf("challengeId" to challengeId))
-        FirebaseAnalyticsManager.logEvent("daily_challenge_start", mapOf("challenge_id" to challengeId))
     }
 
     /**
      * Log daily challenge completed
+     * ✅ DEPRECATED: Use FirebaseAnalyticsManager directly instead
      */
+    @Deprecated("Use FirebaseAnalyticsManager directly instead", level = DeprecationLevel.WARNING)
     fun logDailyChallengeCompleted(challengeId: String, score: Int, streak: Int) {
         trackAction("DailyChallengeComplete", mapOf(
             "challengeId" to challengeId,
             "score" to score.toString(),
             "streak" to streak.toString()
-        ))
-        FirebaseAnalyticsManager.logEvent("daily_challenge_complete", mapOf(
-            "challenge_id" to challengeId,
-            "score" to score,
-            "streak" to streak
         ))
     }
 

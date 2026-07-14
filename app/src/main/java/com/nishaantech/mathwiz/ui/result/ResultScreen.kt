@@ -90,6 +90,27 @@ fun ResultScreen(
     val theme = LocalAppTheme.current
     val view = LocalView.current
     
+    // ✅ PHASE 6: Track quiz failures/errors
+    LaunchedEffect(score, correct, total) {
+        val accuracy = if (total > 0) (correct * 100 / total) else 0
+        
+        // Track quiz failure if score is below passing threshold
+        if (score < 60) {
+            com.nishaantech.mathwiz.util.FirebaseAnalyticsManager.logEvent("quiz_failed", mapOf(
+                "reason" to "low_score",
+                "score" to score,
+                "accuracy_percent" to accuracy
+            ))
+        }
+        
+        // Track if user quit (0 score)
+        if (score == 0) {
+            com.nishaantech.mathwiz.util.FirebaseAnalyticsManager.logEvent("quiz_failed", mapOf(
+                "reason" to "quit"
+            ))
+        }
+    }
+    
     // ✅ Log screen view and result
     LaunchedEffect(Unit) {
         Logger.trackScreenView("ResultScreen")

@@ -247,6 +247,9 @@ class QuizViewModel(
                 )
             }
             
+            // ✅ PHASE 3: Increment session quiz count
+            com.nishaantech.mathwiz.util.SessionManager.incrementQuizCount()
+            
             Logger.trackQuizCompletion(chapterId, score, s.correctCount, _questions.value.size)
             Logger.info("QuizViewModel", "✅ Quiz completed: $score% (${s.correctCount}/${_questions.value.size})")
             

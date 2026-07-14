@@ -1,0 +1,190 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║           FIREBASE EVENT TESTING - VISUAL FLOW DIAGRAM                         ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ STEP 1: BUILD & SETUP (5 minutes)                                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                               │
+│  cd d:\NishaanTech\MathQuest                                                 │
+│  ./gradlew clean                                                             │
+│  ./gradlew :app:assembleDebug                                               │
+│                                                                               │
+│  ✓ Output: app/build/outputs/apk/debug/app-debug.apk                       │
+│                                                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                                      ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ STEP 2: INSTALL ON DEVICE (2 minutes)                                       │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                               │
+│  adb uninstall com.nishaantech.mathwiz.debug                                │
+│  adb install -r app/build/outputs/apk/debug/app-debug.apk                  │
+│                                                                               │
+│  ✓ Check: adb shell pm list packages | grep mathwiz                        │
+│                                                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                      │
+                    ┌─────────────────┼─────────────────┐
+                    ▼                 ▼                 ▼
+        ┌──────────────────┐ ┌──────────────────┐ ┌──────────────────┐
+        │   TERMINAL 1     │ │   TERMINAL 2     │ │   TERMINAL 3     │
+        │    (Monitor)     │ │   (Already set)  │ │   (Launch)       │
+        └──────────────────┘ └──────────────────┘ └──────────────────┘
+                    │                 │                 │
+                    ▼                 ▼                 ▼
+
+
+TERMINAL 1: SETUP MONITORING (1 min - KEEP OPEN)
+═══════════════════════════════════════════════════
+adb logcat -c
+adb logcat | grep -i "firebase\|quiz\|session\|analytics"
+
+WATCH FOR OUTPUT LIKE:
+✅ I/MathWizApp: 📊 first_open event fired
+✅ I/ParentalConsentScreen: parental_consent_given event fired
+✅ I/QuizViewModel: quiz_completed event fired
+
+
+TERMINAL 2: LAUNCH APP (Same terminal, or new one)
+═══════════════════════════════════════════════════
+adb shell am start -n com.nishaantech.mathwiz.debug/.MainActivity
+
+WAIT FOR: App appears on device with consent screen
+
+
+TERMINAL 3: INTERACT WITH APP
+═════════════════════════════════════════════════════════════════════════════
+
+         ┌─────────────────────────────────────────────────┐
+         │      PARENTAL CONSENT SCREEN (Blocking)         │
+         │  ✓ Check: "I am parent/guardian"                │
+         │  ✓ Check: "I have read Privacy Policy"          │
+         │  ✓ (Optional) Check: "Allow analytics"          │
+         │  ✓ Click: "I Agree" button                       │
+         │                                                  │
+         │  EVENTS FIRED:                                   │
+         │  1. first_open                                   │
+         │  2. onboarding_started                           │
+         │  3. parental_consent_given                       │
+         │  4. onboarding_completed                         │
+         └─────────────────────────────────────────────────┘
+                         │
+                         ▼
+         ┌─────────────────────────────────────────────────┐
+         │          HOME SCREEN (Main App)                 │
+         │                                                  │
+         │  EVENTS FIRED:                                   │
+         │  5. session_started                              │
+         │  6. app_startup                                  │
+         │  7. screen_loaded (HomeScreen)                   │
+         └─────────────────────────────────────────────────┘
+              │    │    │    │    │    │    │    │    │
+              ▼    ▼    ▼    ▼    ▼    ▼    ▼    ▼    ▼
+
+    TEST EVENTS (Choose any path):
+    
+    Path 1: Quiz          Path 2: Badges        Path 3: Daily Challenge
+    ─────────────────     ──────────────────     ─────────────────────
+    1. Tap Subject        1. Tap "My Badges"     1. Tap "Daily Challenge"
+       ↓                     ↓                      ↓
+    2. See subject_opened 2. badges_screen_      2. daily_challenge_
+       event                opened event           viewed event
+       ↓                     ↓                      ↓
+    3. Tap "Take Quiz"    3. (View badges)       3. (View challenge)
+       ↓                     ↓                      ↓
+    4. quiz_started       4. Return to home      4. Return to home
+       event
+       ↓
+    5. Answer questions
+       ↓
+    6. Tap hint: hint_used event
+       ↓
+    7. Submit quiz
+       ↓
+    8. quiz_completed (score > 60%) OR
+       quiz_failed (score < 60%)
+
+
+MONITORING IN TERMINAL 1:
+═════════════════════════════════════════════════════════════════════════════
+
+Each action triggers events that appear in Terminal 1:
+
+    Tap Subject       → I/SubjectScreen: subject_opened event fired
+    Take Quiz         → I/QuizViewModel: quiz_started event fired
+    Use Hint          → I/HintDialog: hint_used event fired
+    Submit Quiz       → I/QuizViewModel: quiz_completed event fired
+
+Watch for ✅ checkmarks and event names!
+
+
+CLEANUP:
+═════════════════════════════════════════════════════════════════════════════
+
+When done, press Ctrl+C in Terminal 1 to stop monitoring
+
+Send app to background:
+    adb shell input keyevent 3  # HOME
+
+Or force stop:
+    adb shell am force-stop com.nishaantech.mathwiz.debug
+    
+Check in Terminal 1 for:
+    → session_ended event fired
+
+
+FIREBASE CONSOLE VERIFICATION (24h later):
+═════════════════════════════════════════════════════════════════════════════
+
+1. Go to: https://console.firebase.google.com/
+2. Select project
+3. Click: Analytics → Real-time
+4. Look for events appearing live
+5. Or: Analytics → Events → filter by event name
+
+
+EVENT VERIFICATION CHECKLIST:
+═════════════════════════════════════════════════════════════════════════════
+
+✓ first_open                    → Terminal 1: Appears immediately
+✓ onboarding_started            → Terminal 1: Appears immediately
+✓ parental_consent_given        → Terminal 1: Appears when consent given
+✓ onboarding_completed          → Terminal 1: Appears after consent
+✓ session_started               → Terminal 1: Appears on app launch
+✓ subject_opened                → Terminal 1: Tap subject
+✓ quiz_started                  → Terminal 1: Start quiz
+✓ quiz_completed                → Terminal 1: Submit quiz
+✓ quiz_failed                   → Terminal 1: Submit < 60%
+✓ hint_used                     → Terminal 1: Tap hint
+✓ badges_screen_opened          → Terminal 1: Tap badges
+✓ daily_challenge_viewed        → Terminal 1: Tap challenge
+✓ session_ended                 → Terminal 1: Close app
+✓ app_startup                   → Terminal 1: Initial launch
+
+
+TIMING REFERENCE:
+═════════════════════════════════════════════════════════════════════════════
+
+Phase 1: Build & Install      → 5 minutes
+Phase 2: Test Immediate Events → 10 minutes
+Phase 3: Monitor in Console   → 24 hours (events appear)
+Total Quick Test              → ~15-20 minutes
+
+
+SUMMARY:
+═════════════════════════════════════════════════════════════════════════════
+
+✅ 14 instant events testable immediately
+✅ 3 retention events need time (1, 7, 30 days)
+✅ All events appear in Terminal 1 logcat immediately
+✅ Firebase Console shows them within 24 hours
+✅ Total testing time: 30 minutes for most events
+
+
+═════════════════════════════════════════════════════════════════════════════
+
+Generated: 2026-07-13
+Firebase Testing Visual Flow v1.0

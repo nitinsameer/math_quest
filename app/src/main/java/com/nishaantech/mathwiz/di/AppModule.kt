@@ -89,7 +89,7 @@ object AppModule {
 
     /**
      * Provides Firebase Analytics instance.
-     * ✅ DISABLED BY DEFAULT - Only enabled after parental consent
+     * ✅ DEBUG: Enabled for testing - normally disabled until parental consent
      * This ensures COPPA compliance (no data collection without consent)
      */
     @Provides
@@ -98,8 +98,12 @@ object AppModule {
         @ApplicationContext context: Context
     ): FirebaseAnalytics {
         val analytics = FirebaseAnalytics.getInstance(context)
-        // ✅ Disable analytics by default - will be enabled after parental consent
-        analytics.setAnalyticsCollectionEnabled(false)
+        // ✅ DEBUG: Enable for testing in debug builds
+        if (com.nishaantech.mathwiz.BuildConfig.DEBUG) {
+            analytics.setAnalyticsCollectionEnabled(true)
+        } else {
+            analytics.setAnalyticsCollectionEnabled(false)
+        }
         return analytics
     }
 
@@ -116,4 +120,14 @@ object AppModule {
         crashlytics.setCrashlyticsCollectionEnabled(false)
         return crashlytics
     }
+}
+
+/**
+ * ✅ PHASE 2: Hilt entry point for accessing repositories from MathWizApp
+ * Used for tracking retention metrics during app initialization
+ */
+@dagger.hilt.EntryPoint
+@dagger.hilt.InstallIn(dagger.hilt.components.SingletonComponent::class)
+interface RepositoryProvider {
+    fun playerRepository(): PlayerRepository
 }

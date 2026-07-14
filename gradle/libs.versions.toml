@@ -10,6 +10,7 @@ datastore = "1.1.2"
 datastoreEncrypted = "1.1.2"
 serialization = "1.7.3"
 security = "1.1.0-alpha06"
+preference = "1.2.1"
 ksp = "2.0.21-1.0.27"
 room = "2.6.1"
 gson = "2.10.1"
@@ -41,6 +42,7 @@ androidx-ui-google-fonts = { group = "androidx.compose.ui", name = "ui-text-goog
 androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigation" }
 androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
+androidx-preference = { group = "androidx.preference", name = "preference", version.ref = "preference" }
 androidx-security-crypto = { group = "androidx.security", name = "security-crypto", version.ref = "security" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }

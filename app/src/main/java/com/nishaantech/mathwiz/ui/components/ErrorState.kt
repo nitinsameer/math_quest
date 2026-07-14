@@ -44,6 +44,16 @@ fun ErrorState(
 ) {
     val theme = LocalAppTheme.current
     
+    // ✅ PHASE 6: Track feature errors
+    androidx.compose.runtime.LaunchedEffect(message) {
+        if (message.isNotEmpty()) {
+            com.nishaantech.mathwiz.util.FirebaseAnalyticsManager.logEvent("feature_error", mapOf(
+                "error_message" to message,
+                "error_code" to "UI_ERROR"
+            ))
+        }
+    }
+    
     AnimatedVisibility(
         visible = message.isNotEmpty(),
         enter = fadeIn(),

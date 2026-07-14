@@ -156,6 +156,42 @@ object FirebaseAnalyticsManager {
             "streak" to streak
         ))
     }
+    
+    // ✅ PHASE 6: Error tracking methods
+    
+    /**
+     * Log quiz failure
+     */
+    fun logQuizFailed(reason: String, errorCode: String = "", score: Int = 0) {
+        val params = mutableMapOf(
+            "reason" to reason,
+            "error_code" to errorCode
+        )
+        if (score > 0) params["score"] = score.toString()
+        logEvent("quiz_failed", params)
+    }
+    
+    /**
+     * Log network error
+     */
+    fun logNetworkError(errorType: String, retryable: Boolean = false) {
+        logEvent("network_error", mapOf(
+            "error_type" to errorType,
+            "retry_possible" to retryable
+        ))
+    }
+    
+    /**
+     * Log feature error
+     */
+    fun logFeatureError(feature: String, errorCode: String, message: String = "") {
+        val params = mutableMapOf(
+            "feature" to feature,
+            "error_code" to errorCode
+        )
+        if (message.isNotEmpty()) params["error_message"] = message
+        logEvent("feature_error", params)
+    }
 
     /**
      * DO NOT USE - Setting user IDs is prohibited for kids apps.

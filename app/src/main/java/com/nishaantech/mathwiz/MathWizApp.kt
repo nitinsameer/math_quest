@@ -2,6 +2,7 @@ package com.nishaantech.mathwiz
 
 import android.app.Application
 import android.util.Log
+import androidx.preference.PreferenceManager
 import com.nishaantech.mathwiz.util.CrashReporter
 import com.nishaantech.mathwiz.util.FirebaseAnalyticsManager
 import com.nishaantech.mathwiz.util.FirebaseCrashlyticsManager
@@ -16,6 +17,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 
 /**
  * Application class with Hilt dependency injection.
@@ -51,6 +53,11 @@ class MathWizApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        
+        // ✅ DEBUG: Add StrictMode to catch main thread I/O in debug builds
+        if (BuildConfig.DEBUG) {
+            enableStrictMode()
+        }
 
         // ✅ SHOULD FIX #2: Track startup performance
         val startupStartTime = System.currentTimeMillis()
@@ -72,6 +79,12 @@ class MathWizApp : Application() {
         // ✅ Firebase is disabled by default in AppModule.provideFirebaseAnalytics()
         // It will be enabled after parental consent is obtained in ParentalConsentScreen
         Logger.info("MathWizApp", "⏸️ Firebase services disabled by default (will be enabled after parental consent)")
+        
+        // ✅ DEBUG: Initialize FirebaseAnalyticsManager for testing in debug builds
+        if (BuildConfig.DEBUG) {
+            FirebaseAnalyticsManager.initialize(this)
+            Logger.info("MathWizApp", "✅ FirebaseAnalyticsManager initialized for testing (debug build)")
+        }
 
         // Initialize crash reporter (local only, no network)
         crashReporter = CrashReporter(this)
@@ -85,6 +98,12 @@ class MathWizApp : Application() {
         performanceMonitor = PerformanceMonitor(this)
         Logger.info("MathWizApp", "✅ Performance monitor initialized")
         
+        // ✅ PHASE 3: Initialize SessionManager
+        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
+        com.nishaantech.mathwiz.util.SessionManager.initialize(prefs)
+        com.nishaantech.mathwiz.util.SessionManager.startSession()
+        Logger.info("MathWizApp", "✅ SessionManager initialized and session started")
+        
         // ✅ FIX #12: Initialize SoundManager with proper coroutine scope
         com.nishaantech.mathwiz.data.SoundManager.initialize()
         Logger.info("MathWizApp", "✅ SoundManager initialized")
@@ -93,6 +112,11 @@ class MathWizApp : Application() {
         val versionManager = VersionMigrationManager()
         versionManager.logVersionInfo(VersionMigrationManager.CURRENT_VERSION)
         
+        // ✅ PHASE 2: Track retention events (first_open, returned_day_1/7/30)
+        applicationScope.launch {
+            trackRetentionMetrics()
+        }
+        
         // Set up global exception handler for uncaught exceptions
         setupGlobalExceptionHandler()
         
@@ -100,8 +124,39 @@ class MathWizApp : Application() {
         val startupTotalTime = System.currentTimeMillis() - startupStartTime
         Logger.info("MathWizApp", "✅ MathWiz App initialization complete in ${startupTotalTime}ms")
         
+        // ✅ PHASE 7: Send startup performance to Firebase
+        performanceMonitor.logAppStartup(startupTotalTime)
+        
         if (startupTotalTime > 3000) {
             Logger.warning("MathWizApp", "⚠️ Slow startup detected: ${startupTotalTime}ms (target: <3000ms)")
+        }
+    }
+
+    /**
+     * ✅ ANR PREVENTION: Enable StrictMode in debug builds
+     * Detects main thread I/O and crashes app to alert developer
+     */
+    private fun enableStrictMode() {
+        try {
+            android.os.StrictMode.setThreadPolicy(
+                android.os.StrictMode.ThreadPolicy.Builder()
+                    .detectDiskReads()
+                    .detectDiskWrites()
+                    .detectNetwork()
+                    .penaltyLog()
+                    .penaltyFlashScreen()
+                    .build()
+            )
+            android.os.StrictMode.setVmPolicy(
+                android.os.StrictMode.VmPolicy.Builder()
+                    .detectLeakedSqlLiteObjects()
+                    .detectLeakedClosableObjects()
+                    .penaltyLog()
+                    .build()
+            )
+            Logger.info("MathWizApp", "✅ StrictMode enabled for ANR detection")
+        } catch (e: Exception) {
+            Logger.warning("MathWizApp", "⚠️ Failed to enable StrictMode: ${e.message}")
         }
     }
 
@@ -130,6 +185,60 @@ class MathWizApp : Application() {
             defaultHandler?.uncaughtException(thread, throwable)
         }
     }
+    
+    /**
+     * ✅ PHASE 2: Track retention metrics
+     * - first_open: Fire only on very first app launch
+     * - user_returned_day_1: Fire 24h after first open
+     * - user_returned_day_7: Fire 7 days after first open
+     * - user_returned_day_30: Fire 30 days after first open
+     */
+    private suspend fun trackRetentionMetrics() {
+        try {
+            // Get PlayerRepository via Hilt (requires dependency)
+            val playerRepo = dagger.hilt.android.EntryPointAccessors
+                .fromApplication<com.nishaantech.mathwiz.di.RepositoryProvider>(this)
+                .playerRepository()
+            
+            // Track first_open
+            if (!playerRepo.hasFirstOpenFired()) {
+                FirebaseAnalyticsManager.logEvent("first_open", mapOf(
+                    "app_version" to BuildConfig.VERSION_NAME
+                ))
+                playerRepo.markFirstOpenFired()
+                Logger.info("MathWizApp", "📊 first_open event fired")
+            }
+            
+            // Save current open date
+            playerRepo.saveLastOpenDate()
+            
+            // Check for retention milestones (D1, D7, D30)
+            val daysSinceLastOpen = playerRepo.daysSinceLastOpen()
+            
+            // D1 Retention (exactly 1 day)
+            if (daysSinceLastOpen >= 1 && !playerRepo.hasRetentionD1Fired()) {
+                FirebaseAnalyticsManager.logEvent("user_returned_day_1")
+                playerRepo.markRetentionD1Fired()
+                Logger.info("MathWizApp", "📊 user_returned_day_1 event fired")
+            }
+            
+            // D7 Retention (exactly 7 days)
+            if (daysSinceLastOpen >= 7 && !playerRepo.hasRetentionD7Fired()) {
+                FirebaseAnalyticsManager.logEvent("user_returned_day_7")
+                playerRepo.markRetentionD7Fired()
+                Logger.info("MathWizApp", "📊 user_returned_day_7 event fired")
+            }
+            
+            // D30 Retention (exactly 30 days)
+            if (daysSinceLastOpen >= 30 && !playerRepo.hasRetentionD30Fired()) {
+                FirebaseAnalyticsManager.logEvent("user_returned_day_30")
+                playerRepo.markRetentionD30Fired()
+                Logger.info("MathWizApp", "📊 user_returned_day_30 event fired")
+            }
+        } catch (e: Exception) {
+            Logger.trackError("MathWizApp", "Error tracking retention metrics: ${e.message}", e)
+        }
+    }
 
     /**
      * Get the parental controls manager instance
@@ -154,6 +263,10 @@ class MathWizApp : Application() {
      */
     override fun onTerminate() {
         super.onTerminate()
+        
+        // ✅ PHASE 3: End session tracking
+        com.nishaantech.mathwiz.util.SessionManager.endSession()
+        Logger.info("MathWizApp", "✅ Session ended")
         
         // Cancel application scope to stop all pending Firebase operations
         applicationScope.cancel()

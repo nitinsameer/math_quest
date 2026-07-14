@@ -230,4 +230,88 @@ class PerformanceMonitor(private val context: Context) {
         _metrics.value = PerformanceMetrics()
         Logger.info("PerformanceMonitor", "Performance metrics reset")
     }
+    
+    // ✅ PHASE 7: Performance tracking to Firebase
+    
+    /**
+     * Log app startup time to Firebase
+     * Call from MathWizApp.onCreate() after initialization complete
+     */
+    fun logAppStartup(startupTimeMs: Long) {
+        try {
+            if (startupTimeMs > 3000) {
+                // Slow startup - log as performance issue
+                FirebaseAnalyticsManager.logEvent("app_startup_slow", mapOf(
+                    "startup_time_ms" to startupTimeMs,
+                    "severity" to "slow"
+                ))
+                Logger.warning("PerformanceMonitor", "⚠️ Slow app startup: ${startupTimeMs}ms")
+            } else if (startupTimeMs > 1000) {
+                // Normal startup - still track for baseline
+                FirebaseAnalyticsManager.logEvent("app_startup", mapOf(
+                    "startup_time_ms" to startupTimeMs,
+                    "severity" to "normal"
+                ))
+                Logger.info("PerformanceMonitor", "✅ App startup: ${startupTimeMs}ms")
+            } else {
+                // Fast startup
+                FirebaseAnalyticsManager.logEvent("app_startup", mapOf(
+                    "startup_time_ms" to startupTimeMs,
+                    "severity" to "fast"
+                ))
+                Logger.info("PerformanceMonitor", "✅ Fast app startup: ${startupTimeMs}ms")
+            }
+        } catch (e: Exception) {
+            Logger.trackError("PerformanceMonitor", "Error logging app startup: ${e.message}", e)
+        }
+    }
+    
+    /**
+     * Log screen load time to Firebase
+     * Call after screen finishes loading/composing
+     */
+    fun logScreenLoad(screenName: String, loadTimeMs: Long) {
+        try {
+            if (loadTimeMs > 1000) {
+                // Slow screen load - log as performance issue
+                FirebaseAnalyticsManager.logEvent("screen_load_slow", mapOf(
+                    "screen_name" to screenName,
+                    "load_time_ms" to loadTimeMs
+                ))
+                Logger.warning("PerformanceMonitor", "⚠️ Slow screen load: $screenName (${loadTimeMs}ms)")
+            } else {
+                // Normal screen load - track for baseline
+                FirebaseAnalyticsManager.logEvent("screen_loaded", mapOf(
+                    "screen_name" to screenName,
+                    "load_time_ms" to loadTimeMs
+                ))
+                Logger.debug("PerformanceMonitor", "✅ Screen loaded: $screenName (${loadTimeMs}ms)")
+            }
+        } catch (e: Exception) {
+            Logger.trackError("PerformanceMonitor", "Error logging screen load: ${e.message}", e)
+        }
+    }
+    
+    /**
+     * Log API response time to Firebase
+     */
+    fun logApiCall(endpoint: String, responseTimeMs: Long, success: Boolean) {
+        try {
+            val eventName = if (success) "api_success" else "api_error"
+            if (responseTimeMs > 2000 || !success) {
+                FirebaseAnalyticsManager.logEvent(eventName, mapOf(
+                    "endpoint" to endpoint,
+                    "response_time_ms" to responseTimeMs,
+                    "success" to success
+                ))
+                if (!success) {
+                    Logger.warning("PerformanceMonitor", "⚠️ API error: $endpoint (${responseTimeMs}ms)")
+                } else if (responseTimeMs > 2000) {
+                    Logger.warning("PerformanceMonitor", "⚠️ Slow API: $endpoint (${responseTimeMs}ms)")
+                }
+            }
+        } catch (e: Exception) {
+            Logger.trackError("PerformanceMonitor", "Error logging API call: ${e.message}", e)
+        }
+    }
 }

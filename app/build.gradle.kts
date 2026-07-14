@@ -26,9 +26,8 @@ android {
         applicationId = "com.nishaantech.mathwiz"
         minSdk = 26
         targetSdk = 35
-        versionCode = 17
-        versionName = "1.0.6"
-
+        versionCode = 18
+        versionName = "1.0.7"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -66,9 +65,10 @@ android {
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
             resValue("string", "app_name", "BMD")
-            // Disable crash reporting in debug builds for easier debugging
+            // ✅ TESTING: Enable Firebase Analytics in debug builds to test events
+            // This is only for testing - disabled by default in release for COPPA compliance
             buildConfigField("boolean", "ENABLE_CRASH_REPORTING", "false")
-            buildConfigField("boolean", "ENABLE_ANALYTICS", "false")
+            buildConfigField("boolean", "ENABLE_ANALYTICS", "true")
         }
     }
 
@@ -109,6 +109,7 @@ dependencies {
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.security.crypto)
+    implementation(libs.androidx.preference)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)

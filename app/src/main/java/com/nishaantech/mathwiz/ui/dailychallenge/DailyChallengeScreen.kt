@@ -78,6 +78,11 @@ fun DailyChallengeScreen(
         Logger.trackScreenView("DailyChallengeScreen")
         viewModel.refreshChallenge()
     }
+    
+    // ✅ PHASE 5: Track daily challenge engagement
+    LaunchedEffect(Unit) {
+        com.nishaantech.mathwiz.util.FirebaseAnalyticsManager.logEvent("daily_challenge_viewed")
+    }
 
     val view = LocalView.current
     if (!view.isInEditMode) {

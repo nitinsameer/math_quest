@@ -48,6 +48,11 @@ fun BadgesScreen(
     val theme = LocalAppTheme.current
     val playerState by playerViewModel.playerState.collectAsState()
     
+    // ✅ PHASE 5: Track badges screen engagement
+    LaunchedEffect(Unit) {
+        com.nishaantech.mathwiz.util.FirebaseAnalyticsManager.logEvent("badges_screen_opened")
+    }
+    
     // Get all badges and mark them as unlocked based on player state
     val allBadges = BadgeDefinitions.getAllBadges().map { badge ->
         badge.copy(isUnlocked = playerState.unlockedBadges.contains(badge.id))

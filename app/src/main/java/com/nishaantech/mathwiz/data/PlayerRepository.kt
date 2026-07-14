@@ -47,6 +47,17 @@ open class PlayerRepository(
     private val ENCRYPTED_CONSENT_GIVEN_KEY = "encrypted_consent_given"
     private val ENCRYPTED_ANALYTICS_CONSENT_KEY = "encrypted_analytics_consent"
     private val MIGRATION_COMPLETED_KEY = "migration_completed"
+    
+    // ✅ NEW: Retention tracking keys
+    private val LAST_OPEN_DATE_KEY = "last_open_date_ms"
+    private val APP_FIRST_OPEN_KEY = "app_first_open"
+    private val RETENTION_D1_FIRED_KEY = "retention_d1_fired"
+    private val RETENTION_D7_FIRED_KEY = "retention_d7_fired"
+    private val RETENTION_D30_FIRED_KEY = "retention_d30_fired"
+    
+    // ✅ NEW: Onboarding tracking keys
+    private val ONBOARDING_STARTED_TIME_KEY = "onboarding_started_time_ms"
+    private val ONBOARDING_COMPLETED_KEY = "onboarding_completed"
 
     // ✅ NEW: Mutex for thread-safe state updates (prevents race conditions)
     private val stateMutex = Mutex()
@@ -382,6 +393,195 @@ open class PlayerRepository(
                 com.nishaantech.mathwiz.util.Logger.error("PlayerRepository", "CRITICAL: Failed to award daily challenge XP", e)
                 throw e
             }
+        }
+    }
+    
+    // ✅ PHASE 2: Retention Tracking Methods
+    
+    /**
+     * Record the current app open time for retention tracking
+     * Called when app launches or resumes
+     */
+    suspend fun saveLastOpenDate() {
+        try {
+            val currentTime = System.currentTimeMillis()
+            encryptedDataStoreManager.saveLong(LAST_OPEN_DATE_KEY, currentTime)
+            com.nishaantech.mathwiz.util.Logger.info("PlayerRepository", "✅ Last open date saved: $currentTime")
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error saving last open date: ${e.message}", e)
+        }
+    }
+    
+    /**
+     * Get the last open date in milliseconds
+     */
+    fun getLastOpenDate(): Long {
+        return try {
+            encryptedDataStoreManager.getLong(LAST_OPEN_DATE_KEY, 0L)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error getting last open date: ${e.message}", e)
+            0L
+        }
+    }
+    
+    /**
+     * Mark first_open event as fired
+     */
+    suspend fun markFirstOpenFired() {
+        try {
+            encryptedDataStoreManager.saveBoolean(APP_FIRST_OPEN_KEY, true)
+            com.nishaantech.mathwiz.util.Logger.info("PlayerRepository", "✅ First open marked")
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error marking first open: ${e.message}", e)
+        }
+    }
+    
+    /**
+     * Check if first_open event has already fired
+     */
+    fun hasFirstOpenFired(): Boolean {
+        return try {
+            encryptedDataStoreManager.getBoolean(APP_FIRST_OPEN_KEY, false)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error checking first open: ${e.message}", e)
+            false
+        }
+    }
+    
+    /**
+     * Mark D1 retention event as fired
+     */
+    suspend fun markRetentionD1Fired() {
+        try {
+            encryptedDataStoreManager.saveBoolean(RETENTION_D1_FIRED_KEY, true)
+            com.nishaantech.mathwiz.util.Logger.info("PlayerRepository", "✅ D1 retention event fired")
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error marking D1 retention: ${e.message}", e)
+        }
+    }
+    
+    /**
+     * Check if D1 retention event has been fired
+     */
+    fun hasRetentionD1Fired(): Boolean {
+        return try {
+            encryptedDataStoreManager.getBoolean(RETENTION_D1_FIRED_KEY, false)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error checking D1 retention: ${e.message}", e)
+            false
+        }
+    }
+    
+    /**
+     * Mark D7 retention event as fired
+     */
+    suspend fun markRetentionD7Fired() {
+        try {
+            encryptedDataStoreManager.saveBoolean(RETENTION_D7_FIRED_KEY, true)
+            com.nishaantech.mathwiz.util.Logger.info("PlayerRepository", "✅ D7 retention event fired")
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error marking D7 retention: ${e.message}", e)
+        }
+    }
+    
+    /**
+     * Check if D7 retention event has been fired
+     */
+    fun hasRetentionD7Fired(): Boolean {
+        return try {
+            encryptedDataStoreManager.getBoolean(RETENTION_D7_FIRED_KEY, false)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error checking D7 retention: ${e.message}", e)
+            false
+        }
+    }
+    
+    /**
+     * Mark D30 retention event as fired
+     */
+    suspend fun markRetentionD30Fired() {
+        try {
+            encryptedDataStoreManager.saveBoolean(RETENTION_D30_FIRED_KEY, true)
+            com.nishaantech.mathwiz.util.Logger.info("PlayerRepository", "✅ D30 retention event fired")
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error marking D30 retention: ${e.message}", e)
+        }
+    }
+    
+    /**
+     * Check if D30 retention event has been fired
+     */
+    fun hasRetentionD30Fired(): Boolean {
+        return try {
+            encryptedDataStoreManager.getBoolean(RETENTION_D30_FIRED_KEY, false)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error checking D30 retention: ${e.message}", e)
+            false
+        }
+    }
+    
+    /**
+     * Calculate days since last app open
+     */
+    fun daysSinceLastOpen(): Long {
+        val lastOpenDate = getLastOpenDate()
+        if (lastOpenDate == 0L) return 0L
+        
+        val currentTime = System.currentTimeMillis()
+        val millisecondsPassed = currentTime - lastOpenDate
+        return millisecondsPassed / (24 * 60 * 60 * 1000) // Convert to days
+    }
+    
+    // ✅ PHASE 4: Onboarding Tracking Methods
+    
+    /**
+     * Record when onboarding starts (parental consent screen shown)
+     */
+    suspend fun saveOnboardingStartTime() {
+        try {
+            if (getOnboardingStartTime() == 0L) {
+                // Only save if not already saved
+                encryptedDataStoreManager.saveLong(ONBOARDING_STARTED_TIME_KEY, System.currentTimeMillis())
+                com.nishaantech.mathwiz.util.Logger.info("PlayerRepository", "✅ Onboarding start time saved")
+            }
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error saving onboarding start time: ${e.message}", e)
+        }
+    }
+    
+    /**
+     * Get onboarding start time
+     */
+    fun getOnboardingStartTime(): Long {
+        return try {
+            encryptedDataStoreManager.getLong(ONBOARDING_STARTED_TIME_KEY, 0L)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error getting onboarding start time: ${e.message}", e)
+            0L
+        }
+    }
+    
+    /**
+     * Mark onboarding as completed
+     */
+    suspend fun markOnboardingCompleted() {
+        try {
+            encryptedDataStoreManager.saveBoolean(ONBOARDING_COMPLETED_KEY, true)
+            com.nishaantech.mathwiz.util.Logger.info("PlayerRepository", "✅ Onboarding marked as completed")
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error marking onboarding completed: ${e.message}", e)
+        }
+    }
+    
+    /**
+     * Check if onboarding has been completed
+     */
+    fun hasOnboardingCompleted(): Boolean {
+        return try {
+            encryptedDataStoreManager.getBoolean(ONBOARDING_COMPLETED_KEY, false)
+        } catch (e: Exception) {
+            com.nishaantech.mathwiz.util.Logger.trackError("PlayerRepository", "Error checking onboarding completion: ${e.message}", e)
+            false
         }
     }
 }
