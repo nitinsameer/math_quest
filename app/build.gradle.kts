@@ -13,7 +13,7 @@ plugins {
 }
 android {
     namespace = "com.nishaantech.mathwiz"
-    compileSdk = 35
+    compileSdk = 36
 
     // Load keystore properties
     val keystorePropertiesFile = rootProject.file("keystore.properties")
@@ -25,9 +25,9 @@ android {
     defaultConfig {
         applicationId = "com.nishaantech.mathwiz"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 19
-        versionName = "1.0.8"
+        targetSdk = 36
+        versionCode = 20
+        versionName = "1.0.9"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
