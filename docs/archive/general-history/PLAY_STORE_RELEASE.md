@@ -40,7 +40,7 @@ Crash monitoring is strongly recommended for production. Two common options:
  
 Setup steps:
 - Create a Firebase project
-- Add an Android app with package name `com.nishaantech.englishquest`
+- Add an Android app with package name `com.nishaantech.mathwiz`
 - Download `google-services.json` and place it at `app/google-services.json`
 - Build a release APK/AAB:
   - `./gradlew assembleRelease`

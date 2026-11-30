@@ -1,8 +1,8 @@
 # ✅ PLAY STORE UPLOAD CHECKLIST
 
 **Status:** Ready for Upload  
-**Date:** May 31, 2026  
-**Version:** 1.0.4 (versionCode: 15)
+**Date:** November 29, 2026  
+**Version:** 1.0.9 (versionCode: 20)
 
 ---
 
@@ -48,11 +48,11 @@
 
 **Suggested Release Notes:**
 ```
-🏅 Fixed badge duplication issue
-📚 Fixed chapter names in Parent Dashboard  
-🔒 Fixed locked badge popup functionality
+🎓 Educational learning app for kids ages 3-10
+📚 7 subjects: Math, English, Hindi, GK, EVS, Computer, Logical Reasoning
+🏅 Badges, achievements, and progress tracking
 
-All fixes tested and verified. Better badge system reliability and clearer parent dashboard.
+Safe, offline-first learning with parental consent and privacy protection.
 ```
 
 ### Step 2: Prepare Screenshots
@@ -71,10 +71,10 @@ All fixes tested and verified. Better badge system reliability and clearer paren
 
 ### Step 4: Verify App Details
 - [ ] Package name: com.nishaantech.mathwiz
-- [ ] Version code: 15
-- [ ] Version name: 1.0.4
+- [ ] Version code: 20
+- [ ] Version name: 1.0.9
 - [ ] Minimum SDK: 26
-- [ ] Target SDK: 35
+- [ ] Target SDK: 36
 - [ ] Signing: Production keystore
 
 ### Step 5: Upload to Play Console
@@ -106,18 +106,19 @@ All fixes tested and verified. Better badge system reliability and clearer paren
 ## 📝 RELEASE NOTES TEMPLATE
 
 ```
-Version 1.0.4 - May 31, 2026
+Version 1.0.9 - November 29, 2026
 
-🏅 Fixed badge duplication issue
-Users no longer receive duplicate badges when completing multiple sets in the same chapter.
+🎓 Educational Learning App
+Complete learning platform for kids ages 3-10 with 7 subjects.
 
-📚 Fixed chapter names in Parent Dashboard
-All chapter names now display correctly in the "Needs Practice" section. No more chapter IDs!
+📚 7 Subjects Available
+Math, English, Hindi, GK, EVS, Computer, and Logical Reasoning.
 
-🔒 Fixed locked badge popup
-Locked badges now show unlock requirements when clicked. Better user engagement!
+🏅 Badges & Progress Tracking
+Earn badges, track progress, and celebrate achievements.
 
-All fixes tested and verified. Better badge system reliability and clearer parent dashboard.
+🔒 Privacy & Safety First
+Requires parental consent, works 100% offline, no ads or in-app purchases.
 ```
 
 ---
@@ -126,8 +127,8 @@ All fixes tested and verified. Better badge system reliability and clearer paren
 
 ### App Details
 - [ ] Package name correct
-- [ ] Version code incremented (15)
-- [ ] Version name updated (1.0.4)
+- [ ] Version code incremented (20)
+- [ ] Version name updated (1.0.9)
 - [ ] Signing configured
 - [ ] Release APK selected
 
@@ -174,7 +175,7 @@ All fixes tested and verified. Better badge system reliability and clearer paren
 
 ✅ **Do:**
 - Use release APK with minification
-- Increment version code (15)
+- Increment version code (20)
 - Remove all debug code
 - Use current screenshots
 - Make accurate claims
@@ -212,8 +213,8 @@ All fixes tested and verified. Better badge system reliability and clearer paren
 
 ### App Details
 - [ ] Package name correct
-- [ ] Version code: 15
-- [ ] Version name: 1.0.4
+- [ ] Version code: 20
+- [ ] Version name: 1.0.9
 - [ ] Signing configured
 - [ ] Release APK selected
 
@@ -248,8 +249,8 @@ All fixes tested and verified. Better badge system reliability and clearer paren
 
 5. **Review Details**
    - Verify app name
-   - Verify version code (15)
-   - Verify version name (1.0.4)
+   - Verify version code (20)
+   - Verify version name (1.0.9)
    - Verify all information
 
 6. **Start Rollout**
@@ -294,7 +295,7 @@ All fixes tested and verified. Better badge system reliability and clearer paren
 
 ✅ **Upload Successful When:**
 - App appears in Play Store
-- Version 1.0.4 is live
+- Version 1.0.9 is live
 - Release notes are visible
 - Screenshots are displayed
 - Users can download

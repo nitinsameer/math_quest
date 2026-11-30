@@ -8,7 +8,7 @@
 ## Google Play Policy Compliance Checklist
 
 ### 1. ✅ Target API Level
-- **Current**: targetSdk = 35 (Android 15)
+- **Current**: targetSdk = 36 (Android 16)
 - **Requirement**: Must target API 34 or higher (as of August 2024)
 - **Status**: ✅ COMPLIANT
 - **Note**: App targets the latest API level, ensuring compatibility with latest Android versions
@@ -327,11 +327,11 @@ When submitting to Google Play, answer the Content Rating Questionnaire:
 
 - **App Name**: MathQuest
 - **Package Name**: com.nishaantech.mathwiz
-- **Version Code**: 12
-- **Version Name**: 1.0.1
-- **Target SDK**: 35 (Android 15)
+- **Version Code**: 20
+- **Version Name**: 1.0.9
+- **Target SDK**: 36 (Android 16)
 - **Min SDK**: 26 (Android 8.0)
-- **Compile SDK**: 35
+- **Compile SDK**: 36
 
 ---
 

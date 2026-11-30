@@ -234,9 +234,9 @@ webView.loadData(privacyPolicyHtml, "text/html", "utf-8")
 
 ### Build Configuration
 ```gradle
-✅ targetSdk = 35 (latest Android version)
+✅ targetSdk = 36 (latest Android version)
 ✅ minSdk = 26 (Android 8.0 - reasonable minimum)
-✅ version = "1.0" (proper versioning)
+✅ versionCode = 20, versionName = "1.0.9" (proper versioning)
 ✅ Proper signing configuration
 ✅ Proguard/R8 enabled for obfuscation
 ```
